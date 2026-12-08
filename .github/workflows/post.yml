@@ -16,7 +16,7 @@ on:
         type: boolean
         default: false
       check_only:
-        description: "Only test the Instagram connection (posts nothing)"
+        description: "Only test the Instagram and YouTube connections (posts nothing)"
         type: boolean
         default: false
 
@@ -41,7 +41,12 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           META_API_VERSION: ${{ vars.META_API_VERSION || 'v25.0' }}
-        run: python pipeline/post_instagram.py --check
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ -n "$IG_ACCESS_TOKEN" ]; then python pipeline/post_instagram.py --check || true; fi
+          if [ -n "$YT_REFRESH_TOKEN" ]; then python pipeline/post_youtube.py --check; else echo "YouTube not set up yet"; fi
 
       - name: Find today's reel
         if: github.event.inputs.check_only != 'true'
@@ -49,12 +54,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           IG_READY: ${{ secrets.IG_ACCESS_TOKEN != '' }}
+          YT_READY: ${{ secrets.YT_REFRESH_TOKEN != '' }}
         run: |
           D="${{ github.event.inputs.date }}"
           [ -z "$D" ] && D=$(TZ=Asia/Kolkata date +%F)
           echo "date=$D" >> "$GITHUB_OUTPUT"
-          if [ "$IG_READY" != "true" ]; then echo "Instagram not set up yet"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if grep -q "^- $D " topics/posted.md 2>/dev/null; then echo "Already posted $D"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          IG=$IG_READY; YT=$YT_READY
+          if grep -q "^- $D " topics/posted.md 2>/dev/null; then echo "Instagram already posted $D"; IG=false; fi
+          if grep -q "^- $D " topics/posted_youtube.md 2>/dev/null; then echo "YouTube already posted $D"; YT=false; fi
+          echo "ig=$IG" >> "$GITHUB_OUTPUT"; echo "yt=$YT" >> "$GITHUB_OUTPUT"
+          if [ "$IG" != "true" ] && [ "$YT" != "true" ]; then echo "Nothing to post"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           RUN=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=reel-$D&per_page=20" \
                 --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
           if [ -z "$RUN" ]; then echo "No reel rendered for $D"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -70,7 +79,8 @@ jobs:
           python-version: "3.12"
 
       - name: Post to Instagram
-        if: steps.find.outputs.go == 'yes'
+        if: steps.find.outputs.go == 'yes' && steps.find.outputs.ig == 'true'
+        continue-on-error: true
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -80,11 +90,22 @@ jobs:
           POST_AT: ${{ github.event_name == 'schedule' && '19:05' || '' }}
         run: python pipeline/post_instagram.py "out/${{ steps.find.outputs.date }}"
 
+      - name: Post to YouTube Shorts
+        if: steps.find.outputs.go == 'yes' && steps.find.outputs.yt == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FORCE_POST: ${{ github.event.inputs.force == 'true' && '1' || '0' }}
+        run: python pipeline/post_youtube.py "out/${{ steps.find.outputs.date }}"
+
       - name: Record it
-        if: steps.find.outputs.go == 'yes'
+        if: always() && steps.find.outputs.go == 'yes'
         run: |
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"
-          git add topics/posted.md 2>/dev/null || true
+          git add topics/posted.md topics/posted_youtube.md 2>/dev/null || true
           git commit -m "Posted ${{ steps.find.outputs.date }}" || true
           git pull --rebase -q && git push -q || true
