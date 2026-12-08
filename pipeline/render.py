@@ -136,7 +136,7 @@ class Plan:
             return scene["t0"] + 0.35 if default is None else default
         key = norm(str(word).split()[0]) if str(word).split() else ""
         if key:
-            for pool in (scene["words"], [w for w in self.all_words if w["start"] >= scene["t0"]]):
+            for pool in (scene["words"], [w for w in self.all_words if scene["t0"] - 0.5 <= w["start"] < scene["t1"]]):
                 for w in pool:
                     n = norm(w["w"])
                     if n == key or (len(key) >= 3 and n.startswith(key)):

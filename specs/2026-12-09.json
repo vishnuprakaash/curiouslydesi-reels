@@ -1,0 +1,512 @@
+{
+ "topic": "Sunrise gap across India",
+ "title": "Why Arunachal sees the sun almost 2 hours before Kutch",
+ "hook": {
+  "kicker": "ONE COUNTRY, ONE CLOCK",
+  "big": "~2 HRS",
+  "small": "SUNRISE GAP"
+ },
+ "music": "docu-pluck",
+ "lines": [
+  "One country, one clock, and a sunrise gap of almost two hours.",
+  "On New Year's Day, Dong in Arunachal sees the sun at about {5:53|five fifty-three}.",
+  "In Kutch, people wait until about {7:38|seven thirty-eight}.",
+  "Same watch, very different mornings.",
+  "Here's why. The Earth turns {15°|fifteen degrees} every hour.",
+  "India stretches from about {68°|sixty-eight degrees} east to {97°|ninety-seven degrees} east.",
+  "That's nearly {30°|thirty degrees}, or about two hours of sun.",
+  "So sunrise sweeps across India like a slow wave, east to west.",
+  "But the whole country runs on one line, {82.5°|eighty-two point five} east, near Mirzapur.",
+  "In winter, Dong's sun sets by about {4:15|four fifteen}, long before offices close.",
+  "Assam's tea gardens fixed it their own way: bagan time, an hour ahead.",
+  "In {2018|twenty eighteen}, India's official timekeepers proposed a second time zone for the Northeast.",
+  "For now, it's still one clock. So if your Guwahati friend says it's late, the sun agrees."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 82,
+    "lat": 23,
+    "width": 40
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 96.0,
+    "lat": 27.8,
+    "width": 10
+   },
+   "headline": {
+    "text": "DONG",
+    "sub": "ANJAW, ARUNACHAL PRADESH",
+    "at": "Dong"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Arunachal Pradesh",
+     "color": "teal",
+     "at": "Arunachal"
+    },
+    {
+     "type": "place",
+     "name": "DONG",
+     "lon": 97.04,
+     "lat": 28.17,
+     "color": "gold",
+     "pulse": true,
+     "side": "l",
+     "at": "Dong"
+    }
+   ],
+   "graphic": {
+    "type": "clock",
+    "clocks": [
+     {
+      "hh": 5,
+      "mm": 53,
+      "label": "SUNRISE 5:53",
+      "color": "gold"
+     }
+    ],
+    "at": "5:53"
+   }
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 69.5,
+    "lat": 23.4,
+    "width": 9
+   },
+   "dim": true,
+   "map": [
+    {
+     "type": "zone",
+     "lon": 69.6,
+     "lat": 23.4,
+     "radius_km": 90,
+     "color": "sky",
+     "at": "Kutch"
+    },
+    {
+     "type": "place",
+     "name": "KUTCH",
+     "lon": 68.13,
+     "lat": 23.7,
+     "color": "sky",
+     "side": "r",
+     "at": "Kutch"
+    }
+   ],
+   "graphic": {
+    "type": "clock",
+    "clocks": [
+     {
+      "hh": 7,
+      "mm": 38,
+      "label": "SUNRISE 7:38",
+      "color": "sky"
+     }
+    ],
+    "at": "7:38"
+   }
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 82,
+    "lat": 22,
+    "width": 40
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🌅",
+     "title": "DONG",
+     "value": "5:53",
+     "color": "gold"
+    },
+    "right": {
+     "icon": "🌙",
+     "title": "KUTCH",
+     "value": "7:38",
+     "color": "sky"
+    },
+    "vs": "VS",
+    "at_right": "different"
+   },
+   "headline": {
+    "text": "SAME WATCH",
+    "color": "white"
+   }
+  },
+  {
+   "from_line": 4,
+   "camera": {
+    "lon": 80,
+    "lat": 15,
+    "width": 110
+   },
+   "headline": {
+    "text": "15° = 1 HOUR",
+    "sub": "THE EARTH TURNS",
+    "at": "15°"
+   },
+   "map": [
+    {
+     "type": "meridian",
+     "lon": 45,
+     "color": "white"
+    },
+    {
+     "type": "meridian",
+     "lon": 60,
+     "color": "white"
+    },
+    {
+     "type": "meridian",
+     "lon": 75,
+     "color": "white",
+     "at": "15°"
+    },
+    {
+     "type": "meridian",
+     "lon": 90,
+     "color": "white",
+     "at": "15°"
+    },
+    {
+     "type": "meridian",
+     "lon": 105,
+     "color": "white"
+    },
+    {
+     "type": "meridian",
+     "lon": 120,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "from_line": 5,
+   "camera": {
+    "lon": 82.5,
+    "lat": 23,
+    "width": 38
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron",
+     "at": "India"
+    },
+    {
+     "type": "meridian",
+     "lon": 68.12,
+     "color": "sky",
+     "label": "68°E",
+     "at": "68°"
+    },
+    {
+     "type": "meridian",
+     "lon": 97.42,
+     "color": "gold",
+     "label": "97°E",
+     "at": "97°"
+    }
+   ]
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 82.5,
+    "lat": 25,
+    "width": 38
+   },
+   "map": [
+    {
+     "type": "span",
+     "from": [
+      68.12,
+      33.0
+     ],
+     "to": [
+      97.42,
+      33.0
+     ],
+     "label": "≈ 30°",
+     "color": "saffron",
+     "at": "30°"
+    }
+   ],
+   "hero": "two",
+   "headline": {
+    "text": "≈ 2 HOURS",
+    "sub": "30° ÷ 15°",
+    "at": "two"
+   }
+  },
+  {
+   "from_line": 7,
+   "camera": {
+    "lon": 82.5,
+    "lat": 23,
+    "width": 42
+   },
+   "headline": {
+    "text": "EAST → WEST",
+    "color": "gold",
+    "at": "east"
+   },
+   "map": [
+    {
+     "type": "sweep",
+     "from_lon": 99,
+     "to_lon": 66,
+     "label": "SUNRISE",
+     "at": "sweeps"
+    }
+   ]
+  },
+  {
+   "from_line": 8,
+   "camera": {
+    "lon": 82.5,
+    "lat": 24,
+    "width": 20
+   },
+   "headline": {
+    "text": "82.5°E",
+    "sub": "INDIA'S CLOCK LINE",
+    "at": "82.5°"
+   },
+   "map": [
+    {
+     "type": "meridian",
+     "lon": 82.5,
+     "color": "saffron",
+     "at": "line"
+    },
+    {
+     "type": "place",
+     "name": "MIRZAPUR",
+     "lon": 82.57,
+     "lat": 25.15,
+     "color": "teal",
+     "side": "r",
+     "at": "Mirzapur"
+    },
+    {
+     "type": "region",
+     "name": "Uttar Pradesh",
+     "color": "teal",
+     "at": "Mirzapur"
+    }
+   ]
+  },
+  {
+   "from_line": 9,
+   "camera": {
+    "lon": 93.5,
+    "lat": 26.0,
+    "width": 16
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Meghalaya",
+     "color": "sky",
+     "at": "Dong's"
+    },
+    {
+     "type": "region",
+     "name": "Nagaland",
+     "color": "sky",
+     "at": "Dong's"
+    },
+    {
+     "type": "region",
+     "name": "Manipur",
+     "color": "sky",
+     "at": "Dong's"
+    },
+    {
+     "type": "region",
+     "name": "Mizoram",
+     "color": "sky",
+     "at": "Dong's"
+    },
+    {
+     "type": "region",
+     "name": "Tripura",
+     "color": "sky",
+     "at": "Dong's"
+    },
+    {
+     "type": "region",
+     "name": "Arunachal Pradesh",
+     "color": "sky",
+     "at": "Dong's"
+    },
+    {
+     "type": "region",
+     "name": "Assam",
+     "color": "sky",
+     "at": "Dong's"
+    }
+   ],
+   "graphic": {
+    "type": "clock",
+    "clocks": [
+     {
+      "hh": 4,
+      "mm": 16,
+      "label": "SUNSET IN DONG",
+      "color": "gold"
+     }
+    ],
+    "at": "4:15"
+   }
+  },
+  {
+   "from_line": 10,
+   "camera": {
+    "lon": 93.2,
+    "lat": 26.4,
+    "width": 9
+   },
+   "headline": {
+    "text": "BAGAN TIME",
+    "color": "leaf",
+    "at": "bagan"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Assam",
+     "color": "leaf",
+     "label": "ASSAM",
+     "at": "Assam's"
+    }
+   ],
+   "graphic": {
+    "type": "clock",
+    "clocks": [
+     {
+      "hh": 5,
+      "mm": 0,
+      "label": "IST"
+     },
+     {
+      "hh": 6,
+      "mm": 0,
+      "label": "BAGAN TIME",
+      "color": "leaf",
+      "at": "hour"
+     }
+    ],
+    "at": "bagan"
+   }
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 88,
+    "lat": 24,
+    "width": 34
+   },
+   "headline": {
+    "text": "IST-II?",
+    "sub": "PROPOSED IN 2018",
+    "at": "proposed"
+   },
+   "map": [
+    {
+     "type": "meridian",
+     "lon": 89.87,
+     "color": "gold",
+     "label": "89°52'E",
+     "at": "second"
+    }
+   ],
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🕠",
+     "title": "IST-I",
+     "value": "+5:30",
+     "color": "saffron"
+    },
+    "right": {
+     "icon": "🕡",
+     "title": "IST-II",
+     "value": "+6:30",
+     "color": "gold"
+    },
+    "vs": "",
+    "at_right": "Northeast"
+   }
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 84,
+    "lat": 22,
+    "width": 40
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "GUWAHATI",
+     "lon": 91.74,
+     "lat": 26.14,
+     "color": "teal",
+     "pulse": true,
+     "side": "b",
+     "at": "Guwahati"
+    }
+   ],
+   "graphic": {
+    "type": "stamp",
+    "text": "NOT LATE",
+    "color": "leaf",
+    "at": "agrees"
+   }
+  }
+ ],
+ "caption": "Same country, same clock, two very different mornings. 🌅 India spans almost 30 degrees of longitude, so on New Year's Day the sun rises in Dong, Arunachal, about 1 hour 45 minutes before it rises in Kutch. Should the Northeast get its own time zone? Tell us below.",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#IndiaExplained",
+  "#Arunachal",
+  "#IST",
+  "#DailyQuiz"
+ ],
+ "sources": [
+  {
+   "claim": "Sunrise 1 Jan 2027: Dong ~5:53 am, Guhar Moti (Kutch) ~7:38 am; Assam tea gardens' Chaibagaan time",
+   "title": "Business Today: One country, one clock, two skies",
+   "url": "https://www.businesstoday.in/latest/trends/photo/one-country-one-clock-two-skies-why-arunachal-sees-the-new-years-sun-1-hour-45-minutes-before-gujarat-570041-2026-11-28"
+  },
+  {
+   "claim": "India's mainland spans 68°7'E to 97°25'E; 2-hour time lag Gujarat to Arunachal; standard meridian 82°30'E through Mirzapur",
+   "title": "NCERT Class 9 Geography, Ch. 1 India: Size and Location",
+   "url": "https://sathee.iitk.ac.in/ncert-books/class-09/social-science/contemporary-india-01/chapter-01-india-size-and-location"
+  },
+  {
+   "claim": "Dong, Anjaw district, coordinates and first-sunrise status",
+   "title": "Wikipedia: Dong, Arunachal Pradesh",
+   "url": "https://en.wikipedia.org/wiki/Dong,_Arunachal_Pradesh"
+  },
+  {
+   "claim": "CSIR-NPL 2018 proposal for IST-II (UTC+6:30) for the Northeast",
+   "title": "Down To Earth: India's timekeeper says country needs two time zones",
+   "url": "https://www.downtoearth.org.in/news/science-technology/india-s-timekeeper-says-country-needs-two-time-zones-61846"
+  }
+ ],
+ "_fact_check_notes": "Sunrise/sunset times are Business Today's figures for 1 Jan 2027 (Dong sunrise ~5:53, sunset ~4:16; Guhar Moti, Kutch sunrise ~7:38). The gap changes through the year, so the script says 'almost two hours'. NCERT gives India's mainland as 68°7'E to 97°25'E and a two-hour lag. Bagan time and the 2018 CSIR-NPL IST-II proposal are both covered by the sources."
+}

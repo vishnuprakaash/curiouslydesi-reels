@@ -4,7 +4,7 @@ The daily run takes the first unticked line, makes the reel, and ticks it with t
 Add, remove or reorder lines freely. Put a hook after " | " if you have one in mind.
 When every line is ticked, Claude picks a fresh topic from the page's pillars.
 
-- [ ] Why Arunachal sees sunrise about 2 hours before Kutch | "Arunachal sees sunrise about 2 hours before Kutch."
+- [x] 2026-12-09 Why Arunachal sees sunrise about 2 hours before Kutch | "Arunachal sees sunrise about 2 hours before Kutch."
 - [ ] Navapur station, split between Maharashtra and Gujarat | "At this station, the train stops in two states at once."
 - [ ] Boiling point and altitude: why dal won't cook in Leh | "In Leh, your dal refuses to cook. Physics is why."
 - [ ] The Siliguri Corridor, India's "Chicken's Neck" | "India's narrowest and most important strip of land."

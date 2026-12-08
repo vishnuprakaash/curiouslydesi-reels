@@ -13,9 +13,9 @@ json.dump(spec, open(os.path.join(work, "spec.json"), "w", encoding="utf-8"), en
 t, lines = 0.25, []
 for raw in spec["lines"]:
     st, ws = t, []
-    for d, sp, pl in re.findall(r"\{([^|}]*)\|([^}]*)\}|(\S+)", raw):
+    for d, sp, tail, pl in re.findall(r"\{([^|}]*)\|([^}]*)\}([^\s{]*)|(\S+)", raw):
         n = len((sp or pl).split())
-        ws.append({"w": pl or d, "start": round(t, 3), "end": round(t + 0.34 * n - 0.05, 3)})
+        ws.append({"w": pl or d + tail, "start": round(t, 3), "end": round(t + 0.34 * n - 0.05, 3)})
         t += 0.34 * n
     lines.append({"text": raw, "start": round(st, 3), "end": round(t, 3), "words": ws})
     t += 0.3

@@ -11,17 +11,17 @@ import argparse, difflib, json, os, re
 import numpy as np
 import soundfile as sf
 
-TOKEN = re.compile(r"\{([^|}]*)\|([^}]*)\}|(\S+)")
+TOKEN = re.compile(r"\{([^|}]*)\|([^}]*)\}([^\s{]*)|(\S+)")
 
 
 def parse_line(raw):
     """-> list of (display_word, [spoken_words])"""
     out = []
     for m in TOKEN.finditer(raw):
-        if m.group(3) is not None:
-            out.append((m.group(3), [p for p in m.group(3).split("-") if p] or [m.group(3)]))
-        else:
-            disp, spoken = m.group(1), m.group(2).replace("-", " ").split()
+        if m.group(4) is not None:
+            out.append((m.group(4), [p for p in m.group(4).split("-") if p] or [m.group(4)]))
+        else:  # trailing punctuation after the braces sticks to the displayed word
+            disp, spoken = m.group(1) + (m.group(3) or ""), m.group(2).replace("-", " ").split()
             out.append((disp, spoken))
     return out
 
