@@ -23,7 +23,8 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    with `at` words, one `hero` word, graphics that show the idea (never text-only scenes).
 4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
    line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll
-   past? Is there an open loop that the twist pays off? Is there a quiz at the end?
+   past? If line 0 is a statement, does line 1 raise the "why"? Is there an open loop that the twist
+   pays off, flowing naturally from the line before it? Is there a quiz at the end?
    Does line 0 make them curious? Is it explained, not just stated? Is there a clear "this touches
    your life" moment by line 3, echoed at the end? Rewrite until all three are yes.
 5. **Fact-check pass.** Re-read every line against your sources as a sceptical editor. Fix anything

@@ -72,8 +72,14 @@ One of: `lofi-warm` (friendly, default), `docu-pluck` (curious/documentary), `am
 - Line 0 is the hook: **at most 8 words** (under 2.5 seconds), spoken while the hook card is on
   screen and the camera dives in. No throat-clearing ("Did you know", "Today we'll", "Have you
   ever wondered").
-- **Open loop:** line 0 or line 1 teases the twist without giving it away ("...and the reason
-  goes back to 1905"), so people stay until the payoff.
+- **A statement hook must be followed straight away by the "why"** (Vishnu's feedback): if line 0
+  states a surprising fact, line 1 asks or promises the reason ("Same country, same clock. So
+  why?"). A question hook already carries its why.
+- **Open loop:** tease the twist without giving it away, but make it flow from the story, never
+  wedged between the hook and its why. Good: put it right after the why, linked to it ("...and
+  the fix some Indians came up with is even stranger."). Bad: "Arunachal sees the sun two hours
+  before Kutch. Same country, same clock. And tea gardens found a sneaky fix." (the tease breaks
+  the hook's thread). Read lines 0-3 aloud: each must follow from the one before.
 - Beats: hook (line 0) → open loop + "it's in your life" moment (lines 1-3) → explanation in 3 quick
   beats with one analogy → twist (pays off the loop) → payoff that echoes the hook → the quiz
   question as the very last line. No "hi guys", no "follow for more".
