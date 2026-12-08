@@ -133,6 +133,18 @@ Still use the map: open on the place the story happens (a kitchen in Leh, the RB
 NPCI in Mumbai, a railway line, the whole of India), then carry the explanation with graphics over
 the dimmed map, and come back to the map for the twist or payoff. Keep cameras moving gently.
 
+### Narration: curious, explanatory, and about the viewer (most important rule)
+- The tone is always explanatory and curiosity-driven, never a list of facts and never a
+  speech. Open with a question or a surprise that makes the viewer need the answer, then
+  explain it simply, one step at a time, with an everyday analogy.
+- **Every reel must show the viewer how the topic touches their own life**, knowingly or
+  unknowingly: their phone, tea, train ticket, EMI, electricity bill, groceries, morning commute,
+  exam, family WhatsApp group. Use "you" and "your". Put this "it's in your life" beat early
+  (by line 3) and echo it in the payoff, so they leave thinking "I never noticed that, and it
+  affects me". If you can't find an honest personal link, pick a different topic.
+- National programmes, pride and strategy always come through this lens: not "the government
+  built X" but "this is why your parcel now arrives in 2 days" (with the sourced numbers).
+
 ### Tone: quiet pride (Vishnu's editorial direction)
 - Let viewers feel proud of India **implicitly**, never by saying it. No "proud to be Indian",
   no chest-thumping, no flag emojis as decoration. Pride comes from the facts and the framing:
