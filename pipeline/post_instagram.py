@@ -46,15 +46,23 @@ def vetoed(token, since):
     return False
 
 
+def ig_user(token, auth):
+    """IG_USER_ID if it looks right, else the Instagram account linked to the token's Page."""
+    ig = os.environ.get("IG_USER_ID", "").strip()
+    if ig.isdigit():
+        return ig
+    return graph("GET", "me", {"fields": "instagram_business_account"}, auth)["instagram_business_account"]["id"]
+
+
 def check():
     """Dry run: confirm the token and account work, post nothing. Prints diagnostics."""
-    token, ig = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
+    token = os.environ["IG_ACCESS_TOKEN"].strip()
     auth = {"Authorization": f"OAuth {token}"}
+    ig = ig_user(token, auth)
     for label, fn in (
         ("token", lambda: graph("GET", "debug_token", {"input_token": token, "access_token": token}).get("data", {})),
         ("me", lambda: graph("GET", "me", {"fields": "id,name,instagram_business_account"}, auth)),
-        ("me/accounts", lambda: graph("GET", "me/accounts", {"fields": "name,instagram_business_account"}, auth)),
-        ("IG_USER_ID", lambda: graph("GET", ig, {"fields": "username,media_count"}, auth)),
+        ("instagram", lambda: graph("GET", ig, {"fields": "username,media_count"}, auth)),
         ("limit", lambda: graph("GET", f"{ig}/content_publishing_limit", {"fields": "quota_usage"}, auth)),
     ):
         try:
@@ -64,12 +72,13 @@ def check():
             print(f"{label}: {json.dumps(r)}")
         except Exception as e:
             print(f"{label}: FAILED {str(e)[:300]}")
-    print("IG_USER_ID length:", len(ig), "| digits only:", ig.isdigit())
+    print("IG_USER_ID secret usable:", os.environ.get("IG_USER_ID", "").strip().isdigit())
 
 
 def main(work):
     tg = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    token, ig = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
+    token = os.environ["IG_ACCESS_TOKEN"].strip()
+    ig = ig_user(token, {"Authorization": f"OAuth {token}"})
     spec = json.load(open(os.path.join(work, "spec.json"), encoding="utf-8"))
     today = dt.datetime.now(IST).replace(hour=0, minute=0, second=0, microsecond=0)
 
