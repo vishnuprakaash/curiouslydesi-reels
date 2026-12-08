@@ -47,18 +47,24 @@ def vetoed(token, since):
 
 
 def check():
-    """Dry run: confirm the token and account work, post nothing."""
+    """Dry run: confirm the token and account work, post nothing. Prints diagnostics."""
     token, ig = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
     auth = {"Authorization": f"OAuth {token}"}
-    me = graph("GET", ig, {"fields": "username,name,followers_count,media_count"}, auth)
-    lim = graph("GET", f"{ig}/content_publishing_limit", {"fields": "quota_usage,config"}, auth)
-    print("account:", me.get("username"), "| posts:", me.get("media_count"), "| publishing limit:", lim)
-    try:
-        dbg = graph("GET", "debug_token", {"input_token": token, "access_token": token})
-        d = dbg.get("data", {})
-        print("token type:", d.get("type"), "| expires_at:", d.get("expires_at"), "(0 = never) | scopes:", d.get("scopes"))
-    except Exception as e:
-        print("token debug unavailable:", e)
+    for label, fn in (
+        ("token", lambda: graph("GET", "debug_token", {"input_token": token, "access_token": token}).get("data", {})),
+        ("me", lambda: graph("GET", "me", {"fields": "id,name,instagram_business_account"}, auth)),
+        ("me/accounts", lambda: graph("GET", "me/accounts", {"fields": "name,instagram_business_account"}, auth)),
+        ("IG_USER_ID", lambda: graph("GET", ig, {"fields": "username,media_count"}, auth)),
+        ("limit", lambda: graph("GET", f"{ig}/content_publishing_limit", {"fields": "quota_usage"}, auth)),
+    ):
+        try:
+            r = fn()
+            if label == "token":
+                r = {k: r.get(k) for k in ("type", "is_valid", "expires_at", "scopes", "profile_id")}
+            print(f"{label}: {json.dumps(r)}")
+        except Exception as e:
+            print(f"{label}: FAILED {str(e)[:300]}")
+    print("IG_USER_ID length:", len(ig), "| digits only:", ig.isdigit())
 
 
 def main(work):
