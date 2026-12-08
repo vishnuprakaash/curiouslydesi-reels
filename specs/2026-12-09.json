@@ -2,37 +2,84 @@
  "topic": "Sunrise gap across India",
  "title": "Why Arunachal sees the sun almost 2 hours before Kutch",
  "hook": {
-  "kicker": "ONE COUNTRY, ONE CLOCK",
+  "style": "impossible",
+  "kicker": "SAME COUNTRY, SAME CLOCK",
   "big": "~2 HRS",
-  "small": "SUNRISE GAP"
+  "small": "SUNRISE GAP",
+  "alternates": [
+   {
+    "style": "you",
+    "line": "Your sunrise depends on which India you live in.",
+    "cover": "WHOSE SUNRISE?"
+   },
+   {
+    "style": "question",
+    "line": "Why does Arunachal wake up before Kutch?",
+    "cover": "WHO WAKES FIRST?"
+   }
+  ]
  },
  "music": "docu-pluck",
  "lines": [
-  "One country, one clock, and a sunrise gap of almost two hours.",
+  "Arunachal sees the sun two hours before Kutch.",
+  "Same country, same clock. And tea gardens found a sneaky fix.",
   "On New Year's Day, Dong in Arunachal sees the sun at about {5:53|five fifty-three}.",
   "In Kutch, people wait until about {7:38|seven thirty-eight}.",
-  "Same watch, very different mornings.",
+  "So your morning depends on where in India you wake up.",
   "Here's why. The Earth turns {15°|fifteen degrees} every hour.",
   "India stretches from about {68°|sixty-eight degrees} east to {97°|ninety-seven degrees} east.",
   "That's nearly {30°|thirty degrees}, or about two hours of sun.",
-  "So sunrise sweeps across India like a slow wave, east to west.",
-  "But the whole country runs on one line, {82.5°|eighty-two point five} east, near Mirzapur.",
+  "But the whole country runs on one line, {82.5°|eighty-two point five} east, near {Mirzapur|Meer-zaa-poor}.",
   "In winter, Dong's sun sets by about {4:15|four fifteen}, long before offices close.",
-  "Assam's tea gardens fixed it their own way: bagan time, an hour ahead.",
-  "In {2018|twenty eighteen}, India's official timekeepers proposed a second time zone for the Northeast.",
-  "For now, it's still one clock. So if your Guwahati friend says it's late, the sun agrees."
+  "So {Assam's|Uh-sahm's} tea gardens kept their own clock, {bagan|baa-gaan} time, an hour ahead.",
+  "Next time your {Guwahati|Goo-waa-haa-tee} friend says it's late, the sun agrees.",
+  "Quick quiz: which line sets India's clock? Comment your answer."
  ],
  "scenes": [
   {
    "from_line": 0,
    "camera": {
-    "lon": 82,
-    "lat": 23,
-    "width": 40
+    "lon": 83,
+    "lat": 24,
+    "width": 36
    }
   },
   {
    "from_line": 1,
+   "camera": {
+    "lon": 93.2,
+    "lat": 26.4,
+    "width": 10
+   },
+   "headline": {
+    "text": "ONE CLOCK?",
+    "color": "white"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Assam",
+     "color": "leaf",
+     "at": "tea"
+    }
+   ],
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🍵",
+      "label": "TEA GARDENS"
+     },
+     {
+      "icon": "⏰",
+      "label": "A SNEAKY FIX"
+     }
+    ],
+    "at": "tea"
+   }
+  },
+  {
+   "from_line": 2,
    "camera": {
     "lon": 96.0,
     "lat": 27.8,
@@ -75,7 +122,7 @@
    }
   },
   {
-   "from_line": 2,
+   "from_line": 3,
    "camera": {
     "lon": 69.5,
     "lat": 23.4,
@@ -115,11 +162,15 @@
    }
   },
   {
-   "from_line": 3,
+   "from_line": 4,
    "camera": {
     "lon": 82,
     "lat": 22,
     "width": 40
+   },
+   "headline": {
+    "text": "SAME WATCH",
+    "color": "white"
    },
    "graphic": {
     "type": "compare",
@@ -136,15 +187,11 @@
      "color": "sky"
     },
     "vs": "VS",
-    "at_right": "different"
-   },
-   "headline": {
-    "text": "SAME WATCH",
-    "color": "white"
+    "at_right": "where"
    }
   },
   {
-   "from_line": 4,
+   "from_line": 5,
    "camera": {
     "lon": 80,
     "lat": 15,
@@ -169,14 +216,12 @@
     {
      "type": "meridian",
      "lon": 75,
-     "color": "white",
-     "at": "15°"
+     "color": "white"
     },
     {
      "type": "meridian",
      "lon": 90,
-     "color": "white",
-     "at": "15°"
+     "color": "white"
     },
     {
      "type": "meridian",
@@ -191,7 +236,7 @@
    ]
   },
   {
-   "from_line": 5,
+   "from_line": 6,
    "camera": {
     "lon": 82.5,
     "lat": 23,
@@ -221,11 +266,16 @@
    ]
   },
   {
-   "from_line": 6,
+   "from_line": 7,
    "camera": {
     "lon": 82.5,
     "lat": 25,
     "width": 38
+   },
+   "headline": {
+    "text": "≈ 2 HOURS",
+    "sub": "30° ÷ 15°",
+    "at": "two"
    },
    "map": [
     {
@@ -241,36 +291,16 @@
      "label": "≈ 30°",
      "color": "saffron",
      "at": "30°"
-    }
-   ],
-   "hero": "two",
-   "headline": {
-    "text": "≈ 2 HOURS",
-    "sub": "30° ÷ 15°",
-    "at": "two"
-   }
-  },
-  {
-   "from_line": 7,
-   "camera": {
-    "lon": 82.5,
-    "lat": 23,
-    "width": 42
-   },
-   "headline": {
-    "text": "EAST → WEST",
-    "color": "gold",
-    "at": "east"
-   },
-   "map": [
+    },
     {
      "type": "sweep",
      "from_lon": 99,
      "to_lon": 66,
      "label": "SUNRISE",
-     "at": "sweeps"
+     "at": "two"
     }
-   ]
+   ],
+   "hero": "two"
   },
   {
    "from_line": 8,
@@ -298,12 +328,6 @@
      "lat": 25.15,
      "color": "teal",
      "side": "r",
-     "at": "Mirzapur"
-    },
-    {
-     "type": "region",
-     "name": "Uttar Pradesh",
-     "color": "teal",
      "at": "Mirzapur"
     }
    ]
@@ -417,46 +441,7 @@
    "camera": {
     "lon": 88,
     "lat": 24,
-    "width": 34
-   },
-   "headline": {
-    "text": "IST-II?",
-    "sub": "PROPOSED IN 2018",
-    "at": "proposed"
-   },
-   "map": [
-    {
-     "type": "meridian",
-     "lon": 89.87,
-     "color": "gold",
-     "label": "89°52'E",
-     "at": "second"
-    }
-   ],
-   "graphic": {
-    "type": "compare",
-    "left": {
-     "icon": "🕠",
-     "title": "IST-I",
-     "value": "+5:30",
-     "color": "saffron"
-    },
-    "right": {
-     "icon": "🕡",
-     "title": "IST-II",
-     "value": "+6:30",
-     "color": "gold"
-    },
-    "vs": "",
-    "at_right": "Northeast"
-   }
-  },
-  {
-   "from_line": 12,
-   "camera": {
-    "lon": 84,
-    "lat": 22,
-    "width": 40
+    "width": 30
    },
    "map": [
     {
@@ -476,9 +461,21 @@
     "color": "leaf",
     "at": "agrees"
    }
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 82.5,
+    "lat": 23,
+    "width": 40
+   },
+   "graphic": {
+    "type": "quiz",
+    "at": "quiz"
+   }
   }
  ],
- "caption": "Same country, same clock, two very different mornings. 🌅 India spans almost 30 degrees of longitude, so on New Year's Day the sun rises in Dong, Arunachal, about 1 hour 45 minutes before it rises in Kutch. Should the Northeast get its own time zone? Tell us below.",
+ "caption": "Same country, same clock, two very different mornings. 🌅 India spans almost 30 degrees of longitude, so on New Year's Day the sun rises in Dong, Arunachal, about 1 hour 45 minutes before it rises in Kutch. Quick quiz: which line sets India's clock? Answer in the comments 👇",
  "hashtags": [
   "#CuriouslyDesi",
   "#IndiaExplained",
@@ -508,5 +505,14 @@
    "url": "https://www.downtoearth.org.in/news/science-technology/india-s-timekeeper-says-country-needs-two-time-zones-61846"
   }
  ],
- "_fact_check_notes": "Sunrise/sunset times are Business Today's figures for 1 Jan 2027 (Dong sunrise ~5:53, sunset ~4:16; Guhar Moti, Kutch sunrise ~7:38). The gap changes through the year, so the script says 'almost two hours'. NCERT gives India's mainland as 68°7'E to 97°25'E and a two-hour lag. Bagan time and the 2018 CSIR-NPL IST-II proposal are both covered by the sources."
+ "_fact_check_notes": "Sunrise/sunset times are Business Today's figures for 1 Jan 2027 (Dong sunrise ~5:53, sunset ~4:16; Guhar Moti, Kutch sunrise ~7:38). The gap changes through the year, so the script says 'almost two hours'. NCERT gives India's mainland as 68°7'E to 97°25'E and a two-hour lag. Bagan time and the 2018 CSIR-NPL IST-II proposal are both covered by the sources.",
+ "quiz": {
+  "question": "Which line sets India's clock?",
+  "options": [
+   "68°E",
+   "82.5°E",
+   "97°E"
+  ],
+  "answer": 1
+ }
 }

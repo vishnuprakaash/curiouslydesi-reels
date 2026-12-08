@@ -33,10 +33,31 @@ Reply with ONE JSON object inside a ```json fenced block and nothing after it.
 }
 ```
 
-### hook
+### hook (the first 2 seconds decide everything)
 Frame 0 is the thumbnail and the last frame loops back to it. `big` is 1-12 characters (a number,
 symbol or 1-2 words, e.g. "+5:30", "88°C", "₹0?", "1961"), `small` is 2-4 words, `kicker` optional
-2-4 words above. All uppercase.
+2-4 words above. All uppercase. The on-screen hook should complement the spoken line 0, not
+repeat it word for word.
+
+```json
+"hook": {
+  "style": "you",
+  "kicker": "IN YOUR KITCHEN", "big": "88°C", "small": "DAL WON'T COOK",
+  "alternates": [
+    {"style": "question", "line": "Why does dal refuse to cook in Leh?", "cover": "WHY WON'T IT COOK?"},
+    {"style": "number", "line": "In Leh, water boils at just 88 degrees.", "cover": "88°C"}
+  ]
+}
+```
+- `style` is one of: `you` (it's in your life: "Your phone did this today."), `myth` (myth-buster:
+  "Everyone in India believes this. It's wrong."), `number` (a shocking number), `impossible`
+  ("This shouldn't exist, but it does."), `question` (a sharp question). Rotate: never the same
+  style as the previous reel (see topics/history.md).
+- `alternates`: two more hooks in other styles, each a spoken line 0 and a 2-4 word cover text.
+  They're sent to Vishnu with the reel so he can pick a cover or caption opener.
+
+The camera dives from a wide view into scene 0's camera while line 0 is spoken, so pick a
+scene-0 camera that frames the place or idea of the story.
 
 ### music
 One of: `lofi-warm` (friendly, default), `docu-pluck` (curious/documentary), `ambient-pad`
@@ -48,9 +69,18 @@ One of: `lofi-warm` (friendly, default), `docu-pluck` (curious/documentary), `am
   set `"length": "long"` at the top level and use up to 22 lines, **at most 220 words** (about
   80-90 seconds). Only go long when the story truly needs it; shorter usually performs better.
   One sentence or clause per line.
-- Line 0 is the hook question/statement, spoken while the hook card is on screen.
-- Beats: hook (line 0) → relatable moment → explanation in 3 quick beats with one analogy → twist →
-  payoff that echoes the hook (last line). No "hi guys", no "follow for more".
+- Line 0 is the hook: **at most 8 words** (under 2.5 seconds), spoken while the hook card is on
+  screen and the camera dives in. No throat-clearing ("Did you know", "Today we'll", "Have you
+  ever wondered").
+- **Open loop:** line 0 or line 1 teases the twist without giving it away ("...and the reason
+  goes back to 1905"), so people stay until the payoff.
+- Beats: hook (line 0) → open loop + "it's in your life" moment (lines 1-3) → explanation in 3 quick
+  beats with one analogy → twist (pays off the loop) → payoff that echoes the hook → the quiz
+  question as the very last line. No "hi guys", no "follow for more".
+- **Pronunciation:** the voice mispronounces many Indian names. Use the spoken half of the
+  braces for a phonetic respelling: `{Assam's|Uh-sahm's}`, `{bagan|baa-gaan}`, `{Mirzapur|Meer-zaa-poor}`,
+  `{Chennai|Chen-nye}`. Captions show the real spelling. Do this for any Indian word a
+  US-English voice could get wrong.
 - Spoken English, short words. Numbers must be written so a TTS voice reads them right. Use
   `{display|spoken}` for anything with digits or symbols: `{82.5°|eighty-two point five degrees}`,
   `{1948|nineteen forty-eight}`, `{₹10|ten rupees}`, `{3,500 m|three thousand five hundred metres}`.
@@ -163,6 +193,15 @@ the dimmed map, and come back to the map for the twist or payoff. Keep cameras m
   (official data first, e.g. PIB, ministries, RBI, NPCI; then reputable press), stated as the
   source states them. Give each actor accurate credit, including earlier institutions or
   governments when the history requires it (e.g. NPCI was set up in 2008, UPI launched in 2016).
+
+### quiz (ends every reel, feeds DailyQuiz.in)
+```json
+"quiz": {"question": "At what temperature does water boil in Leh?", "options": ["100°C", "88°C", "120°C"], "answer": 1}
+```
+The last spoken line asks it ("Quick quiz: ... Comment your answer."). Give the last scene a
+`{"type": "quiz"}` graphic: it shows the question and the three options (the answer is NOT shown).
+The answer goes into the pinned comment Vishnu posts, with the DailyQuiz.in link. The question must
+be answerable from the reel, and one wrong option should be tempting.
 
 ### sources
 3 to 6 sources, reliable ones first (government, PIB, RBI, Census, ISRO, IMD, Britannica, major

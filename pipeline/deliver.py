@@ -63,6 +63,20 @@ def main(work):
              {"video": ("curiouslydesi-reel.mp4", fh.read(), "video/mp4")})
     post = f"{caption}\n\nSources:\n{src}\n\n{tags}"
     call(token, "sendMessage", {"chat_id": cid, "text": "📋 Caption to paste:\n\n" + post[:3900], "disable_web_page_preview": True})
+    extra = []
+    alts = (spec.get("hook") or {}).get("alternates") or []
+    if alts:
+        extra.append("🪝 Other hook options (for cover text or caption opener):\n" + "\n".join(
+            f"• [{a.get('style', '')}] \"{a.get('line', '')}\" (cover: {a.get('cover', '')})" for a in alts))
+    q = spec.get("quiz") or {}
+    if q.get("question") and q.get("options"):
+        try:
+            ans = q["options"][int(q.get("answer", 0))]
+        except (ValueError, IndexError, TypeError):
+            ans = str(q.get("answer", ""))
+        extra.append("📌 Pinned comment:\n" + f"Answer: {ans} ✅\n" + "Practise more questions like this every day, free, at DailyQuiz.in")
+    if extra:
+        call(token, "sendMessage", {"chat_id": cid, "text": "\n\n".join(extra)[:3900], "disable_web_page_preview": True})
     notes = spec.get("_fact_check_notes")
     if notes:
         call(token, "sendMessage", {"chat_id": cid, "text": "🔎 Fact-check notes:\n" + str(notes)[:3900], "disable_web_page_preview": True})

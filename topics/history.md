@@ -1,7 +1,7 @@
 # Topic history (every reel made, newest last)
 
 The daily task reads this before choosing a topic, so nothing repeats and nothing sits too close
-to a recent reel. One line per reel: date | pillar | topic | keywords (places, ideas, numbers).
+to a recent reel. One line per reel: date | pillar | hook style | topic | keywords (places, ideas, numbers).
 
-- 2026-12-08 | HISTGEO | Why IST is UTC +5:30 (made on the PC) | time zones, IST, 82.5°E, Mirzapur, Prayagraj, Calcutta time, Bombay time, bagan time, sunrise Kutch vs Arunachal
-- 2026-12-09 | HISTGEO | Sunrise gap: Arunachal vs Kutch | sunrise, longitude, Dong, Kutch, IST, 82.5°E, bagan time, two time zones proposal
+- 2026-12-08 | HISTGEO | question | Why IST is UTC +5:30 (made on the PC) | time zones, IST, 82.5°E, Mirzapur, Prayagraj, Calcutta time, Bombay time, bagan time, sunrise Kutch vs Arunachal
+- 2026-12-09 | HISTGEO | impossible | Sunrise gap: Arunachal vs Kutch | sunrise, longitude, Dong, Kutch, IST, 82.5°E, bagan time, two time zones proposal

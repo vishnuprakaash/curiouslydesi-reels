@@ -109,10 +109,14 @@ class Plan:
             self.scenes.append({"s": s, "t0": t0, "t1": max(t1, t0 + 0.6), "words": words, "i": i})
         self.all_words = [w for l in self.lines for w in l["words"]]
         cams = [self._cam(x["s"]) for x in self.scenes]
-        self.hook_cam = cams[0]
-        k = [(0.0, *cams[0])]
+        c0 = cams[0]
+        # Frame 0 / loop end: a wide view; the camera dives into scene 0 while the hook is spoken.
+        self.hook_cam = self._cam({"camera": {"lon": c0[0], "lat": c0[1], "width": min(70.0, max(50.0, c0[2] * 3))}})
+        k = [(0.0, *self.hook_cam), (max(1.2, self.hook_end), *c0)]
         for x, c in zip(self.scenes[1:], cams[1:]):
             prev = k[-1][1:]
+            if x["t0"] <= k[-1][0]:
+                k.append((k[-1][0] + 0.01, *prev)); k.append((k[-1][0] + 1.2, *c)); continue
             t0, t1 = x["t0"], x["t1"]
             k.append((t0, prev[0], prev[1], prev[2] * (0.97 if t0 - k[-1][0] > 1.5 else 1.0)))
             k.append((t0 + min(1.8, 0.55 * (t1 - t0)), *c))
@@ -734,6 +738,28 @@ def draw_graphic(L, plan, x, g, t, a):
         im = im.resize((max(1, int(im.size[0] * sc)), max(1, int(im.size[1] * sc))), Image.BILINEAR)
         im.putalpha(im.getchannel("A").point(lambda v: int(v * clamp(a * x2))))
         L.sharp.alpha_composite(im, (int(W / 2 - im.size[0] / 2), int(GY - im.size[1] / 2)))
+    elif kind == "quiz":
+        q = plan.spec.get("quiz") or {}
+        opts = (g.get("options") or q.get("options") or [])[:3]
+        qtext = str(g.get("question") or q.get("question") or "").upper()
+        text(L, (W / 2, 330), "QUICK QUIZ", int(92 * s), SAFFRON, A)
+        rows = wrap(qtext, F_XBOLD, 52, 940)[:3]
+        for j, ln in enumerate(rows):
+            text(L, (W / 2, 470 + j * 64), ln, 52, WHITE, A, F_XBOLD)
+        y0 = 470 + len(rows) * 64 + 90
+        step = min(0.45, span / 4)
+        for i, o in enumerate(opts):
+            pi, si = pop(t, t_on + 0.4 + i * step)
+            ai = a * pi
+            y = y0 + i * 140
+            cc = [TEAL, SAFFRON, GOLD][i % 3]
+            card(L, [140, y - 52, W - 140, y + 52], cc, ai, r=52)
+            L.s.ellipse([170, y - 36, 242, y + 36], fill=rgba(cc, ai))
+            text(L, (206, y), "ABC"[i], 46, (14, 22, 32), ai, F_BLACK, shadow=False)
+            text_fit(L, (280, y), str(o).upper(), 52, W - 460, WHITE, ai, F_XBOLD, anchor="lm")
+        if opts:
+            pc = prog(t, t_on + 0.6 + len(opts) * step, t_on + 0.9 + len(opts) * step)
+            text(L, (W / 2, y0 + len(opts) * 140 + 10), "COMMENT YOUR ANSWER 👇".replace(" 👇", ""), 40, WHITE, a * pc, F_XBOLD)
     elif kind == "strike":
         s_txt = str(g.get("text", "")).upper()
         lines = wrap(s_txt, F_XBOLD, 66, 900)[:2]

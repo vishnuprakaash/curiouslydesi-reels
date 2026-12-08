@@ -21,8 +21,10 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    political). 10-16 lines and 125-150 spoken words, or `"length": "long"` with up to 220 words
    for big strategic topics, `{display|spoken}` for every number, a scene per line or two, real lon/lat, reveals timed
    with `at` words, one `hero` word, graphics that show the idea (never text-only scenes).
-4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Does
-   line 0 make them curious? Is it explained, not just stated? Is there a clear "this touches
+4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
+   line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll
+   past? Is there an open loop that the twist pays off? Is there a quiz at the end?
+   Does line 0 make them curious? Is it explained, not just stated? Is there a clear "this touches
    your life" moment by line 3, echoed at the end? Rewrite until all three are yes.
 5. **Fact-check pass.** Re-read every line against your sources as a sceptical editor. Fix anything
    overstated. Put a short note on what you checked or softened in a `"_fact_check_notes"` field
@@ -32,7 +34,7 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    `python pipeline/preview.py specs/<date>.json` writes `out/<date>/qa/sheet.jpg`. Look at it and fix
    overlaps, off-screen labels or empty-looking scenes.
 7. **Ship it.** Tick the queue line as `- [x] <date> [PILLAR] ...`, append one line to
-   `topics/history.md` (`- <date> | PILLAR | topic | 6-10 keywords`), commit `specs/<date>.json`,
+   `topics/history.md` (`- <date> | PILLAR | hook style | topic | 6-10 keywords`), commit `specs/<date>.json`,
    `topics/queue.md` and `topics/history.md` with the message `Reel script: <title>`, and push to
    `main`. Use today's date in India (Asia/Kolkata) for `<date>`, format YYYY-MM-DD. Do not commit
    anything under `out/`.
