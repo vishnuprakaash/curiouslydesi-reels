@@ -115,6 +115,14 @@ def main(work):
         time.sleep(10)
     else:
         raise RuntimeError("Timed out waiting for Instagram to process the video")
+    at = os.environ.get("POST_AT", "").strip()  # e.g. "19:05": upload early, publish on the minute
+    if at:
+        hh, mm = map(int, at.split(":"))
+        target = dt.datetime.now(IST).replace(hour=hh, minute=mm, second=0, microsecond=0)
+        wait = (target - dt.datetime.now(IST)).total_seconds()
+        if 0 < wait < 3600:
+            print(f"ready; waiting {wait:.0f}s to publish at {at} IST")
+            time.sleep(wait)
     media_id = graph("POST", f"{ig}/media_publish", {"creation_id": cid}, auth)["id"]
     link = graph("GET", media_id, {"fields": "permalink"}, auth).get("permalink", "")
 

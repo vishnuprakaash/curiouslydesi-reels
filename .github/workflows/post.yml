@@ -1,10 +1,10 @@
 name: Post reel
 
-# ~5:53 PM IST every day: post today's reel to Instagram unless Vishnu replied "skip" to the
+# 7:05 PM IST every day (starts ~6:45 PM, uploads, then publishes on the minute): post today's reel to Instagram unless Vishnu replied "skip" to the
 # Telegram bot. Run by hand (Actions tab) to post now; tick "force" to ignore a skip.
 on:
   schedule:
-    - cron: "23 12 * * *"
+    - cron: "15 13 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -31,7 +31,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -77,6 +77,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           META_API_VERSION: ${{ vars.META_API_VERSION || 'v25.0' }}
           FORCE_POST: ${{ github.event.inputs.force == 'true' && '1' || '0' }}
+          POST_AT: ${{ github.event_name == 'schedule' && '19:05' || '' }}
         run: python pipeline/post_instagram.py "out/${{ steps.find.outputs.date }}"
 
       - name: Record it

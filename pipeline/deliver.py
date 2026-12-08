@@ -76,7 +76,7 @@ def main(work):
             ans = str(q.get("answer", ""))
         extra.append("📌 Pinned comment:\n" + f"Answer: {ans} ✅\n" + "Practise more questions like this every day, free, at DailyQuiz.in")
     if os.environ.get("IG_AUTOPOST") == "1":
-        extra.append("⏰ This reel posts to Instagram automatically at about 6 PM IST. "
+        extra.append("⏰ This reel posts to Instagram automatically at 7:05 PM IST. "
                      "Reply \"skip\" here before then to stop it.")
     if extra:
         call(token, "sendMessage", {"chat_id": cid, "text": "\n\n".join(extra)[:3900], "disable_web_page_preview": True})
