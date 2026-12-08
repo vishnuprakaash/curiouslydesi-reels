@@ -123,6 +123,9 @@ def main(work):
         if 0 < wait < 3600:
             print(f"ready; waiting {wait:.0f}s to publish at {at} IST")
             time.sleep(wait)
+    if tg and os.environ.get("FORCE_POST") != "1" and vetoed(tg, today):  # a last-minute "skip"
+        tell("⏸️ Not posted: you said skip. Run the 'Post reel' workflow by hand if you change your mind.")
+        return
     media_id = graph("POST", f"{ig}/media_publish", {"creation_id": cid}, auth)["id"]
     link = graph("GET", media_id, {"fields": "permalink"}, auth).get("permalink", "")
 
