@@ -30,14 +30,21 @@ def call(token, method, fields=None, files=None):
     return res["result"]
 
 
+SAVED = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "topics", "telegram_chat.txt")
+
+
 def chat_id(token):
     cid = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if cid:
         return cid
+    if os.path.exists(SAVED) and open(SAVED).read().strip():
+        return open(SAVED).read().strip()
+    # Telegram only keeps updates for 24 h, so remember the chat once found (the workflow commits it).
     ups = call(token, "getUpdates", {"limit": 100})
     for u in reversed(ups):
         m = u.get("message") or u.get("my_chat_member") or {}
         if m.get("chat", {}).get("id"):
+            open(SAVED, "w").write(str(m["chat"]["id"]))
             return m["chat"]["id"]
     raise SystemExit("No chat found. Open your bot in Telegram and press Start (or send it any message), then re-run.")
 

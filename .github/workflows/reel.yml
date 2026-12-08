@@ -81,10 +81,11 @@ jobs:
           retention-days: 30
 
       - name: Log it
+        if: always()
         run: |
           echo "- $(date -u +%F) ${{ steps.pick.outputs.name }}: rendered" >> topics/log.md
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"
-          git add topics/log.md
+          git add topics/log.md topics/telegram_chat.txt 2>/dev/null || git add topics/log.md
           git commit -m "Rendered ${{ steps.pick.outputs.name }}" || true
           git pull --rebase -q && git push -q || true
