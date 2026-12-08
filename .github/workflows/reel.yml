@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: reel
@@ -69,7 +70,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python pipeline/make_reel.py "${{ steps.pick.outputs.spec }}"
 
-      - name: Keep a copy (downloadable for 30 days)
+      - name: Keep a copy (downloadable for 3 days, then auto-deleted)
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -78,14 +79,26 @@ jobs:
             out/${{ steps.pick.outputs.name }}/reel.mp4
             out/${{ steps.pick.outputs.name }}/qa/sheet.jpg
             out/${{ steps.pick.outputs.name }}/timing.json
-          retention-days: 30
+          retention-days: 3
 
-      - name: Log it
+      - name: Save the Telegram chat id
         if: always()
         run: |
-          echo "- $(date -u +%F) ${{ steps.pick.outputs.name }}: rendered" >> topics/log.md
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"
-          git add topics/log.md topics/telegram_chat.txt 2>/dev/null || git add topics/log.md
-          git commit -m "Rendered ${{ steps.pick.outputs.name }}" || true
+          git add topics/telegram_chat.txt 2>/dev/null || true
+          git commit -m "Remember Telegram chat" || true
           git pull --rebase -q && git push -q || true
+
+      - name: Delete older reel copies (keeps GitHub storage free)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cutoff=$(date -u -d '3 days ago' +%s)
+          gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | "\(.id) \(.created_at)"' | while read id created; do
+            if [ "$(date -u -d "$created" +%s)" -lt "$cutoff" ]; then
+              gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" && echo "deleted $id"
+            fi
+          done

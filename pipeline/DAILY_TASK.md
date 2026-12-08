@@ -3,9 +3,16 @@
 You are writing today's Curiously Desi reel. The GitHub Action renders it automatically once
 your spec file is pushed, so your whole job is a correct, well-researched `specs/<date>.json`.
 
-1. **Pick the topic.** Open `topics/queue.md` and take the first `- [ ]` line. If none is left,
-   choose a fresh India-first topic that fits the pillars in `pipeline/spec_guide.md` and is not in
-   `topics/log.md` or ticked in the queue. Avoid party politics, religion debates and caste.
+1. **Pick the topic (variety rules).** Read `topics/history.md` (every reel made so far) and
+   `topics/queue.md`. Take the first `- [ ]` queue line that passes ALL of these:
+   - its pillar tag differs from the pillar of the most recent reel in history.md;
+   - it is not the same subject as any reel in history.md, ever;
+   - it shares no main idea, place or theme with the last 14 reels (compare against their
+     keywords: e.g. after a time-zone reel, skip anything about time zones, sunrise, IST or
+     longitude; after a railway reel, skip railways for two weeks).
+   If no queue line passes, choose a fresh India-first topic yourself from a pillar not used in
+   the last 3 reels (pillars are listed at the top of queue.md), and add it to the queue as ticked.
+   Avoid party politics, religion debates and caste.
 2. **Research with web search.** Find 3-6 reliable sources. Confirm every number, date, name and
    coordinate you plan to use. If a claim in the queue's hook turns out wrong or shaky, change the
    angle instead of repeating it (e.g. "about 2 hours", not "exactly 2 hours").
@@ -19,9 +26,11 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    `spec ok`. Then render a still contact sheet with fake timing to eyeball the layout:
    `python pipeline/preview.py specs/<date>.json` writes `out/<date>/qa/sheet.jpg`. Look at it and fix
    overlaps, off-screen labels or empty-looking scenes.
-6. **Ship it.** Tick the queue line as `- [x] 2026-12-09 ...`, commit `specs/<date>.json` and
-   `topics/queue.md` with the message `Reel script: <title>`, and push to `main`. Use today's date in
-   India (Asia/Kolkata) for `<date>`, format YYYY-MM-DD. Do not commit anything under `out/`.
+6. **Ship it.** Tick the queue line as `- [x] <date> [PILLAR] ...`, append one line to
+   `topics/history.md` (`- <date> | PILLAR | topic | 6-10 keywords`), commit `specs/<date>.json`,
+   `topics/queue.md` and `topics/history.md` with the message `Reel script: <title>`, and push to
+   `main`. Use today's date in India (Asia/Kolkata) for `<date>`, format YYYY-MM-DD. Do not commit
+   anything under `out/`.
 
 If something blocks you (no web search, a push refused), stop and say so plainly in your final
 message instead of pushing a half-checked script.
