@@ -1,0 +1,71 @@
+"""Spec -> finished reel. Every step is free and runs on the GitHub runner.
+
+  python pipeline/make_reel.py specs/2026-12-09.json [--no-deliver]
+
+Steps: validate spec -> Supertonic voice + Whisper timings -> sound cues -> render frames ->
+mix audio -> mux (fits Telegram's 50 MB limit) -> QA contact sheet -> Telegram.
+Output folder: out/<spec name>/ (reel.mp4, qa/sheet.jpg, spec.json, timing.json ...).
+"""
+import json, os, re, shutil, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = sys.executable
+
+
+def run(*args):
+    print("+", " ".join(args), flush=True)
+    subprocess.run(list(args), check=True, cwd=ROOT)
+
+
+def validate(spec):
+    """Fix what can be fixed, fail loudly on what can't."""
+    for k in ("lines", "scenes", "hook"):
+        if not spec.get(k):
+            raise SystemExit(f"spec is missing '{k}'")
+    n = len(spec["lines"])
+    for s in spec["scenes"]:
+        s["from_line"] = max(0, min(n - 1, int(s.get("from_line", 0))))
+        if s.get("graphic") and not isinstance(s["graphic"], dict):
+            s["graphic"] = None
+        s["map"] = [m for m in (s.get("map") or []) if isinstance(m, dict) and m.get("type")]
+    spec["scenes"].sort(key=lambda s: s["from_line"])
+    for i, ln in enumerate(spec["lines"]):
+        bare = re.sub(r"\{[^}]*\}", "", ln)
+        if re.search(r"\d", bare):
+            print(f"warning: line {i} has digits outside {{display|spoken}}: {ln}")
+    words = sum(len(re.sub(r"\{([^|}]*)\|([^}]*)\}", r"\2", l).split()) for l in spec["lines"])
+    print(f"spec ok: {n} lines, {words} words, {len(spec['scenes'])} scenes")
+    return spec
+
+
+def main():
+    spec_path = os.path.abspath(sys.argv[1])
+    name = os.path.splitext(os.path.basename(spec_path))[0]
+    work = os.path.join(ROOT, "out", name)
+    os.makedirs(work, exist_ok=True)
+    spec = validate(json.load(open(spec_path, encoding="utf-8")))
+    if "--check" in sys.argv:
+        return
+    json.dump(spec, open(os.path.join(work, "spec.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+    if not os.path.exists(os.path.join(work, "timing.json")) or "--revoice" in sys.argv:
+        run(PY, "pipeline/voice.py", work, "--voice", os.environ.get("REEL_VOICE", "M1"),
+            "--speed", os.environ.get("REEL_SPEED", "1.2"))
+    run(PY, "pipeline/render.py", work, "cues")
+    run(PY, "pipeline/render.py", work, "sheet")
+    run(PY, "pipeline/render.py", work, "video")
+    run(PY, "pipeline/mix.py", work)
+    run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", os.path.join(work, "video_noaudio.mp4"),
+        "-i", os.path.join(work, "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
+        "-crf", "20", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+        "-movflags", "+faststart", "-shortest", os.path.join(work, "reel.mp4"))
+    os.remove(os.path.join(work, "video_noaudio.mp4"))
+    shutil.rmtree(os.path.join(work, "voice"), ignore_errors=True)
+    mb = os.path.getsize(os.path.join(work, "reel.mp4")) / 1e6
+    print(f"reel.mp4 {mb:.1f} MB")
+    if "--no-deliver" not in sys.argv and os.environ.get("TELEGRAM_BOT_TOKEN"):
+        run(PY, "pipeline/deliver.py", work)
+
+
+if __name__ == "__main__":
+    main()

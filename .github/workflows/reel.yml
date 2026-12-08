@@ -1,0 +1,90 @@
+name: Make reel
+
+# A new script lands in specs/ (written each morning by the scheduled Claude task) -> render it
+# and send it to Telegram. You can also run it by hand from the Actions tab for any spec.
+on:
+  push:
+    branches: [main]
+    paths: ["specs/*.json"]
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Spec file to render (blank = newest in specs/)"
+        required: false
+        default: ""
+      deliver:
+        description: "Send to Telegram"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reel
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Pick spec
+        id: pick
+        run: |
+          SPEC="${{ github.event.inputs.spec }}"
+          if [ -z "$SPEC" ] && [ "${{ github.event_name }}" = "push" ]; then
+            SPEC=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'specs/*.json' | tail -n 1)
+          fi
+          if [ -z "$SPEC" ]; then SPEC=$(ls specs/*.json | sort | tail -n 1); fi
+          echo "spec=$SPEC" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$SPEC" .json)" >> "$GITHUB_OUTPUT"
+          echo "Rendering $SPEC"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          pip install -q -r requirements.txt
+
+      - name: Cache voice + Whisper models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/supertonic3
+            ~/.cache/huggingface
+          key: models-supertonic3-whisper-base-en-v1
+
+      - name: Make the reel
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ (github.event.inputs.deliver != 'false') && secrets.TELEGRAM_BOT_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python pipeline/make_reel.py "${{ steps.pick.outputs.spec }}"
+
+      - name: Keep a copy (downloadable for 30 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ steps.pick.outputs.name }}
+          path: |
+            out/${{ steps.pick.outputs.name }}/reel.mp4
+            out/${{ steps.pick.outputs.name }}/qa/sheet.jpg
+            out/${{ steps.pick.outputs.name }}/timing.json
+          retention-days: 30
+
+      - name: Log it
+        run: |
+          echo "- $(date -u +%F) ${{ steps.pick.outputs.name }}: rendered" >> topics/log.md
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          git add topics/log.md
+          git commit -m "Rendered ${{ steps.pick.outputs.name }}" || true
+          git pull --rebase -q && git push -q || true

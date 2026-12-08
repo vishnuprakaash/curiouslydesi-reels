@@ -1,0 +1,27 @@
+# Daily script task (run by the scheduled Claude task each morning)
+
+You are writing today's Curiously Desi reel. The GitHub Action renders it automatically once
+your spec file is pushed, so your whole job is a correct, well-researched `specs/<date>.json`.
+
+1. **Pick the topic.** Open `topics/queue.md` and take the first `- [ ]` line. If none is left,
+   choose a fresh India-first topic that fits the pillars in `pipeline/spec_guide.md` and is not in
+   `topics/log.md` or ticked in the queue. Avoid party politics, religion debates and caste.
+2. **Research with web search.** Find 3-6 reliable sources. Confirm every number, date, name and
+   coordinate you plan to use. If a claim in the queue's hook turns out wrong or shaky, change the
+   angle instead of repeating it (e.g. "about 2 hours", not "exactly 2 hours").
+3. **Write the spec** exactly as `pipeline/spec_guide.md` describes: 10-16 lines, 125-150 spoken
+   words, `{display|spoken}` for every number, a scene per line or two, real lon/lat, reveals timed
+   with `at` words, one `hero` word, graphics that show the idea (never text-only scenes).
+4. **Fact-check pass.** Re-read every line against your sources as a sceptical editor. Fix anything
+   overstated. Put a short note on what you checked or softened in a `"_fact_check_notes"` field
+   (it is sent to Vishnu with the reel, not shown in the video).
+5. **Validate locally:** `python pipeline/make_reel.py specs/<date>.json --check` must print
+   `spec ok`. Then render a still contact sheet with fake timing to eyeball the layout:
+   `python pipeline/preview.py specs/<date>.json` writes `out/<date>/qa/sheet.jpg`. Look at it and fix
+   overlaps, off-screen labels or empty-looking scenes.
+6. **Ship it.** Tick the queue line as `- [x] 2026-12-09 ...`, commit `specs/<date>.json` and
+   `topics/queue.md` with the message `Reel script: <title>`, and push to `main`. Use today's date in
+   India (Asia/Kolkata) for `<date>`, format YYYY-MM-DD. Do not commit anything under `out/`.
+
+If something blocks you (no web search, a push refused), stop and say so plainly in your final
+message instead of pushing a half-checked script.
