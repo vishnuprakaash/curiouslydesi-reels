@@ -16,8 +16,10 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
 2. **Research with web search.** Find 3-6 reliable sources. Confirm every number, date, name and
    coordinate you plan to use. If a claim in the queue's hook turns out wrong or shaky, change the
    angle instead of repeating it (e.g. "about 2 hours", not "exactly 2 hours").
-3. **Write the spec** exactly as `pipeline/spec_guide.md` describes: 10-16 lines, 125-150 spoken
-   words, `{display|spoken}` for every number, a scene per line or two, real lon/lat, reveals timed
+3. **Write the spec** exactly as `pipeline/spec_guide.md` describes, including its Tone section
+   (quiet pride; sourced impact of national programmes where genuinely relevant; nothing
+   political). 10-16 lines and 125-150 spoken words, or `"length": "long"` with up to 220 words
+   for big strategic topics, `{display|spoken}` for every number, a scene per line or two, real lon/lat, reveals timed
    with `at` words, one `hero` word, graphics that show the idea (never text-only scenes).
 4. **Fact-check pass.** Re-read every line against your sources as a sceptical editor. Fix anything
    overstated. Put a short note on what you checked or softened in a `"_fact_check_notes"` field

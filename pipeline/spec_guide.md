@@ -43,7 +43,11 @@ One of: `lofi-warm` (friendly, default), `docu-pluck` (curious/documentary), `am
 (calm/science), `cinematic-min` (history/drama).
 
 ### lines (the voiceover)
-- 10 to 16 lines, **125 to 150 words total** (about 50-58 seconds). One sentence or clause per line.
+- Standard reel: 10 to 16 lines, **125 to 150 words total** (about 50-58 seconds).
+  Deep reel (big strategic projects, long-term national impact, topics that need the extra beat):
+  set `"length": "long"` at the top level and use up to 22 lines, **at most 220 words** (about
+  80-90 seconds). Only go long when the story truly needs it; shorter usually performs better.
+  One sentence or clause per line.
 - Line 0 is the hook question/statement, spoken while the hook card is on screen.
 - Beats: hook (line 0) → relatable moment → explanation in 3 quick beats with one analogy → twist →
   payoff that echoes the hook (last line). No "hi guys", no "follow for more".
@@ -128,6 +132,25 @@ Icons are single emoji. Keep every on-screen text short and uppercase; no em-das
 Still use the map: open on the place the story happens (a kitchen in Leh, the RBI in Mumbai,
 NPCI in Mumbai, a railway line, the whole of India), then carry the explanation with graphics over
 the dimmed map, and come back to the map for the twist or payoff. Keep cameras moving gently.
+
+### Tone: quiet pride (Vishnu's editorial direction)
+- Let viewers feel proud of India **implicitly**, never by saying it. No "proud to be Indian",
+  no chest-thumping, no flag emojis as decoration. Pride comes from the facts and the framing:
+  Indian ingenuity, scale, engineering firsts, systems the world now studies or copies, ancient
+  knowledge that held up, ordinary Indians doing remarkable things. Only where it fits naturally;
+  if a topic has no such angle, don't force one.
+- Where a topic involves a recent national programme, project or policy (infrastructure, digital
+  public infrastructure, defence and strategic projects, railways, roads, tunnels, ports,
+  electrification, water, sanitation, manufacturing, space), give its **real, sourced impact**
+  prominence: what was built, the before/after numbers, and the long-term strategic effect on the
+  nation. Include the launch year where useful ("launched in 2016"), and credit "the government"
+  or the ministry/agency (NPCI, NHAI, BRO, ISRO...), never a party or a politician by party.
+  Again, only where it is genuinely part of the story.
+- Hard limits: no party names, no elections, no slogans, no attacks on anyone, no comparisons
+  between governments or parties. Never inflate: impact numbers must come from your sources
+  (official data first, e.g. PIB, ministries, RBI, NPCI; then reputable press), stated as the
+  source states them. Give each actor accurate credit, including earlier institutions or
+  governments when the history requires it (e.g. NPCI was set up in 2008, UPI launched in 2016).
 
 ### sources
 3 to 6 sources, reliable ones first (government, PIB, RBI, Census, ISRO, IMD, Britannica, major

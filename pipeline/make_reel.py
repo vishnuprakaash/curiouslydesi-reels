@@ -50,14 +50,17 @@ def main():
 
     if not os.path.exists(os.path.join(work, "timing.json")) or "--revoice" in sys.argv:
         run(PY, "pipeline/voice.py", work, "--voice", os.environ.get("REEL_VOICE", "M1"),
-            "--speed", os.environ.get("REEL_SPEED", "1.2"))
+            "--speed", os.environ.get("REEL_SPEED", "1.2"),
+            "--max", "92" if spec.get("length") == "long" else "59")
+    dur = json.load(open(os.path.join(work, "timing.json")))["duration"] + 1.0
+    kbps = int(min(5000, 40 * 8000 / dur))  # keep the file under Telegram's 50 MB bot limit
     run(PY, "pipeline/render.py", work, "cues")
     run(PY, "pipeline/render.py", work, "sheet")
     run(PY, "pipeline/render.py", work, "video")
     run(PY, "pipeline/mix.py", work)
     run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", os.path.join(work, "video_noaudio.mp4"),
         "-i", os.path.join(work, "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
-        "-crf", "20", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+        "-crf", "20", "-maxrate", f"{kbps}k", "-bufsize", f"{2 * kbps}k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart", "-shortest", os.path.join(work, "reel.mp4"))
     os.remove(os.path.join(work, "video_noaudio.mp4"))
     shutil.rmtree(os.path.join(work, "voice"), ignore_errors=True)
