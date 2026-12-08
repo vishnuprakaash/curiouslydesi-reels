@@ -46,6 +46,21 @@ def vetoed(token, since):
     return False
 
 
+def check():
+    """Dry run: confirm the token and account work, post nothing."""
+    token, ig = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
+    auth = {"Authorization": f"OAuth {token}"}
+    me = graph("GET", ig, {"fields": "username,name,followers_count,media_count"}, auth)
+    lim = graph("GET", f"{ig}/content_publishing_limit", {"fields": "quota_usage,config"}, auth)
+    print("account:", me.get("username"), "| posts:", me.get("media_count"), "| publishing limit:", lim)
+    try:
+        dbg = graph("GET", "debug_token", {"input_token": token, "access_token": token})
+        d = dbg.get("data", {})
+        print("token type:", d.get("type"), "| expires_at:", d.get("expires_at"), "(0 = never) | scopes:", d.get("scopes"))
+    except Exception as e:
+        print("token debug unavailable:", e)
+
+
 def main(work):
     tg = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     token, ig = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
@@ -102,4 +117,4 @@ def main(work):
 
 
 if __name__ == "__main__":
-    main(os.path.abspath(sys.argv[1]))
+    check() if sys.argv[1] == "--check" else main(os.path.abspath(sys.argv[1]))

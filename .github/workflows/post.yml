@@ -15,6 +15,10 @@ on:
         description: "Post even if you replied skip"
         type: boolean
         default: false
+      check_only:
+        description: "Only test the Instagram connection (posts nothing)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,7 +35,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Test the Instagram connection (posts nothing)
+        if: github.event.inputs.check_only == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v25.0' }}
+        run: python pipeline/post_instagram.py --check
+
       - name: Find today's reel
+        if: github.event.inputs.check_only != 'true'
         id: find
         env:
           GH_TOKEN: ${{ github.token }}
