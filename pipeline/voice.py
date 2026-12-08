@@ -78,7 +78,9 @@ def synth_all(lines, tts, style, wm, speed, steps, lead, gap, vdir):
         p = os.path.join(vdir, f"line_{i:02d}.wav")
         sf.write(p, wav, sr)
         dur = len(wav) / sr
-        segs, _ = wm.transcribe(p, language="en", word_timestamps=True, beam_size=5, vad_filter=False,
+        n16 = int(len(wav) * 16000 / sr)  # hand Whisper 16 kHz samples directly (no PyAV decode)
+        a16 = np.interp(np.linspace(0, len(wav) - 1, n16), np.arange(len(wav)), wav).astype(np.float32)
+        segs, _ = wm.transcribe(a16, language="en", word_timestamps=True, beam_size=5, vad_filter=False,
                                 condition_on_previous_text=False)
         ww = [w for s in segs for w in (s.words or [])]
         spoken = [w for _, s in toks for w in s]
