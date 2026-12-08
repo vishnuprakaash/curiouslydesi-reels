@@ -37,11 +37,20 @@ def access_token():
                 {"Content-Type": "application/x-www-form-urlencoded"})["access_token"]
 
 
-def check():
-    auth = {"Authorization": f"Bearer {access_token()}"}
+EXPECT = os.environ.get("YT_CHANNEL", "Curiously Desi")
+
+
+def channel(auth):
     ch = http("GET", "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", headers=auth)
     items = ch.get("items", [])
-    print("✅ YouTube connection works. Channel:", items[0]["snippet"]["title"] if items else "(none found on this account!)")
+    return items[0]["snippet"]["title"] if items else ""
+
+
+def check():
+    name = channel({"Authorization": f"Bearer {access_token()}"})
+    ok = EXPECT.lower().replace(" ", "") in name.lower().replace(" ", "")
+    print(("✅" if ok else "⚠️") + f" YouTube connection works. Channel: {name or '(none)'}"
+          + ("" if ok else f" (not '{EXPECT}', so nothing will be posted)"))
 
 
 def main(work):
@@ -70,6 +79,10 @@ def main(work):
     video = os.path.join(work, "reel.mp4")
     size = os.path.getsize(video)
     auth = {"Authorization": f"Bearer {access_token()}"}
+    name = channel(auth)
+    if EXPECT.lower().replace(" ", "") not in name.lower().replace(" ", ""):  # safety: never post to the wrong channel
+        print(f"YouTube token is for channel '{name}', not '{EXPECT}'; not posting.")
+        return
     start = http("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                  json.dumps(meta).encode(),
                  {**auth, "Content-Type": "application/json; charset=UTF-8",
