@@ -1,0 +1,105 @@
+"""Post today's reel to Instagram, unless Vishnu replied "skip" to the Telegram bot.
+
+  python pipeline/post_instagram.py WORKDIR
+
+WORKDIR holds reel.mp4 and spec.json (downloaded from the render run). Uses the official
+Instagram Graph API with Facebook Login (resumable upload, so no public video URL is needed).
+Env: IG_ACCESS_TOKEN (non-expiring Page token), IG_USER_ID, TELEGRAM_BOT_TOKEN,
+optional META_API_VERSION (default v25.0), FORCE_POST=1 to ignore the veto.
+"""
+import datetime as dt
+import json, os, sys, time, urllib.parse, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import deliver  # noqa: E402  (Telegram helpers)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+V = os.environ.get("META_API_VERSION", "v25.0")
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def graph(method, path, params=None, headers=None, data=None, host="https://graph.facebook.com"):
+    url = f"{host}/{V}/{path}" if not path.startswith("http") else path
+    body = data
+    if params and method == "POST" and data is None:
+        body = urllib.parse.urlencode(params).encode()
+    elif params:
+        url += "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{method} {path}: {e.code} {e.read().decode()[:800]}")
+
+
+def vetoed(token, since):
+    """True if the chat sent the bot 'skip' / 'stop' / 'don't post' since `since`."""
+    cid = str(deliver.chat_id(token))
+    for u in deliver.call(token, "getUpdates", {"limit": 100}):
+        m = u.get("message") or {}
+        if str(m.get("chat", {}).get("id")) != cid or m.get("date", 0) < since.timestamp():
+            continue
+        t = (m.get("text") or "").lower()
+        if any(w in t for w in ("skip", "stop", "don't post", "dont post", "no post", "hold")):
+            return True
+    return False
+
+
+def main(work):
+    tg = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    token, ig = os.environ["IG_ACCESS_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
+    spec = json.load(open(os.path.join(work, "spec.json"), encoding="utf-8"))
+    today = dt.datetime.now(IST).replace(hour=0, minute=0, second=0, microsecond=0)
+
+    def tell(msg):
+        print(msg)
+        if tg:
+            deliver.call(tg, "sendMessage", {"chat_id": deliver.chat_id(tg), "text": msg, "disable_web_page_preview": True})
+
+    if tg and os.environ.get("FORCE_POST") != "1" and vetoed(tg, today):
+        tell("⏸️ Not posted: you said skip. Run the 'Post reel' workflow by hand if you change your mind.")
+        return
+
+    tags = " ".join(spec.get("hashtags", [])[:5])
+    src = "\n".join(f"• {s.get('title', '')}" for s in spec.get("sources", []))
+    caption = f"{spec.get('caption', '')}\n\nSources:\n{src}\n\n{tags}"[:2150]
+
+    video = os.path.join(work, "reel.mp4")
+    size = os.path.getsize(video)
+    auth = {"Authorization": f"OAuth {token}"}
+    c = graph("POST", f"{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
+                                      "share_to_feed": "true", "thumb_offset": "0"}, auth)
+    cid = c["id"]
+    with open(video, "rb") as fh:
+        up = graph("POST", c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{cid}", data=fh.read(),
+                   headers={**auth, "offset": "0", "file_size": str(size)})
+    print("upload:", up)
+    for _ in range(60):  # Instagram processes the video; wait up to ~10 min
+        st = graph("GET", cid, {"fields": "status_code,status"}, auth)
+        print("status:", st)
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram could not process the video: {st}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("Timed out waiting for Instagram to process the video")
+    media_id = graph("POST", f"{ig}/media_publish", {"creation_id": cid}, auth)["id"]
+    link = graph("GET", media_id, {"fields": "permalink"}, auth).get("permalink", "")
+
+    q = spec.get("quiz") or {}
+    if q.get("options"):
+        try:
+            ans = q["options"][int(q.get("answer", 0))]
+            graph("POST", f"{media_id}/comments", {"message": f"Answer: {ans} ✅ Practise questions like this every day, free, at DailyQuiz.in"}, auth)
+        except Exception as e:  # a missing comment must not undo the post
+            print("comment failed:", e)
+
+    with open(os.path.join(ROOT, "topics", "posted.md"), "a", encoding="utf-8") as fh:
+        fh.write(f"- {today:%Y-%m-%d} | {spec.get('title', '')} | {link}\n")
+    tell(f"✅ Posted to Instagram: {spec.get('title', '')}\n{link}\nPin the quiz-answer comment if you like.")
+
+
+if __name__ == "__main__":
+    main(os.path.abspath(sys.argv[1]))

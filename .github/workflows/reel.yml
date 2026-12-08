@@ -68,6 +68,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ (github.event.inputs.deliver != 'false') && secrets.TELEGRAM_BOT_TOKEN || '' }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_AUTOPOST: ${{ secrets.IG_ACCESS_TOKEN != '' && '1' || '' }}
         run: python pipeline/make_reel.py "${{ steps.pick.outputs.spec }}"
 
       - name: Keep a copy (downloadable for 3 days, then auto-deleted)

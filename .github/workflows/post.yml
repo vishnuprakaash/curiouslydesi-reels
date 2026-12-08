@@ -1,0 +1,76 @@
+name: Post reel
+
+# ~5:53 PM IST every day: post today's reel to Instagram unless Vishnu replied "skip" to the
+# Telegram bot. Run by hand (Actions tab) to post now; tick "force" to ignore a skip.
+on:
+  schedule:
+    - cron: "23 12 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Reel date YYYY-MM-DD (blank = today in IST)"
+        required: false
+        default: ""
+      force:
+        description: "Post even if you replied skip"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find today's reel
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_READY: ${{ secrets.IG_ACCESS_TOKEN != '' && secrets.IG_USER_ID != '' }}
+        run: |
+          D="${{ github.event.inputs.date }}"
+          [ -z "$D" ] && D=$(TZ=Asia/Kolkata date +%F)
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          if [ "$IG_READY" != "true" ]; then echo "Instagram not set up yet"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if grep -q "^- $D " topics/posted.md 2>/dev/null; then echo "Already posted $D"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          RUN=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=reel-$D&per_page=20" \
+                --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          if [ -z "$RUN" ]; then echo "No reel rendered for $D"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          mkdir -p "out/$D"
+          gh run download "$RUN" -n "reel-$D" -D "out/$D"
+          cp "specs/$D.json" "out/$D/spec.json"
+          ls -la "out/$D"
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.find.outputs.go == 'yes'
+        with:
+          python-version: "3.12"
+
+      - name: Post to Instagram
+        if: steps.find.outputs.go == 'yes'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v25.0' }}
+          FORCE_POST: ${{ github.event.inputs.force == 'true' && '1' || '0' }}
+        run: python pipeline/post_instagram.py "out/${{ steps.find.outputs.date }}"
+
+      - name: Record it
+        if: steps.find.outputs.go == 'yes'
+        run: |
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          git add topics/posted.md 2>/dev/null || true
+          git commit -m "Posted ${{ steps.find.outputs.date }}" || true
+          git pull --rebase -q && git push -q || true
