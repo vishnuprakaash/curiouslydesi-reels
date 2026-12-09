@@ -105,7 +105,7 @@ def main(work):
     uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{cid}"
     print("container:", cid, uri)
     up, errs = None, []
-    for kind in ("OAuth", "Bearer"):  # Meta's docs use OAuth here; some setups only accept Bearer
+    for kind in ("Bearer", "OAuth"):  # Bearer works with our Page token (OAuth failed, Dec 9)
         try:
             up = graph("POST", uri, data=blob, headers={"Authorization": f"{kind} {token}", "offset": "0",
                                                          "file_size": str(size), "Content-Type": "application/octet-stream"})
