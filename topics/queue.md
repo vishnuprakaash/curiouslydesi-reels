@@ -9,7 +9,7 @@ HOW (How It Works), HISTGEO (History & Geography), FAKE (Sounds Fake, Is True).
 When every line is ticked, Claude picks fresh topics from the pillars.
 
 - [x] 2026-12-09 [HISTGEO] Why Arunachal sees sunrise about 2 hours before Kutch
-- [ ] [SCIENCE] Boiling point and altitude: why dal won't cook in Leh | "In Leh, your dal refuses to cook. Physics is why."
+- [x] 2026-12-10 [SCIENCE] Boiling point and altitude: why dal won't cook in Leh | "In Leh, your dal refuses to cook. Physics is why."
 - [ ] [DECODED] Why UPI is free and who pays for it | "UPI costs you nothing. So who is paying?"
 - [ ] [KNOW] Right to Information Act | "For ₹10, you can ask the government almost anything."
 - [ ] [HOW] Chenab rail bridge: the world's highest railway arch bridge, and what it means for Kashmir | "This bridge is taller than the Eiffel Tower, and a train runs over it."
