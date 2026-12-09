@@ -107,6 +107,6 @@ jobs:
         run: |
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"
-          git add topics/posted.md topics/posted_youtube.md 2>/dev/null || true
+          for f in topics/posted.md topics/posted_youtube.md; do [ -f "$f" ] && git add "$f"; done
           git commit -m "Posted ${{ steps.find.outputs.date }}" || true
           git pull --rebase -q && git push -q || true
