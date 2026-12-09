@@ -101,9 +101,24 @@ def main(work):
     c = graph("POST", f"{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
                                       "share_to_feed": "true", "thumb_offset": "0"}, auth)
     cid = c["id"]
-    with open(video, "rb") as fh:
-        up = graph("POST", c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{cid}", data=fh.read(),
-                   headers={**auth, "offset": "0", "file_size": str(size)})
+    blob = open(video, "rb").read()
+    uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{cid}"
+    print("container:", cid, uri)
+    up, errs = None, []
+    for kind in ("OAuth", "Bearer"):  # Meta's docs use OAuth here; some setups only accept Bearer
+        try:
+            up = graph("POST", uri, data=blob, headers={"Authorization": f"{kind} {token}", "offset": "0",
+                                                         "file_size": str(size), "Content-Type": "application/octet-stream"})
+            break
+        except RuntimeError as e:
+            errs.append(f"{kind}: {e}")
+            print("upload attempt failed:", e)
+            try:
+                print("container status:", graph("GET", cid, {"fields": "status_code,status,video_status"}, auth))
+            except Exception as e2:
+                print("status check failed:", e2)
+    if up is None:
+        raise RuntimeError("Upload to Instagram failed: " + " | ".join(errs))
     print("upload:", up)
     for _ in range(60):  # Instagram processes the video; wait up to ~10 min
         st = graph("GET", cid, {"fields": "status_code,status"}, auth)
