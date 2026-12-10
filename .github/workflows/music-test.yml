@@ -1,0 +1,20 @@
+name: Music test
+
+# Edit tests/music_test.txt (or a track) and push: 20-second clips of each track go to Telegram.
+on:
+  push:
+    branches: [main]
+    paths: ["tests/music_test.txt"]
+  workflow_dispatch:
+
+jobs:
+  music:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 pipeline/music_test.py

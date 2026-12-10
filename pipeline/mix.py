@@ -8,6 +8,10 @@ import json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SFX = os.path.join(ROOT, "assets", "sfx")
 MUS = os.path.join(ROOT, "assets", "music")
+# Vishnu (Dec 10): the frequent pop/click/chime "bells" sounded like a constant beating. Keep only
+# soft whooshes on scene changes, stamp hits and the hero riser + impact.
+KEEP = {"whoosh-soft": -15, "stamp-hit": -8}
+BED_DB = {"soft-pad": -18}  # music bed level under the voice; other tracks -24 dB
 
 
 def dur(p):
@@ -28,11 +32,11 @@ def main(work):
             r = os.path.join(SFX, "riser-soft.mp3")
             cues.append((max(0.0, c["t"] - dur(r)), "riser-soft", -6))
             cues.append((c["t"], "impact-soft", -3))
-        elif os.path.exists(os.path.join(SFX, c["clip"] + ".mp3")):
-            cues.append((c["t"], c["clip"], c["gain"]))
+        elif c["clip"] in KEEP and os.path.exists(os.path.join(SFX, c["clip"] + ".mp3")):
+            cues.append((c["t"], c["clip"], KEEP[c["clip"]]))
     inputs = ["-i", os.path.join(work, "voice.wav"), "-stream_loop", "-1", "-i", mpath]
     parts = ["[0:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=11[v]",
-             f"[1:a]aresample=48000,atrim=0:{T},volume=-26dB,afade=t=in:d=1.0,afade=t=out:st={T - 1.5}:d=1.5[m]"]
+             f"[1:a]aresample=48000,atrim=0:{T},volume={BED_DB.get(music, -24)}dB,afade=t=in:d=1.0,afade=t=out:st={T - 1.5}:d=1.5[m]"]
     labels = ["[v]", "[m]"]
     for i, (t, name, g) in enumerate(cues):
         inputs += ["-i", os.path.join(SFX, name + ".mp3")]

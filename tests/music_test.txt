@@ -1,0 +1,5 @@
+# "label | track name in assets/music". Push a change and 20-second clips go to Telegram.
+A: calm chords (new) | soft-pad
+B: documentary pluck | docu-pluck
+C: lo-fi warm | lofi-warm
+D: cinematic minimal | cinematic-min
