@@ -64,10 +64,16 @@ scene-0 camera that frames the place or idea of the story.
 Always `"docu-pluck"` (Vishnu's pick, Dec 10; the mixer uses it whatever is written here).
 
 ### lines (the voiceover)
-- Standard reel: 10 to 16 lines, **125 to 150 words total** (about 60-70 seconds at the calmer pace Vishnu asked for, Dec 10).
+- **Flow beats length (Vishnu, Dec 10):** never squeeze the script to save seconds. Every line must
+  carry the meaning forward from the line before it, so the viewer always knows why they are hearing
+  this now. Use natural connectives ("so", "but", "that's why", "here's the catch") and say the step
+  that links two ideas instead of jumping over it. No abstract jumps, no telegraphic fragments, no
+  line that only makes sense if you already know the answer.
+- Standard reel: 12 to 20 lines, **140 to 190 words total** (about 65-85 seconds at the calmer pace).
+  Use the room for the connecting steps, not for extra facts.
   Deep reel (big strategic projects, long-term national impact, topics that need the extra beat):
-  set `"length": "long"` at the top level and use up to 22 lines, **at most 220 words** (about
-  80-90 seconds). Only go long when the story truly needs it; shorter usually performs better.
+  set `"length": "long"` at the top level and use up to 26 lines, **at most 250 words** (about
+  95-105 seconds). Only go long when the story truly needs it; shorter usually performs better.
   One sentence or clause per line.
 - Line 0 is the hook: **at most 8 words** (under 2.5 seconds), spoken while the hook card is on
   screen and the camera dives in. No throat-clearing ("Did you know", "Today we'll", "Have you

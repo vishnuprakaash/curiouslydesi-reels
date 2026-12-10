@@ -32,6 +32,9 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    that line is saying at that moment (no figure before it is spoken, no wrong-looking emoji such as
    🫘 for dal), (c) the hook card matches line 0, and (d) the payoff line is literally true for
    every viewer it addresses. Fix the spec until every scene passes.
+   **Flow check (Vishnu, Dec 10):** read the lines aloud in order. Does each one follow from the
+   last, with the connecting step spoken, not implied? If a line feels like a jump, add the missing
+   step, even if the reel gets longer. Never cut words just to save seconds.
 5. **Fact-check pass.** Re-read every line against your sources as a sceptical editor. Fix anything
    overstated. Put a short note on what you checked or softened in a `"_fact_check_notes"` field
    (it is sent to Vishnu with the reel, not shown in the video).
