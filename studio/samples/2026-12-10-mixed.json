@@ -1,0 +1,465 @@
+{
+ "topic": "Boiling point and altitude: dal in Leh",
+ "title": "Why dal won't cook in Leh (and how your cooker fixes it)",
+ "hook": {
+  "style": "you",
+  "kicker": "IN LEH, YOUR",
+  "big": "DAL",
+  "small": "REFUSES TO COOK",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "Why does dal refuse to cook in Leh?",
+    "cover": "WHY WON'T IT COOK?"
+   },
+   {
+    "style": "number",
+    "line": "In Leh, boiling water is only 88 degrees.",
+    "cover": "BOILING AT 88°C"
+   }
+  ]
+ },
+ "music": "soft-pad",
+ "lines": [
+  "In {Leh|Lay}, your {dal|dahl} refuses to cook.",
+  "The water's bubbling. So why won't it soften?",
+  "Blame the air. The fix is already in your kitchen.",
+  "Air presses on water like an invisible lid.",
+  "To boil, steam bubbles must push back against that lid.",
+  "In {Mumbai|Mum-bye}, at sea level, that takes {100°C|a hundred degrees}.",
+  "But {Leh|Lay} is about {3,500 m|three and a half kilometres} up, where air pushes a third less.",
+  "So water boils there at just {88°C|eighty-eight degrees}.",
+  "Same fierce bubbles, {12°|twelve degrees} cooler.",
+  "{Dal|Dahl} needs heat, not bubbles, so it just stays stubborn.",
+  "The fix? The pressure cooker.",
+  "It traps steam, which acts like a much heavier lid.",
+  "In the plains, water inside hits about {120°C|a hundred and twenty degrees}. Even in {Leh|Lay}, over {110°C|a hundred and ten}.",
+  "So every cooker whistle is the Leh problem, solved.",
+  "Quick quiz: at what temperature does water boil in {Leh|Lay}? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 77.6,
+    "lat": 34.0,
+    "width": 8
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 77.58,
+    "lat": 34.16,
+    "width": 5
+   },
+   "headline": {
+    "text": "STILL HARD?",
+    "sub": "FLAME ON, BUBBLING",
+    "color": "white",
+    "at": "soften"
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🔥",
+      "label": "FLAME ON"
+     },
+     {
+      "icon": "🫧",
+      "label": "BUBBLING"
+     },
+     {
+      "icon": "🥣",
+      "label": "DAL STILL HARD"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 77.0,
+    "lat": 33.0,
+    "width": 12
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Ladakh",
+     "color": "teal",
+     "at": "air"
+    }
+   ],
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🌬️",
+      "label": "THE AIR"
+     },
+     {
+      "icon": "🍲",
+      "label": "YOUR POT"
+     },
+     {
+      "icon": "🔑",
+      "label": "THE FIX?"
+     }
+    ],
+    "at": "Blame"
+   }
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 77.0,
+    "lat": 30.0,
+    "width": 16
+   },
+   "headline": {
+    "text": "AIR = A LID",
+    "sub": "IT PRESSES ON YOUR WATER",
+    "color": "teal",
+    "at": "lid"
+   },
+   "studio": {
+    "kind": "pot",
+    "air": 1,
+    "airLabel": "AIR PRESSES DOWN"
+   }
+  },
+  {
+   "from_line": 4,
+   "camera": {
+    "lon": 76.0,
+    "lat": 26.0,
+    "width": 22
+   },
+   "headline": {
+    "text": "TO BOIL",
+    "sub": "STEAM MUST PUSH BACK",
+    "color": "saffron",
+    "at": "boil"
+   },
+   "studio": {
+    "kind": "pot",
+    "air": 1,
+    "steam": 1,
+    "bubbles": 1,
+    "flame": true,
+    "airLabel": "AIR PUSHES DOWN",
+    "steamLabel": "STEAM PUSHES BACK"
+   }
+  },
+  {
+   "from_line": 5,
+   "camera": {
+    "lon": 73.5,
+    "lat": 20.0,
+    "width": 10
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "MUMBAI",
+     "lon": 72.88,
+     "lat": 19.08,
+     "color": "sky",
+     "pulse": true,
+     "side": "r",
+     "sub": "SEA LEVEL",
+     "at": "Mumbai"
+    }
+   ],
+   "graphic": {
+    "type": "number",
+    "value": 100,
+    "decimals": 0,
+    "suffix": "°C",
+    "label": "BOILS AT SEA LEVEL",
+    "count": true,
+    "color": "sky",
+    "at": "100°C"
+   }
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 75.5,
+    "lat": 26.5,
+    "width": 28
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       72.88,
+       19.08
+      ],
+      [
+       77.58,
+       34.16
+      ]
+     ],
+     "color": "gold",
+     "label": "3,500 M UP",
+     "at": "up"
+    },
+    {
+     "type": "place",
+     "name": "LEH",
+     "lon": 77.58,
+     "lat": 34.16,
+     "color": "gold",
+     "side": "l",
+     "at": "Leh"
+    }
+   ],
+   "graphic": {
+    "type": "gauge",
+    "value": 65,
+    "max": 100,
+    "suffix": "%",
+    "label": "AIR PRESSURE VS SEA LEVEL",
+    "at": "third"
+   }
+  },
+  {
+   "from_line": 7,
+   "camera": {
+    "lon": 77.58,
+    "lat": 34.16,
+    "width": 6
+   },
+   "graphic": {
+    "type": "number",
+    "value": 88,
+    "decimals": 0,
+    "suffix": "°C",
+    "label": "BOILS IN LEH",
+    "count": true,
+    "color": "saffron",
+    "at": "88°C"
+   },
+   "hero": "88°C"
+  },
+  {
+   "from_line": 8,
+   "camera": {
+    "lon": 75.5,
+    "lat": 27.0,
+    "width": 26
+   },
+   "headline": {
+    "text": "12° COOLER",
+    "sub": "SAME BUBBLES",
+    "color": "chili",
+    "at": "cooler"
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🏖️",
+     "title": "MUMBAI",
+     "value": "100°C",
+     "color": "sky"
+    },
+    "right": {
+     "icon": "🏔️",
+     "title": "LEH",
+     "value": "88°C",
+     "color": "gold"
+    },
+    "vs": "VS",
+    "at_right": "cooler"
+   }
+  },
+  {
+   "from_line": 9,
+   "camera": {
+    "lon": 77.58,
+    "lat": 34.0,
+    "width": 8
+   },
+   "headline": {
+    "text": "HEAT, NOT BUBBLES",
+    "sub": "BOILING HARD AT JUST 88°C",
+    "color": "white"
+   },
+   "studio": {
+    "kind": "pot",
+    "air": 0.65,
+    "steam": 1,
+    "bubbles": 1,
+    "flame": true,
+    "thermo": 88,
+    "thermoFrom": 60,
+    "bowl": "DAL STILL HARD",
+    "airLabel": "THIN AIR IN LEH"
+   }
+  },
+  {
+   "from_line": 10,
+   "camera": {
+    "lon": 77.58,
+    "lat": 34.16,
+    "width": 5
+   },
+   "headline": {
+    "text": "THE FIX",
+    "sub": "ALREADY IN YOUR KITCHEN",
+    "color": "gold"
+   },
+   "studio": {
+    "kind": "pot",
+    "cooker": true,
+    "flame": true,
+    "stamp": "PRESSURE COOKER"
+   }
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 77.0,
+    "lat": 30.0,
+    "width": 16
+   },
+   "headline": {
+    "text": "A HEAVIER LID",
+    "color": "teal"
+   },
+   "studio": {
+    "kind": "pot",
+    "cooker": true,
+    "trapped": true,
+    "flame": true,
+    "bubbles": 0.6,
+    "thermo": 120,
+    "thermoFrom": 100
+   }
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 77.0,
+    "lat": 25.0,
+    "width": 30
+   },
+   "graphic": {
+    "type": "bars",
+    "title": "WATER BOILS AT",
+    "unit": "°C",
+    "data": [
+     {
+      "label": "LEH, OPEN POT",
+      "value": 88,
+      "icon": "🏔️"
+     },
+     {
+      "label": "MUMBAI, OPEN POT",
+      "value": 100,
+      "icon": "🏖️"
+     },
+     {
+      "label": "LEH, COOKER",
+      "value": 110,
+      "icon": "🍲"
+     },
+     {
+      "label": "PLAINS, COOKER",
+      "value": 120,
+      "icon": "🍲"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron",
+     "at": "whistle"
+    }
+   ],
+   "graphic": {
+    "type": "stamp",
+    "text": "PROBLEM SOLVED",
+    "color": "gold",
+    "at": "solved"
+   }
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 77.58,
+    "lat": 33.5,
+    "width": 10
+   },
+   "graphic": {
+    "type": "quiz",
+    "at": "quiz"
+   }
+  }
+ ],
+ "caption": "Same flame, same bubbles, but in Leh boiling water is only about 88°C, so dal stays stubborn. 🏔️ Thinner air means a lighter 'lid' on your pot. Your pressure cooker adds that lid back, so every whistle is the Leh problem, solved. Quick quiz: at what temperature does water boil in Leh? Answer below 👇",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#ScienceInYourKitchen",
+  "#Leh",
+  "#Ladakh",
+  "#DailyQuiz"
+ ],
+ "sources": [
+  {
+   "claim": "Leh lies at about 3,520 m (11,550 ft)",
+   "title": "Britannica: Leh",
+   "url": "https://www.britannica.com/place/Leh"
+  },
+  {
+   "claim": "Water boils at about 88°C at 3,500 m (100°C at sea level); boiling point falls with altitude",
+   "title": "Engineering ToolBox: Water boiling points vs altitude",
+   "url": "https://www.engineeringtoolbox.com/boiling-points-water-altitude-d_1344.html"
+  },
+  {
+   "claim": "Air pressure at ~3,500 m is about 65-66 kPa vs 101.3 kPa at sea level (about a third less)",
+   "title": "Engineering ToolBox: Atmospheric pressure vs elevation",
+   "url": "https://www.engineeringtoolbox.com/air-altitude-pressure-d_462.html"
+  },
+  {
+   "claim": "Pressure cooker runs ~15 psi above atmospheric, boiling point about 121°C",
+   "title": "HyperPhysics (Georgia State University): Pressure cooker",
+   "url": "https://hyperphysics.gsu.edu/hbase/thermo/precook.html"
+  },
+  {
+   "claim": "Saturated steam: 150 kPa = 111.4°C, 170 kPa = 115.2°C (cooker in Leh ≈ 66 + 103 kPa ≈ 169 kPa absolute)",
+   "title": "Engineering ToolBox: Saturated steam properties",
+   "url": "https://www.engineeringtoolbox.com/saturated-steam-properties-d_101.html"
+  },
+  {
+   "claim": "Pressure cookers are used to compensate for low pressure at high elevations; food takes longer to cook",
+   "title": "Wikipedia: High-altitude cooking",
+   "url": "https://en.wikipedia.org/wiki/High-altitude_cooking"
+  }
+ ],
+ "_fact_check_notes": "Leh altitude 3,520 m per Britannica, rounded to 'about 3,500 m'. Boiling point at 3,500 m = 88.1°C (Engineering ToolBox), said as 'just 88'. Air pressure at 3,500 m ≈ 65.8 kPa from the standard-atmosphere formula = ~35% less, said as 'about a third less'. Cooker temperature: HyperPhysics gives ~121°C at 15 psi gauge, said 'about 120' and tied to the plains. In Leh a 15 psi weight gives ~169 kPa absolute ≈ 115°C from steam tables (my calculation, not a direct quote), so the script says 'well past 110' and the bar shows 110 as a conservative floor. 'Simmers forever' is deliberate comic exaggeration; no cooking-time number is claimed. Real cookers vary (some run lower than 15 psi). | Re-cut Dec 10 at Vishnu's request: hook card matches line 0 (no 88°C before it is spoken), 🥣 instead of 🫘, dal spoken as daal, smooth soft-pad music, payoff reworded (cooker whistle = the Leh problem solved).",
+ "quiz": {
+  "question": "At what temperature does water boil in Leh?",
+  "options": [
+   "100°C",
+   "88°C",
+   "120°C"
+  ],
+  "answer": 1
+ }
+}

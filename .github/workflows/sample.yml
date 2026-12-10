@@ -1,0 +1,45 @@
+name: Style sample
+
+# Push a spec to studio/samples/ -> render it in the mixed map + studio style and send it to
+# Telegram as a SAMPLE. Never uploaded as a reel artifact, so never auto-posted.
+on:
+  push:
+    branches: [main]
+    paths: ["studio/samples/*.json", "studio/src/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: sample
+  cancel-in-progress: true
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          pip install -q -r requirements.txt
+          cd studio && npm ci --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/supertonic3
+            ~/.cache/huggingface
+          key: models-supertonic3-whisper-base-en-v1
+      - name: Make the sample
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          S=$(ls -t studio/samples/*.json | head -1)
+          python pipeline/make_mixed.py "$S"
