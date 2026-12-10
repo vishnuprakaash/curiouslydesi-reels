@@ -86,7 +86,7 @@ Vishnu disliked its constant throbbing.
   beats with one analogy → twist (pays off the loop) → payoff that echoes the hook → the quiz
   question as the very last line. No "hi guys", no "follow for more".
 - **Pronunciation:** the voice mispronounces many Indian names. Use the spoken half of the
-  braces for a phonetic respelling: `{Assam's|Uh-sahm's}`, `{bagan|baa-gaan}`, `{dal|daal}` (Vishnu: say "daal"), `{Mirzapur|Meer-zaa-poor}`,
+  braces for a phonetic respelling: `{Assam's|Uh-sahm's}`, `{bagan|baa-gaan}`, `{dal|dahl}` (Vishnu wants "daal"; spelling it "daal" makes the voice say "dale", "dahl" comes out right), `{Mirzapur|Meer-zaa-poor}`,
   `{Chennai|Chen-nye}`. Captions show the real spelling. Do this for any Indian word a
   US-English voice could get wrong.
 - Spoken English, short words. Numbers must be written so a TTS voice reads them right. Use
