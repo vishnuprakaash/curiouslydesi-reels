@@ -11,7 +11,7 @@ MUS = os.path.join(ROOT, "assets", "music")
 # Vishnu (Dec 10): the frequent pop/click/chime "bells" sounded like a constant beating. Keep only
 # soft whooshes on scene changes, stamp hits and the hero riser + impact.
 KEEP = {"whoosh-soft": -15, "stamp-hit": -8}
-BED_DB = {"soft-pad": -18, "docu-pluck": -22}  # music bed level under the voice; others -24 dB
+BED_LU = 14  # music sits this many LU under the voice (voice -16 LUFS -> music -30 LUFS). Was -42 LUFS on Dec 10: inaudible.
 
 
 def dur(p):
@@ -36,7 +36,7 @@ def main(work):
             cues.append((c["t"], c["clip"], KEEP[c["clip"]]))
     inputs = ["-i", os.path.join(work, "voice.wav"), "-stream_loop", "-1", "-i", mpath]
     parts = ["[0:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=11[v]",
-             f"[1:a]aresample=48000,atrim=0:{T},volume={BED_DB.get(music, -24)}dB,afade=t=in:d=1.0,afade=t=out:st={T - 1.5}:d=1.5[m]"]
+             f"[1:a]aresample=48000,atrim=0:{T},loudnorm=I={-16 - BED_LU}:TP=-6:LRA=7,afade=t=in:d=1.0,afade=t=out:st={T - 1.5}:d=1.5[m]"]
     labels = ["[v]", "[m]"]
     for i, (t, name, g) in enumerate(cues):
         inputs += ["-i", os.path.join(SFX, name + ".mp3")]
