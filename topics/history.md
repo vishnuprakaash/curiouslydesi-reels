@@ -6,3 +6,4 @@ to a recent reel. One line per reel: date | pillar | hook style | topic | keywor
 - 2026-12-08 | HISTGEO | question | Why IST is UTC +5:30 (made on the PC) | time zones, IST, 82.5°E, Mirzapur, Prayagraj, Calcutta time, Bombay time, bagan time, sunrise Kutch vs Arunachal
 - 2026-12-09 | HISTGEO | impossible | Sunrise gap: Arunachal vs Kutch | sunrise, longitude, Dong, Kutch, IST, 82.5°E, bagan time, two time zones proposal
 - 2026-12-10 | SCIENCE | you | Why dal won't cook in Leh (boiling point and altitude) | boiling point, altitude, air pressure, Leh, Ladakh, 88°C, pressure cooker, dal, kitchen physics
+- 2026-12-11 | DECODED | question | Who pays for 'free' UPI | UPI, zero MDR, ₹1.38 per payment, ₹20,000 crore cost, ₹2,000 crore budget, banks, apps, PhonePe revenue, IMF 49% real-time payments, fee above ₹2,000 on hold

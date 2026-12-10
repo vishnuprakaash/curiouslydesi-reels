@@ -1,0 +1,420 @@
+{
+ "topic": "Who pays for 'free' UPI",
+ "title": "UPI is free for you. So who's paying?",
+ "length": "long",
+ "hook": {
+  "style": "question",
+  "kicker": "UPI IS",
+  "big": "FREE",
+  "small": "SO WHO'S PAYING?",
+  "alternates": [
+   {
+    "style": "number",
+    "line": "Every UPI payment costs over one rupee.",
+    "cover": "EVERY TAP COSTS ₹1.38"
+   },
+   {
+    "style": "you",
+    "line": "Your chai payment isn't free to run.",
+    "cover": "YOUR ₹10 CHAI"
+   }
+  ]
+ },
+ "music": "docu-pluck",
+ "lines": [
+  "UPI is free for you. So who's paying?",
+  "Because every payment you make costs real money to process.",
+  "Think of your {₹10|ten-rupee} chai at the corner stall.",
+  "Behind that one tap, the app, your bank and the shop's bank all talk, check and settle the money.",
+  "The finance ministry told Parliament this costs about {₹1.38|one rupee thirty-eight paise} for every shop payment.",
+  "That sounds tiny, until you multiply it.",
+  "In a year, Indians made about {15,000 crore|fifteen thousand crore} payments to shops.",
+  "So the yearly bill comes to over {₹20,000 crore|twenty thousand crore rupees}.",
+  "You pay none of it, because since {2020|twenty twenty}, the rules have kept UPI free of shop fees.",
+  "Instead, the government chips in for small payments, with {₹2,000 crore|two thousand crore rupees} in this year's budget.",
+  "And banks and apps quietly absorb the rest.",
+  "So why would an app work for free? Because your daily taps keep bringing you back.",
+  "That's where it sells you loans, insurance and bill payments, and rents speaker boxes to shops.",
+  "Free, instant payments helped India grow to {49%|forty-nine percent} of the world's real-time payments.",
+  "Now, a small fee on big shop payments, above {₹2,000|two thousand rupees}, has been announced, but it is on hold.",
+  "Paying a friend, or any shop payment up to {₹2,000|two thousand rupees}, stays free.",
+  "So the next time you tap for chai, remember: it's free for you, but not free to run.",
+  "Quick quiz: who covers the cost of your small UPI payments? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 30
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 78.5,
+    "lat": 21.5,
+    "width": 24
+   },
+   "headline": {
+    "text": "EVERY TAP COSTS",
+    "sub": "REAL MONEY",
+    "color": "saffron",
+    "at": "costs"
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "📱",
+      "label": "ONE TAP"
+     },
+     {
+      "icon": "⚙️",
+      "label": "PROCESSING"
+     },
+     {
+      "icon": "💸",
+      "label": "REAL COST"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 77.5,
+    "lat": 20.5,
+    "width": 18
+   },
+   "graphic": {
+    "type": "number",
+    "value": 10,
+    "decimals": 0,
+    "prefix": "₹",
+    "suffix": "",
+    "label": "YOUR CHAI",
+    "count": true,
+    "color": "gold",
+    "at": "chai"
+   }
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 73.5,
+    "lat": 19.5,
+    "width": 12
+   },
+   "headline": {
+    "text": "BEHIND ONE TAP",
+    "color": "teal",
+    "at": "tap"
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "📱",
+      "label": "THE APP"
+     },
+     {
+      "icon": "🏦",
+      "label": "YOUR BANK"
+     },
+     {
+      "icon": "🏪",
+      "label": "SHOP'S BANK"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 4,
+   "camera": {
+    "lon": 77.2,
+    "lat": 28.6,
+    "width": 10
+   },
+   "headline": {
+    "text": "TINY...",
+    "sub": "UNTIL YOU MULTIPLY",
+    "color": "white",
+    "at": "multiply"
+   },
+   "graphic": {
+    "type": "number",
+    "value": 1.38,
+    "decimals": 2,
+    "prefix": "₹",
+    "suffix": "",
+    "label": "COST OF EACH SHOP PAYMENT",
+    "count": true,
+    "color": "saffron",
+    "at": "₹1.38"
+   }
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 32
+   },
+   "graphic": {
+    "type": "equation",
+    "rows": [
+     "₹1.38 EACH",
+     "× 15,000 CRORE",
+     "≈ ₹20,700 CRORE"
+    ],
+    "at": [
+     "Indians",
+     "payments",
+     "bill"
+    ]
+   },
+   "hero": "bill"
+  },
+  {
+   "from_line": 8,
+   "camera": {
+    "lon": 79,
+    "lat": 23,
+    "width": 26
+   },
+   "headline": {
+    "text": "YOU PAY NOTHING",
+    "color": "leaf",
+    "at": "none"
+   },
+   "graphic": {
+    "type": "stamp",
+    "text": "NO SHOP FEES SINCE 2020",
+    "color": "leaf",
+    "at": "rules"
+   }
+  },
+  {
+   "from_line": 9,
+   "camera": {
+    "lon": 77.2,
+    "lat": 28.6,
+    "width": 14
+   },
+   "headline": {
+    "text": "WHO COVERS IT?",
+    "color": "teal"
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🏛️",
+     "title": "GOVERNMENT",
+     "value": "₹2,000 CR",
+     "color": "saffron"
+    },
+    "right": {
+     "icon": "🏦",
+     "title": "BANKS + APPS",
+     "value": "THE REST",
+     "color": "teal"
+    },
+    "vs": "+",
+    "at_right": "banks"
+   }
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 77.6,
+    "lat": 13.0,
+    "width": 14
+   },
+   "headline": {
+    "text": "WHY APPS DO IT",
+    "sub": "YOU KEEP COMING BACK",
+    "color": "gold",
+    "at": "why"
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "💳",
+      "label": "LOANS"
+     },
+     {
+      "icon": "🛡️",
+      "label": "INSURANCE"
+     },
+     {
+      "icon": "🧾",
+      "label": "BILLS"
+     },
+     {
+      "icon": "🔊",
+      "label": "SHOP SPEAKERS"
+     }
+    ],
+    "flow": false,
+    "at": "loans"
+   }
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 80,
+    "lat": 15,
+    "width": 110
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron",
+     "at": "India"
+    }
+   ],
+   "graphic": {
+    "type": "gauge",
+    "value": 49,
+    "max": 100,
+    "suffix": "%",
+    "label": "OF THE WORLD'S REAL-TIME PAYMENTS",
+    "at": "49%"
+   }
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 30
+   },
+   "headline": {
+    "text": "FEE ABOVE ₹2,000",
+    "sub": "ON BIG SHOP PAYMENTS",
+    "color": "chili",
+    "at": "above"
+   },
+   "graphic": {
+    "type": "stamp",
+    "text": "ON HOLD",
+    "color": "gold",
+    "at": "hold"
+   }
+  },
+  {
+   "from_line": 15,
+   "camera": {
+    "lon": 79,
+    "lat": 22.5,
+    "width": 26
+   },
+   "headline": {
+    "text": "STILL FREE",
+    "color": "leaf",
+    "at": "free."
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🤝",
+      "label": "PAYING A FRIEND"
+     },
+     {
+      "icon": "🏪",
+      "label": "SHOPS UP TO ₹2,000"
+     }
+    ],
+    "flow": false
+   }
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "headline": {
+    "text": "FREE FOR YOU",
+    "color": "saffron",
+    "at": "free"
+   },
+   "graphic": {
+    "type": "stamp",
+    "text": "NOT FREE TO RUN",
+    "color": "gold",
+    "at": "run."
+   }
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 30
+   },
+   "graphic": {
+    "type": "quiz",
+    "at": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "Who covers the cost of your small UPI payments?",
+  "options": [
+   "You",
+   "Government, banks and apps",
+   "The shopkeeper"
+  ],
+  "answer": 1
+ },
+ "caption": "UPI feels free, and for you it is. But every shop payment costs the system about ₹1.38 to process, over ₹20,000 crore a year. The government covers part of it for small payments, and banks and apps absorb the rest (they earn it back through loans, insurance and bills). A fee on big shop payments above ₹2,000 has been announced but is on hold; paying friends and small payments stay free. Quick quiz: who covers the cost of your small UPI payments? Answer below 👇",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#UPI",
+  "#DigitalIndia",
+  "#MoneyExplained",
+  "#DailyQuiz"
+ ],
+ "sources": [
+  {
+   "claim": "Average cost ₹1.38 per UPI person-to-merchant transaction; ~15,000 crore P2M transactions a year; ~₹20,700 crore yearly cost (Department of Financial Services to the Parliamentary Standing Committee on Finance, 2026)",
+   "title": "Outlook Business: ₹20,700 crore UPI cost vs ₹2,000 crore budget",
+   "url": "https://www.outlookbusiness.com/economy-and-policy/20700-crore-upi-cost-vs-2000-crore-budget-govt-rethinks-payment-model"
+  },
+  {
+   "claim": "Union Budget 2026-27 allocates ₹2,000 crore for incentives on RuPay debit card and low-value BHIM-UPI transactions",
+   "title": "Business Standard: UPI, RuPay subsidy FY27 ₹2,000 crore",
+   "url": "https://www.business-standard.com/budget/news/upi-rupay-subsidy-fy27-rs-2000-crore-mdr-126020100741_1.html"
+  },
+  {
+   "claim": "Zero MDR on UPI since January 2020; incentive scheme for low-value BHIM-UPI P2M transactions",
+   "title": "PM India: Cabinet approves incentive scheme for low-value BHIM-UPI transactions",
+   "url": "https://pmindia.gov.in/en/news_updates/cabinet-approves-incentive-scheme-for-promotion-of-low-value-bhim-upi-transactions-p2m"
+  },
+  {
+   "claim": "UPI handles about 49% of global real-time payment volume (IMF / ACI Worldwide)",
+   "title": "Business Standard: UPI has around 49% share in global real-time payments",
+   "url": "https://www.business-standard.com/markets/capital-market-news/upi-has-around-49-share-in-global-real-time-payment-system-transaction-volume-125120900273_1.html"
+  },
+  {
+   "claim": "Fee on select P2M payments above ₹2,000 notified Sept 2026 (payments up to ₹2,000 and P2P exempt); NPCI deferred the Oct 15 start, no new date as of Nov 2026",
+   "title": "Organiser: UPI MDR rollout deferred",
+   "url": "https://organiser.org/2026/10/14/386311/bharat/mdr-on-upi-transactions-till-rs-2000-postponed-govts-digital-payments-push-remains-focused-on-accessibility/"
+  },
+  {
+   "claim": "How PhonePe makes money: loans, insurance, merchant soundboxes, bill payments",
+   "title": "Inc42: How PhonePe makes money",
+   "url": "https://inc42.com/features/how-phonepe-makes-money-upi-loans-merchants-more/"
+  }
+ ],
+ "_fact_check_notes": "Cost ₹1.38 per P2M payment and ~15,000 crore P2M payments a year are the DFS figures given to Parliament (reported Aug 2026); the product (≈₹20,700 cr) is said as 'over twenty thousand crore'. ₹2,000 cr is the FY27 budget allocation, which covers RuPay debit as well as small UPI payments, so the line says 'chips in for small payments' rather than 'pays for UPI'. 'Since 2020' = zero MDR from 1 Jan 2020. 49% is the IMF/ACI share of global real-time payment volume; 'helped India grow' is phrased as a contributing factor, not the sole cause. The fee above ₹2,000 was notified in Sept 2026 and deferred by NPCI; no new start date found as of Nov 2026, so 'on hold'. Reported rate (0.4%) left out because it was not confirmed in the notification. App revenue sources per Inc42 on PhonePe."
+}

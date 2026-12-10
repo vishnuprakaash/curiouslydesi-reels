@@ -3,6 +3,8 @@
 You are writing today's Curiously Desi reel. The GitHub Action renders it automatically once
 your spec file is pushed, so your whole job is a correct, well-researched `specs/<date>.json`.
 
+0. **Already done?** If `specs/<today's IST date>.json` already exists on main (Vishnu sometimes
+   has it made the night before), stop: do nothing and push nothing.
 1. **Pick the topic (variety rules).** Read `topics/history.md` (every reel made so far) and
    `topics/queue.md`. Take the first `- [ ]` queue line that passes ALL of these:
    - its pillar tag differs from the pillar of the most recent reel in history.md;
@@ -18,8 +20,8 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    angle instead of repeating it (e.g. "about 2 hours", not "exactly 2 hours").
 3. **Write the spec** exactly as `pipeline/spec_guide.md` describes, including its Tone section
    (quiet pride; sourced impact of national programmes where genuinely relevant; nothing
-   political). 10-16 lines and 125-150 spoken words, or `"length": "long"` with up to 220 words
-   for big strategic topics, `{display|spoken}` for every number, a scene per line or two, real lon/lat, reveals timed
+   political). 12-20 lines and 140-190 spoken words (flow first: never squeeze), or `"length": "long"`
+   with up to 250 words for big strategic topics, `{display|spoken}` for every number, a scene per line or two, real lon/lat, reveals timed
    with `at` words, one `hero` word, graphics that show the idea (never text-only scenes).
 4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
    line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll

@@ -89,14 +89,18 @@ Always `"docu-pluck"` (Vishnu's pick, Dec 10; the mixer uses it whatever is writ
 - Beats: hook (line 0) → open loop + "it's in your life" moment (lines 1-3) → explanation in 3 quick
   beats with one analogy → twist (pays off the loop) → payoff that echoes the hook → the quiz
   question as the very last line. No "hi guys", no "follow for more".
-- **Pronunciation:** the voice mispronounces many Indian names. Use the spoken half of the
-  braces for a phonetic respelling: `{Assam's|Uh-sahm's}`, `{bagan|baa-gaan}`, `{dal|dahl}` (Vishnu wants "daal"; spelling it "daal" makes the voice say "dale", "dahl" comes out right), `{Mirzapur|Meer-zaa-poor}`,
-  `{Chennai|Chen-nye}`. Captions show the real spelling. Do this for any Indian word a
-  US-English voice could get wrong.
+- **Voice and pronunciation (Dec 10):** the voice is Thoma, an Indian English voice (Indic
+  Parler-TTS). It says Indian names right on its own, so **write names normally** (Leh, dal,
+  Mumbai, Chennai, Mirzapur). Respellings in braces are ignored for plain words; braces are only
+  for numbers and symbols. Pauses are added automatically: about half a second after a full stop,
+  a little more after a question, a short one after a comma, and a breath at each new scene. So
+  punctuate the way you want it spoken: end sentences with full stops, use commas for natural
+  breaths, and don't run two thoughts together in one line.
 - Spoken English, short words. Numbers must be written so a TTS voice reads them right. Use
   `{display|spoken}` for anything with digits or symbols: `{82.5°|eighty-two point five degrees}`,
   `{1948|nineteen forty-eight}`, `{₹10|ten rupees}`, `{3,500 m|three thousand five hundred metres}`.
-  The display part shows in captions, the spoken part is voiced. Plain words need no braces.
+  The display part shows in captions, the spoken part is voiced (write numbers the way an Indian
+  would say them: "fifteen thousand crore", "one rupee thirty-eight paise"). Plain words need no braces.
   Never write raw digits outside braces.
 
 ### scenes
