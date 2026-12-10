@@ -61,9 +61,7 @@ The camera dives from a wide view into scene 0's camera while line 0 is spoken, 
 scene-0 camera that frames the place or idea of the story.
 
 ### music
-One of: `lofi-warm` (friendly, default), `docu-pluck` (curious/documentary), `soft-pad`
-(calm/science: smooth chords, no pulse), `cinematic-min` (history/drama). `ambient-pad` is retired:
-Vishnu disliked its constant throbbing.
+Always `"docu-pluck"` (Vishnu's pick, Dec 10; the mixer uses it whatever is written here).
 
 ### lines (the voiceover)
 - Standard reel: 10 to 16 lines, **125 to 150 words total** (about 50-58 seconds).

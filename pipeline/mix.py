@@ -11,7 +11,7 @@ MUS = os.path.join(ROOT, "assets", "music")
 # Vishnu (Dec 10): the frequent pop/click/chime "bells" sounded like a constant beating. Keep only
 # soft whooshes on scene changes, stamp hits and the hero riser + impact.
 KEEP = {"whoosh-soft": -15, "stamp-hit": -8}
-BED_DB = {"soft-pad": -18}  # music bed level under the voice; other tracks -24 dB
+BED_DB = {"soft-pad": -18, "docu-pluck": -22}  # music bed level under the voice; others -24 dB
 
 
 def dur(p):
@@ -22,7 +22,7 @@ def main(work):
     spec = json.load(open(os.path.join(work, "spec.json"), encoding="utf-8"))
     T = json.load(open(os.path.join(work, "timing.json"), encoding="utf-8"))["duration"] + 1.0
     music = spec.get("music", "lofi-warm")
-    music = {"ambient-pad": "soft-pad"}.get(music, music)  # ambient-pad had a 4.7 Hz throb Vishnu disliked (Dec 10)
+    music = os.environ.get("REEL_MUSIC", "docu-pluck")  # Vishnu picked documentary pluck for every reel (Dec 10)
     mpath = os.path.join(MUS, music + ".mp3")
     if not os.path.exists(mpath):
         mpath = os.path.join(MUS, "lofi-warm.mp3")
