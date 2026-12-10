@@ -1,0 +1,6 @@
+# Indic Parler-TTS samples. "speaker | description of delivery". Push a change -> samples go to Telegram.
+TEXT: In Leh, your dal refuses to cook. The water's bubbling. So why won't it soften? Blame the air. In Mumbai, water boils at a hundred degrees. But in Leh, it boils at just eighty-eight.
+Thoma | Thoma speaks in a clear, friendly, moderately paced voice with a natural Indian English accent. Very close recording, no background noise.
+Mary | Mary speaks in a clear, warm, moderately paced voice with a natural Indian English accent. Very close recording, no background noise.
+Dinesh | Dinesh speaks in a clear, engaging, moderately paced voice with a natural Indian English accent. Very close recording, no background noise.
+Priya | Priya speaks in a clear, expressive, moderately paced voice with a natural Indian English accent. Very close recording, no background noise.
