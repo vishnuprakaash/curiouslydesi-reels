@@ -65,18 +65,102 @@ def align(spoken, ww, clip_dur):
 
 
 
-def synth_all(lines, tts, style, wm, speed, steps, lead, gap, vdir):
-    sr = int(getattr(tts, "sample_rate", 0) or 44100)
+SYMBOLIC = re.compile(r"[0-9°%₹$€£/+=×]")
+
+
+def line_text(raw, engine):
+    """(tokens, text to speak). The Indic voice says Indian names right on its own, so it gets the
+    real spelling; respellings are kept only where the display has digits or symbols."""
+    toks = []
+    for m in TOKEN.finditer(raw):
+        if m.group(4) is not None:
+            toks.append((m.group(4), [p for p in m.group(4).split("-") if p] or [m.group(4)]))
+        else:
+            disp, spoken = m.group(1) + (m.group(3) or ""), m.group(2)
+            if engine == "indic" and not SYMBOLIC.search(m.group(1)):
+                spoken = m.group(1)
+            toks.append((disp, spoken.replace("-", " ").split()))
+    # keep punctuation in the spoken text so the voice phrases it naturally
+    text = " ".join((" ".join(sp) + (d[-1] if d[-1:] in ".,?!:;" and sp[-1][-1:] not in ".,?!:;" else "")) for d, sp in toks)
+    return toks, text
+
+
+def pause_after(raw, i, scene_starts):
+    """Natural gap after line i: longer after a full stop or question, short after a comma,
+    plus a breath before a new scene."""
+    end = raw.rstrip()[-1:]
+    g = {".": 0.5, "?": 0.6, "!": 0.5, ":": 0.4, ";": 0.4, ",": 0.25}.get(end, 0.3)
+    if (i + 1) in scene_starts:
+        g += 0.2
+    return g
+
+
+def trim(wav, sr, pad=0.06):
+    """Cut the silence the model leaves at the ends, so our own pauses are the ones you hear."""
+    env = np.convolve(np.abs(wav), np.ones(int(0.02 * sr)) / (0.02 * sr), "same")
+    thr = max(1e-4, env.max() * 0.03)
+    idx = np.where(env > thr)[0]
+    if not len(idx):
+        return wav
+    a, b = max(0, idx[0] - int(pad * sr)), min(len(wav), idx[-1] + int(pad * sr))
+    return wav[a:b]
+
+
+class Supertonic:
+    def __init__(self, voice, speed, steps):
+        from supertonic import TTS
+        self.tts = TTS(); self.style = self.tts.get_voice_style(voice); self.speed = speed; self.steps = steps
+        self.sr = int(getattr(self.tts, "sample_rate", 0) or 44100)
+
+    def say(self, text, i):
+        wav, _ = self.tts.synthesize(text, voice_style=self.style, total_steps=self.steps, speed=self.speed, lang="en")
+        return np.asarray(wav, np.float32).reshape(-1)
+
+
+class Indic:
+    """Indic Parler-TTS (ai4bharat, Apache-2.0): natural Indian English. Vishnu picked speaker Thoma."""
+    def __init__(self, speaker):
+        import torch
+        from parler_tts import ParlerTTSForConditionalGeneration
+        from transformers import AutoTokenizer
+        torch.set_num_threads(os.cpu_count() or 2)
+        self.torch = torch
+        name = "ai4bharat/indic-parler-tts"
+        self.model = ParlerTTSForConditionalGeneration.from_pretrained(name).eval()
+        self.tok = AutoTokenizer.from_pretrained(name)
+        self.dtok = AutoTokenizer.from_pretrained(self.model.config.text_encoder._name_or_path)
+        self.sr = self.model.config.sampling_rate
+        self.desc = (f"{speaker} speaks in a clear, friendly, moderately paced voice with a natural Indian English "
+                     "accent, like a storyteller explaining something interesting. Very close recording, no background noise.")
+
+    def say(self, text, i):
+        self.torch.manual_seed(1000 + i)  # same script -> same delivery on a re-render
+        d = self.dtok(self.desc, return_tensors="pt"); p = self.tok(text, return_tensors="pt")
+        with self.torch.no_grad():
+            g = self.model.generate(input_ids=d.input_ids, attention_mask=d.attention_mask,
+                                    prompt_input_ids=p.input_ids, prompt_attention_mask=p.attention_mask)
+        return np.asarray(g.cpu().numpy().squeeze(), np.float32)
+
+
+def tempo(wav, sr, f):
+    """Speed up without changing pitch (ffmpeg atempo)."""
+    if abs(f - 1.0) < 0.01:
+        return wav
+    import subprocess, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
+        sf.write(a, wav, sr)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a, "-af", f"atempo={f:.3f}", b], check=True)
+        return sf.read(b, dtype="float32")[0]
+
+
+def assemble(lines, clips, sr, wm, lead, scene_starts, f, engine):
     t = lead
     pieces = [np.zeros(int(lead * sr), np.float32)]
     out = []
     for i, raw in enumerate(lines):
-        toks = parse_line(raw)
-        spoken_text = re.sub(r"\{[^|}]*\|([^}]*)\}", r"\1", raw)
-        wav, _ = tts.synthesize(spoken_text, voice_style=style, total_steps=steps, speed=speed, lang="en")
-        wav = np.asarray(wav, np.float32).reshape(-1)
-        p = os.path.join(vdir, f"line_{i:02d}.wav")
-        sf.write(p, wav, sr)
+        toks, spoken_text = line_text(raw, engine)
+        wav = tempo(clips[i], sr, f)
         dur = len(wav) / sr
         n16 = int(len(wav) * 16000 / sr)  # hand Whisper 16 kHz samples directly (no PyAV decode)
         a16 = np.interp(np.linspace(0, len(wav) - 1, n16), np.arange(len(wav)), wav).astype(np.float32)
@@ -93,42 +177,50 @@ def synth_all(lines, tts, style, wm, speed, steps, lead, gap, vdir):
         out.append({"text": " ".join(d for d, _ in toks), "spoken": spoken_text,
                     "start": round(t, 3), "end": round(t + dur, 3), "words": words})
         print(f"{i:2d} {t:6.2f} {dur:5.2f}s  {spoken_text}\n      whisper: {' '.join(w.word.strip() for w in ww)}")
-        pieces += [wav, np.zeros(int(gap * sr), np.float32)]
-        t += dur + gap
-    return np.concatenate(pieces), sr, out
+        g = pause_after(raw, i, scene_starts) / f
+        pieces += [wav, np.zeros(int(g * sr), np.float32)]
+        t += dur + g
+    return np.concatenate(pieces), out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("work")
+    ap.add_argument("--engine", default=os.environ.get("REEL_ENGINE", "indic"))
     ap.add_argument("--voice", default="M1")
-    ap.add_argument("--speed", type=float, default=1.2)
+    ap.add_argument("--speaker", default=os.environ.get("REEL_SPEAKER", "Thoma"))
+    ap.add_argument("--speed", type=float, default=1.05)
     ap.add_argument("--steps", type=int, default=10)
     ap.add_argument("--lead", type=float, default=0.25)
-    ap.add_argument("--gap", type=float, default=0.3)
-    ap.add_argument("--max", type=float, default=59.0)
+    ap.add_argument("--max", type=float, default=90.0)
     ap.add_argument("--whisper", default="base.en")
     a = ap.parse_args()
 
-    from supertonic import TTS
     from faster_whisper import WhisperModel
-
-    lines = [l.strip() for l in json.load(open(os.path.join(a.work, "spec.json"), encoding="utf-8"))["lines"] if l.strip()]
+    spec = json.load(open(os.path.join(a.work, "spec.json"), encoding="utf-8"))
+    lines = [l.strip() for l in spec["lines"] if l.strip()]
+    scene_starts = {int(s.get("from_line", 0)) for s in spec.get("scenes", [])}
     vdir = os.path.join(a.work, "voice")
     os.makedirs(vdir, exist_ok=True)
-    tts = TTS()
-    style = tts.get_voice_style(a.voice)
+    tts = Indic(a.speaker) if a.engine == "indic" else Supertonic(a.voice, a.speed, a.steps)
     wm = WhisperModel(a.whisper, device="cpu", compute_type="int8")
-    speed = a.speed
+    clips = []
+    for i, raw in enumerate(lines):  # synthesise once (the Indic model is slow); timing passes reuse it
+        _, text = line_text(raw, a.engine)
+        clips.append(trim(tts.say(text, i), tts.sr))
+        sf.write(os.path.join(vdir, f"line_{i:02d}.wav"), clips[-1], tts.sr)
+        print(f"voiced line {i}: {text}", flush=True)
+    f = 1.0
     while True:
-        full, sr, vo = synth_all(lines, tts, style, wm, speed, a.steps, a.lead, a.gap, vdir)
-        total = len(full) / sr
-        print(f"voice {total:.2f}s at speed {speed:.2f}")
-        if total <= a.max or speed >= 1.4:
+        full, vo = assemble(lines, clips, tts.sr, wm, a.lead, scene_starts, f, a.engine)
+        total = len(full) / tts.sr
+        print(f"voice {total:.2f}s (tempo {f:.2f}, engine {a.engine})")
+        if total <= a.max or f >= 1.15:
             break
-        speed = min(1.4, round(speed * total / (a.max - 1.5), 2))
-    sf.write(os.path.join(a.work, "voice.wav"), full, sr)
-    json.dump({"duration": round(total, 3), "voice": a.voice, "speed": speed, "lines": vo},
+        f = min(1.15, round(f * total / (a.max - 1.0), 3))
+    sf.write(os.path.join(a.work, "voice.wav"), full, tts.sr)
+    json.dump({"duration": round(total, 3), "engine": a.engine, "voice": a.speaker if a.engine == "indic" else a.voice,
+               "tempo": f, "lines": vo},
               open(os.path.join(a.work, "timing.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 

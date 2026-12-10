@@ -28,7 +28,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,6 +55,11 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
           pip install -q -r requirements.txt
+          pip install -q git+https://github.com/huggingface/parler-tts.git
+          pip install -q -U "protobuf>=5.28" sentencepiece
+          TV=$(python -c "import importlib.metadata as m; print(m.version('torch').split('+')[0])")
+          AV=$(python -c "import importlib.metadata as m; print(m.version('torchaudio').split('+')[0])" 2>/dev/null || echo "$TV")
+          pip install -q --force-reinstall --no-deps "torch==$TV" "torchaudio==$AV" --index-url https://download.pytorch.org/whl/cpu
 
       - name: Cache voice + Whisper models
         uses: actions/cache@v4
@@ -68,6 +73,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ (github.event.inputs.deliver != 'false') && secrets.TELEGRAM_BOT_TOKEN || '' }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HF_SECRET }}
           IG_AUTOPOST: ${{ secrets.IG_ACCESS_TOKEN != '' && '1' || '' }}
         run: python pipeline/make_reel.py "${{ steps.pick.outputs.spec }}"
 
