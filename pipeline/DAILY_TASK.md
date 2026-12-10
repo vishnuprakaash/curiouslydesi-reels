@@ -27,6 +27,11 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    pays off, flowing naturally from the line before it? Is there a quiz at the end?
    Does line 0 make them curious? Is it explained, not just stated? Is there a clear "this touches
    your life" moment by line 3, echoed at the end? Rewrite until all three are yes.
+   **Continuity check (Vishnu, Dec 10):** go scene by scene and confirm (a) each line follows from
+   the one before with no jump or contradiction, (b) the visual on screen during a line shows what
+   that line is saying at that moment (no figure before it is spoken, no wrong-looking emoji such as
+   🫘 for dal), (c) the hook card matches line 0, and (d) the payoff line is literally true for
+   every viewer it addresses. Fix the spec until every scene passes.
 5. **Fact-check pass.** Re-read every line against your sources as a sceptical editor. Fix anything
    overstated. Put a short note on what you checked or softened in a `"_fact_check_notes"` field
    (it is sent to Vishnu with the reel, not shown in the video).

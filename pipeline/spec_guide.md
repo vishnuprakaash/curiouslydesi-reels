@@ -36,13 +36,14 @@ Reply with ONE JSON object inside a ```json fenced block and nothing after it.
 ### hook (the first 2 seconds decide everything)
 Frame 0 is the thumbnail and the last frame loops back to it. `big` is 1-12 characters (a number,
 symbol or 1-2 words, e.g. "+5:30", "88°C", "₹0?", "1961"), `small` is 2-4 words, `kicker` optional
-2-4 words above. All uppercase. The on-screen hook should complement the spoken line 0, not
-repeat it word for word.
+2-4 words above. All uppercase. The on-screen hook must say the same thing as the spoken line 0
+(it can be shorter, never a different idea). **Never put a number on the hook card that the voice
+hasn't said yet**: an unexplained figure in frame 0 confuses viewers (Vishnu, Dec 10).
 
 ```json
 "hook": {
   "style": "you",
-  "kicker": "IN YOUR KITCHEN", "big": "88°C", "small": "DAL WON'T COOK",
+  "kicker": "IN LEH, YOUR", "big": "DAL", "small": "REFUSES TO COOK",
   "alternates": [
     {"style": "question", "line": "Why does dal refuse to cook in Leh?", "cover": "WHY WON'T IT COOK?"},
     {"style": "number", "line": "In Leh, water boils at just 88 degrees.", "cover": "88°C"}
@@ -85,7 +86,7 @@ Vishnu disliked its constant throbbing.
   beats with one analogy → twist (pays off the loop) → payoff that echoes the hook → the quiz
   question as the very last line. No "hi guys", no "follow for more".
 - **Pronunciation:** the voice mispronounces many Indian names. Use the spoken half of the
-  braces for a phonetic respelling: `{Assam's|Uh-sahm's}`, `{bagan|baa-gaan}`, `{dal|dahl}` (the lentil; plain "dal" sounds wrong), `{Mirzapur|Meer-zaa-poor}`,
+  braces for a phonetic respelling: `{Assam's|Uh-sahm's}`, `{bagan|baa-gaan}`, `{dal|daal}` (Vishnu: say "daal"), `{Mirzapur|Meer-zaa-poor}`,
   `{Chennai|Chen-nye}`. Captions show the real spelling. Do this for any Indian word a
   US-English voice could get wrong.
 - Spoken English, short words. Numbers must be written so a TTS voice reads them right. Use
@@ -156,6 +157,8 @@ two short lines can share one.
   Rows that pop in one by one (`at` may be a list, one word per row). Last row is highlighted.
 - `{"type": "icons", "items": [{"icon": "📱", "label": "YOU"}, {"icon": "🏦", "label": "BANK"}, {"icon": "🔁", "label": "NPCI"}], "flow": true}`
   2-4 icons that pop in; `"flow": true` connects them with animated arrows (a process or chain).
+  **Every emoji must literally show the thing its label names.** If no emoji fits (dal has none; 🫘
+  is kidney beans, not dal), use a neutral one (🥣 bowl, 🍲 pot) and let the label carry it.
 - `{"type": "clock", "clocks": [{"hh": 5, "mm": 0, "label": "IST"}, {"hh": 6, "mm": 0, "label": "BAGAN TIME", "color": "leaf"}]}`
   1-2 analogue clocks.
 - `{"type": "gauge", "value": 70, "max": 100, "suffix": "%", "label": "..."}`

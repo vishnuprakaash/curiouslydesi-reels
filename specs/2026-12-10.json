@@ -3,9 +3,9 @@
  "title": "Why dal won't cook in Leh (and how your cooker fixes it)",
  "hook": {
   "style": "you",
-  "kicker": "IN LEH, YOUR DAL",
-  "big": "88°C",
-  "small": "WON'T COOK",
+  "kicker": "IN LEH, YOUR",
+  "big": "DAL",
+  "small": "REFUSES TO COOK",
   "alternates": [
    {
     "style": "question",
@@ -19,9 +19,9 @@
    }
   ]
  },
- "music": "ambient-pad",
+ "music": "soft-pad",
  "lines": [
-  "In {Leh|Lay}, your dal refuses to cook.",
+  "In {Leh|Lay}, your {dal|daal} refuses to cook.",
   "The water's bubbling. So why won't it soften?",
   "Blame the air. The fix is already in your kitchen.",
   "Air presses on water like an invisible lid.",
@@ -30,11 +30,11 @@
   "But {Leh|Lay} is about {3,500 m|three and a half kilometres} up, where air pushes a third less.",
   "So water boils there at just {88°C|eighty-eight degrees}.",
   "Same fierce bubbles, {12°|twelve degrees} cooler.",
-  "Dal needs heat, not bubbles, so it just stays stubborn.",
+  "{Dal|Daal} needs heat, not bubbles, so it just stays stubborn.",
   "The fix? The pressure cooker.",
   "It traps steam, which acts like a much heavier lid.",
   "In the plains, water inside hits about {120°C|a hundred and twenty degrees}. Even in {Leh|Lay}, over {110°C|a hundred and ten}.",
-  "So every whistle in your kitchen is mountain physics.",
+  "So every cooker whistle is the Leh problem, solved.",
   "Quick quiz: at what temperature does water boil in {Leh|Lay}? Comment your answer."
  ],
  "scenes": [
@@ -71,8 +71,8 @@
       "label": "BUBBLING"
      },
      {
-      "icon": "🫘",
-      "label": "STILL HARD"
+      "icon": "🥣",
+      "label": "DAL STILL HARD"
      }
     ],
     "flow": true
@@ -129,7 +129,7 @@
     "type": "icons",
     "items": [
      {
-      "icon": "🌍",
+      "icon": "☁️",
       "label": "AIR ABOVE"
      },
      {
@@ -416,9 +416,9 @@
    ],
    "graphic": {
     "type": "stamp",
-    "text": "MOUNTAIN PHYSICS",
+    "text": "PROBLEM SOLVED",
     "color": "gold",
-    "at": "physics"
+    "at": "solved"
    }
   },
   {
@@ -434,7 +434,7 @@
    }
   }
  ],
- "caption": "Same flame, same bubbles, but in Leh boiling water is only about 88°C, so dal stays stubborn. 🏔️ Thinner air means a lighter 'lid' on your pot. Your pressure cooker adds that lid back, which is why every whistle is mountain physics. Quick quiz: at what temperature does water boil in Leh? Answer below 👇",
+ "caption": "Same flame, same bubbles, but in Leh boiling water is only about 88°C, so dal stays stubborn. 🏔️ Thinner air means a lighter 'lid' on your pot. Your pressure cooker adds that lid back, so every whistle is the Leh problem, solved. Quick quiz: at what temperature does water boil in Leh? Answer below 👇",
  "hashtags": [
   "#CuriouslyDesi",
   "#ScienceInYourKitchen",
@@ -474,7 +474,7 @@
    "url": "https://en.wikipedia.org/wiki/High-altitude_cooking"
   }
  ],
- "_fact_check_notes": "Leh altitude 3,520 m per Britannica, rounded to 'about 3,500 m'. Boiling point at 3,500 m = 88.1°C (Engineering ToolBox), said as 'just 88'. Air pressure at 3,500 m ≈ 65.8 kPa from the standard-atmosphere formula = ~35% less, said as 'about a third less'. Cooker temperature: HyperPhysics gives ~121°C at 15 psi gauge, said 'about 120' and tied to the plains. In Leh a 15 psi weight gives ~169 kPa absolute ≈ 115°C from steam tables (my calculation, not a direct quote), so the script says 'well past 110' and the bar shows 110 as a conservative floor. 'Simmers forever' is deliberate comic exaggeration; no cooking-time number is claimed. Real cookers vary (some run lower than 15 psi).",
+ "_fact_check_notes": "Leh altitude 3,520 m per Britannica, rounded to 'about 3,500 m'. Boiling point at 3,500 m = 88.1°C (Engineering ToolBox), said as 'just 88'. Air pressure at 3,500 m ≈ 65.8 kPa from the standard-atmosphere formula = ~35% less, said as 'about a third less'. Cooker temperature: HyperPhysics gives ~121°C at 15 psi gauge, said 'about 120' and tied to the plains. In Leh a 15 psi weight gives ~169 kPa absolute ≈ 115°C from steam tables (my calculation, not a direct quote), so the script says 'well past 110' and the bar shows 110 as a conservative floor. 'Simmers forever' is deliberate comic exaggeration; no cooking-time number is claimed. Real cookers vary (some run lower than 15 psi). | Re-cut Dec 10 at Vishnu's request: hook card matches line 0 (no 88°C before it is spoken), 🥣 instead of 🫘, dal spoken as daal, smooth soft-pad music, payoff reworded (cooker whistle = the Leh problem solved).",
  "quiz": {
   "question": "At what temperature does water boil in Leh?",
   "options": [
