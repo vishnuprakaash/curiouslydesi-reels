@@ -50,8 +50,8 @@ def main():
 
     if not os.path.exists(os.path.join(work, "timing.json")) or "--revoice" in sys.argv:
         run(PY, "pipeline/voice.py", work, "--voice", os.environ.get("REEL_VOICE", "M1"),
-            "--speed", os.environ.get("REEL_SPEED", "1.2"),
-            "--max", "92" if spec.get("length") == "long" else "59")
+            "--speed", os.environ.get("REEL_SPEED", "1.05"),
+            "--max", "105" if spec.get("length") == "long" else "75")
     dur = json.load(open(os.path.join(work, "timing.json")))["duration"] + 1.0
     kbps = int(min(5000, 40 * 8000 / dur))  # keep the file under Telegram's 50 MB bot limit
     run(PY, "pipeline/render.py", work, "cues")

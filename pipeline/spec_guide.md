@@ -64,7 +64,7 @@ scene-0 camera that frames the place or idea of the story.
 Always `"docu-pluck"` (Vishnu's pick, Dec 10; the mixer uses it whatever is written here).
 
 ### lines (the voiceover)
-- Standard reel: 10 to 16 lines, **125 to 150 words total** (about 50-58 seconds).
+- Standard reel: 10 to 16 lines, **125 to 150 words total** (about 60-70 seconds at the calmer pace Vishnu asked for, Dec 10).
   Deep reel (big strategic projects, long-term national impact, topics that need the extra beat):
   set `"length": "long"` at the top level and use up to 22 lines, **at most 220 words** (about
   80-90 seconds). Only go long when the story truly needs it; shorter usually performs better.

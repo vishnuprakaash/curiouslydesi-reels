@@ -18,7 +18,7 @@ def main():
     os.makedirs(work, exist_ok=True)
     spec = validate(json.load(open(spec_path, encoding="utf-8")))
     json.dump(spec, open(os.path.join(work, "spec.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    run(PY, "pipeline/voice.py", work, "--voice", "M1", "--speed", "1.2", "--max", "92" if spec.get("length") == "long" else "59")
+    run(PY, "pipeline/voice.py", work, "--voice", "M1", "--speed", "1.05", "--max", "105" if spec.get("length") == "long" else "75")
     run(PY, "pipeline/render.py", work, "cues")
     run(PY, "pipeline/render.py", work, "video")
     run(PY, "pipeline/mix.py", work)
