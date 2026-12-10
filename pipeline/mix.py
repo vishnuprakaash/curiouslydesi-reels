@@ -18,6 +18,7 @@ def main(work):
     spec = json.load(open(os.path.join(work, "spec.json"), encoding="utf-8"))
     T = json.load(open(os.path.join(work, "timing.json"), encoding="utf-8"))["duration"] + 1.0
     music = spec.get("music", "lofi-warm")
+    music = {"ambient-pad": "soft-pad"}.get(music, music)  # ambient-pad had a 4.7 Hz throb Vishnu disliked (Dec 10)
     mpath = os.path.join(MUS, music + ".mp3")
     if not os.path.exists(mpath):
         mpath = os.path.join(MUS, "lofi-warm.mp3")

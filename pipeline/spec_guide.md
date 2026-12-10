@@ -60,8 +60,9 @@ The camera dives from a wide view into scene 0's camera while line 0 is spoken, 
 scene-0 camera that frames the place or idea of the story.
 
 ### music
-One of: `lofi-warm` (friendly, default), `docu-pluck` (curious/documentary), `ambient-pad`
-(calm/science), `cinematic-min` (history/drama).
+One of: `lofi-warm` (friendly, default), `docu-pluck` (curious/documentary), `soft-pad`
+(calm/science: smooth chords, no pulse), `cinematic-min` (history/drama). `ambient-pad` is retired:
+Vishnu disliked its constant throbbing.
 
 ### lines (the voiceover)
 - Standard reel: 10 to 16 lines, **125 to 150 words total** (about 50-58 seconds).
@@ -84,7 +85,7 @@ One of: `lofi-warm` (friendly, default), `docu-pluck` (curious/documentary), `am
   beats with one analogy → twist (pays off the loop) → payoff that echoes the hook → the quiz
   question as the very last line. No "hi guys", no "follow for more".
 - **Pronunciation:** the voice mispronounces many Indian names. Use the spoken half of the
-  braces for a phonetic respelling: `{Assam's|Uh-sahm's}`, `{bagan|baa-gaan}`, `{Mirzapur|Meer-zaa-poor}`,
+  braces for a phonetic respelling: `{Assam's|Uh-sahm's}`, `{bagan|baa-gaan}`, `{dal|dahl}` (the lentil; plain "dal" sounds wrong), `{Mirzapur|Meer-zaa-poor}`,
   `{Chennai|Chen-nye}`. Captions show the real spelling. Do this for any Indian word a
   US-English voice could get wrong.
 - Spoken English, short words. Numbers must be written so a TTS voice reads them right. Use

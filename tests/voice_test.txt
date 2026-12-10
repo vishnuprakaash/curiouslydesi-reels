@@ -1,0 +1,9 @@
+# Pronunciation samples: one per line as "label | sentence". Push a change to this file and the
+# M1 voice reads each line, then sends them to Telegram as one audio clip with numbered beeps.
+1 dal | Your dal refuses to cook.
+2 daal | Your daal refuses to cook.
+3 dahl | Your dahl refuses to cook.
+4 dhaal | Your dhaal refuses to cook.
+5 dull | Your dull refuses to cook.
+6 bagan (baa-gaan) | The tea baa-gaan wakes up early.
+7 bagan (bah-gahn) | The tea bah-gahn wakes up early.
