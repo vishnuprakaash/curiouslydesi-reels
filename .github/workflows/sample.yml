@@ -62,3 +62,11 @@ jobs:
           python pipeline/post_instagram.py "$work"
           git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"
           git add topics/posted.md && git commit -m "Posted sample $(basename $work)" && git pull --rebase -q && git push -q || true
+      - name: Keep a copy (3 days) so it can be posted without re-rendering
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-${{ github.run_id }}
+          path: ${{ env.work }}/reel.mp4
+          retention-days: 3
+          if-no-files-found: ignore
