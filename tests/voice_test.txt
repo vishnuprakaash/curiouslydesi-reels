@@ -1,9 +1,13 @@
-# Pronunciation samples: one per line as "label | sentence". Push a change to this file and the
-# M1 voice reads each line, then sends them to Telegram as one audio clip with numbered beeps.
-1 dal | Your dal refuses to cook.
-2 daal | Your daal refuses to cook.
-3 dahl | Your dahl refuses to cook.
-4 dhaal | Your dhaal refuses to cook.
-5 dull | Your dull refuses to cook.
-6 bagan (baa-gaan) | The tea baa-gaan wakes up early.
-7 bagan (bah-gahn) | The tea bah-gahn wakes up early.
+#quiet
+# Pronunciation samples: "label | sentence". Push a change and the reel voice reads each line;
+# Whisper's hearing is logged, and unless the first line is #quiet the clips go to Telegram.
+a | In Lay, your daal refuses to cook.
+b | In Lay, your dahl refuses to cook.
+c | In Lay, your dhal refuses to cook.
+d | In Lay, your dahhl refuses to cook.
+e | In Lay, your dawl refuses to cook.
+f | In Lay, your daahl refuses to cook.
+g | In Lay, your dhaal refuses to cook.
+h | Dahl needs heat, not bubbles.
+i | Daahl needs heat, not bubbles.
+j | Dhal needs heat, not bubbles.

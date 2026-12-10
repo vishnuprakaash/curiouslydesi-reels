@@ -27,4 +27,4 @@ jobs:
       - env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python pipeline/voice_test.py
+        run: QUIET=$(grep -q "^#quiet" tests/voice_test.txt && echo 1 || echo 0) python pipeline/voice_test.py
