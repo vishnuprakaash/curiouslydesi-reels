@@ -22,6 +22,7 @@ jobs:
       - name: Install
         run: |
           pip install -q git+https://github.com/huggingface/parler-tts.git soundfile
+          pip install -q -U "protobuf>=5.28" sentencepiece
           TV=$(python -c "import importlib.metadata as m; print(m.version('torch').split('+')[0])")
           AV=$(python -c "import importlib.metadata as m; print(m.version('torchaudio').split('+')[0])" 2>/dev/null || echo "$TV")
           pip install -q --force-reinstall --no-deps "torch==$TV" "torchaudio==$AV" --index-url https://download.pytorch.org/whl/cpu
