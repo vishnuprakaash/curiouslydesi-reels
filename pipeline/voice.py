@@ -118,7 +118,7 @@ class Supertonic:
 
 
 class Indic:
-    """Indic Parler-TTS (ai4bharat, Apache-2.0): natural Indian English. Vishnu picked speaker Thoma."""
+    """Indic Parler-TTS (ai4bharat, Apache-2.0): natural Indian English. Speaker comes from REEL_SPEAKER (Thoma picked Dec 10; Mary on trial Dec 12)."""
     def __init__(self, speaker):
         import torch
         from parler_tts import ParlerTTSForConditionalGeneration
