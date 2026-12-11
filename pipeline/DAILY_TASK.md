@@ -5,7 +5,8 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
 
 0. **Already done?** If `specs/<today's IST date>.json` already exists on main (Vishnu sometimes
    has it made the night before), stop: do nothing and push nothing.
-1. **Pick the topic (scouting + scoring + variety).** Read `topics/history.md` (every reel made
+1. **Pick the topic (scouting + scoring + variety).** This step replaces any instruction elsewhere
+   (including your task prompt) to simply take the first unticked queue line. Read `topics/history.md` (every reel made
    so far) and `topics/queue.md`.
    a. **Scout fresh topics every day (Vishnu, Dec 11).** Use web search to find 5 new India-first
       candidates that most Indians have never heard of but would instantly want explained:

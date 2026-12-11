@@ -175,4 +175,18 @@ def main(work):
 
 
 if __name__ == "__main__":
-    check() if sys.argv[1] == "--check" else main(os.path.abspath(sys.argv[1]))
+    if sys.argv[1] == "--check":
+        check()
+    else:
+        try:
+            main(os.path.abspath(sys.argv[1]))
+        except Exception as e:  # tell Vishnu on Telegram instead of failing silently
+            tg = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+            what = "test upload" if os.environ.get("TEST_UPLOAD") == "1" else "post"
+            if tg:
+                try:
+                    deliver.call(tg, "sendMessage", {"chat_id": deliver.chat_id(tg),
+                                 "text": f"❌ Instagram {what} failed: {str(e)[:300]}\nPost it by hand from the Telegram video if needed."})
+                except Exception:
+                    pass
+            raise
