@@ -54,6 +54,9 @@ hasn't said yet**: an unexplained figure in frame 0 confuses viewers (Vishnu, De
   "Everyone in India believes this. It's wrong."), `number` (a shocking number), `impossible`
   ("This shouldn't exist, but it does."), `question` (a sharp question). Rotate: never the same
   style as the previous reel (see topics/history.md).
+  `mystery` (Vishnu, Dec 11): a clue-first opening that withholds the answer ("A lake in the
+  Himalayas is full of skeletons." / "This village calls you by a tune, not a name."). Use it with
+  the reveal narration below.
 - `alternates`: two more hooks in other styles, each a spoken line 0 and a 2-4 word cover text.
   They're sent to Vishnu with the reel so he can pick a cover or caption opener.
 
@@ -192,6 +195,24 @@ the dimmed map, and come back to the map for the twist or payoff. Keep cameras m
   affects me". If you can't find an honest personal link, pick a different topic.
 - National programmes, pride and strategy always come through this lens: not "the government
   built X" but "this is why your parcel now arrives in 2 days" (with the sourced numbers).
+
+### Reveal narration (optional style, Vishnu Dec 11)
+For topics with a natural mystery (a strange place, an object nobody can explain, a "how did they
+do that?"), tell it like a slow reveal instead of explaining from line 1. Use it for roughly one
+reel in three, never two in a row; every other rule in this guide still applies.
+- Line 0 states the puzzle as a fact (`mystery` hook style). Line 1 deepens it ("and nobody
+  could explain it for decades"), so the viewer needs the answer.
+- Lines 2-5: clues, one per line, each narrowing the answer and following from the one before.
+  The "touches your life" beat still lands by line 3, as the stake ("you've probably eaten /
+  travelled / used this without knowing").
+- Hold the key reveal until about 60-70% of the way through. Then explain the why step by step,
+  with the connecting steps spoken, as in any reel.
+- Visuals keep the secret: a tight camera or partial view while clues are given, then the camera
+  pulls out or the hidden label appears exactly on the reveal word (use `at`).
+- Honest suspense only: no "you won't believe", no fake cliffhanger, no claim made mysterious that
+  science or records have already settled. If the answer is still debated, say so plainly.
+- Pause is part of the drama: end a clue line with a full stop or question mark (longer pause),
+  and keep the reveal line short.
 
 ### Tone: quiet pride (Vishnu's editorial direction)
 - Let viewers feel proud of India **implicitly**, never by saying it. No "proud to be Indian",

@@ -15,6 +15,10 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    If no queue line passes, choose a fresh India-first topic yourself from a pillar not used in
    the last 3 reels (pillars are listed at the top of queue.md), and add it to the queue as ticked.
    Avoid party politics, religion debates and caste.
+   **Prefer the uncommon (Vishnu, Dec 11):** when choosing or inventing topics, favour things most
+   Indians have never heard of but will instantly want explained (strange places, forgotten
+   inventions, hidden systems, odd records), over topics every GK page has already done. A topic
+   must still be true, sourced and India-first; "uncommon" never means unverified.
 2. **Research with web search.** Find 3-6 reliable sources. Confirm every number, date, name and
    coordinate you plan to use. If a claim in the queue's hook turns out wrong or shaky, change the
    angle instead of repeating it (e.g. "about 2 hours", not "exactly 2 hours").
@@ -27,6 +31,9 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll
    past? If line 0 is a statement, does line 1 raise the "why"? Is there an open loop that the twist
    pays off, flowing naturally from the line before it? Is there a quiz at the end?
+   **Reveal style:** if the topic has a natural mystery and none of the last 2 reels used hook
+   style `mystery`, write it as a slow reveal (spec_guide "Reveal narration"); aim for about one
+   reel in three.
    Does line 0 make them curious? Is it explained, not just stated? Is there a clear "this touches
    your life" moment by line 3, echoed at the end? Rewrite until all three are yes.
    **Continuity check (Vishnu, Dec 10):** go scene by scene and confirm (a) each line follows from
