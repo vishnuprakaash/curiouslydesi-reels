@@ -15,6 +15,10 @@ on:
         description: "Post even if you replied skip"
         type: boolean
         default: false
+      container:
+        description: "Advanced: publish an already-uploaded Instagram container id"
+        required: false
+        default: ""
       check_only:
         description: "Only test the Instagram and YouTube connections (posts nothing)"
         type: boolean
@@ -94,6 +98,7 @@ jobs:
           META_API_VERSION: ${{ vars.META_API_VERSION || 'v25.0' }}
           FORCE_POST: ${{ github.event.inputs.force == 'true' && '1' || '0' }}
           POST_AT: ${{ github.event_name == 'schedule' && '19:05' || '' }}
+          RESUME_CID: ${{ github.event.inputs.container }}
         run: python pipeline/post_instagram.py "out/${{ steps.find.outputs.date }}"
 
       - name: Post to YouTube Shorts

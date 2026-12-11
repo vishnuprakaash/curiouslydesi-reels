@@ -102,7 +102,10 @@ def main(work):
     up, errs, cid = None, [], None
     # Dec 11: the upload uri Meta returned (v27) failed with FILE_NOT_FOUND; try our API version
     # first, then Meta's uri, each on a fresh container (a failed upload poisons its container).
-    for attempt in range(4):
+    resume = os.environ.get("RESUME_CID", "").strip()
+    if resume:  # publish a container that an earlier run already uploaded
+        cid, up = resume, {"resumed": resume}
+    for attempt in range(0 if resume else 4):
         c = graph("POST", f"{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
                                           "share_to_feed": "true", "thumb_offset": "0"}, auth)
         cid = c["id"]
@@ -131,8 +134,8 @@ def main(work):
     if up is None:
         raise RuntimeError("Upload to Instagram failed: " + " | ".join(errs))
     print("upload:", up)
-    for _ in range(60):  # Instagram processes the video; wait up to ~10 min
-        st = graph("GET", cid, {"fields": "status_code,status"}, auth)
+    for n in range(150):  # Instagram processes the video; wait up to ~25 min
+        st = graph("GET", cid, {"fields": "status_code,status" + (",video_status" if n % 12 == 0 else "")}, auth)
         print("status:", st)
         if st.get("status_code") == "FINISHED":
             break
