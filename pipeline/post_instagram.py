@@ -98,20 +98,24 @@ def main(work):
     video = os.path.join(work, "reel.mp4")
     size = os.path.getsize(video)
     auth = {"Authorization": f"OAuth {token}"}
-    c = graph("POST", f"{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-                                      "share_to_feed": "true", "thumb_offset": "0"}, auth)
-    cid = c["id"]
     blob = open(video, "rb").read()
-    uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{cid}"
-    print("container:", cid, uri)
-    up, errs = None, []
-    for kind in ("Bearer", "OAuth"):  # Bearer works with our Page token (OAuth failed, Dec 9)
+    up, errs, cid = None, [], None
+    # Dec 11: the upload uri Meta returned (v27) failed with FILE_NOT_FOUND; try our API version
+    # first, then Meta's uri, each on a fresh container (a failed upload poisons its container).
+    for attempt in range(4):
+        c = graph("POST", f"{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
+                                          "share_to_feed": "true", "thumb_offset": "0"}, auth)
+        cid = c["id"]
+        mine = f"https://rupload.facebook.com/ig-api-upload/{V}/{cid}"
+        u = mine if attempt % 2 == 0 else (c.get("uri") or mine)
+        kind = "Bearer" if attempt < 2 else "OAuth"
+        print(f"attempt {attempt + 1}: container {cid} {kind} {u}")
         try:
-            up = graph("POST", uri, data=blob, headers={"Authorization": f"{kind} {token}", "offset": "0",
-                                                         "file_size": str(size), "Content-Type": "application/octet-stream"})
+            up = graph("POST", u, data=blob, headers={"Authorization": f"{kind} {token}", "offset": "0",
+                                                      "file_size": str(size), "Content-Type": "application/octet-stream"})
             break
         except RuntimeError as e:
-            errs.append(f"{kind}: {e}")
+            errs.append(f"{kind} {u.split('/')[-2]}: {str(e)[:200]}")
             print("upload attempt failed:", e)
             try:
                 print("container status:", graph("GET", cid, {"fields": "status_code,status,video_status"}, auth))
