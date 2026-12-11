@@ -144,6 +144,9 @@ def main(work):
         time.sleep(10)
     else:
         raise RuntimeError("Timed out waiting for Instagram to process the video")
+    if os.environ.get("TEST_UPLOAD") == "1":
+        tell(f"🧪 Instagram test upload OK: {spec.get('title', '')} processed and ready (not published).")
+        sys.exit(3)  # stops the job so nothing is recorded as posted
     at = os.environ.get("POST_AT", "").strip()  # e.g. "19:05": upload early, publish on the minute
     if at:
         hh, mm = map(int, at.split(":"))

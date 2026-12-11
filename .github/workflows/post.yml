@@ -15,6 +15,14 @@ on:
         description: "Post even if you replied skip"
         type: boolean
         default: false
+      at:
+        description: "Publish at this IST time, e.g. 19:05 (blank = as soon as ready)"
+        required: false
+        default: ""
+      test_upload:
+        description: "Upload and process the reel but do NOT publish (test)"
+        type: boolean
+        default: false
       container:
         description: "Advanced: publish an already-uploaded Instagram container id"
         required: false
@@ -97,12 +105,13 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           META_API_VERSION: ${{ vars.META_API_VERSION || 'v25.0' }}
           FORCE_POST: ${{ github.event.inputs.force == 'true' && '1' || '0' }}
-          POST_AT: ${{ github.event_name == 'schedule' && '19:05' || '' }}
+          POST_AT: ${{ github.event_name == 'schedule' && '19:05' || github.event.inputs.at }}
+          TEST_UPLOAD: ${{ github.event.inputs.test_upload == 'true' && '1' || '0' }}
           RESUME_CID: ${{ github.event.inputs.container }}
         run: python pipeline/post_instagram.py "out/${{ steps.find.outputs.date }}"
 
       - name: Post to YouTube Shorts
-        if: always() && steps.find.outputs.go == 'yes' && steps.find.outputs.yt == 'true'
+        if: always() && steps.find.outputs.go == 'yes' && steps.find.outputs.yt == 'true' && github.event.inputs.test_upload != 'true'
         continue-on-error: true
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
