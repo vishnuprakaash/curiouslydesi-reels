@@ -5,20 +5,35 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
 
 0. **Already done?** If `specs/<today's IST date>.json` already exists on main (Vishnu sometimes
    has it made the night before), stop: do nothing and push nothing.
-1. **Pick the topic (variety rules).** Read `topics/history.md` (every reel made so far) and
-   `topics/queue.md`. Take the first `- [ ]` queue line that passes ALL of these:
+1. **Pick the topic (scouting + scoring + variety).** Read `topics/history.md` (every reel made
+   so far) and `topics/queue.md`.
+   a. **Scout fresh topics every day (Vishnu, Dec 11).** Use web search to find 5 new India-first
+      candidates that most Indians have never heard of but would instantly want explained:
+      strange places, forgotten inventions or people, hidden systems behind everyday things, odd
+      records, unsolved or recently solved puzzles. Good hunting grounds: state tourism and ASI
+      sites, PIB and ISRO/IMD/ICAR/CSIR news, Indian science papers and news explainers, Wikipedia
+      "unusual" lists for India, Lok Sabha/Rajya Sabha answers, regional newspapers. Skip anything a
+      GK page or school textbook already covers, and anything you cannot confirm in 2 reliable
+      sources. Mark each `[OFFBEAT]` after its pillar tag.
+   b. **Refill the queue.** Add every scouted candidate that passes the checks in (c) to the queue
+      (spread across pillars), so the queue never runs dry. If the queue has fewer than 15 unticked
+      lines, keep scouting until it has 15.
+   c. **Score the candidates** = the first 8 unticked queue lines that pass the variety rules
+      below, plus today's scouted topics. Score each 1-5 on: **uncommon** (5 = almost nobody has
+      heard of it; 1 = every GK page has done it), **curiosity pull** (would the hook stop a thumb?),
+      **touches your life** (an honest link to the viewer's day), **visual** (can the map or studio
+      show it, not just say it), **verifiable** (solid sources). Reject anything scoring 1 on
+      verifiable. Pick the highest total; uncommon breaks ties. Aim for at least half of all reels
+      to be `[OFFBEAT]` (check the last 6 in history.md; if fewer than 3 were, pick an offbeat one).
+   **Variety rules (a topic must pass ALL of them):**
    - its pillar tag differs from the pillar of the most recent reel in history.md;
    - it is not the same subject as any reel in history.md, ever;
    - it shares no main idea, place or theme with the last 14 reels (compare against their
      keywords: e.g. after a time-zone reel, skip anything about time zones, sunrise, IST or
      longitude; after a railway reel, skip railways for two weeks).
-   If no queue line passes, choose a fresh India-first topic yourself from a pillar not used in
-   the last 3 reels (pillars are listed at the top of queue.md), and add it to the queue as ticked.
-   Avoid party politics, religion debates and caste.
-   **Prefer the uncommon (Vishnu, Dec 11):** when choosing or inventing topics, favour things most
-   Indians have never heard of but will instantly want explained (strange places, forgotten
-   inventions, hidden systems, odd records), over topics every GK page has already done. A topic
-   must still be true, sourced and India-first; "uncommon" never means unverified.
+   Avoid party politics, religion debates and caste. "Uncommon" never means unverified.
+   Write the chosen topic's scores in the spec's `_fact_check_notes` (one line), so Vishnu can
+   see why it was picked.
 2. **Research with web search.** Find 3-6 reliable sources. Confirm every number, date, name and
    coordinate you plan to use. If a claim in the queue's hook turns out wrong or shaky, change the
    angle instead of repeating it (e.g. "about 2 hours", not "exactly 2 hours").
@@ -52,7 +67,7 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    `python pipeline/preview.py specs/<date>.json` writes `out/<date>/qa/sheet.jpg`. Look at it and fix
    overlaps, off-screen labels or empty-looking scenes.
 7. **Ship it.** Tick the queue line as `- [x] <date> [PILLAR] ...`, append one line to
-   `topics/history.md` (`- <date> | PILLAR | hook style | topic | 6-10 keywords`), commit `specs/<date>.json`,
+   `topics/history.md` (`- <date> | PILLAR | hook style | topic | 6-10 keywords`, with `OFFBEAT` after the pillar when it was one), commit `specs/<date>.json`,
    `topics/queue.md` and `topics/history.md` with the message `Reel script: <title>`, and push to
    `main`. Use today's date in India (Asia/Kolkata) for `<date>`, format YYYY-MM-DD. Do not commit
    anything under `out/`.
