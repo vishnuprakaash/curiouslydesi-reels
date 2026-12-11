@@ -12,6 +12,7 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [x] 2026-12-09 [HISTGEO] Why Arunachal sees sunrise about 2 hours before Kutch
 - [x] 2026-12-10 [SCIENCE] Boiling point and altitude: why dal won't cook in Leh | "In Leh, your dal refuses to cook. Physics is why."
 - [x] 2026-12-11 [DECODED] Why UPI is free and who pays for it | "UPI costs you nothing. So who is paying?"
+- [x] 2026-12-12 [HOW] [OFFBEAT] Kuttanad, Kerala: rice farmed up to 2 m below sea level on a drained lake bed | "In Kerala, rice grows below the sea."
 - [ ] [KNOW] Right to Information Act | "For ₹10, you can ask the government almost anything."
 - [ ] [HISTGEO] [OFFBEAT] Roopkund, the "Skeleton Lake" in Uttarakhand, and what DNA revealed about who died there | "A lake in the Himalayas is full of skeletons."
 - [ ] [HOW] Chenab rail bridge: the world's highest railway arch bridge, and what it means for Kashmir | "This bridge is taller than the Eiffel Tower, and a train runs over it."
@@ -57,3 +58,7 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [SCIENCE] Why onions make you cry | "Cutting an onion sets off a chemical weapon."
 - [ ] [DECODED] How the ₹ symbol was chosen in 2010 | "The ₹ sign is only about 16 years old. Here's how it won."
 - [ ] [SCIENCE] Why mehendi darkens overnight | "Your mehendi keeps getting darker after you wash it off."
+- [ ] [HOW] [OFFBEAT] The PIN code: how six digits route your parcel, designed by Shriram Bhikaji Velankar in 1972 | "Six digits find your home among 1.4 billion people."
+- [ ] [FAKE] [OFFBEAT] The Great Banyan in Howrah: a 250-year-old tree that lost its trunk in 1925 and became a forest | "This tree has no trunk. It is a forest."
+- [ ] [SCIENCE] [OFFBEAT] Kolar Gold Fields: a gold mine where physicists caught some of the first atmospheric neutrinos in 1965 | "A Karnataka gold mine caught ghost particles."
+- [ ] [SCIENCE] [OFFBEAT] Jatinga, Assam: why birds fly towards lights on foggy autumn nights | "Every autumn, birds fly into a village's lights."
