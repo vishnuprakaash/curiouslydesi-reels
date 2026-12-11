@@ -118,7 +118,14 @@ def main(work):
             errs.append(f"{kind} {u.split('/')[-2]}: {str(e)[:200]}")
             print("upload attempt failed:", e)
             try:
-                print("container status:", graph("GET", cid, {"fields": "status_code,status,video_status"}, auth))
+                st = graph("GET", cid, {"fields": "status_code,status,video_status"}, auth)
+                print("container status:", st)
+                # Dec 11: rupload answered 400 although all bytes arrived; trust the container
+                if (st.get("video_status", {}).get("uploading_phase", {}).get("status") == "complete"
+                        and st.get("status_code") != "ERROR"):
+                    print("upload actually complete; continuing")
+                    up = {"success": True, "note": "400 from rupload but bytes received"}
+                    break
             except Exception as e2:
                 print("status check failed:", e2)
     if up is None:
