@@ -45,7 +45,7 @@ const Label = ({ x, y, text, color, o, size = 36, anchor = "middle" }: { x: numb
 
 const RicePlant = ({ x, y, s, sway, dark, crop }: { x: number; y: number; s: number; sway: number; dark?: boolean; crop?: string }) => {
   if (s <= 0.01) return null;
-  const g = dark ? "#3f9a3a" : "#6fd35a", h = (crop === "wheat" ? 58 : 50) * s;
+  const g = crop === "ripe" ? (dark ? "#b8952f" : "#e2c25a") : dark ? "#3f9a3a" : "#6fd35a", h = (crop === "wheat" ? 58 : 50) * s;
   const blades = [-0.5, -0.2, 0.15, 0.45];
   return (
     <g>

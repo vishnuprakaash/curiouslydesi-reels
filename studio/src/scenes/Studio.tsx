@@ -3,6 +3,8 @@ import { BLACK, BOLD, C, XBOLD, col, shadow } from "../theme";
 import { Pot } from "./Pot";
 import { Diorama, Stamp } from "./Diorama";
 import { Aerial } from "./Aerial";
+import { Iso } from "./Iso";
+import { Timeline } from "./Timeline";
 import type { Chunk, Scene } from "../Reel";
 
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -34,6 +36,35 @@ const Headline = ({ hl }: { hl: any }) => {
   );
 };
 
+const Kind = ({ st, at }: { st: any; at: (w?: string, fb?: number) => number }) => (
+  <>
+    {st.kind === "pot" && <Pot {...st} />}
+    {st.kind === "diorama" && <Diorama {...st} at={at} />}
+    {st.kind === "aerial" && <Aerial {...st} at={at} />}
+    {st.kind === "iso" && <Iso {...st} at={at} />}
+    {st.kind === "timeline" && <Timeline {...st} at={at} />}
+  </>
+);
+
+// Before/after: shows `before`, then a glowing divider sweeps across on the word `at` revealing `after`.
+const Wipe = ({ st, at }: { st: any; at: (w?: string, fb?: number) => number }) => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps;
+  const t0 = at(st.at, 1.4), u = interpolate(t, [t0, t0 + 1.1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const e = u * u * (3 - 2 * u), xd = 1080 * e;
+  const tag = (txt: string, x: number, c: string, o: number) => txt ? (
+    <div style={{ position: "absolute", top: 490, ...(x < 0 ? { right: 40 } : { left: x }), padding: "6px 18px", borderRadius: 14, background: "rgba(5,10,24,0.8)",
+      border: `3px solid ${c}`, fontFamily: XBOLD, fontSize: 36, color: c, opacity: o }}>{String(txt).toUpperCase()}</div>) : null;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ clipPath: `inset(0 0 0 ${xd}px)` }}><Kind st={st.before || {}} at={() => -1} /></AbsoluteFill>
+      <AbsoluteFill style={{ clipPath: `inset(0 ${1080 - xd}px 0 0)` }}><Kind st={st.after || {}} at={(w?: string, fb = 0.3) => (w ? at(w, t0 + fb) : t0 + fb)} /></AbsoluteFill>
+      {e > 0 && e < 1 && <div style={{ position: "absolute", left: xd - 4, top: 470, width: 8, height: 760, background: C.saffron, boxShadow: `0 0 24px ${C.saffron}` }} />}
+      {tag(st.before_label, 40, C.white, 1 - e)}
+      {tag(st.after_label, -1, C.saffron, e)}
+    </AbsoluteFill>
+  );
+};
+
 export const Studio = ({ scene, dur, enter, exit, chunks }: { scene: Scene; dur: number; enter: boolean; exit: boolean; chunks?: Chunk[] }) => {
   // seconds from scene start at which a spoken word (first match inside this scene) begins
   const words = (chunks || []).flatMap((c) => c.words).filter((w) => w.start >= scene.t0 - 0.05 && w.start < scene.t1);
@@ -52,9 +83,7 @@ export const Studio = ({ scene, dur, enter, exit, chunks }: { scene: Scene; dur:
       <Background />
       <div style={{ position: "absolute", left: 60, top: 150, fontFamily: XBOLD, fontSize: 32, color: "rgba(255,255,255,0.75)" }}>@curiouslydesi</div>
       {scene.headline && <Headline hl={scene.headline} />}
-      {st.kind === "pot" && <Pot {...st} />}
-      {st.kind === "diorama" && <Diorama {...st} at={at} />}
-      {st.kind === "aerial" && <Aerial {...st} at={at} />}
+      {st.kind === "wipe" ? <Wipe st={st} at={at} /> : <Kind st={st} at={at} />}
       {st.stamp && st.kind !== "pot" && <Stamp text={String(st.stamp).toUpperCase()} t0={at(st.stamp_at, 1.0)} />}
     </AbsoluteFill>
   );

@@ -192,6 +192,11 @@ pump pushing water out, the lake being drained, the cooker trapping steam). A re
   (`frame` zoom 2-2.5 on the wall, the pump, the gate), a camera move that follows the action
   (`frame.to` + `to_at`), and a top-down `aerial` view. Never two consecutive studio scenes with the
   same kind and the same framing. Mix in map scenes between them.
+- **Variety (PERMANENT RULE, Vishnu Dec 12):** each reel must use **at least 3 different studio
+  kinds** (from diorama, aerial, iso, wipe, timeline, pot), plus map scenes, and vary the look
+  within a kind (wide / close-up / camera move; day, dusk, night, rain; green or ripe crops). Never
+  two consecutive studio scenes of the same kind with the same framing. One picture repeated with
+  small changes is a fail.
 - Every element that a line talks about must appear ON the spoken word (`at`), and must literally
   be what the line says. Labels: 1-3 words, uppercase in the render, no more than 3 per scene.
 - Icon cards (`graphic` type icons/compare) are allowed only for analogies and lists, at most 3 per
@@ -199,7 +204,7 @@ pump pushing water out, the lake being drained, the cooker trapping steam). A re
 - A studio scene replaces the map picture for that scene: do not also give it a `graphic`. A
   `headline` still shows above the picture.
 
-Two studio kinds exist. Add `"studio": {...}` to a scene:
+Studio kinds: diorama, aerial, iso, wipe, timeline, pot. Add `"studio": {...}` to a scene:
 
 **`"kind": "diorama"`**: a side-view, cut-away illustrated landscape (sky, ground in section,
 water, objects). x is 0-100 across the screen; y is elevation (any scale; the picture auto-fits).
@@ -217,7 +222,7 @@ water, objects). x is 0-100 across the screen; y is elevation (any scale; the pi
   ], "stamp": "2 CROPS A YEAR", "stamp_at": "crops"}
 ```
 Element types: `water` (kind sea|lake|river|canal; `level`; optional `to` + `to_at` animates the
-level, e.g. a lake being drained or a flood rising; `salt` tints it red), `field` (crop rice|wheat;
+level, e.g. a lake being drained or a flood rising; `salt` tints it red), `field` (crop rice|wheat|ripe;
 grows in), `wall` (kind mud|stone|concrete; builds up; dams, dykes, embankments), `gate` (a sluice
 or barrier that slides shut; `top` = its top elevation), `pump` (water flows along a pipe from x to
 to_x/to_y), `arrow` (`from`/`to` [x,y], animated flow: salt water, wind, monsoon, goods), `level`
@@ -238,6 +243,17 @@ word), `drain_at` (the lake drains away), `pumps_at` (pumps spray water out into
 `salt_at` (canals turn red), `boats`, `highlight` [row, col], `crop` rice|wheat, `tilt`,
 `labels` [{"text", "r", "c", "at", "color"}], `stamp`/`stamp_at`. Use it for "seen from above"
 lines: patchworks of fields, polders, terraces, plots, a lake being reclaimed.
+
+**`"kind": "iso"`**: a 3D-style isometric block world from a character grid (one string per row,
+max ~10x10): S sea, K lake (drains into fields on `drain_at`), C canal/river, F field, R ripe field,
+W wall (rises on `walls_at`), L land, H house, P palm, G gate (closes on `gate_at`), U pump (sprays
+on `pumps_at`), M hill. Also `salt_at`, `night`, `labels` [{"text","r","c","at","color"}].
+
+**`"kind": "wipe"`**: before/after. `before` and `after` are two studio blocks of any kind; a glowing
+divider sweeps across on the word `at`. `before_label`, `after_label` (e.g. "1860s", "TODAY").
+
+**`"kind": "timeline"`**: vertical animated timeline. `items` [{"year","label","icon","at","color"}],
+2-4 items, years/labels only from the script and sources.
 
 **`"kind": "pot"`**: a pot or pressure cooker on a flame (kitchen science): `air`, `steam`,
 `bubbles`, `flame`, `cooker`, `trapped`, `thermo`/`thermoFrom`, `bowl`, `stamp`.
