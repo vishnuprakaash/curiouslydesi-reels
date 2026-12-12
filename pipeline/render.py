@@ -290,6 +290,22 @@ class Layers:
         self.sh = ImageDraw.Draw(self.shadow)
         self.dim = 0.0
         self.terminator = None
+        self.boxes = []  # occupied text boxes this frame (Dec 12: stop labels overlapping)
+
+    def free(self, box, pad=10):
+        x0, y0, x1, y1 = box
+        if x0 < 30 or x1 > W - 30 or y0 < 200 or y1 > H - 60:
+            return False
+        return all(x1 + pad <= b[0] or x0 - pad >= b[2] or y1 + pad <= b[1] or y0 - pad >= b[3] for b in self.boxes)
+
+    def place(self, cands):
+        """cands: list of (box, payload). Take the first free one (else the first), reserve it."""
+        for box, pl in cands:
+            if self.free(box):
+                self.boxes.append(box)
+                return pl
+        self.boxes.append(cands[0][0])
+        return cands[0][1]
 
 
 def rgba(c, a):
@@ -347,6 +363,28 @@ def wrap(s, path, size, maxw):
     return lines
 
 
+def _box(x, y, tw, th, anchor):
+    ax = {"l": 0, "m": 0.5, "r": 1}[anchor[0]]
+    ay = {"t": 0, "m": 0.5, "b": 1, "s": 0.8}[anchor[1]]
+    return (x - ax * tw, y - ay * th, x - ax * tw + tw, y - ay * th + th)
+
+
+def _shifts(x, y, step):
+    yield x, y
+    for k in (1, -1, 2, -2, 3, -3):
+        yield x, y + k * step
+
+
+def place_text(L, xy, s, size, maxw, color=WHITE, a=1.0, path=F_BLACK, anchor="mm", scale=1.0):
+    """text_fit that moves up or down to avoid other labels, the headline and the captions."""
+    sz = fit(s, path, size, maxw)
+    tw, th = _meas.textlength(s, font=font(path, sz)), sz * 1.05
+    cands = [(_box(x, y, tw, th, anchor), (x, y)) for x, y in _shifts(xy[0], xy[1], th * 0.9)]
+    x, y = L.place(cands) if a > 0.01 else xy
+    text(L, (x, y), s, int(sz * scale), color, a, path, anchor)
+    return sz
+
+
 def label(L, p, s, a, side="r", color=WHITE, size=42):
     off = 26
     anchor = {"r": "lm", "l": "rm", "t": "mb", "b": "mt"}.get(side, "lm")
@@ -360,6 +398,13 @@ def label(L, p, s, a, side="r", color=WHITE, size=42):
         anchor, x = "lm", p[0] + off
     elif anchor in ("mb", "mt"):
         x = min(max(x, 40 + tw / 2), W - 40 - tw / 2)
+    if a > 0.01:  # avoid other labels: try the other side, then nudge up/down
+        th = size * 1.1
+        flip = {"lm": ("rm", p[0] - off), "rm": ("lm", p[0] + off)}.get(anchor)
+        opts = [(anchor, x)] + ([flip] if flip and (flip[0] == "lm" and flip[1] + tw < W - 40 or flip[0] == "rm" and flip[1] - tw > 40) else [])
+        cands = [(_box(xx, yy, tw, th, an), (an, xx, yy)) for an, x0 in opts for xx, yy in _shifts(x0, y, th * 0.9)]
+        cands.sort(key=lambda c: abs(c[1][2] - y))  # prefer staying level, any side
+        anchor, x, y = L.place(cands)
     text(L, (x, y), s, size, color, a, path=F_XBOLD, anchor=anchor)
     return x, y, anchor
 
@@ -502,7 +547,7 @@ def draw_map_item(L, plan, x, it, t, pr, a):
             if area > ba:
                 ba, best = area, (sum(xs) / len(xs), sum(ys) / len(ys))
         if lbl and best:
-            text_fit(L, (min(max(best[0], 200), W - 200), best[1]), lbl, int(46 * s), 600, WHITE, A, F_XBOLD)
+            place_text(L, (min(max(best[0], 200), W - 200), best[1]), lbl, int(46 * s), 600, WHITE, A, F_XBOLD)
     elif kind == "route":
         pts = [pr(float(lo), float(la)) for lo, la in it.get("points", [])]
         if len(pts) < 2:
@@ -518,7 +563,7 @@ def draw_map_item(L, plan, x, it, t, pr, a):
         if lbl and dp >= 1:
             mid = pts[len(pts) // 2]
             pl, sl = pop(t, t_on + float(it.get("draw_s", 1.3)))
-            text_fit(L, (min(max(mid[0], 220), W - 220), mid[1] - 60), lbl, int(56 * sl), 600, WHITE, a * pl)
+            place_text(L, (min(max(mid[0], 220), W - 220), mid[1] - 60), lbl, int(56 * sl), 600, WHITE, a * pl)
     elif kind == "meridian":
         xq, _ = pr(float(it["lon"]), 0)
         dp = ease_out(prog(t, t_on, t_on + 0.9))
@@ -531,7 +576,7 @@ def draw_map_item(L, plan, x, it, t, pr, a):
         dp = ease_out(prog(t, t_on, t_on + 0.9))
         glow_line(L, [(0, yq), (W * dp, yq)], c, a * (1 if dp > 0 else 0))
         if lbl:
-            text_fit(L, (W / 2, yq - 46), lbl, int(52 * s), 900, c, A)
+            place_text(L, (W / 2, yq - 46), lbl, int(52 * s), 900, c, A)
     elif kind == "span":
         p0, p1 = pr(*it["from"]), pr(*it["to"])
         dp = ease_out(prog(t, t_on, t_on + 0.8))
@@ -544,7 +589,7 @@ def draw_map_item(L, plan, x, it, t, pr, a):
         if lbl:
             pc, sc = pop(t, t_on + 0.8)
             mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
-            text_fit(L, (min(max(mx, 200), W - 200), my - 70), lbl, int(90 * sc), 800, c if it.get("color") else WHITE, a * pc)
+            place_text(L, (min(max(mx, 200), W - 200), my - 70), lbl, int(90 * sc), 800, c if it.get("color") else WHITE, a * pc)
     elif kind == "sweep":
         if t < t_on:
             return
@@ -777,10 +822,15 @@ def overlays(plan, t, pr):
     L = Layers()
     hook_overlay(L, plan, pr, env(t, -1, plan.hook_end, fo=0.4))
     hook_overlay(L, plan, pr, prog(t, plan.T - 0.75, plan.T - 0.3))
+    ch = next((c for c in plan.chunks if c["start"] <= t < c["hold"]), None)
+    if ch and t < plan.T - 0.8:
+        L.boxes.append((60, 1180, W - 60, 1420))  # caption zone
     for x in plan.scenes[1:]:
         if t < x["t0"] - 0.1 or t > x["t1"] + 0.1:
             continue
         s = x["s"]
+        if (s.get("headline") or {}).get("text"):
+            L.boxes.append((60, 270, W - 60, 450 if s["headline"].get("sub") else 390))
         last = x is plan.scenes[-1]
         a = env(t, x["t0"], x["t1"] + (0.0 if last else 0.25), fi=0.25, fo=0.4 if last else 0.3)
         if a <= 0:
