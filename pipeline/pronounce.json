@@ -1,0 +1,23 @@
+{
+ "_note": "Spoken-only respellings for the Gemini voice (captions keep the real spelling). Key = word as written (case-insensitive, punctuation ignored). Write it the way an English reader would say it, syllables joined by hyphens, all lowercase (Gemini reads CAPS as emphasis). Each spec can add its own under \"say\".",
+ "backwater": "back-water",
+ "backwaters": "back-waters",
+ "Kerala": "keh-ruh-luh",
+ "Kuttanad": "koot-tuh-naad",
+ "Alappuzha": "aa-lup-pu-zhuh",
+ "Alleppey": "uh-lep-pee",
+ "Vembanad": "vem-buh-naad",
+ "Thanneermukkom": "thun-neer-mook-kom",
+ "Kochi": "ko-chi",
+ "Leh": "lay",
+ "Ladakh": "luh-daakh",
+ "Mirzapur": "mirz-aa-poor",
+ "Prayagraj": "pruh-yaag-raaj",
+ "Arunachal": "uh-roo-naa-chul",
+ "Kutch": "kutch",
+ "Mumbai": "mum-bye",
+ "Chennai": "chen-nai",
+ "Bengaluru": "ben-guh-loo-roo",
+ "dal": "daal",
+ "rupees": "roo-peez"
+}

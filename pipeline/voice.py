@@ -197,38 +197,117 @@ def hero_stress(spec, n):
     return {}
 
 
+def lexicon(spec):
+    """Spoken-only respellings: pipeline/pronounce.json plus the spec's own "say" map."""
+    lx = {}
+    try:
+        lx = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pronounce.json"), encoding="utf-8"))
+    except FileNotFoundError:
+        pass
+    lx.update(spec.get("say") or {})
+    return {norm(k): v for k, v in lx.items() if not k.startswith("_")}
+
+
+def respell(toks, lx):
+    """Swap spoken words for respellings (keeps a trailing 's or punctuation)."""
+    out = []
+    for disp, spoken in toks:
+        new = []
+        for w in spoken:
+            core = re.sub(r"[.,?!:;]+$", "", w); tail = w[len(core):]
+            poss = "'s" if core.lower().endswith("'s") else ""
+            key = norm(core[:-2] if poss else core)
+            new.append(lx[key] + poss + tail if key in lx else w)
+        out.append((disp, new))
+    return out
+
+
+def splice_pauses(wav, sr, words, lines, scene_starts):
+    """Gemini reads the script in one take and runs sentences together. Cut the audio at each
+    sentence end (between the last word and the next one) and insert a real pause there."""
+    cuts = []  # (sample index, pause seconds)
+    flat = [(i, j, w) for i, ln in enumerate(words) for j, w in enumerate(ln)]
+    for k in range(len(flat) - 1):
+        i, j, w = flat[k]
+        nxt = flat[k + 1][2]
+        end = w["w"].rstrip("\"')")[-1:]
+        last_in_line = j == len(words[i]) - 1
+        if last_in_line:
+            g = pause_after(lines[i], i, scene_starts)
+        elif end in ".?!":
+            g = 0.35
+        else:
+            continue
+        gap = max(0.0, nxt["start"] - w["end"])
+        g = max(0.0, g - gap)  # count the silence the model already left
+        if g > 0.02:
+            cuts.append((int((w["end"] + min(gap, 0.12)) * sr), g, w["end"]))
+    pieces, prev, shift_at = [], 0, []
+    for idx, g, t in cuts:
+        pieces += [wav[prev:idx], np.zeros(int(g * sr), np.float32)]
+        prev = idx; shift_at.append((t, g))
+    pieces.append(wav[prev:])
+
+    def sh(t):
+        return t + sum(g for t0, g in shift_at if t > t0 + 1e-6)
+    for ln in words:
+        for w in ln:
+            w["start"], w["end"] = round(sh(w["start"]), 3), round(sh(w["end"]), 3)
+    return np.concatenate(pieces)
+
+
 def gemini_voice(a, spec, lines, wm):
-    """Whole script in one Gemini request; Whisper finds where every line and word falls."""
+    """Whole script in one Gemini request (natural flow), then real pauses spliced in at sentence
+    ends and a gentle slow-down (GEMINI_TEMPO, default 0.95). Whisper aligns every word."""
     import gemini_tts
-    toks_all, texts = [], []
+    lx = lexicon(spec)
+    toks_all, texts, said = [], [], []
     for raw in lines:
         toks, text = line_text(raw, "gemini")
         toks_all.append(toks); texts.append(text)
+        rs = respell(toks, lx)
+        said.append(" ".join((" ".join(sp) + (d[-1] if d[-1:] in ".,?!:;" and sp[-1][-1:] not in ".,?!:;" else "")) for d, sp in rs))
     voice = os.environ.get("GEMINI_VOICE") or "Charon"
-    wav, sr = gemini_tts.synth(gemini_tts.script_text(texts, hero_stress(spec, len(lines))), voice)
-    wav = trim(wav, sr)
-    total = len(wav) / sr + a.lead
-    f = 1.0
-    if total > a.max:
-        f = min(1.15, round(total / (a.max - 1.0), 3))
-        wav = tempo(wav, sr, f)
-    wav = np.concatenate([np.zeros(int(a.lead * sr), np.float32), wav, np.zeros(int(0.4 * sr), np.float32)])
-    dur = len(wav) / sr
-    n16 = int(len(wav) * 16000 / sr)
-    a16 = np.interp(np.linspace(0, len(wav) - 1, n16), np.arange(len(wav)), wav).astype(np.float32)
-    segs, _ = wm.transcribe(a16, language="en", word_timestamps=True, beam_size=5, vad_filter=False,
-                            condition_on_previous_text=False)
-    ww = [w for s in segs for w in (s.words or [])]
-    spoken = [w for toks in toks_all for _, s in toks for w in s]
-    st = align(spoken, ww, dur)
-    out, k = [], 0
-    for toks, text in zip(toks_all, texts):
-        words = []
+    script = gemini_tts.script_text(said, hero_stress(spec, len(lines)))
+    print("sent to Gemini:\n" + script, flush=True)
+    wav, sr = gemini_tts.synth(script, voice)
+    f = float(os.environ.get("GEMINI_TEMPO") or 0.95)
+    wav = tempo(trim(wav, sr), sr, f)
+    wav = np.concatenate([np.zeros(int(a.lead * sr), np.float32), wav])
+
+    def whisper_words(w):
+        n16 = int(len(w) * 16000 / sr)
+        a16 = np.interp(np.linspace(0, len(w) - 1, n16), np.arange(len(w)), w).astype(np.float32)
+        segs, _ = wm.transcribe(a16, language="en", word_timestamps=True, beam_size=5, vad_filter=False,
+                                condition_on_previous_text=False)
+        return [x for s in segs for x in (s.words or [])]
+
+    ww = whisper_words(wav)
+    # align against what Whisper will hear: the real words (it writes Kuttanad, not KOOT-tuh-naad)
+    spoken = [x for toks in toks_all for _, s in toks for x in s]
+    st = align(spoken, ww, len(wav) / sr)
+    words, k = [], 0
+    for toks in toks_all:
+        ln = []
         for disp, s in toks:
-            words.append({"w": disp, "start": round(st[k][0], 3), "end": round(st[k + len(s) - 1][1], 3)})
+            ln.append({"w": disp, "start": st[k][0], "end": st[k + len(s) - 1][1]})
             k += len(s)
+        words.append(ln)
+    scene_starts = {int(s.get("from_line", 0)) for s in spec.get("scenes", [])}
+    wav = splice_pauses(wav, sr, words, lines, scene_starts)
+    total = len(wav) / sr + 0.4
+    if total > a.max:  # too long: speed the whole thing back up a little (pauses included)
+        g = min(1.15, round(total / (a.max - 0.5), 3))
+        wav = tempo(wav, sr, g); f = round(f * g, 3)
+        for ln in words:
+            for w in ln:
+                w["start"], w["end"] = round(w["start"] / g, 3), round(w["end"] / g, 3)
+    wav = np.concatenate([wav, np.zeros(int(0.4 * sr), np.float32)])
+    dur = len(wav) / sr
+    out = []
+    for ln, toks, text in zip(words, toks_all, texts):
         out.append({"text": " ".join(d for d, _ in toks), "spoken": text,
-                    "start": words[0]["start"], "end": words[-1]["end"], "words": words})
+                    "start": ln[0]["start"], "end": ln[-1]["end"], "words": ln})
         print(f"{out[-1]['start']:6.2f}-{out[-1]['end']:6.2f}  {text}")
     sf.write(os.path.join(a.work, "voice.wav"), wav, sr)
     json.dump({"duration": round(dur, 3), "engine": "gemini", "voice": voice, "model": gemini_tts.MODEL,

@@ -43,6 +43,8 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    political). 12-20 lines and 140-190 spoken words (flow first: never squeeze), or `"length": "long"`
    with up to 250 words for big strategic topics, `{display|spoken}` for every number, a scene per line or two, real lon/lat, reveals timed
    with `at` words, one `hero` word, graphics that show the idea (never text-only scenes).
+   Add a `"say"` map with lowercase hyphenated respellings for every Indian name or word not already
+   in `pipeline/pronounce.json` (spec_guide "Voice and pronunciation"): the Gemini voice is not Indian.
 4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
    line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll
    past? If line 0 is a statement, does line 1 raise the "why"? Is there an open loop that the twist

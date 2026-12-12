@@ -15,6 +15,26 @@ text = gemini_tts.script_text([voice.line_text(r, "gemini")[1] for r in lines], 
 
 if not gemini_tts.key():
     sys.exit("GEMINI_API_KEY secret is missing: add it in the repo's Settings > Secrets and variables > Actions.")
+if "FULL" in cfg:  # run the real reel voice step (respellings, spliced pauses, tempo) and send that
+    import shutil, subprocess, tempfile
+    work = tempfile.mkdtemp()
+    json.dump(spec, open(os.path.join(work, "spec.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    os.environ["GEMINI_STYLE"] = style
+    subprocess.run([sys.executable, os.path.join(ROOT, "pipeline", "voice.py"), work, "--engine", "gemini",
+                    "--max", "110" if spec.get("length") == "long" else "90"], check=True)
+    t = json.load(open(os.path.join(work, "timing.json")))
+    if t.get("engine") != "gemini":
+        sys.exit("Gemini failed; the voice step fell back to the Indic voice")
+    bot = os.environ.get("TELEGRAM_BOT_TOKEN"); cid = deliver.chat_id(bot) if bot else None
+    if bot:
+        wav, sr = sf.read(os.path.join(work, "voice.wav"), dtype="float32")
+        buf = io.BytesIO(); sf.write(buf, wav, sr, format="OGG", subtype="VORBIS")
+        deliver.call(bot, "sendAudio", {"chat_id": cid, "title": f"{t['voice']} (reel voice test)",
+                     "caption": f"Voice test for FUTURE reels (today's reel is unchanged): {t['voice']}, "
+                                f"name respellings, real pauses between sentences, tempo {t['tempo']}, {t['duration']:.0f}s"},
+                     files={"audio": ("voice-test.ogg", buf.getvalue(), "audio/ogg")})
+    sys.exit(0)
+
 voices = []
 for l in cfg:
     if l.startswith(("SPEC:", "STYLE:")):
