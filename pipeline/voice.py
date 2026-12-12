@@ -7,7 +7,8 @@ WORKDIR/timing.json ({duration, lines:[{text,start,end,words:[{w,start,end}]}]})
 If the voice runs past 59 s it is re-made a little faster (up to speed 1.4).
 Ported from shorts-creator/tools/gen_voice_local.py on Vishnu's PC.
 """
-import argparse, difflib, json, os, re
+import argparse, difflib, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import soundfile as sf
 
@@ -77,7 +78,7 @@ def line_text(raw, engine):
             toks.append((m.group(4), [p for p in m.group(4).split("-") if p] or [m.group(4)]))
         else:
             disp, spoken = m.group(1) + (m.group(3) or ""), m.group(2)
-            if engine == "indic" and not SYMBOLIC.search(m.group(1)):
+            if engine in ("indic", "gemini") and not SYMBOLIC.search(m.group(1)):
                 spoken = m.group(1)
             toks.append((disp, spoken.replace("-", " ").split()))
     # keep punctuation in the spoken text so the voice phrases it naturally
@@ -183,6 +184,59 @@ def assemble(lines, clips, sr, wm, lead, scene_starts, f, engine):
     return np.concatenate(pieces), out
 
 
+def hero_stress(spec, n):
+    """{line_index: hero word} for the line where the hero scene's hero word is first spoken."""
+    sc = sorted(spec.get("scenes", []), key=lambda s: int(s.get("from_line", 0)))
+    for j, s in enumerate(sc):
+        if s.get("hero"):
+            a = int(s.get("from_line", 0)); b = int(sc[j + 1]["from_line"]) if j + 1 < len(sc) else n
+            h = s["hero"].strip(".,?!:;").lower()
+            for i in range(a, min(b, n)):
+                if h in [w.strip(".,?!:;'").lower() for w in spec["lines"][i].split()]:
+                    return {i: s["hero"]}
+    return {}
+
+
+def gemini_voice(a, spec, lines, wm):
+    """Whole script in one Gemini request; Whisper finds where every line and word falls."""
+    import gemini_tts
+    toks_all, texts = [], []
+    for raw in lines:
+        toks, text = line_text(raw, "gemini")
+        toks_all.append(toks); texts.append(text)
+    voice = os.environ.get("GEMINI_VOICE") or "Charon"
+    wav, sr = gemini_tts.synth(gemini_tts.script_text(texts, hero_stress(spec, len(lines))), voice)
+    wav = trim(wav, sr)
+    total = len(wav) / sr + a.lead
+    f = 1.0
+    if total > a.max:
+        f = min(1.15, round(total / (a.max - 1.0), 3))
+        wav = tempo(wav, sr, f)
+    wav = np.concatenate([np.zeros(int(a.lead * sr), np.float32), wav, np.zeros(int(0.4 * sr), np.float32)])
+    dur = len(wav) / sr
+    n16 = int(len(wav) * 16000 / sr)
+    a16 = np.interp(np.linspace(0, len(wav) - 1, n16), np.arange(len(wav)), wav).astype(np.float32)
+    segs, _ = wm.transcribe(a16, language="en", word_timestamps=True, beam_size=5, vad_filter=False,
+                            condition_on_previous_text=False)
+    ww = [w for s in segs for w in (s.words or [])]
+    spoken = [w for toks in toks_all for _, s in toks for w in s]
+    st = align(spoken, ww, dur)
+    out, k = [], 0
+    for toks, text in zip(toks_all, texts):
+        words = []
+        for disp, s in toks:
+            words.append({"w": disp, "start": round(st[k][0], 3), "end": round(st[k + len(s) - 1][1], 3)})
+            k += len(s)
+        out.append({"text": " ".join(d for d, _ in toks), "spoken": text,
+                    "start": words[0]["start"], "end": words[-1]["end"], "words": words})
+        print(f"{out[-1]['start']:6.2f}-{out[-1]['end']:6.2f}  {text}")
+    sf.write(os.path.join(a.work, "voice.wav"), wav, sr)
+    json.dump({"duration": round(dur, 3), "engine": "gemini", "voice": voice, "model": gemini_tts.MODEL,
+               "tempo": f, "lines": out},
+              open(os.path.join(a.work, "timing.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print(f"voice {dur:.2f}s (gemini {gemini_tts.MODEL}, {voice}, tempo {f:.2f})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("work")
@@ -200,6 +254,16 @@ def main():
     spec = json.load(open(os.path.join(a.work, "spec.json"), encoding="utf-8"))
     lines = [l.strip() for l in spec["lines"] if l.strip()]
     scene_starts = {int(s.get("from_line", 0)) for s in spec.get("scenes", [])}
+    if a.engine == "gemini":
+        import gemini_tts
+        if gemini_tts.key():
+            try:
+                return gemini_voice(a, spec, lines, WhisperModel(a.whisper, device="cpu", compute_type="int8"))
+            except Exception as e:  # noqa: BLE001  never lose a day's reel to the API
+                print(f"Gemini voice failed, falling back to the Indic voice: {e}", flush=True)
+        else:
+            print("GEMINI_API_KEY not set, using the Indic voice", flush=True)
+        a.engine = "indic"
     vdir = os.path.join(a.work, "voice")
     os.makedirs(vdir, exist_ok=True)
     tts = Indic(a.speaker) if a.engine == "indic" else Supertonic(a.voice, a.speed, a.steps)
