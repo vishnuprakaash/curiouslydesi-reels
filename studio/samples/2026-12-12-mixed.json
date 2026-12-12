@@ -146,7 +146,18 @@
       "x": 23.5,
       "size": 1.0
      }
-    ]
+    ],
+    "frame": {
+     "x": 50,
+     "y": 45,
+     "zoom": 1.0,
+     "to": {
+      "x": 68,
+      "y": 40,
+      "zoom": 1.7
+     },
+     "to_at": "pour"
+    }
    }
   },
   {
@@ -251,10 +262,10 @@
      },
      {
       "type": "boat",
-      "x0": 25,
-      "x1": 40,
+      "x0": 24,
+      "x1": 41,
       "level": 50,
-      "secs": 10
+      "secs": 9
      },
      {
       "type": "wall",
@@ -288,9 +299,25 @@
       "type": "palm",
       "x": 80,
       "size": 0.9
+     },
+     {
+      "type": "palm",
+      "x": 88,
+      "size": 0.7
      }
     ],
-    "clouds": 3
+    "clouds": 3,
+    "frame": {
+     "x": 30,
+     "y": 48,
+     "zoom": 1.6,
+     "to": {
+      "x": 62,
+      "y": 45,
+      "zoom": 1.3
+     },
+     "to_s": 3.5
+    }
    }
   },
   {
@@ -362,7 +389,7 @@
       "x0": 46,
       "x1": 95,
       "crop": "rice",
-      "label": "RICE FIELD",
+      "label": "RICE",
       "at": "rice."
      },
      {
@@ -391,7 +418,12 @@
       "x1": 21,
       "level": 50
      }
-    ]
+    ],
+    "frame": {
+     "x": 40,
+     "y": 44,
+     "zoom": 2.4
+    }
    }
   },
   {
@@ -405,96 +437,16 @@
     "text": "CLUE 2",
     "color": "gold"
    },
-   "studio": {
-    "kind": "diorama",
-    "ground": [
-     [
-      0,
-      18
-     ],
-     [
-      17,
-      18
-     ],
-     [
-      20,
-      56
-     ],
-     [
-      24,
-      56
-     ],
-     [
-      27,
-      26
-     ],
-     [
-      39,
-      26
-     ],
-     [
-      42,
-      34
-     ],
-     [
-      100,
-      34
-     ]
-    ],
-    "elements": [
-     {
-      "type": "water",
-      "kind": "sea",
-      "x0": 0,
-      "x1": 21,
-      "level": 50
-     },
-     {
-      "type": "water",
-      "kind": "canal",
-      "x0": 23,
-      "x1": 42,
-      "level": 50
-     },
-     {
-      "type": "wall",
-      "x": 42,
-      "height": 24,
-      "width": 3,
-      "kind": "mud"
-     },
-     {
-      "type": "field",
-      "x0": 46,
-      "x1": 95,
-      "crop": "rice"
-     },
-     {
-      "type": "level",
-      "y": 50,
-      "label": "SEA LEVEL",
-      "at": "sea"
-     },
-     {
-      "type": "measure",
-      "x": 62,
-      "y0": 50,
-      "y1": 34,
-      "label": "2 M BELOW",
-      "at": "below",
-      "color": "saffron"
-     },
-     {
-      "type": "palm",
-      "x": 21.5,
-      "size": 0.8
-     },
-     {
-      "type": "palm",
-      "x": 23.5,
-      "size": 1.0
-     }
-    ]
+   "graphic": {
+    "type": "number",
+    "value": 2,
+    "decimals": 0,
+    "prefix": "−",
+    "suffix": " M",
+    "label": "BELOW SEA LEVEL",
+    "count": true,
+    "color": "saffron",
+    "at": "2 metres"
    }
   },
   {
@@ -563,88 +515,18 @@
     }
    ],
    "studio": {
-    "kind": "diorama",
-    "ground": [
-     [
-      0,
-      18
-     ],
-     [
-      17,
-      18
-     ],
-     [
-      20,
-      56
-     ],
-     [
-      24,
-      56
-     ],
-     [
-      27,
-      26
-     ],
-     [
-      39,
-      26
-     ],
-     [
-      42,
-      34
-     ],
-     [
-      100,
-      34
-     ]
-    ],
-    "elements": [
+    "kind": "aerial",
+    "rows": 3,
+    "cols": 3,
+    "lake": true,
+    "walls_at": "ringed",
+    "labels": [
      {
-      "type": "water",
-      "kind": "sea",
-      "x0": 0,
-      "x1": 21,
-      "level": 50
-     },
-     {
-      "type": "water",
-      "kind": "canal",
-      "x0": 23,
-      "x1": 42,
-      "level": 50
-     },
-     {
-      "type": "field",
-      "x0": 46,
-      "x1": 95,
-      "crop": "rice"
-     },
-     {
-      "type": "wall",
-      "x": 42,
-      "height": 24,
-      "width": 3,
-      "kind": "mud",
-      "label": "MUD WALL",
-      "at": "wall."
-     },
-     {
-      "type": "wall",
-      "x": 98,
-      "height": 24,
-      "width": 3,
-      "kind": "mud",
-      "at": "wall."
-     },
-     {
-      "type": "palm",
-      "x": 21.5,
-      "size": 0.8
-     },
-     {
-      "type": "palm",
-      "x": 23.5,
-      "size": 1.0
+      "text": "MUD WALL",
+      "r": 1,
+      "c": 1,
+      "at": "wall.",
+      "color": "gold"
      }
     ]
    }
@@ -663,88 +545,19 @@
     "at": "pumps"
    },
    "studio": {
-    "kind": "diorama",
-    "ground": [
-     [
-      0,
-      18
-     ],
-     [
-      17,
-      18
-     ],
-     [
-      20,
-      56
-     ],
-     [
-      24,
-      56
-     ],
-     [
-      27,
-      26
-     ],
-     [
-      39,
-      26
-     ],
-     [
-      42,
-      34
-     ],
-     [
-      100,
-      34
-     ]
-    ],
-    "elements": [
+    "kind": "aerial",
+    "rows": 2,
+    "cols": 3,
+    "pumps_at": "pumps",
+    "boats": 2,
+    "tilt": -5,
+    "labels": [
      {
-      "type": "water",
-      "kind": "sea",
-      "x0": 0,
-      "x1": 21,
-      "level": 50
-     },
-     {
-      "type": "water",
-      "kind": "canal",
-      "x0": 23,
-      "x1": 42,
-      "level": 50
-     },
-     {
-      "type": "wall",
-      "x": 42,
-      "height": 24,
-      "width": 3,
-      "kind": "mud"
-     },
-     {
-      "type": "field",
-      "x0": 46,
-      "x1": 95,
-      "crop": "rice",
-      "flooded": true
-     },
-     {
-      "type": "pump",
-      "x": 60,
-      "to_x": 33,
-      "to_y": 50,
-      "lift": 12,
-      "label": "PUMP",
-      "at": "pumps"
-     },
-     {
-      "type": "palm",
-      "x": 21.5,
-      "size": 0.8
-     },
-     {
-      "type": "palm",
-      "x": 23.5,
-      "size": 1.0
+      "text": "WATER PUMPED OUT",
+      "r": 0,
+      "c": 1,
+      "at": "pumps",
+      "color": "teal"
      }
     ]
    }
@@ -798,72 +611,7 @@
      "side": "r"
     }
    ],
-   "hero": "lake.",
-   "studio": {
-    "kind": "diorama",
-    "ground": [
-     [
-      0,
-      18
-     ],
-     [
-      17,
-      18
-     ],
-     [
-      20,
-      56
-     ],
-     [
-      24,
-      56
-     ],
-     [
-      27,
-      26
-     ],
-     [
-      39,
-      26
-     ],
-     [
-      42,
-      34
-     ],
-     [
-      100,
-      34
-     ]
-    ],
-    "elements": [
-     {
-      "type": "water",
-      "kind": "sea",
-      "x0": 0,
-      "x1": 21,
-      "level": 50
-     },
-     {
-      "type": "water",
-      "kind": "lake",
-      "x0": 23,
-      "x1": 100,
-      "level": 50,
-      "label": "VEMBANAD LAKE",
-      "at": "lake."
-     },
-     {
-      "type": "palm",
-      "x": 21.5,
-      "size": 0.8
-     },
-     {
-      "type": "palm",
-      "x": 23.5,
-      "size": 1.0
-     }
-    ]
-   }
+   "hero": "lake."
   },
   {
    "from_line": 10,
@@ -914,93 +662,25 @@
     }
    ],
    "studio": {
-    "kind": "diorama",
-    "ground": [
-     [
-      0,
-      18
-     ],
-     [
-      17,
-      18
-     ],
-     [
-      20,
-      56
-     ],
-     [
-      24,
-      56
-     ],
-     [
-      27,
-      26
-     ],
-     [
-      39,
-      26
-     ],
-     [
-      42,
-      34
-     ],
-     [
-      100,
-      34
-     ]
-    ],
-    "elements": [
+    "kind": "aerial",
+    "rows": 3,
+    "cols": 4,
+    "lake": true,
+    "walls_at": "walled",
+    "drain_at": "drained.",
+    "boats": 0,
+    "labels": [
      {
-      "type": "water",
-      "kind": "sea",
-      "x0": 0,
-      "x1": 21,
-      "level": 50
+      "text": "VEMBANAD LAKE",
+      "r": 0,
+      "c": 1
      },
      {
-      "type": "water",
-      "kind": "lake",
-      "x0": 23,
-      "x1": 100,
-      "level": 50,
-      "to": 20,
-      "to_at": "drained.",
-      "to_s": 2.5
-     },
-     {
-      "type": "wall",
-      "x": 42,
-      "height": 24,
-      "width": 3,
-      "kind": "mud",
-      "label": "WALLED OFF",
-      "at": "walled"
-     },
-     {
-      "type": "wall",
-      "x": 98,
-      "height": 24,
-      "width": 3,
-      "kind": "mud",
-      "at": "walled"
-     },
-     {
-      "type": "field",
-      "x0": 46,
-      "x1": 95,
-      "crop": "rice",
+      "text": "NEW FIELDS",
+      "r": 2,
+      "c": 2,
       "at": "drained.",
-      "label": "NEW FIELDS"
-     },
-     {
-      "type": "palm",
-      "x": 21.5,
-      "size": 0.8
-     },
-     {
-      "type": "palm",
-      "x": 23.5,
-      "size": 1.0
+      "color": "leaf"
      }
     ]
    }
@@ -1077,25 +757,34 @@
       "crop": "rice"
      },
      {
+      "type": "wheel",
+      "x": 47,
+      "to_x": 38,
+      "label": "WATER WHEEL",
+      "at": "wheels"
+     },
+     {
       "type": "pump",
-      "x": 62,
-      "to_x": 33,
+      "x": 70,
+      "to_x": 34,
       "to_y": 50,
-      "lift": 12,
-      "label": "HAND WHEELS, THEN PUMPS",
-      "at": "water"
-     },
-     {
-      "type": "palm",
-      "x": 21.5,
-      "size": 0.8
-     },
-     {
-      "type": "palm",
-      "x": 23.5,
-      "size": 1.0
+      "lift": 14,
+      "label": "ELECTRIC PUMP",
+      "at": "electric"
      }
-    ]
+    ],
+    "frame": {
+     "x": 45,
+     "y": 48,
+     "zoom": 2.2,
+     "to": {
+      "x": 55,
+      "y": 44,
+      "zoom": 1.2
+     },
+     "to_at": "electric",
+     "to_s": 2.0
+    }
    }
   },
   {
@@ -1307,7 +996,19 @@
       "x": 23.5,
       "size": 1.0
      }
-    ]
+    ],
+    "frame": {
+     "x": 14,
+     "y": 44,
+     "zoom": 2.0,
+     "to": {
+      "x": 34,
+      "y": 44,
+      "zoom": 1.7
+     },
+     "to_at": "sneaks",
+     "to_s": 2.5
+    }
    }
   },
   {
@@ -1408,7 +1109,7 @@
       "x": 22,
       "width": 3,
       "top": 64,
-      "label": "SALT BARRIER (1976)",
+      "label": "SALT BARRIER",
       "at": "barrier"
      },
      {
@@ -1448,7 +1149,12 @@
       "x": 23.5,
       "size": 1.0
      }
-    ]
+    ],
+    "frame": {
+     "x": 20,
+     "y": 50,
+     "zoom": 2.3
+    }
    }
   },
   {
@@ -1459,86 +1165,14 @@
     "width": 5
    },
    "studio": {
-    "kind": "diorama",
-    "ground": [
-     [
-      0,
-      18
-     ],
-     [
-      17,
-      18
-     ],
-     [
-      20,
-      56
-     ],
-     [
-      24,
-      56
-     ],
-     [
-      27,
-      26
-     ],
-     [
-      39,
-      26
-     ],
-     [
-      42,
-      34
-     ],
-     [
-      100,
-      34
-     ]
-    ],
-    "elements": [
-     {
-      "type": "water",
-      "kind": "sea",
-      "x0": 0,
-      "x1": 21,
-      "level": 50
-     },
-     {
-      "type": "water",
-      "kind": "canal",
-      "x0": 23,
-      "x1": 42,
-      "level": 50
-     },
-     {
-      "type": "wall",
-      "x": 42,
-      "height": 24,
-      "width": 3,
-      "kind": "mud"
-     },
-     {
-      "type": "field",
-      "x0": 46,
-      "x1": 95,
-      "crop": "rice",
-      "label": "TWO CROPS A YEAR",
-      "at": "two"
-     },
-     {
-      "type": "palm",
-      "x": 21.5,
-      "size": 0.8
-     },
-     {
-      "type": "palm",
-      "x": 23.5,
-      "size": 1.0
-     },
-     {
-      "type": "house",
-      "x": 75,
-      "size": 0.8
-     }
+    "kind": "aerial",
+    "rows": 3,
+    "cols": 3,
+    "boats": 1,
+    "tilt": 4,
+    "highlight": [
+     1,
+     1
     ],
     "stamp": "2 CROPS A YEAR",
     "stamp_at": "crops"
