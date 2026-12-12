@@ -1,0 +1,22 @@
+name: Temp host check (branch only, delete before merge)
+on:
+  push:
+    branches: ["claude/project-thread-q52l9r"]
+    paths: [".github/workflows/host-test.yml", "pipeline/post_instagram.py"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffmpeg -loglevel error -f lavfi -i color=c=black:s=320x568:d=3 -f lavfi -i anullsrc -shortest -c:v libx264 -pix_fmt yuv420p -c:a aac -y /tmp/t.mp4
+          python - <<'PY'
+          import sys, urllib.request
+          sys.path.insert(0, "pipeline")
+          import post_instagram as p
+          l = p.temp_link("/tmp/t.mp4")
+          r = urllib.request.urlopen(urllib.request.Request(l, headers={"User-Agent": "facebookexternalhit/1.1"}))
+          b = r.read()
+          print("fetched", r.status, r.headers.get("Content-Type"), len(b), "bytes; ok" if len(b) == 6957 or b[4:8] == b"ftyp" else "NOT A VIDEO")
+          PY
