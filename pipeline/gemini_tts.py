@@ -75,6 +75,8 @@ def synth(text, voice, style=STYLE, model=MODEL, tries=4):
                 continue
             if e.code not in (429, 500, 502, 503, 504):
                 break
+            if e.code == 429 and ("PerDay" in msg or "per day" in msg.lower() or "free_tier_requests" in msg):
+                break  # daily free quota used up: retrying only wastes time (resets at midnight Pacific)
         except Exception as e:  # noqa: BLE001
             last = repr(e)
         time.sleep(20 * (t + 1))

@@ -1,9 +1,10 @@
 name: Gemini voice test
+# Free Gemini quota is ~10 requests/day per project and the daily reel needs one: run this sparingly.
 
 on:
   push:
     branches: [main, claude/project-thread-s236eu]
-    paths: ["tests/gemini_voice_test.txt", "pipeline/gemini_voice_test.py", "pipeline/gemini_tts.py", "pipeline/voice.py", "pipeline/pronounce.json", ".github/workflows/gemini-voice-test.yml"]
+    paths: ["tests/gemini_voice_test.txt"]
   workflow_dispatch:
 
 jobs:
