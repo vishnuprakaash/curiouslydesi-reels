@@ -3,7 +3,7 @@ name: Gemini voice test
 on:
   push:
     branches: [main, claude/project-thread-s236eu]
-    paths: ["tests/gemini_voice_test.txt", "pipeline/gemini_voice_test.py", "pipeline/gemini_tts.py"]
+    paths: ["tests/gemini_voice_test.txt", "pipeline/gemini_voice_test.py", "pipeline/gemini_tts.py", ".github/workflows/gemini-voice-test.yml"]
   workflow_dispatch:
 
 jobs:
