@@ -18,5 +18,5 @@ jobs:
           l = p.temp_link("/tmp/t.mp4")
           r = urllib.request.urlopen(urllib.request.Request(l, headers={"User-Agent": "facebookexternalhit/1.1"}))
           b = r.read()
-          print("fetched", r.status, r.headers.get("Content-Type"), len(b), "bytes; ok" if len(b) == 6957 or b[4:8] == b"ftyp" else "NOT A VIDEO")
+          print("fetched", r.status, r.headers.get("Content-Type"), len(b))
           PY

@@ -116,6 +116,7 @@ def temp_link(video):
     hosts = (
         ("https://litterbox.catbox.moe/resources/internals/api.php",
          {"reqtype": "fileupload", "time": "24h"}, "fileToUpload", lambda t: t.strip()),
+        ("https://uguu.se/upload", {}, "files[]", lambda t: json.loads(t)["files"][0]["url"]),
         ("https://tmpfiles.org/api/v1/upload", {}, "file",
          lambda t: json.loads(t)["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/", 1)),
     )
@@ -132,13 +133,25 @@ def temp_link(video):
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 link = parse(r.read().decode())
-            if link.startswith("https://"):
+            if link.startswith("https://") and is_video(link):
                 print("temporary link:", link)
                 return link
-            errs.append(f"{url}: {link[:120]}")
+            errs.append(f"{url}: not a direct video link: {link[:120]}")
         except Exception as e:
             errs.append(f"{url}: {str(e)[:150]}")
+        print("temporary host failed:", errs[-1])
     raise RuntimeError("no temporary host worked: " + " | ".join(errs))
+
+
+def is_video(link):
+    """The link must serve the MP4 itself (not an HTML download page), or Meta can't fetch it."""
+    try:
+        req = urllib.request.Request(link, headers={"Range": "bytes=0-63", "User-Agent": "facebookexternalhit/1.1"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return b"ftyp" in r.read(64)
+    except Exception as e:
+        print("link check failed:", link, str(e)[:150])
+        return False
 
 
 def via_url(ig, auth, caption, video):
