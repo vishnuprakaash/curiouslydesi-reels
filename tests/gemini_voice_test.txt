@@ -2,10 +2,7 @@
 # SPEC: which script to read (blank = newest in specs/)
 SPEC:
 # STYLE: delivery note sent with the script (keep it short; long notes make the voice drift)
-STYLE: deep, low storyteller voice narrating a quiet mystery; slow and suspenseful on the clues, a held beat before each reveal, then warm and clear when explaining
+STYLE: deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal
 # One voice per line: a prebuilt Gemini name or an Extended Voice Library id.
 # AUTO-IN N key=value ... pulls up to N Indian-English library voices matching the filters.
-AUTO-IN 3 gender=male pitch=low
 Charon
-Algenib
-Gacrux

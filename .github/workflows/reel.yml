@@ -78,8 +78,9 @@ jobs:
           REEL_SPEAKER: Mary
           # Voice engine: indic (Indic Parler-TTS) or gemini (Gemini TTS free tier, needs GEMINI_API_KEY;
           # falls back to indic automatically if Gemini fails). GEMINI_VOICE = the picked Gemini voice.
-          REEL_ENGINE: indic
+          REEL_ENGINE: gemini
           GEMINI_VOICE: Charon
+          GEMINI_STYLE: "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IG_AUTOPOST: ${{ secrets.IG_ACCESS_TOKEN != '' && '1' || '' }}
         run: python pipeline/make_reel.py "${{ steps.pick.outputs.spec }}"
