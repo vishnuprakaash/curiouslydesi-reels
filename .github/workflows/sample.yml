@@ -51,6 +51,10 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HF_SECRET }}
           # Narrator (Indic Parler-TTS speaker). Trial of Mary from Dec 12; change back to Thoma here.
           REEL_SPEAKER: Mary
+          REEL_ENGINE: gemini
+          GEMINI_VOICE: Charon
+          GEMINI_STYLE: "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           S=$(git log -1 --name-only --format= -- 'studio/samples/*.json' | head -1)
           [ -z "$S" ] && S=$(ls studio/samples/*.json | sort | tail -1)

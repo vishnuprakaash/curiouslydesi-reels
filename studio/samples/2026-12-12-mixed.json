@@ -1,0 +1,1644 @@
+{
+ "topic": "Kuttanad: rice farmed below sea level",
+ "title": "In Kerala, rice grows below the sea",
+ "length": "long",
+ "hook": {
+  "style": "mystery",
+  "kicker": "IN KERALA, RICE GROWS",
+  "big": "BELOW",
+  "small": "THE SEA",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "How do Kerala's farmers grow rice below sea level?",
+    "cover": "RICE BELOW SEA LEVEL?"
+   },
+   {
+    "style": "impossible",
+    "line": "These rice fields shouldn't stay dry. They do.",
+    "cover": "SHOULD BE UNDERWATER"
+   }
+  ]
+ },
+ "music": "docu-pluck",
+ "lines": [
+  "In Kerala, rice grows below the sea.",
+  "Not underwater. Below sea level. So why doesn't the water pour in?",
+  "This is Kuttanad, near Alappuzha, India's lowest land.",
+  "If you've seen a Kerala backwaters photo, you've probably seen its fields.",
+  "Clue one: the canal beside a field often sits higher than the rice.",
+  "Clue two: those fields lie up to {2 metres|two metres} below sea level.",
+  "Clue three: each block of fields is ringed by a mud wall.",
+  "And every few days, pumps push water out over that wall.",
+  "So what are these fields, really?",
+  "Many were once the bottom of a lake.",
+  "From the {1860s|eighteen-sixties}, people walled off parts of Vembanad Lake and drained them.",
+  "First with water wheels turned by hand, later with electric pumps.",
+  "Think of a bathtub sitting inside a swimming pool.",
+  "Keep bailing out the leaks, and the tub stays dry.",
+  "The Dutch farm their low land the same way, and call it a polder.",
+  "But in the dry months, salt water from the sea still sneaks in.",
+  "So since {1976|nineteen seventy-six}, a barrier across the lake shuts it out for about half the year.",
+  "That helps many farmers here grow two crops a year.",
+  "Next time you see that backwaters postcard, look for the rice. It's growing below the sea.",
+  "Quick quiz: what was much of Kuttanad's farmland before it became fields? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 76.45,
+    "lat": 9.5,
+    "width": 7
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 76.42,
+    "lat": 9.48,
+    "width": 5.5
+   },
+   "headline": {
+    "text": "BELOW SEA LEVEL",
+    "sub": "SO WHY NO FLOOD?",
+    "color": "saffron",
+    "at": "Below"
+   },
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 23,
+      "x1": 42,
+      "level": 50
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud"
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice",
+      "label": "RICE FIELD"
+     },
+     {
+      "type": "level",
+      "y": 50,
+      "label": "SEA LEVEL",
+      "at": "sea"
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 76.42,
+    "lat": 9.45,
+    "width": 5
+   },
+   "dim": false,
+   "headline": {
+    "text": "INDIA'S LOWEST LAND",
+    "color": "teal",
+    "at": "lowest"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KUTTANAD",
+     "lon": 76.43,
+     "lat": 9.43,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "Kuttanad,"
+    },
+    {
+     "type": "place",
+     "name": "ALAPPUZHA",
+     "lon": 76.33,
+     "lat": 9.49,
+     "color": "teal",
+     "side": "l",
+     "at": "Alappuzha,"
+    }
+   ]
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 76.4,
+    "lat": 9.5,
+    "width": 4.5
+   },
+   "headline": {
+    "text": "YOU'VE SEEN IT",
+    "sub": "IN THAT BACKWATERS PHOTO",
+    "color": "gold",
+    "at": "photo,"
+   },
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 23,
+      "x1": 42,
+      "level": 50,
+      "label": "BACKWATERS"
+     },
+     {
+      "type": "boat",
+      "x0": 25,
+      "x1": 40,
+      "level": 50,
+      "secs": 10
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud"
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice"
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     },
+     {
+      "type": "house",
+      "x": 70,
+      "size": 0.9
+     },
+     {
+      "type": "palm",
+      "x": 80,
+      "size": 0.9
+     }
+    ],
+    "clouds": 3
+   }
+  },
+  {
+   "from_line": 4,
+   "camera": {
+    "lon": 76.44,
+    "lat": 9.44,
+    "width": 4.2
+   },
+   "headline": {
+    "text": "CLUE 1",
+    "color": "gold"
+   },
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 23,
+      "x1": 42,
+      "level": 50,
+      "label": "CANAL",
+      "at": "canal"
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud"
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice",
+      "label": "RICE FIELD",
+      "at": "rice."
+     },
+     {
+      "type": "measure",
+      "x": 44.5,
+      "y0": 34,
+      "y1": 50,
+      "label": "HIGHER",
+      "at": "higher",
+      "color": "gold"
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     },
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 5,
+   "camera": {
+    "lon": 76.45,
+    "lat": 9.42,
+    "width": 4
+   },
+   "headline": {
+    "text": "CLUE 2",
+    "color": "gold"
+   },
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 23,
+      "x1": 42,
+      "level": 50
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud"
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice"
+     },
+     {
+      "type": "level",
+      "y": 50,
+      "label": "SEA LEVEL",
+      "at": "sea"
+     },
+     {
+      "type": "measure",
+      "x": 62,
+      "y0": 50,
+      "y1": 34,
+      "label": "2 M BELOW",
+      "at": "below",
+      "color": "saffron"
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 76.43,
+    "lat": 9.43,
+    "width": 4
+   },
+   "dim": false,
+   "headline": {
+    "text": "CLUE 3",
+    "sub": "A MUD WALL ALL AROUND",
+    "color": "gold",
+    "at": "wall."
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       76.3,
+       9.3
+      ],
+      [
+       76.45,
+       9.22
+      ],
+      [
+       76.62,
+       9.3
+      ],
+      [
+       76.66,
+       9.45
+      ],
+      [
+       76.58,
+       9.6
+      ],
+      [
+       76.42,
+       9.63
+      ],
+      [
+       76.3,
+       9.52
+      ],
+      [
+       76.3,
+       9.3
+      ]
+     ],
+     "color": "gold",
+     "label": "MUD WALL",
+     "at": "ringed"
+    },
+    {
+     "type": "zone",
+     "lon": 76.43,
+     "lat": 9.42,
+     "radius_km": 14,
+     "color": "leaf",
+     "label": "RICE FIELDS",
+     "at": "fields"
+    }
+   ],
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 23,
+      "x1": 42,
+      "level": 50
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice"
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud",
+      "label": "MUD WALL",
+      "at": "wall."
+     },
+     {
+      "type": "wall",
+      "x": 98,
+      "height": 24,
+      "width": 3,
+      "kind": "mud",
+      "at": "wall."
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 7,
+   "camera": {
+    "lon": 76.43,
+    "lat": 9.42,
+    "width": 4
+   },
+   "headline": {
+    "text": "PUMPED OUT",
+    "sub": "EVERY FEW DAYS",
+    "color": "teal",
+    "at": "pumps"
+   },
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 23,
+      "x1": 42,
+      "level": 50
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud"
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice",
+      "flooded": true
+     },
+     {
+      "type": "pump",
+      "x": 60,
+      "to_x": 33,
+      "to_y": 50,
+      "lift": 12,
+      "label": "PUMP",
+      "at": "pumps"
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 8,
+   "camera": {
+    "lon": 76.44,
+    "lat": 9.43,
+    "width": 4
+   },
+   "headline": {
+    "text": "WHAT ARE THEY?",
+    "color": "white"
+   },
+   "graphic": {
+    "type": "stamp",
+    "text": "?",
+    "color": "gold"
+   }
+  },
+  {
+   "from_line": 9,
+   "camera": {
+    "lon": 76.38,
+    "lat": 9.58,
+    "width": 7
+   },
+   "dim": false,
+   "headline": {
+    "text": "A LAKE BED",
+    "color": "saffron",
+    "at": "lake."
+   },
+   "map": [
+    {
+     "type": "zone",
+     "lon": 76.39,
+     "lat": 9.62,
+     "radius_km": 16,
+     "color": "teal",
+     "label": "VEMBANAD LAKE",
+     "at": "lake."
+    },
+    {
+     "type": "place",
+     "name": "KUTTANAD",
+     "lon": 76.43,
+     "lat": 9.43,
+     "color": "saffron",
+     "side": "r"
+    }
+   ],
+   "hero": "lake.",
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 23,
+      "x1": 100,
+      "level": 50,
+      "label": "VEMBANAD LAKE",
+      "at": "lake."
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 10,
+   "camera": {
+    "lon": 76.4,
+    "lat": 9.55,
+    "width": 5
+   },
+   "dim": false,
+   "headline": {
+    "text": "1860s",
+    "sub": "LAKE WALLED OFF, DRAINED",
+    "color": "gold",
+    "at": "1860s,"
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       76.28,
+       9.45
+      ],
+      [
+       76.45,
+       9.4
+      ],
+      [
+       76.55,
+       9.5
+      ],
+      [
+       76.5,
+       9.65
+      ],
+      [
+       76.33,
+       9.66
+      ],
+      [
+       76.28,
+       9.45
+      ]
+     ],
+     "color": "gold",
+     "label": "NEW FIELDS",
+     "at": "walled"
+    }
+   ],
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 23,
+      "x1": 100,
+      "level": 50,
+      "to": 20,
+      "to_at": "drained.",
+      "to_s": 2.5
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud",
+      "label": "WALLED OFF",
+      "at": "walled"
+     },
+     {
+      "type": "wall",
+      "x": 98,
+      "height": 24,
+      "width": 3,
+      "kind": "mud",
+      "at": "walled"
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice",
+      "at": "drained.",
+      "label": "NEW FIELDS"
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 76.42,
+    "lat": 9.5,
+    "width": 4.5
+   },
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 23,
+      "x1": 42,
+      "level": 50
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud"
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice"
+     },
+     {
+      "type": "pump",
+      "x": 62,
+      "to_x": 33,
+      "to_y": 50,
+      "lift": 12,
+      "label": "HAND WHEELS, THEN PUMPS",
+      "at": "water"
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 76.43,
+    "lat": 9.45,
+    "width": 4.5
+   },
+   "headline": {
+    "text": "TUB IN A POOL",
+    "color": "teal",
+    "at": "pool."
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🛁",
+     "title": "BATHTUB",
+     "value": "THE FIELD"
+    },
+    "right": {
+     "icon": "🏊",
+     "title": "POOL",
+     "value": "THE LAKE"
+    },
+    "at_right": "pool."
+   }
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 76.43,
+    "lat": 9.43,
+    "width": 4
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "💧",
+      "label": "LEAKS IN"
+     },
+     {
+      "icon": "🪣",
+      "label": "BAIL OUT"
+     },
+     {
+      "icon": "🌾",
+      "label": "STAYS DRY"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 5.3,
+    "lat": 52.3,
+    "width": 12
+   },
+   "dim": false,
+   "headline": {
+    "text": "POLDER",
+    "sub": "THE DUTCH DO IT TOO",
+    "color": "saffron",
+    "at": "polder."
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Netherlands",
+     "color": "saffron",
+     "label": "NETHERLANDS",
+     "at": "Dutch"
+    }
+   ]
+  },
+  {
+   "from_line": 15,
+   "camera": {
+    "lon": 76.3,
+    "lat": 9.75,
+    "width": 5
+   },
+   "dim": false,
+   "headline": {
+    "text": "SALT CREEPS IN",
+    "sub": "IN THE DRY MONTHS",
+    "color": "chili",
+    "at": "salt"
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       76.24,
+       9.97
+      ],
+      [
+       76.3,
+       9.85
+      ],
+      [
+       76.37,
+       9.72
+      ],
+      [
+       76.41,
+       9.55
+      ]
+     ],
+     "color": "chili",
+     "label": "SEA WATER",
+     "at": "sneaks"
+    }
+   ],
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50,
+      "salt": true,
+      "salt_at": "salt"
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 23,
+      "x1": 42,
+      "level": 50,
+      "salt": true,
+      "salt_at": "sneaks"
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud"
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       3,
+       44
+      ],
+      "to": [
+       38,
+       44
+      ],
+      "label": "SALT WATER",
+      "at": "salt",
+      "color": "chili"
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 76.4,
+    "lat": 9.67,
+    "width": 4
+   },
+   "dim": false,
+   "headline": {
+    "text": "SALT BARRIER",
+    "sub": "SHUT HALF THE YEAR",
+    "color": "teal",
+    "at": "barrier"
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       76.36,
+       9.675
+      ],
+      [
+       76.45,
+       9.675
+      ]
+     ],
+     "color": "gold",
+     "label": "THANNEERMUKKOM",
+     "at": "barrier"
+    },
+    {
+     "type": "place",
+     "name": "SINCE 1976",
+     "lon": 76.405,
+     "lat": 9.69,
+     "color": "gold",
+     "side": "t",
+     "at": "1976,"
+    }
+   ],
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50,
+      "salt": true
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 23,
+      "x1": 42,
+      "level": 50
+     },
+     {
+      "type": "gate",
+      "x": 22,
+      "width": 3,
+      "top": 64,
+      "label": "SALT BARRIER (1976)",
+      "at": "barrier"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       3,
+       44
+      ],
+      "to": [
+       17,
+       44
+      ],
+      "label": "BLOCKED",
+      "at": "shuts",
+      "color": "chili"
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud"
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice"
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 76.43,
+    "lat": 9.48,
+    "width": 5
+   },
+   "studio": {
+    "kind": "diorama",
+    "ground": [
+     [
+      0,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      24,
+      56
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 21,
+      "level": 50
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 23,
+      "x1": 42,
+      "level": 50
+     },
+     {
+      "type": "wall",
+      "x": 42,
+      "height": 24,
+      "width": 3,
+      "kind": "mud"
+     },
+     {
+      "type": "field",
+      "x0": 46,
+      "x1": 95,
+      "crop": "rice",
+      "label": "TWO CROPS A YEAR",
+      "at": "two"
+     },
+     {
+      "type": "palm",
+      "x": 21.5,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 23.5,
+      "size": 1.0
+     },
+     {
+      "type": "house",
+      "x": 75,
+      "size": 0.8
+     }
+    ],
+    "stamp": "2 CROPS A YEAR",
+    "stamp_at": "crops"
+   }
+  },
+  {
+   "from_line": 18,
+   "camera": {
+    "lon": 76.45,
+    "lat": 9.5,
+    "width": 6
+   },
+   "dim": false,
+   "headline": {
+    "text": "BELOW THE SEA",
+    "sub": "LOOK FOR THE RICE",
+    "color": "saffron",
+    "at": "rice."
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Kerala",
+     "color": "leaf",
+     "label": "KERALA"
+    },
+    {
+     "type": "place",
+     "name": "KUTTANAD",
+     "lon": 76.43,
+     "lat": 9.43,
+     "color": "saffron",
+     "side": "l",
+     "pulse": true
+    }
+   ]
+  },
+  {
+   "from_line": 19,
+   "camera": {
+    "lon": 76.6,
+    "lat": 10.0,
+    "width": 10
+   },
+   "graphic": {
+    "type": "quiz",
+    "at": "quiz:"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What was much of Kuttanad's farmland before it became fields?",
+  "options": [
+   "A forest",
+   "A lake bed",
+   "The sea floor"
+  ],
+  "answer": 1
+ },
+ "caption": "In Kuttanad, Kerala, rice grows up to 2 metres below sea level, on land that was once the bottom of Vembanad Lake. Mud walls, pumps and a salt barrier keep the water out, much like Dutch polders. Have you ever seen these fields from a houseboat?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Kuttanad",
+  "#Kerala",
+  "#Alappuzha",
+  "#RiceBowlOfKerala",
+  "#IndiaFacts",
+  "#Geography"
+ ],
+ "sources": [
+  {
+   "claim": "Only system in India growing rice below sea level; drained delta swamps; FAO GIAHS (2013)",
+   "title": "FAO GIAHS: Kuttanad Below Sea Level Farming System",
+   "url": "https://www.fao.org/giahs/around-the-world/detail/india-kuttanad/en"
+  },
+  {
+   "claim": "Fields ringed by dykes, water pumped out every few days like Dutch polders; about 2 m below sea level; salt water seeps in December to May",
+   "title": "Indian farmers beef up below-sea-level system for climate fight (Thomson Reuters Foundation, 2017)",
+   "url": "https://www.preventionweb.net/news/indian-farmers-beef-below-sea-level-system-climate-fight"
+  },
+  {
+   "claim": "Farming up to 2 m below sea level; Rice Bowl of Kerala; compared to Holland",
+   "title": "Kerala Tourism: Kuttanad, Alappuzha",
+   "url": "https://www.keralatourism.org/destination/kuttanad-alappuzha/59/"
+  },
+  {
+   "claim": "Fields reclaimed from Vembanad Lake with bunds; water bailed by large wheels, later motorised; GIAHS 2013",
+   "title": "Kerala Tourism: Heritage status for Kuttanad",
+   "url": "https://www.keralatourism.org/kerala-article/heritage-status-kuttanad/455"
+  },
+  {
+   "claim": "Lowest altitude in India; lake reclamation from 1865 with hand-turned chakram wheels, later engines and electric motors; barrier closed Dec-June enables two crops",
+   "title": "Wikipedia: Kuttanad",
+   "url": "https://en.wikipedia.org/wiki/Kuttanad"
+  },
+  {
+   "claim": "Thanneermukkom regulator across Vembanad, functional since 1976, stops salt water intrusion, closed about six months a year",
+   "title": "Wikipedia: Thanneermukkom Bund",
+   "url": "https://en.wikipedia.org/wiki/Thanneermukkom_Bund"
+  }
+ ],
+ "_fact_check_notes": "Picked by score (uncommon 4, curiosity 5, touches life 4, visual 5, verifiable 5 = 23; beat Noctiluca, PIN code, election ink at 21). OFFBEAT, mystery/reveal style. Depth: sources range 1.2-3 m (Wikipedia), 'about 2 m' (Reuters), 'up to 2 m' (Kerala Tourism), so the line says 'up to two metres'. 'Many were once a lake bed' softened because only the kayal lands were reclaimed from Vembanad; Kerala Tourism says not all of Kuttanad is below sea level. 'Canal often sits higher than the rice' is inferred from fields lying below sea level beside lake-level canals, hence 'often'. 1860s = reclamation from 1865 (Wikipedia). Barrier: Thanneermukkom, functional 1976, closed about six months; 'helps many farmers grow two crops' per Wikipedia (two crops became possible after it). Pumps 'every few days' per Reuters. Engines/steam left out for brevity (said 'later with electric pumps'). Went long (~225 words) for the clue-by-clue reveal."
+}
