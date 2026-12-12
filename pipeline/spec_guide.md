@@ -94,11 +94,13 @@ Always `"docu-pluck"` (Vishnu's pick, Dec 10; the mixer uses it whatever is writ
   question as the very last line. No "hi guys", no "follow for more".
 - **Voice and pronunciation (Dec 12):** the voice is Gemini **Charon**, a deep voice that is
   NOT Indian-accented, so it mispronounces Indian names unless told how. Write names normally in
-  `lines` (captions use them), and add a top-level `"say"` map with a spoken-only respelling for
-  **every Indian place, person, food or word** in the script that is not already in
-  `pipeline/pronounce.json`: lowercase, syllables joined by hyphens, spelt the way an English
-  reader would say it, e.g. `"say": {"Kuttanad": "koot-tuh-naad", "Thrissur": "thri-shoor"}`
-  (never CAPS: Gemini reads capitals as emphasis). Also add any English word a US voice might
+  `lines` (captions use them), and add a top-level `"say"` map giving **every Indian place, person,
+  food or word** in the script that is not already in `pipeline/pronounce.json` in its **own
+  script**, copied from a reliable source (Wikipedia's native-name field, the official site):
+  Malayalam for Kerala, Tamil for Tamil Nadu, Kannada for Karnataka, Devanagari for Hindi-belt
+  names, e.g. `"say": {"Kuttanad": "കുട്ടനാട്", "Thrissur": "തൃശ്ശൂർ", "Varanasi": "वाराणसी"}`.
+  **Never invent an English phonetic respelling** (Vishnu, Dec 12: a guessed "koot-tuh-naad" named a
+  different place). The multilingual voice reads native script correctly. Also add any English word a US voice might
   stumble on in context. Braces stay only for numbers and symbols. Real pauses are spliced in
   after every sentence (about half a second after a full stop, a little more after a question,
   a breath at each new scene), so punctuate the way you want it spoken: end sentences with full
