@@ -8,3 +8,4 @@ to a recent reel. One line per reel: date | pillar | hook style | topic | keywor
 - 2026-12-10 | SCIENCE | you | Why dal won't cook in Leh (boiling point and altitude) | boiling point, altitude, air pressure, Leh, Ladakh, 88°C, pressure cooker, dal, kitchen physics
 - 2026-12-11 | DECODED | question | Who pays for 'free' UPI | UPI, zero MDR, ₹1.38 per payment, ₹20,000 crore cost, ₹2,000 crore budget, banks, apps, PhonePe revenue, IMF 49% real-time payments, fee above ₹2,000 on hold
 - 2026-12-12 | HOW OFFBEAT | mystery | Kuttanad: rice farmed below sea level | Kuttanad, Alappuzha, Kerala, Vembanad Lake, below sea level, 2 m, polder, bunds, pumps, Thanneermukkom barrier, salt water, paddy, lake reclamation
+- 2026-12-13 | HISTGEO OFFBEAT | you | Dhanushkodi: the 1964 cyclone that erased a town and the train route to Sri Lanka | Dhanushkodi, Rameswaram, Boat Mail, Talaimannar, Colombo, 1964 cyclone, storm surge, 7 m, ghost town, SACHET alerts, Phailin 2013

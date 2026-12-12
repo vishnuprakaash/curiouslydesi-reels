@@ -34,7 +34,7 @@ export const Reel = ({ plan }: ReelProps) => {
         const from = Math.round(s.t0 * FPS), dur = Math.max(1, Math.round((s.t1 - s.t0) * FPS) + (nextStudio ? 0 : 8));
         return (
           <Sequence key={k} from={from} durationInFrames={dur}>
-            <Studio scene={s} dur={dur} enter={!prevStudio} exit={!nextStudio} />
+            <Studio scene={s} dur={dur} enter={!prevStudio} exit={!nextStudio} chunks={plan.chunks} />
           </Sequence>
         );
       })}
