@@ -70,7 +70,8 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    (it is sent to Vishnu with the reel, not shown in the video).
 6. **Validate locally:** `python pipeline/make_reel.py specs/<date>.json --check` must print
    `spec ok`. Then render a still contact sheet with fake timing to eyeball the layout:
-   `python pipeline/preview.py specs/<date>.json` writes `out/<date>/qa/sheet.jpg`. Look at it and fix
+   `python pipeline/preview.py specs/<date>.json` writes `out/<date>-preview/qa/sheet.jpg` (map) and
+   `qa/studio.jpg` (one still per studio scene). Look at both and fix
    overlaps, off-screen labels or empty-looking scenes.
 7. **Ship it.** Tick the queue line as `- [x] <date> [PILLAR] ...`, append one line to
    `topics/history.md` (`- <date> | PILLAR | hook style | topic | 6-10 keywords`, with `OFFBEAT` after the pillar when it was one), commit `specs/<date>.json`,
