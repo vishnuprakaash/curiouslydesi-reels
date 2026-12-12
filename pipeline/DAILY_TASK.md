@@ -57,6 +57,11 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    that line is saying at that moment (no figure before it is spoken, no wrong-looking emoji such as
    🫘 for dal), (c) the hook card matches line 0, and (d) the payoff line is literally true for
    every viewer it addresses. Fix the spec until every scene passes.
+   **Crux check (Vishnu, Dec 12):** list the 4-8 lines that explain how or why, and confirm each
+   has a studio scene that SHOWS it animated (spec_guide "Show the crux"), all in one consistent
+   illustrated world. Map + icon cards alone fail this check.
+   **Text check (Vishnu, Dec 12):** in the preview sheet, no label, headline, caption or card may
+   overlap another. Fix by moving `side`, dropping a label or splitting the scene.
    **Flow check (Vishnu, Dec 10):** read the lines aloud in order. Does each one follow from the
    last, with the connecting step spoken, not implied? If a line feels like a jump, add the missing
    step, even if the reel gets longer. Never cut words just to save seconds.

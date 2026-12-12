@@ -179,10 +179,67 @@ two short lines can share one.
 
 Icons are single emoji. Keep every on-screen text short and uppercase; no em-dashes.
 
+### Show the crux: animated studio scenes (RULE, Vishnu Dec 12)
+Every reel must SHOW the thing the story is about, animated, not just a map with icons over it.
+The map sets the place; studio scenes show the crux (the fields below sea level, the mud wall, the
+pump pushing water out, the lake being drained, the cooker trapping steam). A reel that is only map
++ icon cards is a "map explainer" and is not acceptable.
+- Use **4 to 8 studio scenes** per reel, on the lines that explain HOW or WHY (usually the middle
+  of the reel). Keep the map for the hook, the "where", the twist and the payoff.
+- Build the studio scenes of one reel as ONE consistent illustrated world: same ground profile and
+  layout in every studio scene, and change only what the line is about (the wall appears, the water
+  drops, the pump starts, salt water arrives, the gate closes). The viewer should feel they are
+  watching one place change, step by step.
+- Every element that a line talks about must appear ON the spoken word (`at`), and must literally
+  be what the line says. Labels: 1-3 words, uppercase in the render, no more than 3 per scene.
+- Icon cards (`graphic` type icons/compare) are allowed only for analogies and lists, at most 3 per
+  reel, and never for the crux.
+- A studio scene replaces the map picture for that scene: do not also give it a `graphic`. A
+  `headline` still shows above the picture.
+
+Two studio kinds exist. Add `"studio": {...}` to a scene:
+
+**`"kind": "diorama"`**: a side-view, cut-away illustrated landscape (sky, ground in section,
+water, objects). x is 0-100 across the screen; y is elevation (any scale; the picture auto-fits).
+```json
+"studio": {"kind": "diorama", "sky": "day", "clouds": 2, "rain": false,
+  "ground": [[0,18],[17,18],[20,56],[24,56],[27,26],[39,26],[42,34],[100,34]],
+  "elements": [
+    {"type": "water", "kind": "sea", "x0": 0, "x1": 21, "level": 50, "label": "SEA"},
+    {"type": "water", "kind": "canal", "x0": 23, "x1": 42, "level": 50, "salt": true, "salt_at": "salt"},
+    {"type": "wall", "x": 42, "height": 24, "width": 3, "kind": "mud", "label": "MUD WALL", "at": "wall"},
+    {"type": "field", "x0": 46, "x1": 95, "crop": "rice", "flooded": false, "label": "RICE FIELD"},
+    {"type": "pump", "x": 60, "to_x": 33, "to_y": 50, "label": "PUMP", "at": "pumps"},
+    {"type": "level", "y": 50, "label": "SEA LEVEL", "at": "sea"},
+    {"type": "measure", "x": 62, "y0": 50, "y1": 34, "label": "2 M BELOW", "at": "below"}
+  ], "stamp": "2 CROPS A YEAR", "stamp_at": "crops"}
+```
+Element types: `water` (kind sea|lake|river|canal; `level`; optional `to` + `to_at` animates the
+level, e.g. a lake being drained or a flood rising; `salt` tints it red), `field` (crop rice|wheat;
+grows in), `wall` (kind mud|stone|concrete; builds up; dams, dykes, embankments), `gate` (a sluice
+or barrier that slides shut; `top` = its top elevation), `pump` (water flows along a pipe from x to
+to_x/to_y), `arrow` (`from`/`to` [x,y], animated flow: salt water, wind, monsoon, goods), `level`
+(dashed line: sea level, danger level, water table), `measure` (dimension marker with a big label),
+`mountain` (height, width, snow), `palm`, `house`, `boat` (moves across the water), `label`
+(free text at x,y). Every element takes `at` (appears on that spoken word) and most take `label`
+and `color`. Ground and water are drawn in cross-section, so underground things (aquifers, tunnels,
+roots, a lake bed) can be shown by the ground profile and water bodies.
+
+**`"kind": "pot"`**: a pot or pressure cooker on a flame (kitchen science): `air`, `steam`,
+`bubbles`, `flame`, `cooker`, `trapped`, `thermo`/`thermoFrom`, `bowl`, `stamp`.
+
+If a topic's crux cannot be drawn with these, pick the closest honest picture (most systems can be
+shown as a cut-away with water, walls, arrows and labels), and add a note in `_fact_check_notes`
+naming the scene kind that would have shown it better, so it can be built.
+
 ### Topics that are not geographic
-Still use the map: open on the place the story happens (a kitchen in Leh, the RBI in Mumbai,
-NPCI in Mumbai, a railway line, the whole of India), then carry the explanation with graphics over
-the dimmed map, and come back to the map for the twist or payoff. Keep cameras moving gently.
+Still open on the map where the story happens, then carry the explanation in studio scenes, and
+come back to the map for the twist or payoff. Keep cameras moving gently.
+
+### No overlapping text (RULE, Vishnu Dec 12)
+Nothing on screen may overlap: labels, headline, captions, cards. The renderer nudges map labels
+apart, but plan for it too: at most 3 labelled map items visible at once, keep labels of nearby
+places on opposite sides (`side`), and do not put a labelled item in the bottom third (captions).
 
 ### Narration: curious, explanatory, and about the viewer (most important rule)
 - The tone is always explanatory and curiosity-driven, never a list of facts and never a
