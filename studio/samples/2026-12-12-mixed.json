@@ -209,115 +209,28 @@
     "at": "photo,"
    },
    "studio": {
-    "kind": "diorama",
-    "ground": [
-     [
-      0,
-      18
-     ],
-     [
-      17,
-      18
-     ],
-     [
-      20,
-      56
-     ],
-     [
-      24,
-      56
-     ],
-     [
-      27,
-      26
-     ],
-     [
-      39,
-      26
-     ],
-     [
-      42,
-      34
-     ],
-     [
-      100,
-      34
-     ]
+    "kind": "iso",
+    "grid": [
+     "SSPCCWFFFF",
+     "SSPCCWFHFF",
+     "SSPCCWFFFF",
+     "SSPCCWFFPF"
     ],
-    "elements": [
+    "labels": [
      {
-      "type": "water",
-      "kind": "sea",
-      "x0": 0,
-      "x1": 21,
-      "level": 50
+      "text": "BACKWATERS",
+      "r": 1,
+      "c": 3,
+      "at": "backwaters"
      },
      {
-      "type": "water",
-      "kind": "canal",
-      "x0": 23,
-      "x1": 42,
-      "level": 50,
-      "label": "BACKWATERS"
-     },
-     {
-      "type": "boat",
-      "x0": 24,
-      "x1": 41,
-      "level": 50,
-      "secs": 9
-     },
-     {
-      "type": "wall",
-      "x": 42,
-      "height": 24,
-      "width": 3,
-      "kind": "mud"
-     },
-     {
-      "type": "field",
-      "x0": 46,
-      "x1": 95,
-      "crop": "rice"
-     },
-     {
-      "type": "palm",
-      "x": 21.5,
-      "size": 0.8
-     },
-     {
-      "type": "palm",
-      "x": 23.5,
-      "size": 1.0
-     },
-     {
-      "type": "house",
-      "x": 70,
-      "size": 0.9
-     },
-     {
-      "type": "palm",
-      "x": 80,
-      "size": 0.9
-     },
-     {
-      "type": "palm",
-      "x": 88,
-      "size": 0.7
+      "text": "RICE FIELDS",
+      "r": 2,
+      "c": 7,
+      "at": "fields.",
+      "color": "leaf"
      }
-    ],
-    "clouds": 3,
-    "frame": {
-     "x": 30,
-     "y": 48,
-     "zoom": 1.6,
-     "to": {
-      "x": 62,
-      "y": 45,
-      "zoom": 1.3
-     },
-     "to_s": 3.5
-    }
+    ]
    }
   },
   {
@@ -545,19 +458,26 @@
     "at": "pumps"
    },
    "studio": {
-    "kind": "aerial",
-    "rows": 2,
-    "cols": 3,
+    "kind": "iso",
+    "grid": [
+     "CCWFFUFF",
+     "CCWFFFFF",
+     "CCWUFFFF",
+     "CCWFFFUF"
+    ],
     "pumps_at": "pumps",
-    "boats": 2,
-    "tilt": -5,
     "labels": [
      {
-      "text": "WATER PUMPED OUT",
-      "r": 0,
-      "c": 1,
+      "text": "PUMPS",
+      "r": 2,
+      "c": 3,
       "at": "pumps",
       "color": "teal"
+     },
+     {
+      "text": "CANAL",
+      "r": 0,
+      "c": 0
      }
     ]
    }
@@ -662,27 +582,42 @@
     }
    ],
    "studio": {
-    "kind": "aerial",
-    "rows": 3,
-    "cols": 4,
-    "lake": true,
-    "walls_at": "walled",
-    "drain_at": "drained.",
-    "boats": 0,
-    "labels": [
-     {
-      "text": "VEMBANAD LAKE",
-      "r": 0,
-      "c": 1
-     },
-     {
-      "text": "NEW FIELDS",
-      "r": 2,
-      "c": 2,
-      "at": "drained.",
-      "color": "leaf"
-     }
-    ]
+    "kind": "wipe",
+    "at": "drained.",
+    "before_label": "1860s",
+    "after_label": "AFTER DRAINING",
+    "before": {
+     "kind": "aerial",
+     "rows": 3,
+     "cols": 4,
+     "lake": true,
+     "labels": [
+      {
+       "text": "VEMBANAD LAKE",
+       "r": 1,
+       "c": 1,
+       "at": null
+      }
+     ]
+    },
+    "after": {
+     "kind": "iso",
+     "grid": [
+      "KKKKKK",
+      "WWWWWW",
+      "FFFFFF",
+      "FFHFFF",
+      "FFFFFF"
+     ],
+     "labels": [
+      {
+       "text": "NEW FIELDS",
+       "r": 3,
+       "c": 3,
+       "color": "leaf"
+      }
+     ]
+    }
    }
   },
   {
@@ -905,110 +840,29 @@
     }
    ],
    "studio": {
-    "kind": "diorama",
-    "ground": [
-     [
-      0,
-      18
-     ],
-     [
-      17,
-      18
-     ],
-     [
-      20,
-      56
-     ],
-     [
-      24,
-      56
-     ],
-     [
-      27,
-      26
-     ],
-     [
-      39,
-      26
-     ],
-     [
-      42,
-      34
-     ],
-     [
-      100,
-      34
-     ]
+    "kind": "iso",
+    "grid": [
+     "SSGCCWFFF",
+     "SSCCCWFFF",
+     "SSCCCWFFF",
+     "SSCCCWFFF"
     ],
-    "elements": [
+    "salt_at": "salt",
+    "labels": [
      {
-      "type": "water",
-      "kind": "sea",
-      "x0": 0,
-      "x1": 21,
-      "level": 50,
-      "salt": true,
-      "salt_at": "salt"
-     },
-     {
-      "type": "water",
-      "kind": "canal",
-      "x0": 23,
-      "x1": 42,
-      "level": 50,
-      "salt": true,
-      "salt_at": "sneaks"
-     },
-     {
-      "type": "wall",
-      "x": 42,
-      "height": 24,
-      "width": 3,
-      "kind": "mud"
-     },
-     {
-      "type": "field",
-      "x0": 46,
-      "x1": 95,
-      "crop": "rice"
-     },
-     {
-      "type": "arrow",
-      "from": [
-       3,
-       44
-      ],
-      "to": [
-       38,
-       44
-      ],
-      "label": "SALT WATER",
+      "text": "SALT WATER",
+      "r": 1,
+      "c": 2,
       "at": "salt",
       "color": "chili"
      },
      {
-      "type": "palm",
-      "x": 21.5,
-      "size": 0.8
-     },
-     {
-      "type": "palm",
-      "x": 23.5,
-      "size": 1.0
+      "text": "RICE",
+      "r": 2,
+      "c": 7,
+      "color": "leaf"
      }
-    ],
-    "frame": {
-     "x": 14,
-     "y": 44,
-     "zoom": 2.0,
-     "to": {
-      "x": 34,
-      "y": 44,
-      "zoom": 1.7
-     },
-     "to_at": "sneaks",
-     "to_s": 2.5
-    }
+    ]
    }
   },
   {
@@ -1165,17 +1019,26 @@
     "width": 5
    },
    "studio": {
-    "kind": "aerial",
-    "rows": 3,
-    "cols": 3,
-    "boats": 1,
-    "tilt": 4,
-    "highlight": [
-     1,
-     1
-    ],
-    "stamp": "2 CROPS A YEAR",
-    "stamp_at": "crops"
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "1860s",
+      "label": "Fields won from the lake",
+      "icon": "🌾"
+     },
+     {
+      "year": "1976",
+      "label": "Salt barrier",
+      "icon": "🚧"
+     },
+     {
+      "year": "TODAY",
+      "label": "Two crops a year",
+      "icon": "🍚",
+      "at": "two",
+      "color": "saffron"
+     }
+    ]
    }
   },
   {
