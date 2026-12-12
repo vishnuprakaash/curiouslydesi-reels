@@ -93,7 +93,21 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
   const tOn = (e: El, k: number) => p.at(e.at, 0.25 + k * 0.22);
   const pop = (t0: number) => spring({ frame: f - t0 * fps, fps, config: { damping: 15, stiffness: 140 } });
   const grow = (t0: number, d = 1.0) => easeOut((t - t0) / d);
-  const zoom = 1 + (p.zoom ?? 0.06) * easeOut(t / 6);
+  // camera: frame {x, y, zoom} (diorama units) -> optional to {x, y, zoom} moving from to_at for to_s seconds
+  const BC = (YTOP - 140 + YBOT + 50) / 2;
+  const fr: any = (p as any).frame || null;
+  const cam = (() => {
+    const base = { cx: 540, cy: BC, z: 1 + (p.zoom ?? 0.06) * easeOut(t / 6) };
+    if (!fr) return base;
+    const a = { cx: px(fr.x ?? 50), cy: fr.y != null ? py(fr.y) : BC, z: Math.max(1, fr.zoom ?? 1.6) };
+    if (!fr.to) return { ...a, z: a.z * (1 + 0.04 * easeOut(t / 6)) };
+    const b = { cx: px(fr.to.x ?? fr.x ?? 50), cy: fr.to.y != null ? py(fr.to.y) : a.cy, z: Math.max(1, fr.to.zoom ?? a.z) };
+    const t0 = p.at(fr.to_at, 0.4), u = easeOut(clamp((t - t0) / (fr.to_s ?? 2.4)));
+    const sm = u * u * (3 - 2 * u);
+    return { cx: a.cx + (b.cx - a.cx) * sm, cy: a.cy + (b.cy - a.cy) * sm, z: a.z + (b.z - a.z) * sm };
+  })();
+  const camT = `translate(540 ${BC}) scale(${cam.z}) translate(${-cam.cx} ${-cam.cy})`;
+  const toScreen = (x: number, y: number) => ({ x: 540 + cam.z * (x - cam.cx), y: BC + cam.z * (y - cam.cy) });
   const sky = p.sky || "day";
   const skyCols = sky === "night" ? ["#0b1430", "#1b2a55"] : sky === "dusk" ? ["#2a2f6b", "#f08a4b"] : ["#5fb0ff", "#cfeaff"];
   const gpts = g.map(([x, y]) => `${px(x)},${py(y)}`).join(" ");
@@ -103,10 +117,12 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
     const boxes: number[][] = [];
     return labels.map((el) => {
       const pr: any = el.props; const size = pr.size ?? 36, w = String(pr.text).length * size * 0.62 + 34, h = size * 1.35;
-      let y = pr.y; const x0 = pr.anchor === "start" ? pr.x - 17 : pr.anchor === "end" ? pr.x - w + 17 : pr.x - w / 2;
+      const sp = toScreen(pr.x, pr.y);
+      let y = Math.min(Math.max(sp.y, YTOP - 80), YBOT + 20); const px0 = Math.min(Math.max(sp.x, 60), 1020);
+      const x0 = pr.anchor === "start" ? px0 - 17 : pr.anchor === "end" ? px0 - w + 17 : px0 - w / 2;
       for (let k = 0; k < 8 && boxes.some((b) => x0 < b[2] + 10 && x0 + w > b[0] - 10 && y - h < b[3] + 6 && y > b[1] - 6); k++) y -= h + 8;
       boxes.push([x0, y - h, x0 + w, y]);
-      return React.cloneElement(el, { y });
+      return React.cloneElement(el, { y, x: px0 });
     });
   };
 
@@ -127,8 +143,8 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
         <linearGradient id="dsalt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="rgba(240,84,70,0.0)" /><stop offset="1" stopColor="rgba(240,84,70,0.65)" /></linearGradient>
         <clipPath id="dband"><rect x={0} y={YTOP - 140} width={1080} height={YBOT - YTOP + 190} rx={36} /></clipPath>
       </defs>
-      <g transform={`translate(540 ${(YTOP + YBOT) / 2}) scale(${zoom}) translate(-540 ${-(YTOP + YBOT) / 2})`}>
-        <g clipPath="url(#dband)">
+      <g>
+        <g clipPath="url(#dband)"><g transform={camT}>
           <rect x={0} y={YTOP - 140} width={1080} height={YBOT - YTOP + 190} fill="url(#dsky)" />
           {p.sun !== false && sky !== "night" && <circle cx={860} cy={YTOP - 30} r={58} fill="#ffe08a" opacity={0.95} style={{ filter: "drop-shadow(0 0 30px #ffd36a)" }} />}
           {Array.from({ length: p.clouds ?? 2 }).map((_, i) => {
@@ -219,6 +235,32 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
                   </g>
                 </g>;
               }
+              case "wheel": {  // hand/foot-turned water wheel lifting water over a wall, with a person working it
+                const x = e.x ?? 45, base = gx(x), R = 62 * (e.size ?? 1), cxw = px(x), cyw = base - R * 0.55;
+                const spin = t > t0 ? (t - t0) * 140 : 0, dir = (e.to_x ?? x - 10) < x ? -1 : 1;
+                if (e.label) labels.push(<Label key={`wh${k}`} x={cxw} y={cyw - R - 110} text={e.label} color={col(e.color, C.gold)} o={o} />);
+                const leg = Math.sin((t - t0) * 7) * 12;
+                return <g key={k} opacity={o}>
+                  <g transform={`rotate(${spin * dir} ${cxw} ${cyw})`}>
+                    <circle cx={cxw} cy={cyw} r={R} fill="none" stroke="#8a5a2b" strokeWidth={8} />
+                    {Array.from({ length: 8 }).map((_, i) => { const a = i * Math.PI / 4; return <g key={i}>
+                      <line x1={cxw} y1={cyw} x2={cxw + Math.cos(a) * R} y2={cyw + Math.sin(a) * R} stroke="#8a5a2b" strokeWidth={6} />
+                      <rect x={cxw + Math.cos(a) * R - 9} y={cyw + Math.sin(a) * R - 9} width={18} height={18} fill="#6b4426" /></g>; })}
+                  </g>
+                  <circle cx={cxw} cy={cyw} r={9} fill="#3f2716" />
+                  {t > t0 && [0, 1, 2].map((i) => { const ph = ((t - t0) * 1.3 + i / 3) % 1; return <circle key={i} cx={cxw + dir * (R + ph * 40)} cy={cyw - R * 0.4 + ph * ph * 50} r={8 * (1 - ph) + 2} fill="#8fd8ff" opacity={1 - ph} />; })}
+                  {/* the worker on a frame above the wheel */}
+                  <line x1={cxw - 40} y1={cyw - R - 34} x2={cxw + 40} y2={cyw - R - 34} stroke="#6b4426" strokeWidth={7} />
+                  <g stroke="#3a2a1f" strokeWidth={7} strokeLinecap="round" fill="none">
+                    <line x1={cxw} y1={cyw - R - 34} x2={cxw} y2={cyw - R - 92} />
+                    <line x1={cxw} y1={cyw - R - 62} x2={cxw - 26} y2={cyw - R - 40} />
+                    <line x1={cxw} y1={cyw - R - 92} x2={cxw - 14 + leg} y2={cyw - R + 2} />
+                    <line x1={cxw} y1={cyw - R - 92} x2={cxw + 14 - leg} y2={cyw - R + 2} />
+                  </g>
+                  <circle cx={cxw} cy={cyw - R - 108} r={16} fill="#8a5a3c" />
+                  <path d={`M ${cxw - 20} ${cyw - R - 116} Q ${cxw} ${cyw - R - 132} ${cxw + 20} ${cyw - R - 116}`} fill="#f2efe8" />
+                </g>;
+              }
               case "palm": return <g key={k} opacity={o}><Palm x={px(e.x ?? 50)} y={gx(e.x ?? 50)} s={(e.size ?? 1) * (0.6 + 0.4 * o)} t={t} i={k} /></g>;
               case "house": {
                 const x = px(e.x ?? 50), y = gx(e.x ?? 50), s = (e.size ?? 1) * (0.7 + 0.3 * o);
@@ -264,7 +306,7 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
               default: return null;
             }
           })}
-        </g>
+        </g></g>
         <rect x={0} y={YTOP - 140} width={1080} height={YBOT - YTOP + 190} rx={36} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth={4} />
         {placeLabels()}
       </g>
