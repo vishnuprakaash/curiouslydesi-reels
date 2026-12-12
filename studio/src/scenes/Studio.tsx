@@ -1,7 +1,10 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { BLACK, BOLD, C, XBOLD, col, shadow } from "../theme";
 import { Pot } from "./Pot";
-import type { Scene } from "../Reel";
+import { Diorama, Stamp } from "./Diorama";
+import type { Chunk, Scene } from "../Reel";
+
+const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 const Background = () => {
   const f = useCurrentFrame();
@@ -30,7 +33,15 @@ const Headline = ({ hl }: { hl: any }) => {
   );
 };
 
-export const Studio = ({ scene, dur, enter, exit }: { scene: Scene; dur: number; enter: boolean; exit: boolean }) => {
+export const Studio = ({ scene, dur, enter, exit, chunks }: { scene: Scene; dur: number; enter: boolean; exit: boolean; chunks?: Chunk[] }) => {
+  // seconds from scene start at which a spoken word (first match inside this scene) begins
+  const words = (chunks || []).flatMap((c) => c.words).filter((w) => w.start >= scene.t0 - 0.05 && w.start < scene.t1);
+  const at = (w?: string, fallback = 0.3) => {
+    if (!w) return fallback;
+    const target = norm(String(w).split(/\s+/)[0]);
+    const hit = words.find((x) => norm(x.w) === target) || words.find((x) => norm(x.w).startsWith(target));
+    return hit ? Math.max(0, hit.start - scene.t0) : fallback;
+  };
   const f = useCurrentFrame();
   const r = enter ? interpolate(f, [0, 12], [0, 150], { extrapolateRight: "clamp", extrapolateLeft: "clamp" }) : 150;
   const op = exit ? interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
@@ -41,6 +52,8 @@ export const Studio = ({ scene, dur, enter, exit }: { scene: Scene; dur: number;
       <div style={{ position: "absolute", left: 60, top: 150, fontFamily: XBOLD, fontSize: 32, color: "rgba(255,255,255,0.75)" }}>@curiouslydesi</div>
       {scene.headline && <Headline hl={scene.headline} />}
       {st.kind === "pot" && <Pot {...st} />}
+      {st.kind === "diorama" && <Diorama {...st} at={at} />}
+      {st.stamp && st.kind !== "pot" && <Stamp text={String(st.stamp).toUpperCase()} t0={at(st.stamp_at, 1.0)} />}
     </AbsoluteFill>
   );
 };

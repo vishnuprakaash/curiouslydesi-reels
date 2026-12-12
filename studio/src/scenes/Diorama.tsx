@@ -1,0 +1,287 @@
+import React from "react";
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { BLACK, C, XBOLD, clamp, col, easeOut } from "../theme";
+
+// A side-view, cut-away illustrated landscape that the daily script builds from JSON: ground profile,
+// sea/lake/river/canal, rice or wheat fields, mud walls, pumps moving water, sluice gates, palms,
+// houses, boats, mountains, dimension markers and flow arrows. Each element can appear on a spoken
+// word ("at"), so the scene builds up as the voice explains it.
+//
+// Coordinates: x 0-100 across the screen, y 0-100 "elevation" inside the picture band
+// (0 = bottom of the band, 100 = top). The band sits between the headline and the captions.
+
+const X0 = 0, X1 = 1080, YTOP = 610, YBOT = 1180;
+const px = (x: number) => X0 + (X1 - X0) * x / 100;
+let LO = 0, HI = 100;  // elevation range shown, fitted to the scene so the picture fills the band
+const py = (y: number) => YBOT - (YBOT - YTOP) * (y - LO) / (HI - LO);
+const sh = (h: number) => (YBOT - YTOP) * h / (HI - LO);
+const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+
+type El = { type: string; at?: string; label?: string; color?: string; [k: string]: any };
+export type DioramaProps = { sky?: string; sun?: boolean; rain?: boolean; clouds?: number; ground?: number[][]; elements?: El[]; zoom?: number };
+
+const groundY = (g: number[][], x: number) => {
+  if (!g.length) return 30;
+  if (x <= g[0][0]) return g[0][1];
+  for (let i = 1; i < g.length; i++) if (x <= g[i][0]) {
+    const [xa, ya] = g[i - 1], [xb, yb] = g[i];
+    return ya + (yb - ya) * (x - xa) / Math.max(0.001, xb - xa);
+  }
+  return g[g.length - 1][1];
+};
+
+const Label = ({ x, y, text, color, o, size = 36, anchor = "middle" }: { x: number; y: number; text: string; color: string; o: number; size?: number; anchor?: string }) => {
+  if (!text || o <= 0.01) return null;
+  const w = text.length * size * 0.62 + 34;
+  const bx = anchor === "middle" ? x - w / 2 : anchor === "start" ? x - 17 : x - w + 17;
+  const cx = Math.min(Math.max(bx, 20), 1060 - w);
+  return (
+    <g opacity={o} transform={`translate(0 ${(1 - o) * 14})`}>
+      <rect x={cx} y={y - size * 0.95} width={w} height={size * 1.35} rx={size * 0.4} fill="rgba(5,10,24,0.72)" stroke={color} strokeWidth={3} />
+      <text x={cx + w / 2} y={y} textAnchor="middle" fontFamily={XBOLD} fontSize={size} fill={color}>{text.toUpperCase()}</text>
+    </g>
+  );
+};
+
+const RicePlant = ({ x, y, s, sway, dark, crop }: { x: number; y: number; s: number; sway: number; dark?: boolean; crop?: string }) => {
+  if (s <= 0.01) return null;
+  const g = dark ? "#3f9a3a" : "#6fd35a", h = (crop === "wheat" ? 58 : 50) * s;
+  const blades = [-0.5, -0.2, 0.15, 0.45];
+  return (
+    <g>
+      {blades.map((b, i) => (
+        <path key={i} d={`M ${x} ${y} Q ${x + b * 18 + sway * 0.5} ${y - h * 0.6} ${x + b * 34 + sway} ${y - h * (0.8 + 0.25 * Math.abs(b))}`}
+          stroke={g} strokeWidth={4.5} fill="none" strokeLinecap="round" />
+      ))}
+      {crop === "wheat" && <ellipse cx={x + sway} cy={y - h - 6} rx={6} ry={13} fill="#e7c25a" />}
+      {crop !== "wheat" && s > 0.7 && <path d={`M ${x + 4} ${y - h * 0.9} q ${12 + sway} -8 ${18 + sway} ${4}`} stroke="#d9c76a" strokeWidth={4} fill="none" strokeLinecap="round" />}
+    </g>
+  );
+};
+
+const Palm = ({ x, y, s, t, i }: { x: number; y: number; s: number; t: number; i: number }) => {
+  const h = 210 * s, sw = Math.sin(t * 1.6 + i) * 6;
+  const top = { x: x + 26 + sw, y: y - h };
+  return (
+    <g>
+      <path d={`M ${x} ${y} Q ${x + 30} ${y - h * 0.5} ${top.x} ${top.y}`} stroke="#8a5a2b" strokeWidth={14 * s} fill="none" strokeLinecap="round" />
+      {[-150, -110, -60, -20, 25, 70].map((a, k) => {
+        const r = (a + sw * 2) * Math.PI / 180, L = 95 * s;
+        const ex = top.x + Math.cos(r) * L, ey = top.y + Math.sin(r) * L * 0.55 + 20 * s;
+        return <path key={k} d={`M ${top.x} ${top.y} Q ${(top.x + ex) / 2} ${top.y - 30 * s} ${ex} ${ey}`} stroke="#2f9e4b" strokeWidth={13 * s} fill="none" strokeLinecap="round" />;
+      })}
+      <circle cx={top.x - 4} cy={top.y + 8} r={9 * s} fill="#6b4a1f" /><circle cx={top.x + 9} cy={top.y + 10} r={9 * s} fill="#6b4a1f" />
+    </g>
+  );
+};
+
+export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) => number }) => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps;
+  const g = p.ground && p.ground.length ? p.ground : [[0, 30], [100, 30]];
+  const els = p.elements || [];
+  {
+    const ys = g.map((q) => q[1]);
+    els.forEach((e) => {
+      if (typeof e.level === "number") ys.push(e.level); if (e.type === "water" && typeof e.to === "number") ys.push(e.to); if (typeof e.y === "number") ys.push(e.y);
+      if (e.type === "wall") ys.push(groundY(g, e.x ?? 50) + (e.height ?? 20));
+      if (e.type === "mountain") ys.push(groundY(g, e.x ?? 50) + (e.height ?? 60));
+      if (e.top != null) ys.push(e.top);
+    });
+    const lo = Math.min(...g.map((q) => q[1])), hi = Math.max(...ys);
+    LO = lo - Math.max(6, (hi - lo) * 0.3); HI = hi + Math.max(12, (hi - lo) * 0.6);
+  }
+  const tOn = (e: El, k: number) => p.at(e.at, 0.25 + k * 0.22);
+  const pop = (t0: number) => spring({ frame: f - t0 * fps, fps, config: { damping: 15, stiffness: 140 } });
+  const grow = (t0: number, d = 1.0) => easeOut((t - t0) / d);
+  const zoom = 1 + (p.zoom ?? 0.06) * easeOut(t / 6);
+  const sky = p.sky || "day";
+  const skyCols = sky === "night" ? ["#0b1430", "#1b2a55"] : sky === "dusk" ? ["#2a2f6b", "#f08a4b"] : ["#5fb0ff", "#cfeaff"];
+  const gpts = g.map(([x, y]) => `${px(x)},${py(y)}`).join(" ");
+  const groundPath = `M ${px(-2)} ${py(g[0][1])} L ${gpts} L ${px(102)} ${py(g[g.length - 1][1])} L ${px(102)} ${YBOT + 40} L ${px(-2)} ${YBOT + 40} Z`;
+  const labels: React.ReactElement<any>[] = [];
+  const placeLabels = () => {
+    const boxes: number[][] = [];
+    return labels.map((el) => {
+      const pr: any = el.props; const size = pr.size ?? 36, w = String(pr.text).length * size * 0.62 + 34, h = size * 1.35;
+      let y = pr.y; const x0 = pr.anchor === "start" ? pr.x - 17 : pr.anchor === "end" ? pr.x - w + 17 : pr.x - w / 2;
+      for (let k = 0; k < 8 && boxes.some((b) => x0 < b[2] + 10 && x0 + w > b[0] - 10 && y - h < b[3] + 6 && y > b[1] - 6); k++) y -= h + 8;
+      boxes.push([x0, y - h, x0 + w, y]);
+      return React.cloneElement(el, { y });
+    });
+  };
+
+  const waters = els.map((e, k) => ({ e, k })).filter(({ e }) => e.type === "water");
+  const levelOf = (e: El, k: number) => {
+    if (e.to == null) return e.level ?? 40;
+    const t0 = p.at(e.to_at ?? e.at, 1.2);
+    return interpolate(t, [t0, t0 + (e.to_s ?? 2.2)], [e.level ?? 40, e.to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  };
+
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={skyCols[0]} /><stop offset="1" stopColor={skyCols[1]} /></linearGradient>
+        <linearGradient id="dsoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8b5a32" /><stop offset="0.5" stopColor="#6b4426" /><stop offset="1" stopColor="#3f2716" /></linearGradient>
+        <linearGradient id="dsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3fa6e8" /><stop offset="1" stopColor="#0f3f86" /></linearGradient>
+        <linearGradient id="dlake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4fc3d9" /><stop offset="1" stopColor="#14607a" /></linearGradient>
+        <linearGradient id="dsalt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="rgba(240,84,70,0.0)" /><stop offset="1" stopColor="rgba(240,84,70,0.65)" /></linearGradient>
+        <clipPath id="dband"><rect x={0} y={YTOP - 140} width={1080} height={YBOT - YTOP + 190} rx={36} /></clipPath>
+      </defs>
+      <g transform={`translate(540 ${(YTOP + YBOT) / 2}) scale(${zoom}) translate(-540 ${-(YTOP + YBOT) / 2})`}>
+        <g clipPath="url(#dband)">
+          <rect x={0} y={YTOP - 140} width={1080} height={YBOT - YTOP + 190} fill="url(#dsky)" />
+          {p.sun !== false && sky !== "night" && <circle cx={860} cy={YTOP - 30} r={58} fill="#ffe08a" opacity={0.95} style={{ filter: "drop-shadow(0 0 30px #ffd36a)" }} />}
+          {Array.from({ length: p.clouds ?? 2 }).map((_, i) => {
+            const cx = ((rnd(i) * 1080 + t * (12 + 8 * rnd(i + 3))) % 1300) - 110, cy = YTOP - 90 + rnd(i + 7) * 90;
+            return <g key={i} opacity={0.9} fill={p.rain ? "#9aa6b8" : "#ffffff"}><ellipse cx={cx} cy={cy} rx={80} ry={30} /><ellipse cx={cx + 50} cy={cy - 18} rx={55} ry={28} /><ellipse cx={cx - 45} cy={cy - 8} rx={45} ry={22} /></g>;
+          })}
+          {p.rain && Array.from({ length: 60 }).map((_, i) => {
+            const x = rnd(i) * 1080, ph = (t * 1.6 + rnd(i + 2)) % 1, y = YTOP - 60 + ph * (YBOT - YTOP);
+            return <line key={i} x1={x} y1={y} x2={x - 8} y2={y + 26} stroke="rgba(220,235,255,0.7)" strokeWidth={3} />;
+          })}
+          {/* far mountains */}
+          {els.map((e, k) => e.type !== "mountain" ? null : (() => {
+            const s = grow(tOn(e, k), 1.2), x = px(e.x ?? 50), h = sh(e.height ?? 60) * s, w = (e.width ?? 30) * 10.8;
+            const base = py(groundY(g, e.x ?? 50));
+            return <g key={k}>
+              <polygon points={`${x - w / 2},${base} ${x},${base - h} ${x + w / 2},${base}`} fill="#5d6f8f" />
+              {e.snow && <polygon points={`${x - w * 0.12},${base - h * 0.76} ${x},${base - h} ${x + w * 0.12},${base - h * 0.76}`} fill="#f4f8ff" />}
+            </g>;
+          })())}
+          {/* water bodies (behind the ground) */}
+          {waters.map(({ e, k }) => {
+            const o = grow(tOn(e, k), 0.6), lv = levelOf(e, k), y = py(lv), x0 = px(e.x0 ?? 0), x1 = px(e.x1 ?? 100);
+            let d = `M ${x0} ${y}`;
+            for (let x = x0; x <= x1; x += 18) d += ` L ${x} ${y + Math.sin(x / 40 + t * 2.2 + k) * 4}`;
+            d += ` L ${x1} ${YBOT + 40} L ${x0} ${YBOT + 40} Z`;
+            const fill = e.kind === "lake" || e.kind === "canal" || e.kind === "river" ? "url(#dlake)" : "url(#dsea)";
+            if (e.label) labels.push(<Label key={`wl${k}`} x={(x0 + x1) / 2} y={y + 70} text={e.label} color={col(e.color, C.sky)} o={o} />);
+            return <g key={k} opacity={o}>
+              <path d={d} fill={fill} />
+              {e.salt && <rect x={x0} y={y} width={x1 - x0} height={YBOT - y} fill="url(#dsalt)" opacity={grow(p.at(e.salt_at, 1.5), 1.2)} />}
+            </g>;
+          })}
+          {/* ground cut-away */}
+          <path d={groundPath} fill="url(#dsoil)" />
+          {[0.35, 0.62].map((d, i) => <path key={i} d={`M ${px(-2)} ${py(g[0][1]) + (YBOT - py(g[0][1])) * d} ${g.map(([x, y]) => `L ${px(x)} ${py(y) + (YBOT - py(y)) * d}`).join(" ")} L ${px(102)} ${py(g[g.length - 1][1]) + (YBOT - py(g[g.length - 1][1])) * d}`}
+            stroke="rgba(0,0,0,0.18)" strokeWidth={6} fill="none" strokeDasharray="22 14" />)}
+          <polyline points={`${px(-2)},${py(g[0][1])} ${gpts} ${px(102)},${py(g[g.length - 1][1])}`} fill="none" stroke="#4caf50" strokeWidth={8} strokeLinejoin="round" />
+          {/* foreground elements */}
+          {els.map((e, k) => {
+            const t0 = tOn(e, k), o = grow(t0, 0.5), c = col(e.color, C.gold);
+            const gx = (x: number) => py(groundY(g, x));
+            switch (e.type) {
+              case "field": {
+                const x0 = e.x0 ?? 20, x1 = e.x1 ?? 80, n = Math.max(3, Math.round((x1 - x0) / 2.6));
+                if (e.label) labels.push(<Label key={`fl${k}`} x={px((x0 + x1) / 2)} y={gx((x0 + x1) / 2) - 120} text={e.label} color={col(e.color, C.leaf)} o={o} />);
+                return <g key={k}>
+                  {e.flooded && <rect x={px(x0)} y={gx((x0 + x1) / 2) - 8} width={px(x1) - px(x0)} height={10} fill="rgba(120,200,255,0.55)" opacity={o} />}
+                  {Array.from({ length: n }).map((_, i) => {
+                    const x = x0 + (x1 - x0) * (i + 0.5) / n, s = grow(t0 + i * 0.03, 0.8), sw = Math.sin(t * 2 + i * 0.6) * 5;
+                    return <g key={i}><RicePlant x={px(x) + 8} y={gx(x) - 4} s={s * 0.85} sway={sw} dark crop={e.crop} /><RicePlant x={px(x)} y={gx(x) + 2} s={s} sway={sw} crop={e.crop} /></g>;
+                  })}
+                </g>;
+              }
+              case "wall": {
+                const x = e.x ?? 50, w = (e.width ?? 5) * 10.8, base = gx(x), hh = sh(e.height ?? 20) * grow(t0, 1.0);
+                const fill = e.kind === "stone" ? "#9aa0a8" : e.kind === "concrete" ? "#b9c0c9" : "#7a4a24";
+                if (e.label) labels.push(<Label key={`wa${k}`} x={px(x)} y={base - hh - 40} text={e.label} color={c} o={o} />);
+                return <g key={k}>
+                  <path d={`M ${px(x) - w} ${base + 4} L ${px(x) - w * 0.32} ${base - hh} L ${px(x) + w * 0.32} ${base - hh} L ${px(x) + w} ${base + 4} Z`} fill={fill} stroke="rgba(0,0,0,0.35)" strokeWidth={3} />
+                  {e.kind !== "concrete" && hh > 10 && <path d={`M ${px(x) - w * 0.32} ${base - hh} L ${px(x) + w * 0.32} ${base - hh}`} stroke="#4caf50" strokeWidth={7} />}
+                </g>;
+              }
+              case "gate": {
+                const x = e.x ?? 50, w = (e.width ?? 4) * 10.8, top = py(e.top ?? 70), bot = gx(x), d = grow(t0, 1.2);
+                const gy = top + (bot - top) * d * 0.98;
+                if (e.label) labels.push(<Label key={`ga${k}`} x={px(x)} y={top - 50} text={e.label} color={c} o={grow(t0 - 0.6, 0.4) || 1} />);
+                return <g key={k}>
+                  <rect x={px(x) - w / 2 - 14} y={top - 20} width={14} height={bot - top + 24} fill="#5b6475" />
+                  <rect x={px(x) + w / 2} y={top - 20} width={14} height={bot - top + 24} fill="#5b6475" />
+                  <rect x={px(x) - w / 2} y={top - 20} width={w} height={14} fill="#5b6475" />
+                  <rect x={px(x) - w / 2} y={gy - (bot - top) * 0.6} width={w} height={(bot - top) * 0.6} fill="#c9d3e0" stroke="#5b6475" strokeWidth={4} />
+                </g>;
+              }
+              case "pump": {
+                const x = e.x ?? 40, tx = e.to_x ?? x + 25, y0 = gx(x) - 6;
+                const peak = Math.max(groundY(g, x), groundY(g, (x + tx) / 2), groundY(g, tx)) + (e.lift ?? 14);
+                const ty = e.to_y != null ? py(e.to_y) : gx(tx) - 4;
+                const cx = px((x + tx) / 2), cy = py(peak);
+                const pt = (u: number) => ({ x: (1 - u) ** 2 * px(x) + 2 * (1 - u) * u * cx + u * u * px(tx), y: (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u * u * ty });
+                if (e.label) labels.push(<Label key={`pu${k}`} x={px(x)} y={y0 - 120} text={e.label} color={col(e.color, C.teal)} o={o} />);
+                return <g key={k} opacity={o}>
+                  <path d={`M ${px(x)} ${y0} Q ${cx} ${cy} ${px(tx)} ${ty}`} stroke="#6b7a90" strokeWidth={16} fill="none" strokeLinecap="round" />
+                  {Array.from({ length: 10 }).map((_, i) => { const u = ((t - t0) * 0.6 + i / 10) % 1, q = pt(u); return t > t0 ? <circle key={i} cx={q.x} cy={q.y} r={7} fill="#8fd8ff" /> : null; })}
+                  {t > t0 && [0, 1, 2].map((i) => { const ph = ((t - t0) * 1.4 + i / 3) % 1; return <circle key={`s${i}`} cx={px(tx) + 10 * ph} cy={ty + 30 * ph * ph} r={8 * (1 - ph) + 2} fill="#8fd8ff" opacity={1 - ph} />; })}
+                  <rect x={px(x) - 60} y={y0 - 84} width={120} height={86} rx={12} fill="#3d4a5f" stroke="#c9d3e0" strokeWidth={3} />
+                  <g transform={`rotate(${(t - t0) * 240} ${px(x)} ${y0 - 41})`}>
+                    {[0, 60, 120].map((a) => <line key={a} x1={px(x) - 30} y1={y0 - 41} x2={px(x) + 30} y2={y0 - 41} stroke="#ffd36a" strokeWidth={5} transform={`rotate(${a} ${px(x)} ${y0 - 41})`} />)}
+                  </g>
+                </g>;
+              }
+              case "palm": return <g key={k} opacity={o}><Palm x={px(e.x ?? 50)} y={gx(e.x ?? 50)} s={(e.size ?? 1) * (0.6 + 0.4 * o)} t={t} i={k} /></g>;
+              case "house": {
+                const x = px(e.x ?? 50), y = gx(e.x ?? 50), s = (e.size ?? 1) * (0.7 + 0.3 * o);
+                return <g key={k} opacity={o} transform={`translate(${x} ${y}) scale(${s})`}>
+                  <rect x={-50} y={-70} width={100} height={70} fill="#f2e3c6" stroke="#6b4426" strokeWidth={3} />
+                  <polygon points="-64,-68 0,-120 64,-68" fill="#c0573a" /><rect x={-14} y={-40} width={28} height={40} fill="#6b4426" />
+                </g>;
+              }
+              case "boat": {
+                const w = waters[0]?.e; const lv = waters.length ? levelOf(w, waters[0].k) : 40;
+                const xa = e.x0 ?? 5, xb = e.x1 ?? 30, u = ((t - t0) / Math.max(2, e.secs ?? 8)) % 1;
+                const x = px(xa + (xb - xa) * (e.loop === false ? clamp(u) : u)), y = py(e.level ?? lv) + Math.sin(t * 2.4) * 4;
+                return <g key={k} opacity={o} transform={`translate(${x} ${y})`}>
+                  <path d="M -70 -6 Q 0 34 70 -6 Z" fill="#7a4a24" stroke="#3f2716" strokeWidth={3} />
+                  <path d="M -40 -8 Q 0 -44 40 -8 Z" fill="#e8c98a" stroke="#6b4426" strokeWidth={3} />
+                </g>;
+              }
+              case "level": {
+                const y = py(e.y ?? 50), d = grow(t0, 0.8);
+                labels.push(<Label key={`lv${k}`} x={e.label_x != null ? px(e.label_x) : 870} y={y - 18} text={e.label || "SEA LEVEL"} color={col(e.color, C.white)} o={o} size={32} />);
+                return <line key={k} x1={0} y1={y} x2={1080 * d} y2={y} stroke={col(e.color, C.white)} strokeWidth={5} strokeDasharray="26 16" opacity={0.95} />;
+              }
+              case "measure": {
+                const x = px(e.x ?? 50), ya = py(e.y0 ?? 30), yb = py(e.y1 ?? 50), d = grow(t0, 0.7), ym = ya + (yb - ya) * d;
+                if (d > 0.05) labels.push(<Label key={`me${k}`} x={x + 30} y={(ya + yb) / 2 + 12} text={e.label || ""} color={c} o={o} size={46} anchor="start" />);
+                return <g key={k} opacity={o} stroke={c} strokeWidth={6}>
+                  <line x1={x} y1={ya} x2={x} y2={ym} /><line x1={x - 22} y1={ya} x2={x + 22} y2={ya} />{d > 0.98 && <line x1={x - 22} y1={yb} x2={x + 22} y2={yb} />}
+                </g>;
+              }
+              case "arrow": {
+                const [ax, ay] = e.from || [20, 50], [bx, by] = e.to || [80, 50], d = grow(t0, 0.9);
+                const x2 = px(ax + (bx - ax) * d), y2 = py(ay + (by - ay) * d), ang = Math.atan2(y2 - py(ay), x2 - px(ax));
+                if (e.label) labels.push(<Label key={`ar${k}`} x={(px(ax) + px(bx)) / 2} y={(py(ay) + py(by)) / 2 - 36} text={e.label} color={col(e.color, C.chili)} o={o} />);
+                const cc = col(e.color, C.chili);
+                return d <= 0 ? null : <g key={k} style={{ filter: `drop-shadow(0 0 10px ${cc})` }}>
+                  <line x1={px(ax)} y1={py(ay)} x2={x2} y2={y2} stroke={cc} strokeWidth={12} strokeLinecap="round" strokeDasharray="30 18" strokeDashoffset={-t * 60} />
+                  <polygon points={`${x2 + Math.cos(ang) * 22},${y2 + Math.sin(ang) * 22} ${x2 + Math.cos(ang + 2.4) * 26},${y2 + Math.sin(ang + 2.4) * 26} ${x2 + Math.cos(ang - 2.4) * 26},${y2 + Math.sin(ang - 2.4) * 26}`} fill={cc} />
+                </g>;
+              }
+              case "label":
+                labels.push(<Label key={`la${k}`} x={px(e.x ?? 50)} y={py(e.y ?? 80)} text={e.text || e.label || ""} color={c} o={o} size={e.size ?? 36} />);
+                return null;
+              default: return null;
+            }
+          })}
+        </g>
+        <rect x={0} y={YTOP - 140} width={1080} height={YBOT - YTOP + 190} rx={36} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth={4} />
+        {placeLabels()}
+      </g>
+    </svg>
+  );
+};
+
+// A big stamp word can sit on any studio scene
+export const Stamp = ({ text, t0 }: { text: string; t0: number }) => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig();
+  const s = spring({ frame: f - t0 * fps, fps, config: { damping: 10, stiffness: 220 } });
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(540 ${YTOP - 60}) rotate(-5) scale(${1.8 - 0.8 * s})`} opacity={clamp(s * 1.5)}>
+        <rect x={-380} y={-58} width={760} height={116} rx={18} fill="rgba(5,10,24,0.8)" stroke={C.saffron} strokeWidth={8} />
+        <text x={0} y={22} textAnchor="middle" fontFamily={BLACK} fontSize={60} fill={C.saffron}>{text}</text>
+      </g>
+    </svg>
+  );
+};

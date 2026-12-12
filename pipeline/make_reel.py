@@ -58,11 +58,16 @@ def main():
     run(PY, "pipeline/render.py", work, "sheet")
     run(PY, "pipeline/render.py", work, "video")
     run(PY, "pipeline/mix.py", work)
-    run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", os.path.join(work, "video_noaudio.mp4"),
-        "-i", os.path.join(work, "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
+    import studio_mix as studio  # animated scenes of the subject (Remotion), composited over the map when the spec has any
+    raw = studio.composite(work)
+    src = ["-i", raw, "-map", "0:v", "-map", "0:a"] if raw else \
+        ["-i", os.path.join(work, "video_noaudio.mp4"), "-i", os.path.join(work, "mix.wav"), "-map", "0:v", "-map", "1:a"]
+    run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *src, "-c:v", "libx264", "-preset", "medium",
         "-crf", "20", "-maxrate", f"{kbps}k", "-bufsize", f"{2 * kbps}k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart", "-shortest", os.path.join(work, "reel.mp4"))
     os.remove(os.path.join(work, "video_noaudio.mp4"))
+    if raw:
+        os.remove(raw)
     shutil.rmtree(os.path.join(work, "voice"), ignore_errors=True)
     mb = os.path.getsize(os.path.join(work, "reel.mp4")) / 1e6
     print(f"reel.mp4 {mb:.1f} MB")
