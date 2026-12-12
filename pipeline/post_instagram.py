@@ -8,7 +8,7 @@ Env: IG_ACCESS_TOKEN (non-expiring Page token), IG_USER_ID, TELEGRAM_BOT_TOKEN,
 optional META_API_VERSION (default v25.0), FORCE_POST=1 to ignore the veto.
 """
 import datetime as dt
-import json, os, sys, time, urllib.parse, urllib.request, uuid
+import json, os, sys, time, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import deliver  # noqa: E402  (Telegram helpers)
@@ -109,60 +109,6 @@ def rupload(ig, token, auth, caption, video, errs):
     raise RuntimeError("direct upload failed: " + " | ".join(errs[-4:]))
 
 
-def temp_link(video):
-    """Put the reel on a free temporary host (deleted automatically) so Meta can fetch it by URL.
-    The reel goes public minutes later anyway. Tries litterbox (catbox.moe), then tmpfiles.org."""
-    data = open(video, "rb").read()
-    hosts = (
-        ("https://litterbox.catbox.moe/resources/internals/api.php",
-         {"reqtype": "fileupload", "time": "24h"}, "fileToUpload", lambda t: t.strip()),
-        ("https://uguu.se/upload", {}, "files[]", lambda t: json.loads(t)["files"][0]["url"]),
-        ("https://tmpfiles.org/api/v1/upload", {}, "file",
-         lambda t: json.loads(t)["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/", 1)),
-    )
-    errs = []
-    for url, fields, key, parse in hosts:
-        b = uuid.uuid4().hex
-        body = bytearray()
-        for k, v in fields.items():
-            body += f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
-        body += (f"--{b}\r\nContent-Disposition: form-data; name=\"{key}\"; filename=\"reel.mp4\"\r\n"
-                 f"Content-Type: video/mp4\r\n\r\n").encode() + data + f"\r\n--{b}--\r\n".encode()
-        req = urllib.request.Request(url, data=bytes(body), headers={
-            "Content-Type": f"multipart/form-data; boundary={b}", "User-Agent": "reel-bot/1.0"})
-        try:
-            with urllib.request.urlopen(req, timeout=300) as r:
-                link = parse(r.read().decode())
-            if link.startswith("https://") and is_video(link):
-                print("temporary link:", link)
-                return link
-            errs.append(f"{url}: not a direct video link: {link[:120]}")
-        except Exception as e:
-            errs.append(f"{url}: {str(e)[:150]}")
-        print("temporary host failed:", errs[-1])
-    raise RuntimeError("no temporary host worked: " + " | ".join(errs))
-
-
-def is_video(link):
-    """The link must serve the MP4 itself (not an HTML download page), or Meta can't fetch it."""
-    try:
-        req = urllib.request.Request(link, headers={"Range": "bytes=0-63", "User-Agent": "facebookexternalhit/1.1"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return b"ftyp" in r.read(64)
-    except Exception as e:
-        print("link check failed:", link, str(e)[:150])
-        return False
-
-
-def via_url(ig, auth, caption, video):
-    """Second route: Meta downloads the reel from a temporary public link (no rupload involved)."""
-    link = temp_link(video)
-    c = graph("POST", f"{ig}/media", {"media_type": "REELS", "video_url": link, "caption": caption,
-                                      "share_to_feed": "true", "thumb_offset": "0"}, auth)
-    print("url container:", c["id"])
-    return c["id"]
-
-
 def wait_ready(cid, auth, tries):
     """Poll the container every 10 s until Instagram has processed it."""
     for n in range(tries):
@@ -198,32 +144,25 @@ def main(work):
 
     video = os.path.join(work, "reel.mp4")
     auth = {"Authorization": f"OAuth {token}"}
-    route = os.environ.get("IG_ROUTE", "auto").strip() or "auto"  # auto | rupload | url
     cid, how, errs = None, "", []
     resume = os.environ.get("RESUME_CID", "").strip()
     if resume:  # publish a container that an earlier run already uploaded
-        cid, how = resume, "resumed"
+        cid, how = resume, "resumed container"
         wait_ready(cid, auth, 150)
-    if not cid and route in ("auto", "rupload"):
+    # Dec 11: bytes arrived but processing never finished. Give each container 12 min, then
+    # start over on a fresh one (a stuck container never recovers), up to 2 rounds.
+    for rnd in range(0 if resume else 2):
         try:
             cid = rupload(ig, token, auth, caption, video, errs)
-            # Dec 11: bytes arrived but processing never finished; give it 12 min, then switch route
-            wait_ready(cid, auth, 72 if route == "auto" else 150)
-            how = "direct upload"
+            wait_ready(cid, auth, 72)
+            how = f"direct upload, round {rnd + 1}"
+            break
         except RuntimeError as e:
             errs.append(str(e)[:300])
-            print("direct upload route failed:", e)
-            cid = None
-    if not cid and route in ("auto", "url"):
-        try:
-            cid = via_url(ig, auth, caption, video)
-            wait_ready(cid, auth, 120)
-            how = "temporary link"
-        except RuntimeError as e:
-            errs.append(str(e)[:300])
+            print(f"round {rnd + 1} failed:", e)
             cid = None
     if not cid:
-        raise RuntimeError("Instagram upload failed on every route: " + " | ".join(errs))
+        raise RuntimeError("Instagram upload failed: " + " | ".join(errs[-3:]))
     print(f"ready via {how}: container {cid}")
     if os.environ.get("TEST_UPLOAD") == "1":
         tell(f"🧪 Instagram test upload OK via {how}: {spec.get('title', '')} processed and ready (not published).")

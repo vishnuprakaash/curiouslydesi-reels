@@ -23,11 +23,6 @@ on:
         description: "Upload and process the reel but do NOT publish (test)"
         type: boolean
         default: false
-      route:
-        description: "Upload route: auto (direct upload, then temporary link), rupload or url"
-        type: choice
-        options: [auto, rupload, url]
-        default: auto
       container:
         description: "Advanced: publish an already-uploaded Instagram container id"
         required: false
@@ -113,7 +108,6 @@ jobs:
           POST_AT: ${{ github.event_name == 'schedule' && '19:05' || github.event.inputs.at }}
           TEST_UPLOAD: ${{ github.event.inputs.test_upload == 'true' && '1' || '0' }}
           RESUME_CID: ${{ github.event.inputs.container }}
-          IG_ROUTE: ${{ github.event.inputs.route || 'auto' }}
         run: python pipeline/post_instagram.py "out/${{ steps.find.outputs.date }}"
 
       - name: Post to YouTube Shorts
