@@ -5,7 +5,7 @@ name: Style sample
 on:
   push:
     branches: [main]
-    paths: ["studio/samples/*.json", "studio/src/**"]
+    paths: ["studio/samples/*.json"]
   workflow_dispatch:
 
 concurrency:
