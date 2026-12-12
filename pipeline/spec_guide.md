@@ -98,7 +98,7 @@ Always `"docu-pluck"` (Vishnu's pick, Dec 10; the mixer uses it whatever is writ
   food or word** in the script that is not already in `pipeline/pronounce.json` in its **own
   script**, copied from a reliable source (Wikipedia's native-name field, the official site):
   Malayalam for Kerala, Tamil for Tamil Nadu, Kannada for Karnataka, Devanagari for Hindi-belt
-  names, e.g. `"say": {"Kuttanad": "കുട്ടനാട്", "Thrissur": "തൃശ്ശൂർ", "Varanasi": "वाराणसी"}`.
+  names; always the place's own language, never Hindi for a non-Hindi place (Kerala = കേരളം, not केरल), e.g. `"say": {"Kuttanad": "കുട്ടനാട്", "Thrissur": "തൃശ്ശൂർ", "Varanasi": "वाराणसी"}`.
   **Never invent an English phonetic respelling** (Vishnu, Dec 12: a guessed "koot-tuh-naad" named a
   different place). The multilingual voice reads native script correctly. Also add any English word a US voice might
   stumble on in context. Braces stay only for numbers and symbols. Real pauses are spliced in

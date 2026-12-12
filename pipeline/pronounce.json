@@ -1,8 +1,8 @@
 {
- "_note": "Spoken-only forms for the Gemini voice (captions keep the English spelling). Write Indian names in their OWN script (the native spelling from Wikipedia or the official site), never a guessed English respelling: the multilingual voice reads native script correctly. Malayalam for Kerala names, Tamil for Tamil Nadu, Devanagari for Hindi-belt names and for Indian names used in English (Kerala = केरल). Key = word as written (case-insensitive, punctuation ignored). Each spec adds its own under \"say\".",
+ "_note": "Spoken-only forms for the Gemini voice (captions keep the English spelling). Write Indian names in their OWN script (the native spelling from Wikipedia or the official site), never a guessed English respelling: the multilingual voice reads native script correctly. Malayalam for Kerala names, Tamil for Tamil Nadu, Devanagari for Hindi-belt names; always the place's own language, never Hindi for a non-Hindi place (Kerala = കേരളം). Key = word as written (case-insensitive, punctuation ignored). Each spec adds its own under \"say\".",
  "backwater": "back water",
  "backwaters": "back waters",
- "Kerala": "केरल",
+ "Kerala": "കേരളം",
  "Kuttanad": "കുട്ടനാട്",
  "Alappuzha": "ആലപ്പുഴ",
  "Alleppey": "ആലപ്പുഴ",
