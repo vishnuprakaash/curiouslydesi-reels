@@ -186,10 +186,12 @@ pump pushing water out, the lake being drained, the cooker trapping steam). A re
 + icon cards is a "map explainer" and is not acceptable.
 - Use **4 to 8 studio scenes** per reel, on the lines that explain HOW or WHY (usually the middle
   of the reel). Keep the map for the hook, the "where", the twist and the payoff.
-- Build the studio scenes of one reel as ONE consistent illustrated world: same ground profile and
-  layout in every studio scene, and change only what the line is about (the wall appears, the water
-  drops, the pump starts, salt water arrives, the gate closes). The viewer should feel they are
-  watching one place change, step by step.
+- Build the studio scenes of one reel as ONE consistent illustrated world (same ground profile and
+  layout), BUT never show the same shot twice (Vishnu, Dec 12: "only one frame repeated" is a fail).
+  Vary the shot on every studio scene: a wide shot, a close-up on the thing the line names
+  (`frame` zoom 2-2.5 on the wall, the pump, the gate), a camera move that follows the action
+  (`frame.to` + `to_at`), and a top-down `aerial` view. Never two consecutive studio scenes with the
+  same kind and the same framing. Mix in map scenes between them.
 - Every element that a line talks about must appear ON the spoken word (`at`), and must literally
   be what the line says. Labels: 1-3 words, uppercase in the render, no more than 3 per scene.
 - Icon cards (`graphic` type icons/compare) are allowed only for analogies and lists, at most 3 per
@@ -224,6 +226,18 @@ to_x/to_y), `arrow` (`from`/`to` [x,y], animated flow: salt water, wind, monsoon
 (free text at x,y). Every element takes `at` (appears on that spoken word) and most take `label`
 and `color`. Ground and water are drawn in cross-section, so underground things (aquifers, tunnels,
 roots, a lake bed) can be shown by the ground profile and water bodies.
+
+Diorama camera: `"frame": {"x": 42, "y": 45, "zoom": 2.4}` frames a close-up around that point
+(x 0-100, y = elevation); add `"to": {"x": 60, "y": 44, "zoom": 1.2}, "to_at": "word", "to_s": 2`
+to move or zoom out on a word (a reveal). Extra element: `wheel` (a hand/foot-turned water wheel
+with a worker, lifting water towards `to_x`).
+
+**`"kind": "aerial"`**: a top-down view of walled field blocks with canals between them.
+`rows`, `cols`, `lake` (blocks start under water), `walls_at` (walls draw around each block on that
+word), `drain_at` (the lake drains away), `pumps_at` (pumps spray water out into the canals),
+`salt_at` (canals turn red), `boats`, `highlight` [row, col], `crop` rice|wheat, `tilt`,
+`labels` [{"text", "r", "c", "at", "color"}], `stamp`/`stamp_at`. Use it for "seen from above"
+lines: patchworks of fields, polders, terraces, plots, a lake being reclaimed.
 
 **`"kind": "pot"`**: a pot or pressure cooker on a flame (kitchen science): `air`, `steam`,
 `bubbles`, `flame`, `cooker`, `trapped`, `thermo`/`thermoFrom`, `bowl`, `stamp`.

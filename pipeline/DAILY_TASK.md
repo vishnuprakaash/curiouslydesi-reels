@@ -59,7 +59,8 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    every viewer it addresses. Fix the spec until every scene passes.
    **Crux check (Vishnu, Dec 12):** list the 4-8 lines that explain how or why, and confirm each
    has a studio scene that SHOWS it animated (spec_guide "Show the crux"), all in one consistent
-   illustrated world. Map + icon cards alone fail this check.
+   illustrated world, with a different shot each time (wide, close-up, camera move, aerial).
+   Map + icon cards alone fail this check, and so does the same shot repeated.
    **Text check (Vishnu, Dec 12):** in the preview sheet, no label, headline, caption or card may
    overlap another. Fix by moving `side`, dropping a label or splitting the scene.
    **Flow check (Vishnu, Dec 10):** read the lines aloud in order. Does each one follow from the

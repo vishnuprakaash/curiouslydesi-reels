@@ -2,6 +2,7 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { BLACK, BOLD, C, XBOLD, col, shadow } from "../theme";
 import { Pot } from "./Pot";
 import { Diorama, Stamp } from "./Diorama";
+import { Aerial } from "./Aerial";
 import type { Chunk, Scene } from "../Reel";
 
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -53,6 +54,7 @@ export const Studio = ({ scene, dur, enter, exit, chunks }: { scene: Scene; dur:
       {scene.headline && <Headline hl={scene.headline} />}
       {st.kind === "pot" && <Pot {...st} />}
       {st.kind === "diorama" && <Diorama {...st} at={at} />}
+      {st.kind === "aerial" && <Aerial {...st} at={at} />}
       {st.stamp && st.kind !== "pot" && <Stamp text={String(st.stamp).toUpperCase()} t0={at(st.stamp_at, 1.0)} />}
     </AbsoluteFill>
   );
