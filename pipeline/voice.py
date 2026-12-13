@@ -205,7 +205,9 @@ def lexicon(spec):
     except FileNotFoundError:
         pass
     lx.update(spec.get("say") or {})
-    return {norm(k): v for k, v in lx.items() if not k.startswith("_")}
+    # multi-word names ("Sri Vijaya Puram") are kept as space-joined keys and matched across words
+    return {(" ".join(norm(p) for p in k.split()) if " " in k.strip() else norm(k)): v
+            for k, v in lx.items() if not k.startswith("_")}
 
 
 def respell(toks, lx):
@@ -219,6 +221,22 @@ def respell(toks, lx):
             key = norm(core[:-2] if poss else core)
             new.append(lx[key] + poss + tail if key in lx else w)
         out.append((disp, new))
+    phrases = sorted((k for k in lx if " " in k), key=lambda k: -len(k.split()))
+    if phrases:  # swap multi-word names: the first word takes the respelling, the rest go quiet
+        flat = [(ti, wi) for ti, (_, sp) in enumerate(out) for wi in range(len(sp))]
+        get = lambda q: out[q[0]][1][q[1]]
+        k = 0
+        while k < len(flat):
+            for ph in phrases:
+                n = len(ph.split())
+                if k + n <= len(flat) and " ".join(norm(get(q)) for q in flat[k:k + n]) == ph:
+                    last = get(flat[k + n - 1]); tail = last[len(re.sub(r"[.,?!:;]+$", "", last)):]
+                    for j, q in enumerate(flat[k:k + n]):
+                        out[q[0]][1][q[1]] = lx[ph] + tail if j == 0 else ""
+                    k += n - 1
+                    break
+            k += 1
+        out = [(d, [w for w in sp if w]) for d, sp in out]
     return out
 
 
@@ -266,7 +284,7 @@ def gemini_voice(a, spec, lines, wm):
         toks, text = line_text(raw, "gemini")
         toks_all.append(toks); texts.append(text)
         rs = respell(toks, lx)
-        said.append(" ".join((" ".join(sp) + (d[-1] if d[-1:] in ".,?!:;" and sp[-1][-1:] not in ".,?!:;" else "")) for d, sp in rs))
+        said.append(" ".join((" ".join(sp) + (d[-1] if d[-1:] in ".,?!:;" and sp[-1][-1:] not in ".,?!:;" else "")) for d, sp in rs if sp))
     voice = os.environ.get("GEMINI_VOICE") or "Charon"
     script = gemini_tts.script_text(said, hero_stress(spec, len(lines)))
     print("sent to Gemini:\n" + script, flush=True)
