@@ -1,0 +1,1073 @@
+{
+ "topic": "Kongthong, Meghalaya's whistling village where every name is a tune",
+ "length": "long",
+ "title": "In this village, your name is a song",
+ "hook": {
+  "style": "mystery",
+  "kicker": "YOUR NAME IS",
+  "big": "A SONG",
+  "small": "IN THIS VILLAGE",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "What if your name was a tune?",
+    "cover": "NAME = TUNE?"
+   },
+   {
+    "style": "you",
+    "line": "Your mum calls you by name. Here, she sings it.",
+    "cover": "MUM SINGS IT"
+   }
+  ]
+ },
+ "cover": {
+  "text": "YOUR NAME IS A SONG",
+  "highlight": "SONG",
+  "kicker": "INDIA'S WHISTLING VILLAGE",
+  "scene_line": 9,
+  "at": 0.95
+ },
+ "music": "docu-pluck",
+ "lines": [
+  "In this village, your name is a song.",
+  "Not a word, not a nickname. A tune, and nobody else has the same one.",
+  "It's like the ringtone you set for your mum. You know who's calling before you look.",
+  "So where is this village, and why would anyone need a tune for a name?",
+  "It's Kongthong, a Khasi village in Meghalaya, about {60 km|sixty kilometres} from Shillong.",
+  "Around {700|seven hundred} people live here, each with a tune of their own.",
+  "The tune is made by the mother, soon after her baby is born.",
+  "She hums it again and again, until the baby knows it as its name.",
+  "Every tune comes in two sizes. A short one, used at home, like a pet name.",
+  "And a long one, for calling across the forest and the fields.",
+  "Here's why that matters. These hills are steep, and the forest is thick.",
+  "A shout fades after about {200 m|two hundred metres}, but a whistle can carry more than a kilometre.",
+  "That's because a whistle sits at a high pitch, above the noise of wind and leaves, so it cuts through.",
+  "So a long name-tune can find you across a valley, where words would get lost.",
+  "India even sent Kongthong to a UN contest for the world's best tourism villages.",
+  "So next time your phone plays your mum's ringtone, think of Kongthong, where a mother's tune is the name itself.",
+  "Quick quiz: in Kongthong, who creates a baby's name-tune? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 91.6,
+    "lat": 25.35,
+    "width": 4
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 91.6,
+    "lat": 25.35,
+    "width": 5
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🔤",
+     "title": "YOUR NAME",
+     "value": "A WORD"
+    },
+    "right": {
+     "icon": "🎵",
+     "title": "IN THIS VILLAGE",
+     "value": "A TUNE"
+    },
+    "at_right": "tune,"
+   }
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 88,
+    "lat": 24,
+    "width": 14
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "📱",
+      "label": "MUM CALLING"
+     },
+     {
+      "icon": "🎵",
+      "label": "HER RINGTONE"
+     },
+     {
+      "icon": "✅",
+      "label": "YOU KNOW IT"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 84,
+    "lat": 22,
+    "width": 34
+   },
+   "headline": {
+    "text": "WHERE? WHY?",
+    "color": "teal",
+    "at": "where"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Meghalaya",
+     "color": "saffron",
+     "at": "village,"
+    }
+   ]
+  },
+  {
+   "from_line": 4,
+   "camera": {
+    "lon": 91.7,
+    "lat": 25.4,
+    "width": 4
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Meghalaya",
+     "color": "saffron",
+     "at": "Meghalaya,"
+    },
+    {
+     "type": "place",
+     "name": "KONGTHONG",
+     "lon": 91.48,
+     "lat": 25.18,
+     "color": "saffron",
+     "side": "l",
+     "pulse": true,
+     "at": "Kongthong,"
+    },
+    {
+     "type": "place",
+     "name": "SHILLONG",
+     "lon": 91.88,
+     "lat": 25.57,
+     "color": "teal",
+     "side": "r",
+     "at": "Shillong."
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       91.48,
+       25.18
+      ],
+      [
+       91.88,
+       25.57
+      ]
+     ],
+     "color": "gold",
+     "label": "~60 KM",
+     "at": "60 km"
+    }
+   ]
+  },
+  {
+   "from_line": 5,
+   "studio": {
+    "kind": "iso",
+    "grid": [
+     "MMMMMMM",
+     "MPLLLPM",
+     "MLHHHLM",
+     "MLHHHLM",
+     "MPLHLPM",
+     "MMLLLMM",
+     "MMMMMMM"
+    ],
+    "labels": [
+     {
+      "text": "~700 PEOPLE",
+      "r": 1,
+      "c": 2,
+      "at": "700",
+      "color": "white"
+     },
+     {
+      "text": "~700 TUNES",
+      "r": 5,
+      "c": 5,
+      "at": "tune",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "BORN",
+      "label": "A NEW BABY",
+      "icon": "👶",
+      "at": "born.",
+      "color": "leaf"
+     },
+     {
+      "year": "HUM",
+      "label": "MUM'S OWN TUNE",
+      "icon": "🎶",
+      "at": "hums",
+      "color": "saffron"
+     },
+     {
+      "year": "NAME",
+      "label": "FOR LIFE",
+      "icon": "🏷️",
+      "at": "name.",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 8,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      30
+     ],
+     [
+      10,
+      34
+     ],
+     [
+      20,
+      54
+     ],
+     [
+      26,
+      58
+     ],
+     [
+      32,
+      56
+     ],
+     [
+      40,
+      44
+     ],
+     [
+      50,
+      26
+     ],
+     [
+      60,
+      44
+     ],
+     [
+      70,
+      60
+     ],
+     [
+      80,
+      62
+     ],
+     [
+      90,
+      48
+     ],
+     [
+      100,
+      42
+     ]
+    ],
+    "frame": {
+     "x": 27,
+     "y": 62,
+     "zoom": 2.4
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "river",
+      "x0": 45,
+      "x1": 55,
+      "level": 30
+     },
+     {
+      "type": "mountain",
+      "x": 62,
+      "height": 40,
+      "width": 40
+     },
+     {
+      "type": "house",
+      "x": 20,
+      "size": 0.9
+     },
+     {
+      "type": "house",
+      "x": 27
+     },
+     {
+      "type": "house",
+      "x": 33,
+      "size": 0.9
+     },
+     {
+      "type": "palm",
+      "x": 14,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 40,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 60,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 91,
+      "size": 0.8
+     },
+     {
+      "type": "field",
+      "x0": 70,
+      "x1": 84,
+      "crop": "ripe"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       21,
+       70
+      ],
+      "to": [
+       32,
+       70
+      ],
+      "color": "gold",
+      "label": "SHORT TUNE",
+      "at": "short"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 3,
+    "ground": [
+     [
+      0,
+      30
+     ],
+     [
+      10,
+      34
+     ],
+     [
+      20,
+      54
+     ],
+     [
+      26,
+      58
+     ],
+     [
+      32,
+      56
+     ],
+     [
+      40,
+      44
+     ],
+     [
+      50,
+      26
+     ],
+     [
+      60,
+      44
+     ],
+     [
+      70,
+      60
+     ],
+     [
+      80,
+      62
+     ],
+     [
+      90,
+      48
+     ],
+     [
+      100,
+      42
+     ]
+    ],
+    "frame": {
+     "x": 27,
+     "y": 62,
+     "zoom": 2.2,
+     "to": {
+      "x": 52,
+      "y": 55,
+      "zoom": 1.05
+     },
+     "to_at": "long",
+     "to_s": 2.2
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "river",
+      "x0": 45,
+      "x1": 55,
+      "level": 30
+     },
+     {
+      "type": "mountain",
+      "x": 62,
+      "height": 40,
+      "width": 40
+     },
+     {
+      "type": "house",
+      "x": 20,
+      "size": 0.9
+     },
+     {
+      "type": "house",
+      "x": 27
+     },
+     {
+      "type": "house",
+      "x": 33,
+      "size": 0.9
+     },
+     {
+      "type": "palm",
+      "x": 14,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 40,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 60,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 91,
+      "size": 0.8
+     },
+     {
+      "type": "field",
+      "x0": 70,
+      "x1": 84,
+      "crop": "ripe"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       30,
+       74
+      ],
+      "to": [
+       76,
+       74
+      ],
+      "color": "saffron",
+      "label": "LONG TUNE",
+      "at": "long"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "iso",
+    "grid": [
+     "MMPMMPM",
+     "PMMPMMP",
+     "MPMMPMM",
+     "MMPMPMM",
+     "PMMPMMP",
+     "MPMMMPM"
+    ],
+    "labels": [
+     {
+      "text": "STEEP HILLS",
+      "r": 1,
+      "c": 2,
+      "at": "steep,",
+      "color": "white"
+     },
+     {
+      "text": "THICK FOREST",
+      "r": 4,
+      "c": 4,
+      "at": "thick.",
+      "color": "leaf"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 11,
+   "studio": {
+    "kind": "wipe",
+    "at": "whistle",
+    "before_label": "SHOUT",
+    "after_label": "WHISTLE",
+    "before": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 2,
+     "ground": [
+      [
+       0,
+       30
+      ],
+      [
+       10,
+       34
+      ],
+      [
+       20,
+       54
+      ],
+      [
+       26,
+       58
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       40,
+       44
+      ],
+      [
+       50,
+       26
+      ],
+      [
+       60,
+       44
+      ],
+      [
+       70,
+       60
+      ],
+      [
+       80,
+       62
+      ],
+      [
+       90,
+       48
+      ],
+      [
+       100,
+       42
+      ]
+     ],
+     "elements": [
+      {
+       "type": "water",
+       "kind": "river",
+       "x0": 45,
+       "x1": 55,
+       "level": 30
+      },
+      {
+       "type": "mountain",
+       "x": 62,
+       "height": 40,
+       "width": 40
+      },
+      {
+       "type": "house",
+       "x": 20,
+       "size": 0.9
+      },
+      {
+       "type": "house",
+       "x": 27
+      },
+      {
+       "type": "house",
+       "x": 33,
+       "size": 0.9
+      },
+      {
+       "type": "palm",
+       "x": 14,
+       "size": 0.8
+      },
+      {
+       "type": "palm",
+       "x": 40,
+       "size": 0.8
+      },
+      {
+       "type": "palm",
+       "x": 60,
+       "size": 0.8
+      },
+      {
+       "type": "palm",
+       "x": 91,
+       "size": 0.8
+      },
+      {
+       "type": "field",
+       "x0": 70,
+       "x1": 84,
+       "crop": "ripe"
+      },
+      {
+       "type": "arrow",
+       "from": [
+        30,
+        74
+       ],
+       "to": [
+        42,
+        70
+       ],
+       "color": "chili",
+       "label": "~200 M",
+       "at": "shout"
+      }
+     ]
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 2,
+     "ground": [
+      [
+       0,
+       30
+      ],
+      [
+       10,
+       34
+      ],
+      [
+       20,
+       54
+      ],
+      [
+       26,
+       58
+      ],
+      [
+       32,
+       56
+      ],
+      [
+       40,
+       44
+      ],
+      [
+       50,
+       26
+      ],
+      [
+       60,
+       44
+      ],
+      [
+       70,
+       60
+      ],
+      [
+       80,
+       62
+      ],
+      [
+       90,
+       48
+      ],
+      [
+       100,
+       42
+      ]
+     ],
+     "elements": [
+      {
+       "type": "water",
+       "kind": "river",
+       "x0": 45,
+       "x1": 55,
+       "level": 30
+      },
+      {
+       "type": "mountain",
+       "x": 62,
+       "height": 40,
+       "width": 40
+      },
+      {
+       "type": "house",
+       "x": 20,
+       "size": 0.9
+      },
+      {
+       "type": "house",
+       "x": 27
+      },
+      {
+       "type": "house",
+       "x": 33,
+       "size": 0.9
+      },
+      {
+       "type": "palm",
+       "x": 14,
+       "size": 0.8
+      },
+      {
+       "type": "palm",
+       "x": 40,
+       "size": 0.8
+      },
+      {
+       "type": "palm",
+       "x": 60,
+       "size": 0.8
+      },
+      {
+       "type": "palm",
+       "x": 91,
+       "size": 0.8
+      },
+      {
+       "type": "field",
+       "x0": 70,
+       "x1": 84,
+       "crop": "ripe"
+      },
+      {
+       "type": "arrow",
+       "from": [
+        30,
+        74
+       ],
+       "to": [
+        88,
+        72
+       ],
+       "color": "teal",
+       "label": "1 KM+",
+       "at": "kilometre."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 91.5,
+    "lat": 25.25,
+    "width": 5
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🌬️",
+      "label": "WIND: LOW"
+     },
+     {
+      "icon": "🍃",
+      "label": "LEAVES: LOW"
+     },
+     {
+      "icon": "🎶",
+      "label": "WHISTLE: HIGH"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 13,
+   "hero": "valley,",
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      30
+     ],
+     [
+      10,
+      34
+     ],
+     [
+      20,
+      54
+     ],
+     [
+      26,
+      58
+     ],
+     [
+      32,
+      56
+     ],
+     [
+      40,
+      44
+     ],
+     [
+      50,
+      26
+     ],
+     [
+      60,
+      44
+     ],
+     [
+      70,
+      60
+     ],
+     [
+      80,
+      62
+     ],
+     [
+      90,
+      48
+     ],
+     [
+      100,
+      42
+     ]
+    ],
+    "frame": {
+     "x": 78,
+     "y": 64,
+     "zoom": 2.2,
+     "to": {
+      "x": 52,
+      "y": 52,
+      "zoom": 1.0
+     },
+     "to_at": "valley,",
+     "to_s": 2.4
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "river",
+      "x0": 45,
+      "x1": 55,
+      "level": 30
+     },
+     {
+      "type": "mountain",
+      "x": 62,
+      "height": 40,
+      "width": 40
+     },
+     {
+      "type": "house",
+      "x": 20,
+      "size": 0.9
+     },
+     {
+      "type": "house",
+      "x": 27
+     },
+     {
+      "type": "house",
+      "x": 33,
+      "size": 0.9
+     },
+     {
+      "type": "palm",
+      "x": 14,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 40,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 60,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 91,
+      "size": 0.8
+     },
+     {
+      "type": "field",
+      "x0": 70,
+      "x1": 84,
+      "crop": "ripe"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       28,
+       76
+      ],
+      "to": [
+       78,
+       72
+      ],
+      "color": "saffron",
+      "label": "NAME-TUNE",
+      "at": "valley,"
+     },
+     {
+      "type": "label",
+      "x": 50,
+      "y": 44,
+      "text": "WORDS GET LOST",
+      "color": "chili",
+      "at": "lost."
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 91.6,
+    "lat": 25.35,
+    "width": 6
+   },
+   "headline": {
+    "text": "UN CONTEST PICK",
+    "sub": "BEST TOURISM VILLAGES",
+    "color": "gold",
+    "at": "UN"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KONGTHONG",
+     "lon": 91.48,
+     "lat": 25.18,
+     "color": "saffron",
+     "side": "l",
+     "pulse": true,
+     "at": "Kongthong"
+    }
+   ]
+  },
+  {
+   "from_line": 15,
+   "camera": {
+    "lon": 91.5,
+    "lat": 25.25,
+    "width": 3
+   },
+   "headline": {
+    "text": "A MOTHER'S TUNE",
+    "color": "saffron",
+    "at": "mother's"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KONGTHONG",
+     "lon": 91.48,
+     "lat": 25.18,
+     "color": "saffron",
+     "side": "l",
+     "pulse": true,
+     "at": "Kongthong,"
+    }
+   ]
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 91.5,
+    "lat": 25.25,
+    "width": 3
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "In Kongthong, who creates a baby's name-tune?",
+  "options": [
+   "The village head",
+   "The mother",
+   "The father"
+  ],
+  "answer": 1
+ },
+ "caption": "In Kongthong, a village in Meghalaya's Khasi Hills, every person's name is a tune made up by their mother. There's a short version for home and a long one that carries across the hills. What would your name-tune sound like?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Kongthong",
+  "#Meghalaya",
+  "#WhistlingVillage",
+  "#IncredibleIndia"
+ ],
+ "sources": [
+  {
+   "claim": "Location in East Khasi Hills, Khasi village, mother gives each newborn a tune, short and long versions, UNWTO Best Village nomination",
+   "title": "Kongthong, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kongthong"
+  },
+  {
+   "claim": "About 60 km from Shillong, ~700 villagers with ~700 tunes, mother composes after birth, short tune at home, full tune in jungle and fields, Tourism Ministry nomination for UNWTO Best Tourism Villages",
+   "title": "Whistling village: tale of Meghalaya's Kongthong, ThePrint",
+   "url": "https://theprint.in/india/whistling-village-tale-of-meghalayas-kongthong-where-your-name-is-a-song-2/1387361/"
+  },
+  {
+   "claim": "Whistles carry over 1 km vs ~200 m for shouting; whistles sit at 1-4 kHz, above most ambient noise",
+   "title": "Whistled languages, Knowable Magazine",
+   "url": "https://knowablemagazine.org/article/mind/2021/whistled-languages"
+  },
+  {
+   "claim": "Mother hums the tune; tradition jingrwai iawbei",
+   "title": "Kongthong: Northeast's whistling village, India Today NE",
+   "url": "https://www.indiatodayne.in/visualstories/webstories/kongthong-northeasts-whistling-village-78426-27-11-2023"
+  }
+ ],
+ "_fact_check_notes": "Picked (scores: uncommon 4, curiosity 5, your life 3, visual 4, verifiable 4 = 20; FAKE + OFFBEAT after a SCIENCE reel; hook style mystery, last 2 were you/impossible). Population: Census 2011 says 567, ThePrint ~700 now, so 'around 700'. Distances for shout vs whistle are general whistled-speech figures (Knowable/Meyer), not measured in Kongthong; the line says 'a whistle can carry', not 'their tunes carry'. UNWTO nomination year differs (Wikipedia 2021, ThePrint implies 2022), so no year is said. Khasi is written in the Latin script, so Kongthong/Shillong/Khasi/Meghalaya have no native-script swap (no 'say' entries; Hindi would be wrong for a Khasi place). Scene kinds used: iso, timeline, diorama, wipe. A 'person singing / sound waves' element would show the hum better than the timeline."
+}
