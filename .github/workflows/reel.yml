@@ -86,6 +86,7 @@ jobs:
           name: reel-${{ steps.pick.outputs.name }}
           path: |
             out/${{ steps.pick.outputs.name }}/reel.mp4
+            out/${{ steps.pick.outputs.name }}/cover.jpg
             out/${{ steps.pick.outputs.name }}/qa/sheet.jpg
             out/${{ steps.pick.outputs.name }}/timing.json
           retention-days: 3
