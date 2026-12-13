@@ -1,0 +1,1073 @@
+{
+ "topic": "Barren Island: India's only active volcano, and why it exists",
+ "length": "long",
+ "title": "India has a volcano that's still erupting",
+ "hook": {
+  "style": "impossible",
+  "kicker": "INDIA HAS A",
+  "big": "VOLCANO",
+  "small": "STILL ERUPTING",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "Where is India's only live volcano?",
+    "cover": "WHERE IS IT?"
+   },
+   {
+    "style": "you",
+    "line": "The ground under you moves five centimetres a year.",
+    "cover": "INDIA IS MOVING"
+   }
+  ]
+ },
+ "cover": {
+  "text": "INDIA HAS A LIVE VOLCANO",
+  "highlight": "VOLCANO",
+  "kicker": "STILL ERUPTING",
+  "scene_line": 14,
+  "at": 0.95
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Sri Vijaya Puram": "श्री विजयपुरम",
+  "Andaman": "अंडमान",
+  "Andamans": "अंडमान"
+ },
+ "lines": [
+  "India has a volcano that is still erupting.",
+  "Not somewhere far away, but right here. So where is it, and why does it exist?",
+  "The answer is moving under your feet, right now.",
+  "Meet Barren Island, in the Andaman Sea, about {138 km|a hundred and thirty-eight kilometres} from Sri Vijaya Puram, the old Port Blair.",
+  "Nobody lives there, except goats left by British sailors in {1891|eighteen ninety-one}.",
+  "From a boat, it looks like a small hill, about {354 m|three hundred and fifty-four metres} tall.",
+  "But that's just the tip. Its base sits more than {2 km|two kilometres} under the sea.",
+  "So most of this volcano is hidden underwater, like an iceberg.",
+  "Now, why is it here? Because India itself is moving.",
+  "The plate that carries India drifts north-east, about {5 cm|five centimetres} a year.",
+  "That's roughly as fast as your fingernails grow.",
+  "Near the Andamans, this plate slides down under another one, the Burma plate.",
+  "As it sinks into the hot earth, water is squeezed out of its rocks.",
+  "That water makes the rock above it melt, into magma.",
+  "The magma pushes up through the sea floor, and breaks out as Barren Island.",
+  "It woke up in {1991|nineteen ninety-one} after more than a century of quiet, and has kept erupting since, even this year.",
+  "So next time you trim your nails, remember: India moved that much too, and that push keeps our only live volcano burning.",
+  "Quick quiz: how far does the Indian plate move in a year? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 93.86,
+    "lat": 12.28,
+    "width": 6
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 84,
+    "lat": 19,
+    "width": 34
+   },
+   "headline": {
+    "text": "WHERE? WHY?",
+    "color": "teal",
+    "at": "where"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron",
+     "at": "India."
+    }
+   ]
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 86,
+    "lat": 17,
+    "width": 30
+   },
+   "headline": {
+    "text": "UNDER YOUR FEET",
+    "color": "saffron",
+    "at": "feet,"
+   },
+   "map": [
+    {
+     "type": "zone",
+     "lon": 93.86,
+     "lat": 12.28,
+     "radius_km": 120,
+     "color": "chili",
+     "at": "moving"
+    }
+   ]
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 93.3,
+    "lat": 12.0,
+    "width": 5
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "SRI VIJAYA PURAM",
+     "sub": "PORT BLAIR",
+     "lon": 92.73,
+     "lat": 11.62,
+     "color": "teal",
+     "side": "l",
+     "at": "Sri"
+    },
+    {
+     "type": "place",
+     "name": "BARREN ISLAND",
+     "lon": 93.86,
+     "lat": 12.28,
+     "color": "chili",
+     "side": "r",
+     "pulse": true,
+     "at": "Barren"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       92.73,
+       11.62
+      ],
+      [
+       93.86,
+       12.28
+      ]
+     ],
+     "curved": true,
+     "color": "gold",
+     "label": "138 KM",
+     "at": "138 km"
+    }
+   ]
+  },
+  {
+   "from_line": 4,
+   "studio": {
+    "kind": "iso",
+    "grid": [
+     "SSSSSSSS",
+     "SSSLLSSS",
+     "SSLMMLSS",
+     "SLMMMMLS",
+     "SLMMMMLS",
+     "SSLMMLSS",
+     "SSSLLSSS",
+     "SSSSSSSS"
+    ],
+    "labels": [
+     {
+      "text": "NO PEOPLE",
+      "r": 1,
+      "c": 4,
+      "at": "Nobody",
+      "color": "white"
+     },
+     {
+      "text": "ONLY GOATS",
+      "r": 5,
+      "c": 4,
+      "at": "goats",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 5,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      0
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      30,
+      22
+     ],
+     [
+      40,
+      46
+     ],
+     [
+      46,
+      64
+     ],
+     [
+      48,
+      68
+     ],
+     [
+      50,
+      64.5
+     ],
+     [
+      52,
+      68
+     ],
+     [
+      54,
+      64
+     ],
+     [
+      60,
+      46
+     ],
+     [
+      70,
+      22
+     ],
+     [
+      82,
+      2
+     ],
+     [
+      100,
+      0
+     ]
+    ],
+    "frame": {
+     "x": 50,
+     "y": 63,
+     "zoom": 2.4
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 100,
+      "level": 60
+     },
+     {
+      "type": "boat",
+      "x0": 32,
+      "x1": 40,
+      "secs": 10,
+      "loop": false
+     },
+     {
+      "type": "plume",
+      "x": 50,
+      "y": 65,
+      "size": 0.45
+     },
+     {
+      "type": "measure",
+      "x": 58,
+      "y0": 60,
+      "y1": 68,
+      "label": "354 M",
+      "at": "354 m"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      0
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      30,
+      22
+     ],
+     [
+      40,
+      46
+     ],
+     [
+      46,
+      64
+     ],
+     [
+      48,
+      68
+     ],
+     [
+      50,
+      64.5
+     ],
+     [
+      52,
+      68
+     ],
+     [
+      54,
+      64
+     ],
+     [
+      60,
+      46
+     ],
+     [
+      70,
+      22
+     ],
+     [
+      82,
+      2
+     ],
+     [
+      100,
+      0
+     ]
+    ],
+    "frame": {
+     "x": 50,
+     "y": 63,
+     "zoom": 2.4,
+     "to": {
+      "x": 50,
+      "y": 36,
+      "zoom": 1.0
+     },
+     "to_at": "base",
+     "to_s": 2.4
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 100,
+      "level": 60
+     },
+     {
+      "type": "plume",
+      "x": 50,
+      "y": 65,
+      "size": 0.45
+     },
+     {
+      "type": "level",
+      "y": 60,
+      "label": "SEA LEVEL",
+      "label_x": 84,
+      "at": "base"
+     },
+     {
+      "type": "measure",
+      "x": 80,
+      "y0": 60,
+      "y1": 0,
+      "label": "2 KM+",
+      "at": "2 km"
+     },
+     {
+      "type": "label",
+      "x": 50,
+      "y": 36,
+      "text": "HIDDEN UNDERWATER",
+      "color": "sky",
+      "at": "underwater,"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 8,
+   "camera": {
+    "lon": 85,
+    "lat": 17,
+    "width": 40
+   },
+   "headline": {
+    "text": "INDIA IS MOVING",
+    "color": "saffron",
+    "at": "moving."
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron",
+     "label": "INDIA",
+     "at": "India"
+    }
+   ]
+  },
+  {
+   "from_line": 9,
+   "camera": {
+    "lon": 86,
+    "lat": 18,
+    "width": 40
+   },
+   "headline": {
+    "text": "INDIAN PLATE",
+    "sub": "ABOUT 5 CM A YEAR",
+    "color": "teal",
+    "at": "5 cm"
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       77,
+       13
+      ],
+      [
+       81,
+       17
+      ],
+      [
+       85,
+       21
+      ]
+     ],
+     "color": "teal",
+     "label": "NORTH-EAST",
+     "at": "north-east,"
+    }
+   ]
+  },
+  {
+   "from_line": 10,
+   "camera": {
+    "lon": 86,
+    "lat": 18,
+    "width": 40
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "💅",
+     "title": "YOUR NAILS",
+     "value": "GROW"
+    },
+    "right": {
+     "icon": "🗺️",
+     "title": "INDIA'S PLATE",
+     "value": "≈ SAME SPEED"
+    },
+    "at_right": "fast"
+   }
+  },
+  {
+   "from_line": 11,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "soil": "rock",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      40
+     ],
+     [
+      30,
+      38
+     ],
+     [
+      36,
+      33
+     ],
+     [
+      42,
+      38
+     ],
+     [
+      55,
+      44
+     ],
+     [
+      64,
+      52
+     ],
+     [
+      68,
+      60
+     ],
+     [
+      70,
+      63
+     ],
+     [
+      71,
+      61.5
+     ],
+     [
+      72,
+      63
+     ],
+     [
+      74,
+      60
+     ],
+     [
+      80,
+      50
+     ],
+     [
+      100,
+      46
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 100,
+      "level": 58
+     },
+     {
+      "type": "slab",
+      "from": [
+       0,
+       37
+      ],
+      "to": [
+       60,
+       -8
+      ],
+      "thick": 8,
+      "label": "INDIAN PLATE",
+      "at": "slides"
+     },
+     {
+      "type": "label",
+      "x": 86,
+      "y": 30,
+      "text": "BURMA PLATE",
+      "color": "gold",
+      "at": "Burma"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 12,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "soil": "rock",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      40
+     ],
+     [
+      30,
+      38
+     ],
+     [
+      36,
+      33
+     ],
+     [
+      42,
+      38
+     ],
+     [
+      55,
+      44
+     ],
+     [
+      64,
+      52
+     ],
+     [
+      68,
+      60
+     ],
+     [
+      70,
+      63
+     ],
+     [
+      71,
+      61.5
+     ],
+     [
+      72,
+      63
+     ],
+     [
+      74,
+      60
+     ],
+     [
+      80,
+      50
+     ],
+     [
+      100,
+      46
+     ]
+    ],
+    "frame": {
+     "x": 48,
+     "y": 6,
+     "zoom": 2.1
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 100,
+      "level": 58
+     },
+     {
+      "type": "slab",
+      "from": [
+       0,
+       37
+      ],
+      "to": [
+       60,
+       -8
+      ],
+      "thick": 8
+     },
+     {
+      "type": "label",
+      "x": 30,
+      "y": -12,
+      "text": "HOT EARTH",
+      "color": "chili",
+      "at": "hot"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       50,
+       6
+      ],
+      "to": [
+       53,
+       20
+      ],
+      "color": "sky",
+      "label": "WATER",
+      "at": "water"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       58,
+       0
+      ],
+      "to": [
+       61,
+       15
+      ],
+      "color": "sky",
+      "at": "squeezed"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 13,
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "soil": "rock",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      40
+     ],
+     [
+      30,
+      38
+     ],
+     [
+      36,
+      33
+     ],
+     [
+      42,
+      38
+     ],
+     [
+      55,
+      44
+     ],
+     [
+      64,
+      52
+     ],
+     [
+      68,
+      60
+     ],
+     [
+      70,
+      63
+     ],
+     [
+      71,
+      61.5
+     ],
+     [
+      72,
+      63
+     ],
+     [
+      74,
+      60
+     ],
+     [
+      80,
+      50
+     ],
+     [
+      100,
+      46
+     ]
+    ],
+    "frame": {
+     "x": 52,
+     "y": 10,
+     "zoom": 2.0,
+     "to": {
+      "x": 60,
+      "y": 24,
+      "zoom": 1.5
+     },
+     "to_at": "magma.",
+     "to_s": 2
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 100,
+      "level": 58
+     },
+     {
+      "type": "slab",
+      "from": [
+       0,
+       37
+      ],
+      "to": [
+       60,
+       -8
+      ],
+      "thick": 8
+     },
+     {
+      "type": "arrow",
+      "from": [
+       50,
+       6
+      ],
+      "to": [
+       53,
+       20
+      ],
+      "color": "sky"
+     },
+     {
+      "type": "magma",
+      "points": [
+       [
+        56,
+        22
+       ],
+       [
+        59,
+        28
+       ]
+      ],
+      "chamber_w": 9,
+      "chamber_h": 4,
+      "label": "MAGMA",
+      "label_dx": -180,
+      "at": "melt,"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 14,
+   "hero": "Barren",
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "soil": "rock",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      40
+     ],
+     [
+      30,
+      38
+     ],
+     [
+      36,
+      33
+     ],
+     [
+      42,
+      38
+     ],
+     [
+      55,
+      44
+     ],
+     [
+      64,
+      52
+     ],
+     [
+      68,
+      60
+     ],
+     [
+      70,
+      63
+     ],
+     [
+      71,
+      61.5
+     ],
+     [
+      72,
+      63
+     ],
+     [
+      74,
+      60
+     ],
+     [
+      80,
+      50
+     ],
+     [
+      100,
+      46
+     ]
+    ],
+    "frame": {
+     "x": 64,
+     "y": 42,
+     "zoom": 1.5
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 100,
+      "level": 58
+     },
+     {
+      "type": "slab",
+      "from": [
+       0,
+       37
+      ],
+      "to": [
+       60,
+       -8
+      ],
+      "thick": 8
+     },
+     {
+      "type": "magma",
+      "points": [
+       [
+        56,
+        22
+       ],
+       [
+        62,
+        34
+       ],
+       [
+        67,
+        48
+       ],
+       [
+        71,
+        62.5
+       ]
+      ],
+      "chamber_w": 9,
+      "chamber_h": 4,
+      "at": "pushes",
+      "secs": 1.8
+     },
+     {
+      "type": "plume",
+      "x": 71,
+      "y": 63,
+      "size": 1.1,
+      "at": "breaks"
+     },
+     {
+      "type": "label",
+      "x": 48,
+      "y": 70,
+      "text": "BARREN ISLAND",
+      "color": "chili",
+      "at": "Barren"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 15,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "1991",
+      "label": "WAKES UP",
+      "icon": "🌋",
+      "at": "1991",
+      "color": "chili"
+     },
+     {
+      "year": "SINCE",
+      "label": "KEEPS ERUPTING",
+      "icon": "🌋",
+      "at": "erupting",
+      "color": "saffron"
+     },
+     {
+      "year": "2026",
+      "label": "ASH THIS YEAR",
+      "icon": "🌋",
+      "at": "year.",
+      "color": "chili"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 90,
+    "lat": 16,
+    "width": 26
+   },
+   "headline": {
+    "text": "STILL MOVING",
+    "sub": "STILL ERUPTING",
+    "color": "saffron",
+    "at": "push"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron"
+    },
+    {
+     "type": "place",
+     "name": "BARREN ISLAND",
+     "lon": 93.86,
+     "lat": 12.28,
+     "color": "chili",
+     "side": "r",
+     "pulse": true,
+     "at": "volcano"
+    }
+   ]
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 90,
+    "lat": 16,
+    "width": 26
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "How far does the Indian plate move in a year?",
+  "options": [
+   "About 5 mm",
+   "About 5 cm",
+   "About 5 m"
+  ],
+  "answer": 1
+ },
+ "caption": "India has a live volcano, and it erupted again this year. Barren Island sits in the Andaman Sea, and most of it is hidden under the waves. It exists because the plate carrying India keeps sliding under its neighbour, about as fast as your nails grow. Did you know India had an active volcano?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#BarrenIsland",
+  "#Andaman",
+  "#Volcano",
+  "#IndiaFacts"
+ ],
+ "sources": [
+  {
+   "claim": "Location, 138 km from Port Blair, 354 m peak, uninhabited, goats left in 1891, eruptions 1991 onwards, Indian plate under Burma plate",
+   "title": "Barren Island (Andaman Islands), Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Barren_Island_(Andaman_Islands)"
+  },
+  {
+   "claim": "Rises from about 2,250 m below sea level; 1991 ended a long quiet; ash plume 10 Jan 2026",
+   "title": "Barren Island, Global Volcanism Program, Smithsonian",
+   "url": "https://volcano.si.edu/volcano.cfm?vn=260010"
+  },
+  {
+   "claim": "South Asia's only active volcano, 138 km from Sri Vijaya Puram",
+   "title": "Barren Island, Incredible India (Ministry of Tourism)",
+   "url": "https://www.incredibleindia.gov.in/en/andaman-and-nicobar-islands/sri-vijaya-puram/barren-island"
+  },
+  {
+   "claim": "India moves about 5 cm a year",
+   "title": "Formation of the Himalayas, American Museum of Natural History",
+   "url": "https://amnh.org/exhibitions/permanent/planet-earth/why-are-there-ocean-basins-continents-and-mountains/mountain-building/modeling-mountain-building/formation-of-the-himalayas"
+  },
+  {
+   "claim": "Plates move roughly as fast as fingernails grow",
+   "title": "How fast do tectonic plates move? USGS",
+   "url": "https://www.usgs.gov/faqs/how-fast-do-tectonic-plates-move"
+  },
+  {
+   "claim": "Sinking plate releases water that melts the rock above into magma",
+   "title": "Convergent Plate Boundaries: Subduction Zones, US National Park Service",
+   "url": "https://www.nps.gov/subjects/geology/plate-tectonics-subduction-zones.htm"
+  }
+ ],
+ "_fact_check_notes": "Picked (scores: uncommon 4, curiosity 5, your life 4, visual 5, verifiable 5 = 23; SCIENCE + OFFBEAT after a HISTGEO reel; no overlap with railways, cyclones or Kerala). Base depth: Smithsonian says ~2,250 m, so 'more than 2 km'. Quiet before 1991: Wikipedia lists an 1852 eruption, Smithsonian says >200 years, so the script says 'more than a century'. 'Even this year' = Smithsonian ash plume on 10 Jan 2026. Plate speed: AMNH 5 cm/yr (Wikipedia: 5 cm/yr north-east); fingernail comparison from USGS ('roughly'). Port Blair renamed Sri Vijaya Puram in 2024. 'Our only live volcano' = only historically active one; India also has a mud volcano at Baratang, not counted."
+}

@@ -57,6 +57,13 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    that line is saying at that moment (no figure before it is spoken, no wrong-looking emoji such as
    🫘 for dal), (c) the hook card matches line 0, and (d) the payoff line is literally true for
    every viewer it addresses. Fix the spec until every scene passes.
+   **Crux check (Vishnu, Dec 12):** list the 4-8 lines that explain how or why, and confirm each
+   has a studio scene that SHOWS it animated (spec_guide "Show the crux"), all in one consistent
+   illustrated world, with a different shot each time (wide, close-up, camera move, aerial).
+   Use at least 3 different studio kinds per reel (permanent rule). Map + icon cards alone fail
+   this check, and so does the same shot repeated.
+   **Text check (Vishnu, Dec 12):** in the preview sheet, no label, headline, caption or card may
+   overlap another. Fix by moving `side`, dropping a label or splitting the scene.
    **Flow check (Vishnu, Dec 10):** read the lines aloud in order. Does each one follow from the
    last, with the connecting step spoken, not implied? If a line feels like a jump, add the missing
    step, even if the reel gets longer. Never cut words just to save seconds.
@@ -65,7 +72,8 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    (it is sent to Vishnu with the reel, not shown in the video).
 6. **Validate locally:** `python pipeline/make_reel.py specs/<date>.json --check` must print
    `spec ok`. Then render a still contact sheet with fake timing to eyeball the layout:
-   `python pipeline/preview.py specs/<date>.json` writes `out/<date>/qa/sheet.jpg`. Look at it and fix
+   `python pipeline/preview.py specs/<date>.json` writes `out/<date>-preview/qa/sheet.jpg` (map) and
+   `qa/studio.jpg` (one still per studio scene). Look at both and fix
    overlaps, off-screen labels or empty-looking scenes.
 7. **Ship it.** Tick the queue line as `- [x] <date> [PILLAR] ...`, append one line to
    `topics/history.md` (`- <date> | PILLAR | hook style | topic | 6-10 keywords`, with `OFFBEAT` after the pillar when it was one), commit `specs/<date>.json`,

@@ -1,0 +1,1021 @@
+{
+ "topic": "Dhanushkodi: the town a cyclone erased in 1964",
+ "title": "You could once take a train to Sri Lanka",
+ "length": "long",
+ "hook": {
+  "style": "you",
+  "kicker": "YOU COULD ONCE",
+  "big": "TRAIN",
+  "small": "TO SRI LANKA",
+  "alternates": [
+   {
+    "style": "impossible",
+    "line": "A whole town in Tamil Nadu vanished in one night.",
+    "cover": "GONE IN ONE NIGHT"
+   },
+   {
+    "style": "question",
+    "line": "Why did India's train to Sri Lanka stop?",
+    "cover": "WHY DID IT STOP?"
+   }
+  ]
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Dhanushkodi": "தனுஷ்கோடி",
+  "Rameswaram": "ராமேஸ்வரம்",
+  "Phailin": "Phailin"
+ },
+ "lines": [
+  "You could once take a train to Sri Lanka.",
+  "So why can't you today? Blame one night in {1964|nineteen sixty-four}, a night linked to an alert on your phone.",
+  "Back then, the Boat Mail left Chennai for Dhanushkodi, a busy town at the tip of Rameswaram island.",
+  "There, a ferry took you about {35 km|thirty-five kilometres} across the sea to a train for Colombo.",
+  "All on one ticket.",
+  "Then, on the night of {22 December|twenty-second December}, a powerful cyclone roared in from the sea.",
+  "Its winds shoved the sea ahead, like water sloshing to one end of a bathtub.",
+  "That wall of water is called a storm surge, and at Dhanushkodi it rose about {7 metres|seven metres}.",
+  "That's taller than a two-storey house.",
+  "It swept a passenger train off its tracks, with everyone on board lost.",
+  "The town was wrecked, and the government declared it unfit to live in.",
+  "Trains stopped at Rameswaram instead, and Dhanushkodi became a ghost town.",
+  "So what has changed since then?",
+  "Today, disaster alerts go straight to phones, in over {19|nineteen} Indian languages.",
+  "The national alert system has sent over {6,000 crore|six thousand crore} of them.",
+  "In {2013|twenty thirteen}, about {10 lakh|ten lakh} people were moved to safety before Cyclone Phailin hit.",
+  "The official toll was {38|thirty-eight}, against more than {10,000|ten thousand} in the {1999|nineteen ninety-nine} super cyclone.",
+  "So the next time a disaster alert buzzes on your phone, read it. Remember Dhanushkodi.",
+  "Quick quiz: what is the wall of water a cyclone pushes ashore called? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 80.5,
+    "lat": 9.5,
+    "width": 9
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 79.8,
+    "lat": 9.6,
+    "width": 7
+   },
+   "dim": false,
+   "headline": {
+    "text": "1964",
+    "sub": "ONE STORMY NIGHT",
+    "color": "chili",
+    "at": "1964,"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Sri Lanka",
+     "color": "teal",
+     "label": "SRI LANKA",
+     "at": "today?"
+    }
+   ]
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 79.9,
+    "lat": 11.2,
+    "width": 8
+   },
+   "dim": false,
+   "headline": {
+    "text": "THE BOAT MAIL",
+    "color": "gold",
+    "at": "Boat"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "CHENNAI",
+     "lon": 80.27,
+     "lat": 13.08,
+     "color": "teal",
+     "side": "r",
+     "at": "Chennai"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       80.27,
+       13.08
+      ],
+      [
+       79.83,
+       11.93
+      ],
+      [
+       79.13,
+       10.79
+      ],
+      [
+       78.8,
+       9.95
+      ],
+      [
+       79.12,
+       9.28
+      ],
+      [
+       79.31,
+       9.29
+      ],
+      [
+       79.44,
+       9.15
+      ]
+     ],
+     "color": "gold",
+     "at": "Chennai"
+    },
+    {
+     "type": "place",
+     "name": "DHANUSHKODI",
+     "lon": 79.44,
+     "lat": 9.15,
+     "color": "saffron",
+     "side": "l",
+     "pulse": true,
+     "at": "Dhanushkodi,"
+    }
+   ]
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 79.65,
+    "lat": 8.3,
+    "width": 6
+   },
+   "dim": false,
+   "headline": {
+    "text": "FERRY, THEN TRAIN",
+    "sub": "ABOUT 35 KM OF SEA",
+    "color": "teal",
+    "at": "35 km"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "DHANUSHKODI",
+     "lon": 79.44,
+     "lat": 9.15,
+     "color": "saffron",
+     "side": "l"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       79.44,
+       9.15
+      ],
+      [
+       79.73,
+       9.09
+      ]
+     ],
+     "color": "teal",
+     "curved": true,
+     "at": "ferry"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       79.73,
+       9.09
+      ],
+      [
+       79.95,
+       8.6
+      ],
+      [
+       79.84,
+       7.6
+      ],
+      [
+       79.86,
+       6.93
+      ]
+     ],
+     "color": "gold",
+     "at": "train,"
+    },
+    {
+     "type": "place",
+     "name": "COLOMBO",
+     "lon": 79.86,
+     "lat": 6.93,
+     "color": "gold",
+     "side": "r",
+     "at": "Colombo."
+    }
+   ]
+  },
+  {
+   "from_line": 4,
+   "camera": {
+    "lon": 79.7,
+    "lat": 8.6,
+    "width": 6.5
+   },
+   "headline": {
+    "text": "ONE TICKET",
+    "color": "gold",
+    "at": "ticket."
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🚆",
+      "label": "CHENNAI"
+     },
+     {
+      "icon": "⛴️",
+      "label": "FERRY"
+     },
+     {
+      "icon": "🚆",
+      "label": "COLOMBO"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 5,
+   "camera": {
+    "lon": 79.5,
+    "lat": 9.2,
+    "width": 5
+   },
+   "headline": {
+    "text": "22 DECEMBER",
+    "sub": "A CYCLONE ROARS IN",
+    "color": "chili",
+    "at": "22 December,"
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "night",
+    "clouds": 4,
+    "rain": true,
+    "ground": [
+     [
+      0,
+      4
+     ],
+     [
+      40,
+      6
+     ],
+     [
+      52,
+      16
+     ],
+     [
+      60,
+      20
+     ],
+     [
+      100,
+      22
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 62,
+      "level": 17,
+      "label": "SEA"
+     },
+     {
+      "type": "house",
+      "x": 66
+     },
+     {
+      "type": "house",
+      "x": 76,
+      "size": 1.1
+     },
+     {
+      "type": "house",
+      "x": 87
+     },
+     {
+      "type": "palm",
+      "x": 61
+     },
+     {
+      "type": "palm",
+      "x": 94
+     },
+     {
+      "type": "arrow",
+      "from": [
+       4,
+       70
+      ],
+      "to": [
+       48,
+       48
+      ],
+      "label": "CYCLONE WINDS",
+      "at": "cyclone"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 79.45,
+    "lat": 9.17,
+    "width": 4.5
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "night",
+    "clouds": 4,
+    "rain": true,
+    "ground": [
+     [
+      0,
+      4
+     ],
+     [
+      40,
+      6
+     ],
+     [
+      52,
+      16
+     ],
+     [
+      60,
+      20
+     ],
+     [
+      100,
+      22
+     ]
+    ],
+    "frame": {
+     "x": 35,
+     "y": 28,
+     "zoom": 1.5
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 62,
+      "level": 17,
+      "to": 24,
+      "to_at": "shoved"
+     },
+     {
+      "type": "house",
+      "x": 66
+     },
+     {
+      "type": "house",
+      "x": 76,
+      "size": 1.1
+     },
+     {
+      "type": "house",
+      "x": 87
+     },
+     {
+      "type": "palm",
+      "x": 61
+     },
+     {
+      "type": "palm",
+      "x": 94
+     },
+     {
+      "type": "arrow",
+      "from": [
+       8,
+       44
+      ],
+      "to": [
+       44,
+       32
+      ],
+      "label": "WIND PUSHES SEA",
+      "at": "shoved"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 7,
+   "camera": {
+    "lon": 79.44,
+    "lat": 9.15,
+    "width": 4.2
+   },
+   "headline": {
+    "text": "STORM SURGE",
+    "color": "chili",
+    "at": "surge,"
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "night",
+    "clouds": 3,
+    "rain": true,
+    "ground": [
+     [
+      0,
+      4
+     ],
+     [
+      40,
+      6
+     ],
+     [
+      52,
+      16
+     ],
+     [
+      60,
+      20
+     ],
+     [
+      100,
+      22
+     ]
+    ],
+    "frame": {
+     "x": 55,
+     "y": 24,
+     "zoom": 1.3
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 100,
+      "level": 17,
+      "to": 31,
+      "to_at": "surge,"
+     },
+     {
+      "type": "house",
+      "x": 66
+     },
+     {
+      "type": "house",
+      "x": 76,
+      "size": 1.1
+     },
+     {
+      "type": "house",
+      "x": 87
+     },
+     {
+      "type": "palm",
+      "x": 61
+     },
+     {
+      "type": "palm",
+      "x": 94
+     },
+     {
+      "type": "level",
+      "y": 17,
+      "label": "NORMAL SEA",
+      "label_x": 18,
+      "at": "surge,"
+     },
+     {
+      "type": "measure",
+      "x": 32,
+      "y0": 17,
+      "y1": 31,
+      "label": "≈7 M",
+      "at": "7 metres."
+     }
+    ]
+   },
+   "hero": "surge,"
+  },
+  {
+   "from_line": 8,
+   "camera": {
+    "lon": 79.44,
+    "lat": 9.15,
+    "width": 4
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "night",
+    "clouds": 3,
+    "rain": true,
+    "ground": [
+     [
+      0,
+      4
+     ],
+     [
+      40,
+      6
+     ],
+     [
+      52,
+      16
+     ],
+     [
+      60,
+      20
+     ],
+     [
+      100,
+      22
+     ]
+    ],
+    "frame": {
+     "x": 76,
+     "y": 28,
+     "zoom": 2.3
+    },
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 100,
+      "level": 31
+     },
+     {
+      "type": "house",
+      "x": 66
+     },
+     {
+      "type": "house",
+      "x": 76,
+      "size": 1.1
+     },
+     {
+      "type": "house",
+      "x": 87
+     },
+     {
+      "type": "palm",
+      "x": 61
+     },
+     {
+      "type": "palm",
+      "x": 94
+     },
+     {
+      "type": "measure",
+      "x": 71,
+      "y0": 21,
+      "y1": 31,
+      "label": "",
+      "at": "taller"
+     },
+     {
+      "type": "label",
+      "x": 60,
+      "y": 35,
+      "text": "TALLER THAN A HOUSE",
+      "at": "taller"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 9,
+   "camera": {
+    "lon": 79.35,
+    "lat": 9.22,
+    "width": 4
+   },
+   "dim": false,
+   "headline": {
+    "text": "A TRAIN LOST",
+    "color": "chili",
+    "at": "train"
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       79.12,
+       9.28
+      ],
+      [
+       79.31,
+       9.29
+      ],
+      [
+       79.44,
+       9.15
+      ]
+     ],
+     "color": "chili",
+     "label": "RAIL LINE",
+     "at": "train"
+    }
+   ]
+  },
+  {
+   "from_line": 10,
+   "camera": {
+    "lon": 79.44,
+    "lat": 9.15,
+    "width": 4
+   },
+   "headline": {
+    "text": "UNFIT TO LIVE IN",
+    "color": "white",
+    "at": "unfit"
+   },
+   "studio": {
+    "kind": "wipe",
+    "at": "wrecked,",
+    "before_label": "BEFORE",
+    "after_label": "AFTER",
+    "before": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 2,
+     "ground": [
+      [
+       0,
+       4
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       52,
+       16
+      ],
+      [
+       60,
+       20
+      ],
+      [
+       100,
+       22
+      ]
+     ],
+     "elements": [
+      {
+       "type": "water",
+       "kind": "sea",
+       "x0": 0,
+       "x1": 62,
+       "level": 17
+      },
+      {
+       "type": "boat",
+       "x0": 8,
+       "x1": 40
+      },
+      {
+       "type": "house",
+       "x": 66
+      },
+      {
+       "type": "house",
+       "x": 76,
+       "size": 1.1
+      },
+      {
+       "type": "house",
+       "x": 87
+      },
+      {
+       "type": "palm",
+       "x": 61
+      },
+      {
+       "type": "palm",
+       "x": 94
+      }
+     ]
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "dusk",
+     "clouds": 1,
+     "ground": [
+      [
+       0,
+       4
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       52,
+       16
+      ],
+      [
+       60,
+       20
+      ],
+      [
+       100,
+       22
+      ]
+     ],
+     "elements": [
+      {
+       "type": "water",
+       "kind": "sea",
+       "x0": 0,
+       "x1": 62,
+       "level": 17
+      },
+      {
+       "type": "palm",
+       "x": 94
+      },
+      {
+       "type": "label",
+       "x": 75,
+       "y": 30,
+       "text": "RUINS"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 79.3,
+    "lat": 9.25,
+    "width": 4.5
+   },
+   "dim": false,
+   "headline": {
+    "text": "GHOST TOWN",
+    "color": "white",
+    "at": "ghost"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "RAMESWARAM",
+     "lon": 79.31,
+     "lat": 9.29,
+     "color": "teal",
+     "side": "t",
+     "at": "Rameswaram"
+    },
+    {
+     "type": "place",
+     "name": "DHANUSHKODI",
+     "lon": 79.44,
+     "lat": 9.15,
+     "color": "chili",
+     "side": "b",
+     "at": "Dhanushkodi"
+    }
+   ]
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 80,
+    "lat": 15,
+    "width": 20
+   },
+   "graphic": {
+    "type": "stamp",
+    "text": "WHAT CHANGED?",
+    "color": "gold"
+   }
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 81,
+    "lat": 17,
+    "width": 24
+   },
+   "headline": {
+    "text": "ALERTS ON PHONES",
+    "sub": "19+ INDIAN LANGUAGES",
+    "color": "teal",
+    "at": "phones,"
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🌀",
+      "label": "STORM SPOTTED"
+     },
+     {
+      "icon": "📡",
+      "label": "ALERT SENT"
+     },
+     {
+      "icon": "📱",
+      "label": "YOUR PHONE"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 80,
+    "lat": 20,
+    "width": 28
+   },
+   "graphic": {
+    "type": "number",
+    "value": 6000,
+    "decimals": 0,
+    "suffix": " CR+",
+    "label": "ALERTS SENT",
+    "count": true,
+    "color": "saffron",
+    "at": "6,000"
+   }
+  },
+  {
+   "from_line": 15,
+   "camera": {
+    "lon": 84.5,
+    "lat": 19.5,
+    "width": 9
+   },
+   "dim": false,
+   "headline": {
+    "text": "10 LAKH MOVED",
+    "sub": "BEFORE PHAILIN, 2013",
+    "color": "leaf",
+    "at": "10 lakh"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Odisha",
+     "color": "leaf",
+     "label": "ODISHA",
+     "at": "Phailin"
+    },
+    {
+     "type": "place",
+     "name": "GOPALPUR",
+     "lon": 84.91,
+     "lat": 19.26,
+     "color": "chili",
+     "side": "r",
+     "at": "hit."
+    }
+   ]
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 84.5,
+    "lat": 19.5,
+    "width": 10
+   },
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "1964",
+      "label": "DHANUSHKODI LOST",
+      "icon": "🌊",
+      "color": "chili"
+     },
+     {
+      "year": "1999",
+      "label": "10,000+ DIED",
+      "icon": "🌀",
+      "at": "10,000",
+      "color": "chili"
+     },
+     {
+      "year": "2013",
+      "label": "PHAILIN: 38",
+      "icon": "📱",
+      "at": "38,",
+      "color": "leaf"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 79.5,
+    "lat": 9.4,
+    "width": 6
+   },
+   "dim": false,
+   "headline": {
+    "text": "READ IT",
+    "sub": "REMEMBER DHANUSHKODI",
+    "color": "saffron",
+    "at": "read"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "DHANUSHKODI",
+     "lon": 79.44,
+     "lat": 9.15,
+     "color": "saffron",
+     "side": "l",
+     "pulse": true
+    }
+   ]
+  },
+  {
+   "from_line": 18,
+   "camera": {
+    "lon": 80.5,
+    "lat": 10.5,
+    "width": 10
+   },
+   "graphic": {
+    "type": "quiz",
+    "at": "quiz:"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What is the wall of water a cyclone pushes ashore called?",
+  "options": [
+   "A tsunami",
+   "A storm surge",
+   "A high tide"
+  ],
+  "answer": 1
+ },
+ "caption": "Until 1964, one ticket took you from Chennai to Colombo: the Boat Mail to Dhanushkodi, a ferry, then a train. One cyclone night and a storm surge of about 7 metres ended it, and Dhanushkodi became a ghost town. Today the alert on your phone exists for nights like that. Have you been to Dhanushkodi?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Dhanushkodi",
+  "#Rameswaram",
+  "#TamilNadu",
+  "#Cyclone",
+  "#IndianHistory",
+  "#IndiaFacts"
+ ],
+ "sources": [
+  {
+   "claim": "Dhanushkodi at tip of Pamban island; cyclone night of 22-23 Dec 1964; surge ~7 m; ~1,800 dead incl. train passengers; declared unfit for living (ghost town); Boat Mail from Chennai Egmore",
+   "title": "Wikipedia: Dhanushkodi",
+   "url": "https://en.wikipedia.org/wiki/Dhanushkodi"
+  },
+  {
+   "claim": "Surge 7.6 m at Dhanushkodi; Pamban-Dhanushkodi train overturned, all passengers killed; station and line permanently closed",
+   "title": "Wikipedia: 1964 Rameswaram cyclone",
+   "url": "https://en.wikipedia.org/wiki/1964_Rameswaram_cyclone"
+  },
+  {
+   "claim": "Madras-Dhanushkodi train, ~35 km ferry to Talaimannar, train to Colombo, one ticket for the whole journey; cut back to Rameswaram after 1964",
+   "title": "Wikipedia: Boat Mail Express",
+   "url": "https://en.wikipedia.org/wiki/Boat_Mail_Express"
+  },
+  {
+   "claim": "SACHET alert system: over 6,899 crore SMS alerts, 19+ Indian languages, all 36 states/UTs",
+   "title": "PIB (Ministry of Communications), 30 June 2025",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2140843"
+  },
+  {
+   "claim": "About 1 million evacuated before Phailin (2013); official toll 38; 1999 cyclone killed more than 10,000 in Odisha",
+   "title": "World Bank: Cyclone Phailin in India",
+   "url": "https://www.worldbank.org/en/news/feature/2013/10/17/india-cyclone-phailin-destruction-preparation"
+  }
+ ],
+ "_fact_check_notes": "Picked by score: Dhanushkodi (uncommon 3, curiosity 5, touches life 4 via phone disaster alerts, visual 5 with studio dioramas, verifiable 5 = 22) over election ink (21, skipped: elections are off-limits per tone rules), Great Banyan (20, its crux has no studio kind to draw it), Noctiluca (21, too close to yesterday's sea/water theme). OFFBEAT, hook style 'you'. Sea is a shared backdrop with the Kuttanad reel, but the idea (cyclone storm surge, lost rail route, warnings) is different. Train deaths differ by source (115 vs 200), so no number, only 'everyone on board lost' (both sources say all aboard died). Surge 7 m (Dhanushkodi page) / 7.6 m (cyclone page): 'about seven metres'; 'taller than a two-storey house' assumes about 3 m a storey. 'Declared unfit to live in' = Government of Madras per Wikipedia. Ferry ~35 km per Boat Mail page (Dhanushkodi page gives 24 km to Talaimannar as the crow flies), so 'about 35 km' is the ferry route. The ferry restarted from Rameswaram until 1984, so the script says 'trains stopped at Rameswaram instead' rather than 'the route ended'. Alerts: PIB says 6,899 crore SMS, said as 'over six thousand crore'. Phailin: about 1 million evacuated across Odisha and Andhra Pradesh (850k + 150k). 1999 toll >10,000 (World Bank). No religious references used. Names in 'say' use Tamil script."
+}
