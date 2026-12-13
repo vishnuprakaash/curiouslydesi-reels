@@ -17,7 +17,7 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [HISTGEO] [OFFBEAT] Roopkund, the "Skeleton Lake" in Uttarakhand, and what DNA revealed about who died there | "A lake in the Himalayas is full of skeletons."
 - [ ] [HOW] Chenab rail bridge: the world's highest railway arch bridge, and what it means for Kashmir | "This bridge is taller than the Eiffel Tower, and a train runs over it."
 - [ ] [FAKE] Navapur station, split between Maharashtra and Gujarat | "At this station, the train stops in two states at once."
-- [ ] [FAKE] [OFFBEAT] Kongthong, Meghalaya's "whistling village", where each person has a tune as a name | "In this village, your name is a song."
+- [x] 2026-12-14 [FAKE] [OFFBEAT] Kongthong, Meghalaya's "whistling village", where each person has a tune as a name | "In this village, your name is a song."
 - [ ] [HOW] How FASTag and RFID work | "Your car pays the toll before you even see the booth."
 - [ ] [HISTGEO] Bombay given as a royal wedding dowry in 1661 | "Mumbai was once given away as a wedding gift."
 - [ ] [SCIENCE] [OFFBEAT] Why some Indian beaches glow blue at night (Noctiluca bioluminescence) | "Some nights, India's waves glow blue."
