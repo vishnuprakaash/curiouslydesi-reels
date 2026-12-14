@@ -71,3 +71,8 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [HOW] [OFFBEAT] Howrah Bridge: built with rivets, not nuts and bolts | "Kolkata's giant bridge has no nuts or bolts."
 - [ ] [DECODED] [OFFBEAT] The raised marks on rupee notes that let blind people tell them apart | "Your ₹500 note has a secret you can feel."
 - [ ] [SCIENCE] [OFFBEAT] Baratang mud volcano, Andamans (wait 2+ weeks after the Barren Island reel) | "India's other volcano spits mud."
+- [x] 2026-12-15 [HISTGEO] [OFFBEAT] Shivanasamudra 1902: a Kaveri waterfall plant and a ~140 km line built for the Kolar gold mines, before Bengaluru's street lamps | "Why did gold mines get power before Bengaluru?"
+- [ ] [HISTGEO] [OFFBEAT] Digboi, Assam: one of the world's oldest working oil refineries (1901) | "This Assam refinery has been running since 1901."
+- [ ] [DECODED] [OFFBEAT] The tiny mark under the year on your coin tells you which of India's 4 mints made it | "A tiny dot on your coin says where it was born."
+- [ ] [FAKE] [OFFBEAT] Kodinhi, Kerala: the village with an unusually high number of twins (wait 2+ weeks after Kuttanad) | "In this Kerala village, twins are everywhere."
+- [ ] [FAKE] [OFFBEAT] Sundarbans: face masks worn on the back of the head to stop tiger attacks | "Wear a face on the back of your head. Tigers might stay away."
