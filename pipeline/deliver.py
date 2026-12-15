@@ -1,4 +1,4 @@
-"""Send the finished reel + caption + sources to Vishnu on Telegram (free Bot API).
+"""Send the finished reel + cover image + caption + sources to Vishnu on Telegram (free Bot API).
 
   python pipeline/deliver.py WORKDIR
 Env: TELEGRAM_BOT_TOKEN (required), TELEGRAM_CHAT_ID (optional: if missing, the chat of the most
@@ -61,6 +61,13 @@ def main(work):
         call(token, "sendVideo", {"chat_id": cid, "caption": f"🎬 {title}"[:1000], "supports_streaming": "true",
                                   "width": "1080", "height": "1920"},
              {"video": ("curiouslydesi-reel.mp4", fh.read(), "video/mp4")})
+    cov = os.path.join(work, "cover.jpg")
+    if os.path.exists(cov):  # click-bait cover (RULE, Vishnu Dec 13): preview photo + full-quality file
+        data = open(cov, "rb").read()
+        call(token, "sendPhoto", {"chat_id": cid, "caption": "🖼️ Cover image for this reel (Edit cover > Add from camera roll)"},
+             {"photo": ("cover.jpg", data, "image/jpeg")})
+        call(token, "sendDocument", {"chat_id": cid, "caption": "🖼️ Cover, full quality 1080x1920"},
+             {"document": ("curiouslydesi-cover.jpg", data, "image/jpeg")})
     post = f"{caption}\n\nSources:\n{src}\n\n{tags}"
     call(token, "sendMessage", {"chat_id": cid, "text": "📋 Caption to paste:\n\n" + post[:3900], "disable_web_page_preview": True})
     extra = []

@@ -63,6 +63,24 @@ hasn't said yet**: an unexplained figure in frame 0 confuses viewers (Vishnu, De
 The camera dives from a wide view into scene 0's camera while line 0 is spoken, so pick a
 scene-0 camera that frames the place or idea of the story.
 
+### cover (click-bait Instagram cover, RULE Vishnu Dec 13)
+Every reel ships with a 1080x1920 cover image, made automatically (`pipeline/cover.py`, a Remotion
+still of one studio scene plus huge hook text) and sent to Telegram with the reel. Write it like a
+thumbnail that must win the grid:
+```json
+"cover": {"text": "INDIA HAS A LIVE VOLCANO", "highlight": "VOLCANO", "kicker": "STILL ERUPTING",
+          "scene_line": 14, "at": 0.95}
+```
+- `text`: 3-6 words, max ~26 characters, a curiosity gap or a shocking claim that is TRUE and matches
+  the reel (no bait the reel doesn't pay off). It sits big at the bottom, inside the grid's 3:4 crop.
+- `highlight`: the 1-2 words that carry the punch (drawn black on a yellow box).
+- `kicker`: optional 1-3 word tag on a saffron pill near the top ("STILL ERUPTING", "NOBODY KNOWS").
+- `scene_line`: `from_line` of the most dramatic studio scene to freeze (the eruption, the flood,
+  the reveal); `at` = how far into that scene (0-1), late enough that its key elements are visible.
+  Optional `focus` [x, y] in screen pixels draws a red circle on the thing to look at.
+- Omitted fields fall back to the hook card and the hero scene. Check `qa/cover.jpg` from
+  preview.py: the words must not cover the subject, and the subject must be visible at a glance.
+
 ### music
 Always `"docu-pluck"` (Vishnu's pick, Dec 10; the mixer uses it whatever is written here).
 
@@ -235,7 +253,11 @@ or barrier that slides shut; `top` = its top elevation), `pump` (water flows alo
 to_x/to_y), `arrow` (`from`/`to` [x,y], animated flow: salt water, wind, monsoon, goods), `level`
 (dashed line: sea level, danger level, water table), `measure` (dimension marker with a big label),
 `mountain` (height, width, snow), `palm`, `house`, `boat` (moves across the water), `label`
-(free text at x,y). Every element takes `at` (appears on that spoken word) and most take `label`
+(free text at x,y). Geology: `"soil": "rock"` on the scene draws the cut-away as rock; `slab`
+(`from`/`to` [x,y], `thick`: a tectonic plate band with chevrons sliding along it), `magma`
+(`points` [[x,y],...] from a glowing chamber at the first point, rising along the path; `chamber_w`,
+`chamber_h`, `secs`), `plume` (eruption at `x`,`y`: glow, spatter and a rising ash cloud; `size`).
+Points may go below the ground line (y below the lowest ground): the picture fits them in. Every element takes `at` (appears on that spoken word) and most take `label`
 and `color`. Ground and water are drawn in cross-section, so underground things (aquifers, tunnels,
 roots, a lake bed) can be shown by the ground profile and water bodies.
 

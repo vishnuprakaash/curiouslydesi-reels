@@ -43,6 +43,9 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    political). 12-20 lines and 140-190 spoken words (flow first: never squeeze), or `"length": "long"`
    with up to 250 words for big strategic topics, `{display|spoken}` for every number, a scene per line or two, real lon/lat, reveals timed
    with `at` words, one `hero` word, graphics that show the idea (never text-only scenes).
+   Add a `"cover"` block (spec_guide "cover"): a click-bait but true 3-6 word cover line, its
+   punch word, and the most dramatic studio scene to freeze. The pipeline renders the cover and
+   sends it to Telegram with the reel (RULE, Vishnu Dec 13).
    Add a `"say"` map giving every Indian name or word not already in `pipeline/pronounce.json` in its
    own script, copied from a source, never a guessed English respelling (spec_guide "Voice and pronunciation").
 4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
@@ -75,7 +78,7 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
 6. **Validate locally:** `python pipeline/make_reel.py specs/<date>.json --check` must print
    `spec ok`. Then render a still contact sheet with fake timing to eyeball the layout:
    `python pipeline/preview.py specs/<date>.json` writes `out/<date>-preview/qa/sheet.jpg` (map) and
-   `qa/studio.jpg` (one still per studio scene). Look at both and fix
+   `qa/studio.jpg` (one still per studio scene) and `qa/cover.jpg` (the Instagram cover). Look at all three and fix
    overlaps, off-screen labels or empty-looking scenes.
 7. **Ship it.** Tick the queue line as `- [x] <date> [PILLAR] ...`, append one line to
    `topics/history.md` (`- <date> | PILLAR | hook style | topic | 6-10 keywords`, with `OFFBEAT` after the pillar when it was one), commit `specs/<date>.json`,

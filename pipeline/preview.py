@@ -60,5 +60,8 @@ if any(s.get("studio") for s in spec.get("scenes", [])):
             sheet.paste(im, ((k % cols) * 270, (k // cols) * 480))
         sheet.save(os.path.join(work, "qa", "studio.jpg"), quality=85)
         print("studio sheet:", os.path.join(work, "qa", "studio.jpg"))
+        sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+        import cover  # the Instagram cover, so it can be checked with the stills
+        shutil.copy(cover.make(work), os.path.join(work, "qa", "cover.jpg"))
     except Exception as e:  # preview only: never block the script on this
         print("studio preview skipped:", e)

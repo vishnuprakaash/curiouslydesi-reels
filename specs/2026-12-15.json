@@ -1,0 +1,791 @@
+{
+ "topic": "Shivanasamudra: the 1902 waterfall power plant built for the Kolar gold mines",
+ "length": "long",
+ "title": "Why gold mines got power before Bengaluru",
+ "hook": {
+  "style": "question",
+  "kicker": "WHY DID A",
+  "big": "GOLD MINE",
+  "small": "GET POWER FIRST?",
+  "alternates": [
+   {
+    "style": "number",
+    "line": "In 1902, power travelled 140 km to a gold mine.",
+    "cover": "140 KM OF WIRE"
+   },
+   {
+    "style": "you",
+    "line": "Your home's power line has a gold-mine ancestor.",
+    "cover": "BORN IN A GOLD MINE"
+   }
+  ]
+ },
+ "cover": {
+  "text": "GOLD MINES GOT POWER FIRST",
+  "highlight": "GOLD",
+  "kicker": "INDIA'S 1902 POWER LINE",
+  "scene_line": 6,
+  "at": 0.9
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Shivanasamudra": "ಶಿವನಸಮುದ್ರ",
+  "Kaveri": "ಕಾವೇರಿ",
+  "Kolar": "ಕೋಲಾರ",
+  "Bengaluru": "ಬೆಂಗಳೂರು"
+ },
+ "lines": [
+  "Why did gold mines get power before Bengaluru?",
+  "It starts at a waterfall, and ends with a very long wire.",
+  "That wire is an early ancestor of your home's power line.",
+  "In the {1890s|eighteen-nineties}, the Kolar gold mines needed power for their machines.",
+  "The answer was the Kaveri River, about {140 km|a hundred and forty kilometres} away.",
+  "At Shivanasamudra, it splits around an island and drops about {91 m|ninety-one metres}.",
+  "So engineers sent that falling water down pipes, onto turbines.",
+  "The water spins the turbines, and the turbines spin generators.",
+  "Making power was easy. Sending it that far was hard.",
+  "Electricity leaks away as heat in a wire, and long wires lose more.",
+  "The fix is very high voltage. Same power, less current, far less heat.",
+  "So in {1902|nineteen-oh-two}, power left for Kolar at about {35,000 volts|thirty-five thousand volts}.",
+  "Back then, it was among the longest power lines in the world.",
+  "And here's the twist. The plant had power to spare, so Bengaluru got a share.",
+  "In {1905|nineteen-oh-five}, about {100|a hundred} electric street lamps lit up there, among Asia's first.",
+  "And that old plant is still making power, over {120 years|a hundred and twenty years} later.",
+  "So when your lights run on power from far away, remember: a gold mine got there first.",
+  "Quick quiz: which river powers the Shivanasamudra plant? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 77.7,
+    "lat": 12.7,
+    "width": 5
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 77.75,
+    "lat": 12.6,
+    "width": 5
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "WATERFALL",
+     "lon": 77.17,
+     "lat": 12.29,
+     "color": "teal",
+     "side": "l",
+     "pulse": true,
+     "at": "waterfall,"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       77.17,
+       12.29
+      ],
+      [
+       78.27,
+       12.95
+      ]
+     ],
+     "color": "gold",
+     "label": "LONG WIRE",
+     "at": "wire."
+    }
+   ]
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 77.8,
+    "lat": 12.7,
+    "width": 7
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "💧",
+      "label": "WATERFALL"
+     },
+     {
+      "icon": "⚡",
+      "label": "LONG WIRE"
+     },
+     {
+      "icon": "🏠",
+      "label": "YOUR HOME"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 78.2,
+    "lat": 12.95,
+    "width": 4
+   },
+   "headline": {
+    "text": "KOLAR GOLD MINES",
+    "sub": "1890s",
+    "color": "gold",
+    "at": "Kolar"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KOLAR GOLD FIELDS",
+     "lon": 78.27,
+     "lat": 12.95,
+     "color": "gold",
+     "side": "l",
+     "pulse": true,
+     "at": "gold"
+    }
+   ]
+  },
+  {
+   "from_line": 4,
+   "camera": {
+    "lon": 77.72,
+    "lat": 12.62,
+    "width": 5
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KOLAR",
+     "lon": 78.27,
+     "lat": 12.95,
+     "color": "gold",
+     "side": "t"
+    },
+    {
+     "type": "place",
+     "name": "KAVERI FALLS",
+     "lon": 77.17,
+     "lat": 12.29,
+     "color": "teal",
+     "side": "t",
+     "pulse": true,
+     "at": "Kaveri"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       77.17,
+       12.29
+      ],
+      [
+       78.27,
+       12.95
+      ]
+     ],
+     "color": "teal",
+     "label": "~140 KM",
+     "at": "140 km"
+    }
+   ]
+  },
+  {
+   "from_line": 5,
+   "studio": {
+    "kind": "iso",
+    "grid": [
+     "LLLCCLLL",
+     "LLCCCCLL",
+     "LCCLLCCL",
+     "LCLHHLCL",
+     "LCLPLLCL",
+     "LCCLLCCL",
+     "MLCCCCLM",
+     "MMLCCLMM"
+    ],
+    "labels": [
+     {
+      "text": "KAVERI",
+      "r": 0,
+      "c": 3,
+      "at": "splits",
+      "color": "teal"
+     },
+     {
+      "text": "ISLAND",
+      "r": 3,
+      "c": 4,
+      "at": "island",
+      "color": "white"
+     },
+     {
+      "text": "~91 M DROP",
+      "r": 7,
+      "c": 4,
+      "at": "91 m",
+      "color": "saffron"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      70
+     ],
+     [
+      36,
+      70
+     ],
+     [
+      41,
+      20
+     ],
+     [
+      100,
+      20
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "river",
+      "x0": 0,
+      "x1": 38,
+      "level": 74
+     },
+     {
+      "type": "water",
+      "kind": "river",
+      "x0": 42,
+      "x1": 100,
+      "level": 24
+     },
+     {
+      "type": "palm",
+      "x": 8,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 24,
+      "size": 0.7
+     },
+     {
+      "type": "palm",
+      "x": 94,
+      "size": 0.7
+     },
+     {
+      "type": "arrow",
+      "from": [
+       34,
+       72
+      ],
+      "to": [
+       52,
+       30
+      ],
+      "color": "teal",
+      "label": "PIPES",
+      "at": "pipes,"
+     },
+     {
+      "type": "pump",
+      "x": 56,
+      "to_x": 74,
+      "to_y": 24,
+      "label": "TURBINE",
+      "at": "turbines."
+     },
+     {
+      "type": "measure",
+      "x": 86,
+      "y0": 20,
+      "y1": 70,
+      "label": "91 M",
+      "color": "saffron"
+     }
+    ],
+    "frame": {
+     "x": 36,
+     "y": 66,
+     "zoom": 2.0,
+     "to": {
+      "x": 50,
+      "y": 45,
+      "zoom": 1.0
+     },
+     "to_at": "pipes,",
+     "to_s": 2.2
+    }
+   }
+  },
+  {
+   "from_line": 7,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 3,
+    "ground": [
+     [
+      0,
+      70
+     ],
+     [
+      36,
+      70
+     ],
+     [
+      41,
+      20
+     ],
+     [
+      100,
+      20
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "river",
+      "x0": 0,
+      "x1": 38,
+      "level": 74
+     },
+     {
+      "type": "water",
+      "kind": "river",
+      "x0": 42,
+      "x1": 100,
+      "level": 24
+     },
+     {
+      "type": "palm",
+      "x": 8,
+      "size": 0.8
+     },
+     {
+      "type": "palm",
+      "x": 24,
+      "size": 0.7
+     },
+     {
+      "type": "palm",
+      "x": 94,
+      "size": 0.7
+     },
+     {
+      "type": "arrow",
+      "from": [
+       34,
+       72
+      ],
+      "to": [
+       52,
+       30
+      ],
+      "color": "teal"
+     },
+     {
+      "type": "pump",
+      "x": 56,
+      "to_x": 74,
+      "to_y": 24,
+      "label": "TURBINE"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       60,
+       40
+      ],
+      "to": [
+       84,
+       52
+      ],
+      "color": "gold",
+      "label": "ELECTRICITY",
+      "at": "generators."
+     }
+    ],
+    "frame": {
+     "x": 60,
+     "y": 36,
+     "zoom": 2.3
+    }
+   }
+  },
+  {
+   "from_line": 8,
+   "camera": {
+    "lon": 77.72,
+    "lat": 12.62,
+    "width": 6
+   },
+   "headline": {
+    "text": "THE HARD PART",
+    "sub": "DISTANCE",
+    "color": "chili",
+    "at": "hard."
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       77.17,
+       12.29
+      ],
+      [
+       78.27,
+       12.95
+      ]
+     ],
+     "color": "teal",
+     "label": "~140 KM"
+    }
+   ]
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "wipe",
+    "at": "voltage.",
+    "before_label": "LOW VOLTAGE",
+    "after_label": "HIGH VOLTAGE",
+    "before": {
+     "kind": "diorama",
+     "sky": "dusk",
+     "sun": false,
+     "clouds": 1,
+     "ground": [
+      [
+       0,
+       30
+      ],
+      [
+       100,
+       30
+      ]
+     ],
+     "elements": [
+      {
+       "type": "house",
+       "x": 90
+      },
+      {
+       "type": "palm",
+       "x": 78,
+       "size": 0.7
+      },
+      {
+       "type": "arrow",
+       "from": [
+        6,
+        38
+       ],
+       "to": [
+        44,
+        38
+       ],
+       "color": "chili",
+       "label": "LOST AS HEAT",
+       "at": "heat"
+      }
+     ]
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "dusk",
+     "sun": false,
+     "clouds": 1,
+     "ground": [
+      [
+       0,
+       30
+      ],
+      [
+       100,
+       30
+      ]
+     ],
+     "elements": [
+      {
+       "type": "house",
+       "x": 90
+      },
+      {
+       "type": "palm",
+       "x": 78,
+       "size": 0.7
+      },
+      {
+       "type": "arrow",
+       "from": [
+        6,
+        38
+       ],
+       "to": [
+        84,
+        38
+       ],
+       "color": "gold",
+       "label": "LESS LOSS",
+       "at": "less"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 77.72,
+    "lat": 12.62,
+    "width": 5
+   },
+   "headline": {
+    "text": "35,000 VOLTS",
+    "sub": "1902",
+    "color": "saffron",
+    "at": "35,000"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KOLAR",
+     "lon": 78.27,
+     "lat": 12.95,
+     "color": "gold",
+     "side": "t",
+     "at": "Kolar"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       77.17,
+       12.29
+      ],
+      [
+       78.27,
+       12.95
+      ]
+     ],
+     "color": "gold",
+     "label": "~140 KM",
+     "at": "Kolar"
+    }
+   ]
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 77.75,
+    "lat": 12.65,
+    "width": 7
+   },
+   "headline": {
+    "text": "AMONG THE LONGEST",
+    "sub": "IN THE WORLD, THEN",
+    "color": "gold",
+    "at": "longest"
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       77.17,
+       12.29
+      ],
+      [
+       78.27,
+       12.95
+      ]
+     ],
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 77.6,
+    "lat": 12.7,
+    "width": 5
+   },
+   "hero": "twist.",
+   "map": [
+    {
+     "type": "place",
+     "name": "BENGALURU",
+     "lon": 77.59,
+     "lat": 12.97,
+     "color": "saffron",
+     "side": "l",
+     "pulse": true,
+     "at": "Bengaluru"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       77.17,
+       12.29
+      ],
+      [
+       77.59,
+       12.97
+      ]
+     ],
+     "color": "saffron",
+     "label": "SPARE POWER",
+     "at": "spare,"
+    }
+   ]
+  },
+  {
+   "from_line": 14,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "1902",
+      "label": "KOLAR MINES POWERED",
+      "icon": "⛏️",
+      "color": "gold"
+     },
+     {
+      "year": "1905",
+      "label": "BENGALURU STREET LAMPS",
+      "icon": "💡",
+      "at": "1905,",
+      "color": "saffron"
+     },
+     {
+      "year": "2026",
+      "label": "STILL RUNNING",
+      "icon": "⚡",
+      "at": "still",
+      "color": "leaf"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 77.8,
+    "lat": 12.7,
+    "width": 8
+   },
+   "headline": {
+    "text": "GOLD MINE FIRST",
+    "color": "gold",
+    "at": "gold"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KOLAR",
+     "lon": 78.27,
+     "lat": 12.95,
+     "color": "gold",
+     "side": "r",
+     "pulse": true,
+     "at": "gold"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       77.17,
+       12.29
+      ],
+      [
+       78.27,
+       12.95
+      ]
+     ],
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 77.8,
+    "lat": 12.7,
+    "width": 8
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "Which river powers the Shivanasamudra plant?",
+  "options": [
+   "Kaveri",
+   "Tungabhadra",
+   "Krishna"
+  ],
+  "answer": 0
+ },
+ "caption": "In 1902, a waterfall on the Kaveri sent electricity about 140 km to the Kolar gold mines, on one of the longest power lines in the world at the time. Bengaluru's first electric street lamps came three years later. Did you know the plant still runs?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Shivanasamudra",
+  "#KolarGoldFields",
+  "#Bengaluru",
+  "#Karnataka",
+  "#IndianHistory"
+ ],
+ "sources": [
+  {
+   "claim": "Plant inaugurated 30 June 1902; power to Kolar Gold Fields; 92-mile (about 147 km) 35,000-volt three-phase line, recognised as the world's longest high-tension line; Bengaluru supply; 4,000 HP for the mines",
+   "title": "Of humble beginnings, Deccan Herald",
+   "url": "https://www.deccanherald.com/content/512209/of-humble-beginnings.html"
+  },
+  {
+   "claim": "Falls on the Kaveri, island town, vertical drop 91 m, two falls; tapping the falls for KGF suggested in 1898; opened 1902",
+   "title": "Shivanasamudra Falls, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Shivanasamudra_Falls"
+  },
+  {
+   "claim": "Mines electrified in 1902 by a 140 km line from Shivanasamudra",
+   "title": "Kolar Gold Fields, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kolar_gold_mine"
+  },
+  {
+   "claim": "Surplus power used to light Bengaluru; about 100 electric street lamps lit on 5 August 1905; called the first in Asia",
+   "title": "How Bengaluru became the first Asian city to get electric street lamps, Citizen Matters",
+   "url": "https://citizenmatters.in/bengaluru-electrification-history-kerosene-lamps-street-lights/"
+  },
+  {
+   "claim": "Plant commissioned 30 June 1902, 42 MW, still generating in 2025-26, turbines being renovated",
+   "title": "Turbine overhaul at Shivanasamudra, Star of Mysore (Feb 2026)",
+   "url": "https://starofmysore.com/turbine-overhaul-at-shivanasamudra/amp"
+  },
+  {
+   "claim": "High voltage carries the same power with less current, so less is lost as heat",
+   "title": "Electrical transmission, Energy Education (University of Calgary)",
+   "url": "https://energyeducation.ca/encyclopedia/Electrical_transmission"
+  }
+ ],
+ "_fact_check_notes": "Picked (scores: uncommon 4, curiosity 4, your life 4, visual 5, verifiable 4 = 21; HISTGEO + OFFBEAT after a FAKE reel; hook style question, last 2 were impossible/mystery). Beat Roopkund (21 but weak honest 'your life' link) and Noctiluca/tadka (20). Softened: not 'India's first hydro plant' (Darjeeling's Sidrapong, 1897, was earlier), so the script never says first; 'world's longest line' (Deccan Herald) softened to 'among the longest in the world then'; Bengaluru 'first city in Asia with electric street lamps' (Citizen Matters) softened to 'among Asia's first'. Line length: 92 miles / ~147 km (DH) vs 140 km (Wikipedia), so 'about 140 km'. Voltage 35,000 V per DH (another page says 30,000-35,000), so 'about'. Street lamps: 'over 100' / 'nearly 100' in sources, so 'about a hundred'. Still running: Star of Mysore Feb 2026 (42 MW, renovation). Did not claim what the power replaced at the mines (not verified). Kannada 'say' spellings: ಶಿವನಸಮುದ್ರ from a Karnataka page; ಕಾವೇರಿ and ಕೋಲಾರ are the standard Kannada names (not copied from a page today, please check). The turbine is drawn with the diorama 'pump' element (spinning blades, water out to the river); a proper turbine/generator and pylon element would show it better. Keep the queued Kolar neutrino topic 2+ weeks away."
+}

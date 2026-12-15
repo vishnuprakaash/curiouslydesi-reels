@@ -4,7 +4,8 @@ import { BLACK, C, XBOLD, clamp, col, easeOut } from "../theme";
 
 // A side-view, cut-away illustrated landscape that the daily script builds from JSON: ground profile,
 // sea/lake/river/canal, rice or wheat fields, mud walls, pumps moving water, sluice gates, palms,
-// houses, boats, mountains, dimension markers and flow arrows. Each element can appear on a spoken
+// houses, boats, mountains, dimension markers and flow arrows; for geology: rock cross-sections
+// (`soil: "rock"`), tectonic plates (`slab`), rising magma (`magma`) and an erupting vent (`plume`). Each element can appear on a spoken
 // word ("at"), so the scene builds up as the voice explains it.
 //
 // Coordinates: x 0-100 across the screen, y 0-100 "elevation" inside the picture band
@@ -18,7 +19,7 @@ const sh = (h: number) => (YBOT - YTOP) * h / (HI - LO);
 const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 
 type El = { type: string; at?: string; label?: string; color?: string; [k: string]: any };
-export type DioramaProps = { sky?: string; sun?: boolean; rain?: boolean; clouds?: number; ground?: number[][]; elements?: El[]; zoom?: number };
+export type DioramaProps = { sky?: string; sun?: boolean; rain?: boolean; clouds?: number; ground?: number[][]; elements?: El[]; zoom?: number; soil?: string };
 
 const groundY = (g: number[][], x: number) => {
   if (!g.length) return 30;
@@ -86,8 +87,10 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
       if (e.type === "wall") ys.push(groundY(g, e.x ?? 50) + (e.height ?? 20));
       if (e.type === "mountain") ys.push(groundY(g, e.x ?? 50) + (e.height ?? 60));
       if (e.top != null) ys.push(e.top);
+      [e.from, e.to].forEach((q: any) => { if (e.type !== "arrow" && Array.isArray(q)) ys.push(q[1]); });
+      (e.points || []).forEach((q: number[]) => ys.push(q[1]));
     });
-    const lo = Math.min(...g.map((q) => q[1])), hi = Math.max(...ys);
+    const lo = Math.min(...ys), hi = Math.max(...ys);  // ys includes the ground, plates and magma, so nothing falls below the cut-away
     LO = lo - Math.max(6, (hi - lo) * 0.3); HI = hi + Math.max(12, (hi - lo) * 0.6);
   }
   const tOn = (e: El, k: number) => p.at(e.at, 0.25 + k * 0.22);
@@ -140,6 +143,8 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
         <linearGradient id="dsoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8b5a32" /><stop offset="0.5" stopColor="#6b4426" /><stop offset="1" stopColor="#3f2716" /></linearGradient>
         <linearGradient id="dsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3fa6e8" /><stop offset="1" stopColor="#0f3f86" /></linearGradient>
         <linearGradient id="dlake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4fc3d9" /><stop offset="1" stopColor="#14607a" /></linearGradient>
+        <linearGradient id="drock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5a4a44" /><stop offset="0.55" stopColor="#3b302d" /><stop offset="1" stopColor="#1f1918" /></linearGradient>
+        <linearGradient id="dlava" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#ff3d1f" /><stop offset="0.6" stopColor="#ff8a1f" /><stop offset="1" stopColor="#ffd36a" /></linearGradient>
         <linearGradient id="dsalt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="rgba(240,84,70,0.0)" /><stop offset="1" stopColor="rgba(240,84,70,0.65)" /></linearGradient>
         <clipPath id="dband"><rect x={0} y={YTOP - 140} width={1080} height={YBOT - YTOP + 190} rx={36} /></clipPath>
       </defs>
@@ -178,10 +183,10 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
             </g>;
           })}
           {/* ground cut-away */}
-          <path d={groundPath} fill="url(#dsoil)" />
+          <path d={groundPath} fill={p.soil === "rock" ? "url(#drock)" : "url(#dsoil)"} />
           {[0.35, 0.62].map((d, i) => <path key={i} d={`M ${px(-2)} ${py(g[0][1]) + (YBOT - py(g[0][1])) * d} ${g.map(([x, y]) => `L ${px(x)} ${py(y) + (YBOT - py(y)) * d}`).join(" ")} L ${px(102)} ${py(g[g.length - 1][1]) + (YBOT - py(g[g.length - 1][1])) * d}`}
             stroke="rgba(0,0,0,0.18)" strokeWidth={6} fill="none" strokeDasharray="22 14" />)}
-          <polyline points={`${px(-2)},${py(g[0][1])} ${gpts} ${px(102)},${py(g[g.length - 1][1])}`} fill="none" stroke="#4caf50" strokeWidth={8} strokeLinejoin="round" />
+          <polyline points={`${px(-2)},${py(g[0][1])} ${gpts} ${px(102)},${py(g[g.length - 1][1])}`} fill="none" stroke={p.soil === "rock" ? "#7d6a5f" : "#4caf50"} strokeWidth={8} strokeLinejoin="round" />
           {/* foreground elements */}
           {els.map((e, k) => {
             const t0 = tOn(e, k), o = grow(t0, 0.5), c = col(e.color, C.gold);
@@ -298,6 +303,51 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
                 return d <= 0 ? null : <g key={k} style={{ filter: `drop-shadow(0 0 10px ${cc})` }}>
                   <line x1={px(ax)} y1={py(ay)} x2={x2} y2={y2} stroke={cc} strokeWidth={12} strokeLinecap="round" strokeDasharray="30 18" strokeDashoffset={-t * 60} />
                   <polygon points={`${x2 + Math.cos(ang) * 22},${y2 + Math.sin(ang) * 22} ${x2 + Math.cos(ang + 2.4) * 26},${y2 + Math.sin(ang + 2.4) * 26} ${x2 + Math.cos(ang - 2.4) * 26},${y2 + Math.sin(ang - 2.4) * 26}`} fill={cc} />
+                </g>;
+              }
+              case "slab": {  // a tectonic plate: a thick band from `from` to `to` that slides along itself
+                const [ax, ay] = e.from || [0, 30], [bx, by] = e.to || [60, 0], th = sh(e.thick ?? 8), d = grow(t0, 1.0);
+                const x1 = px(ax), y1 = py(ay), x2 = px(ax + (bx - ax) * d), y2 = py(ay + (by - ay) * d);
+                const L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L * th, ny = (x2 - x1) / L * th;
+                const cc = col(e.color, C.teal);
+                if (e.label) labels.push(<Label key={`sl${k}`} x={(px(ax) + px(bx)) / 2 + (e.label_dx ?? 0)} y={(py(ay) + py(by)) / 2 - 30 + (e.label_dy ?? 0)} text={e.label} color={cc} o={o} />);
+                const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                return d <= 0 ? null : <g key={k} opacity={0.95}>
+                  <polygon points={`${x1},${y1} ${x2},${y2} ${x2 + nx},${y2 + ny} ${x1 + nx},${y1 + ny}`} fill="#4a6b78" stroke={cc} strokeWidth={4} />
+                  {Array.from({ length: 7 }).map((_, i) => {
+                    const u = ((t - t0) * 0.12 + i / 7) % 1, cx = x1 + (x2 - x1) * u + nx / 2, cy = y1 + (y2 - y1) * u + ny / 2;
+                    return u > d ? null : <path key={i} d="M -14 -16 L 6 0 L -14 16" stroke={cc} strokeWidth={7} fill="none" strokeLinecap="round" transform={`translate(${cx} ${cy}) rotate(${ang})`} />;
+                  })}
+                </g>;
+              }
+              case "magma": {  // glowing molten rock rising along `points` (first point = the source deep down)
+                const pts: number[][] = e.points || [[50, 0], [50, 40]], d = grow(t0, e.secs ?? 1.6), w = (e.width ?? 3) * 10.8;
+                const segs = pts.slice(1).map((q, i) => Math.hypot(px(q[0]) - px(pts[i][0]), py(q[1]) - py(pts[i][1])));
+                const tot = segs.reduce((a, b) => a + b, 0) || 1;
+                const dpath = pts.map((q, i) => `${i ? "L" : "M"} ${px(q[0])} ${py(q[1])}`).join(" ");
+                const glow = 0.75 + 0.25 * Math.sin(t * 5);
+                if (e.label) labels.push(<Label key={`mg${k}`} x={px(pts[0][0]) + (e.label_dx ?? 0)} y={py(pts[0][1]) + 80} text={e.label} color={col(e.color, C.saffron)} o={o} />);
+                return d <= 0 ? null : <g key={k} style={{ filter: `drop-shadow(0 0 ${18 * glow}px #ff6a1f)` }}>
+                  {e.chamber !== false && <ellipse cx={px(pts[0][0])} cy={py(pts[0][1])} rx={(e.chamber_w ?? 10) * 10.8 * Math.min(1, d * 3)} ry={sh(e.chamber_h ?? 5) * Math.min(1, d * 3)} fill="url(#dlava)" />}
+                  <path d={dpath} stroke="url(#dlava)" strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${tot * d} ${tot + 10}`} />
+                  <path d={dpath} stroke="#ffe7a0" strokeWidth={w * 0.25} fill="none" strokeLinecap="round" strokeDasharray={`28 22`} strokeDashoffset={t * 90} opacity={0.8 * d} />
+                </g>;
+              }
+              case "plume": {  // eruption at a vent: glow, lava spatter and a rising ash cloud
+                const x = px(e.x ?? 50), y = e.y != null ? py(e.y) : gx(e.x ?? 50), s = e.size ?? 1;
+                if (e.label) labels.push(<Label key={`pl${k}`} x={x + (e.label_dx ?? 0)} y={y - 330 * s} text={e.label} color={col(e.color, C.chili)} o={o} />);
+                if (t < t0) return null;
+                const tt = t - t0;
+                return <g key={k}>
+                  <circle cx={x} cy={y} r={40 * s * (0.8 + 0.2 * Math.sin(t * 7))} fill="#ff8a1f" opacity={0.8 * o} style={{ filter: "blur(8px)" }} />
+                  {Array.from({ length: 9 }).map((_, i) => {
+                    const ph = (tt * 0.35 + i / 9) % 1, dx = (rnd(i + k) - 0.5) * 160 * s * ph + Math.sin(t + i) * 10;
+                    return <circle key={i} cx={x + dx} cy={y - 40 * s - ph * 300 * s} r={(26 + 70 * ph) * s} fill={ph < 0.15 ? "#8a7f7a" : "#6e6764"} opacity={o * (1 - ph) * 0.9} />;
+                  })}
+                  {Array.from({ length: 8 }).map((_, i) => {
+                    const ph = (tt * 0.9 + i / 8) % 1, a = (rnd(i * 3 + k) - 0.5) * 1.6;
+                    return <circle key={`sp${i}`} cx={x + Math.sin(a) * 120 * s * ph} cy={y - (Math.cos(a) * 170 * ph - 140 * ph * ph) * s} r={7 * s} fill="#ffb347" opacity={o * (1 - ph)} />;
+                  })}
                 </g>;
               }
               case "label":

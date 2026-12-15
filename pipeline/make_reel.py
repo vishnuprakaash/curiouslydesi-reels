@@ -3,8 +3,8 @@
   python pipeline/make_reel.py specs/2026-12-09.json [--no-deliver]
 
 Steps: validate spec -> Supertonic voice + Whisper timings -> sound cues -> render frames ->
-mix audio -> mux (fits Telegram's 50 MB limit) -> QA contact sheet -> Telegram.
-Output folder: out/<spec name>/ (reel.mp4, qa/sheet.jpg, spec.json, timing.json ...).
+mix audio -> mux (fits Telegram's 50 MB limit) -> QA contact sheet -> cover image -> Telegram.
+Output folder: out/<spec name>/ (reel.mp4, cover.jpg, qa/sheet.jpg, spec.json, timing.json ...).
 """
 import json, os, re, shutil, subprocess, sys
 
@@ -71,6 +71,11 @@ def main():
     shutil.rmtree(os.path.join(work, "voice"), ignore_errors=True)
     mb = os.path.getsize(os.path.join(work, "reel.mp4")) / 1e6
     print(f"reel.mp4 {mb:.1f} MB")
+    try:  # click-bait Instagram cover (RULE, Vishnu Dec 13); never blocks the reel itself
+        import cover
+        cover.make(work)
+    except Exception as e:
+        print("cover image failed:", e)
     if "--no-deliver" not in sys.argv and os.environ.get("TELEGRAM_BOT_TOKEN"):
         run(PY, "pipeline/deliver.py", work)
 
