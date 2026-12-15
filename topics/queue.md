@@ -76,3 +76,8 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [DECODED] [OFFBEAT] The tiny mark under the year on your coin tells you which of India's 4 mints made it | "A tiny dot on your coin says where it was born."
 - [ ] [FAKE] [OFFBEAT] Kodinhi, Kerala: the village with an unusually high number of twins (wait 2+ weeks after Kuttanad) | "In this Kerala village, twins are everywhere."
 - [ ] [FAKE] [OFFBEAT] Sundarbans: face masks worn on the back of the head to stop tiger attacks | "Wear a face on the back of your head. Tigers might stay away."
+- [x] 2026-12-16 [HOW] [OFFBEAT] Alang, Gujarat: old ships ride a high tide (up to ~12 m) onto a gentle beach, then are cut up on dry land | "Giant ships sail onto this Gujarat beach. On purpose."
+- [ ] [SCIENCE] [OFFBEAT] Your banknotes are 100% cotton (why they survive the wash), and RBI's polymer ₹10/₹20 trial (needs a fibre/close-up studio element to show the crux) | "Your ₹500 note isn't paper."
+- [ ] [HOW] [OFFBEAT] The Jaipur Foot (1969): the cheap Indian prosthetic that lets people squat, sit cross-legged and walk barefoot | "This Indian foot lets millions walk again."
+- [ ] [SCIENCE] [OFFBEAT] Indian Ocean Geoid Low: the sea south of India sits about 100 m lower, and what IISc found (2023) | "The sea south of India is 100 metres lower."
+- [ ] [SCIENCE] [OFFBEAT] Zero Shadow Day: why Bengaluru and other cities lose their shadows twice a year (wait 2+ weeks after any sun/longitude reel) | "Twice a year, your shadow disappears at noon."

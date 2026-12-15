@@ -1,0 +1,905 @@
+{
+ "topic": "Alang: the Gujarat beach where giant ships are run aground to be recycled, using the tide",
+ "length": "long",
+ "title": "Why ships sail onto this Gujarat beach",
+ "hook": {
+  "style": "impossible",
+  "kicker": "SHIPS SAIL ONTO",
+  "big": "A BEACH",
+  "small": "ON PURPOSE",
+  "alternates": [
+   {
+    "style": "number",
+    "line": "Here, the sea rises and falls by twelve metres.",
+    "cover": "12 M TIDES"
+   },
+   {
+    "style": "question",
+    "line": "Why would anyone crash a ship on purpose?",
+    "cover": "WHY CRASH A SHIP?"
+   }
+  ]
+ },
+ "cover": {
+  "text": "SHIPS PARK ON THIS BEACH",
+  "highlight": "BEACH",
+  "kicker": "ON PURPOSE",
+  "scene_line": 10,
+  "at": 0.95
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Alang": "અલંગ",
+  "Alang's": "અલંગ",
+  "Bhavnagar": "ભાવનગર",
+  "Gujarat": "ગુજરાત"
+ },
+ "lines": [
+  "Giant ships sail onto this Gujarat beach. On purpose.",
+  "So why would anyone run a ship aground?",
+  "Because this is Alang, near Bhavnagar, where old ships come to be taken apart.",
+  "Since {1983|nineteen eighty-three}, it has broken up more than {8,600|eight thousand six hundred} ships.",
+  "And some of that steel comes back to you, as rods inside new buildings.",
+  "But how do you get a ship this big out of the sea?",
+  "Alang's helper costs nothing, and it shows up every day.",
+  "The tide.",
+  "Here, the sea can rise and fall by up to {12 m|twelve metres}, about as tall as a four-storey building.",
+  "So a ship waits for high tide, then rides it straight at the shore.",
+  "The beach slopes so gently that the ship slides up onto the mud and stops.",
+  "Then the water pulls back, and the giant is left sitting on dry land.",
+  "Now workers can walk right up to it, and cut it apart, piece by piece.",
+  "The steel goes to rerolling mills near Bhavnagar, and comes out as bars for construction.",
+  "But here's the catch. The same tide could wash oil and paint into the sea.",
+  "So the yards added sealed floors and drains, and today {115|a hundred and fifteen} meet the global Hong Kong Convention.",
+  "So next time you pass a building site, look at the steel rods. Some may have sailed the world.",
+  "Quick quiz: what brings the ships up onto Alang's beach? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 72.2,
+    "lat": 21.42,
+    "width": 5
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 72.2,
+    "lat": 21.4,
+    "width": 4
+   },
+   "headline": {
+    "text": "RUN AGROUND?",
+    "sub": "ON PURPOSE",
+    "color": "chili",
+    "at": "aground?"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "ALANG",
+     "lon": 72.1775,
+     "lat": 21.3975,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true
+    }
+   ]
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 72.25,
+    "lat": 21.55,
+    "width": 5
+   },
+   "headline": {
+    "text": "SHIP RECYCLING",
+    "sub": "OLD SHIPS TAKEN APART",
+    "color": "gold",
+    "at": "apart."
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "ALANG",
+     "lon": 72.1775,
+     "lat": 21.3975,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "Alang,"
+    },
+    {
+     "type": "place",
+     "name": "BHAVNAGAR",
+     "lon": 72.15,
+     "lat": 21.76,
+     "color": "teal",
+     "side": "r",
+     "at": "Bhavnagar,"
+    }
+   ]
+  },
+  {
+   "from_line": 3,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "1983",
+      "label": "FIRST SHIP BEACHED",
+      "icon": "🚢",
+      "color": "teal"
+     },
+     {
+      "year": "TODAY",
+      "label": "8,600+ SHIPS BROKEN UP",
+      "icon": "⚓",
+      "at": "8,600",
+      "color": "saffron"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 4,
+   "camera": {
+    "lon": 72.2,
+    "lat": 21.5,
+    "width": 6
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🚢",
+      "label": "OLD SHIP"
+     },
+     {
+      "icon": "🏭",
+      "label": "STEEL MILL"
+     },
+     {
+      "icon": "🏗️",
+      "label": "NEW BUILDING"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 5,
+   "camera": {
+    "lon": 72.2,
+    "lat": 21.4,
+    "width": 4
+   },
+   "headline": {
+    "text": "HOW DO YOU LAND IT?",
+    "color": "teal",
+    "at": "big"
+   },
+   "map": [
+    {
+     "type": "zone",
+     "lon": 72.1775,
+     "lat": 21.3975,
+     "radius_km": 8,
+     "color": "teal",
+     "label": "ALANG BEACH"
+    }
+   ]
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 72.3,
+    "lat": 21.5,
+    "width": 6
+   },
+   "headline": {
+    "text": "COSTS NOTHING",
+    "sub": "SHOWS UP EVERY DAY",
+    "color": "gold",
+    "at": "nothing,"
+   },
+   "map": [
+    {
+     "type": "sweep",
+     "from_lon": 71.6,
+     "to_lon": 72.8,
+     "label": "SEA COMES IN"
+    }
+   ]
+  },
+  {
+   "from_line": 7,
+   "hero": "tide.",
+   "headline": {
+    "text": "THE TIDE",
+    "color": "teal",
+    "at": "tide."
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      4
+     ],
+     [
+      30,
+      10
+     ],
+     [
+      60,
+      22
+     ],
+     [
+      78,
+      30
+     ],
+     [
+      100,
+      33
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 80,
+      "level": 14,
+      "to": 28,
+      "to_at": "tide.",
+      "to_s": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 8,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 3,
+    "ground": [
+     [
+      0,
+      4
+     ],
+     [
+      30,
+      10
+     ],
+     [
+      60,
+      22
+     ],
+     [
+      78,
+      30
+     ],
+     [
+      100,
+      33
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 80,
+      "level": 28
+     },
+     {
+      "type": "level",
+      "y": 28,
+      "label": "HIGH TIDE",
+      "color": "white"
+     },
+     {
+      "type": "level",
+      "y": 14,
+      "label": "LOW TIDE",
+      "color": "teal",
+      "at": "fall"
+     },
+     {
+      "type": "measure",
+      "x": 30,
+      "y0": 14,
+      "y1": 28,
+      "label": "12 M",
+      "color": "saffron",
+      "at": "12 m"
+     }
+    ],
+    "frame": {
+     "x": 32,
+     "y": 20,
+     "zoom": 1.9
+    }
+   }
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      4
+     ],
+     [
+      30,
+      10
+     ],
+     [
+      60,
+      22
+     ],
+     [
+      78,
+      30
+     ],
+     [
+      100,
+      33
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 80,
+      "level": 28
+     },
+     {
+      "type": "boat",
+      "x0": 8,
+      "x1": 62,
+      "loop": false,
+      "secs": 4.5,
+      "at": "rides",
+      "label": "SHIP"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       20,
+       36
+      ],
+      "to": [
+       56,
+       36
+      ],
+      "color": "gold",
+      "label": "TO THE SHORE",
+      "at": "straight"
+     }
+    ],
+    "frame": {
+     "x": 28,
+     "y": 26,
+     "zoom": 1.8,
+     "to": {
+      "x": 56,
+      "y": 26,
+      "zoom": 2.0
+     },
+     "to_at": "straight",
+     "to_s": 2.5
+    }
+   }
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      4
+     ],
+     [
+      30,
+      10
+     ],
+     [
+      60,
+      22
+     ],
+     [
+      78,
+      30
+     ],
+     [
+      100,
+      33
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 80,
+      "level": 28
+     },
+     {
+      "type": "boat",
+      "x0": 64,
+      "x1": 64,
+      "loop": false,
+      "level": 26.5
+     },
+     {
+      "type": "label",
+      "x": 72,
+      "y": 38,
+      "text": "GENTLE SLOPE",
+      "color": "gold",
+      "at": "gently"
+     },
+     {
+      "type": "label",
+      "x": 58,
+      "y": 17,
+      "text": "MUD",
+      "color": "white",
+      "at": "mud"
+     }
+    ],
+    "frame": {
+     "x": 64,
+     "y": 26,
+     "zoom": 2.2
+    }
+   }
+  },
+  {
+   "from_line": 11,
+   "studio": {
+    "kind": "wipe",
+    "at": "back,",
+    "before_label": "HIGH TIDE",
+    "after_label": "LOW TIDE",
+    "before": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 1,
+     "ground": [
+      [
+       0,
+       4
+      ],
+      [
+       30,
+       10
+      ],
+      [
+       60,
+       22
+      ],
+      [
+       78,
+       30
+      ],
+      [
+       100,
+       33
+      ]
+     ],
+     "elements": [
+      {
+       "type": "water",
+       "kind": "sea",
+       "x0": 0,
+       "x1": 80,
+       "level": 28
+      },
+      {
+       "type": "boat",
+       "x0": 62,
+       "x1": 62,
+       "loop": false
+      }
+     ]
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 1,
+     "ground": [
+      [
+       0,
+       4
+      ],
+      [
+       30,
+       10
+      ],
+      [
+       60,
+       22
+      ],
+      [
+       78,
+       30
+      ],
+      [
+       100,
+       33
+      ]
+     ],
+     "elements": [
+      {
+       "type": "water",
+       "kind": "sea",
+       "x0": 0,
+       "x1": 80,
+       "level": 14
+      },
+      {
+       "type": "boat",
+       "x0": 62,
+       "x1": 62,
+       "loop": false,
+       "level": 23.5
+      },
+      {
+       "type": "label",
+       "x": 62,
+       "y": 40,
+       "text": "ON DRY LAND",
+       "color": "saffron",
+       "at": "dry"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 12,
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      4
+     ],
+     [
+      30,
+      10
+     ],
+     [
+      60,
+      22
+     ],
+     [
+      78,
+      30
+     ],
+     [
+      100,
+      33
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 80,
+      "level": 14
+     },
+     {
+      "type": "boat",
+      "x0": 62,
+      "x1": 62,
+      "loop": false,
+      "level": 23.5
+     },
+     {
+      "type": "arrow",
+      "from": [
+       64,
+       28
+      ],
+      "to": [
+       86,
+       36
+      ],
+      "color": "gold",
+      "label": "STEEL PLATES",
+      "at": "cut"
+     },
+     {
+      "type": "label",
+      "x": 50,
+      "y": 36,
+      "text": "PIECE BY PIECE",
+      "color": "white",
+      "at": "piece,"
+     }
+    ],
+    "frame": {
+     "x": 66,
+     "y": 27,
+     "zoom": 2.2
+    }
+   }
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 72.2,
+    "lat": 21.58,
+    "width": 5
+   },
+   "headline": {
+    "text": "BARS FOR BUILDINGS",
+    "color": "gold",
+    "at": "construction."
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "ALANG",
+     "lon": 72.1775,
+     "lat": 21.3975,
+     "color": "saffron",
+     "side": "r"
+    },
+    {
+     "type": "place",
+     "name": "BHAVNAGAR MILLS",
+     "lon": 72.15,
+     "lat": 21.76,
+     "color": "gold",
+     "side": "r",
+     "pulse": true,
+     "at": "Bhavnagar,"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       72.1775,
+       21.3975
+      ],
+      [
+       72.12,
+       21.55
+      ],
+      [
+       72.15,
+       21.76
+      ]
+     ],
+     "color": "gold",
+     "label": "STEEL",
+     "at": "steel"
+    }
+   ]
+  },
+  {
+   "from_line": 14,
+   "headline": {
+    "text": "THE CATCH",
+    "color": "chili",
+    "at": "catch."
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      4
+     ],
+     [
+      30,
+      10
+     ],
+     [
+      60,
+      22
+     ],
+     [
+      78,
+      30
+     ],
+     [
+      100,
+      33
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 80,
+      "level": 28,
+      "salt": true,
+      "salt_at": "sea."
+     },
+     {
+      "type": "house",
+      "x": 90,
+      "size": 0.8
+     },
+     {
+      "type": "arrow",
+      "from": [
+       84,
+       40
+      ],
+      "to": [
+       50,
+       32
+      ],
+      "color": "chili",
+      "label": "OIL & PAINT",
+      "at": "oil"
+     }
+    ],
+    "frame": {
+     "x": 60,
+     "y": 28,
+     "zoom": 1.5
+    },
+    "rain": true
+   }
+  },
+  {
+   "from_line": 15,
+   "headline": {
+    "text": "115 YARDS",
+    "sub": "MEET HONG KONG CONVENTION",
+    "color": "leaf",
+    "at": "115"
+   },
+   "studio": {
+    "kind": "iso",
+    "grid": [
+     "SSWLLLHH",
+     "SSWLCLLH",
+     "SSWLCLHH",
+     "SSWLCLLH",
+     "SSWLCLHH",
+     "SSWLCLLH",
+     "SSWLLLHH",
+     "SSWLLLLM"
+    ],
+    "walls_at": "sealed",
+    "labels": [
+     {
+      "text": "SEALED FLOORS",
+      "r": 2,
+      "c": 3,
+      "at": "sealed",
+      "color": "white"
+     },
+     {
+      "text": "DRAINS",
+      "r": 5,
+      "c": 4,
+      "at": "drains,",
+      "color": "teal"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 74.5,
+    "lat": 22.5,
+    "width": 16
+   },
+   "headline": {
+    "text": "LOOK AT THE RODS",
+    "sub": "SOME SAILED THE WORLD",
+    "color": "gold",
+    "at": "rods."
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "ALANG",
+     "lon": 72.1775,
+     "lat": 21.3975,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true
+    },
+    {
+     "type": "region",
+     "name": "Gujarat",
+     "color": "saffron",
+     "label": "GUJARAT"
+    }
+   ]
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 74.5,
+    "lat": 22.5,
+    "width": 16
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What brings the ships up onto Alang's beach?",
+  "options": [
+   "Cranes",
+   "High tide",
+   "Tugboats"
+  ],
+  "answer": 1
+ },
+ "caption": "At Alang in Gujarat, old ships ride a high tide straight onto a gently sloping beach. When the sea pulls back, up to 12 metres, they sit on dry land and are cut apart. More than 8,600 ships since 1983, and the steel comes back as construction bars. Did you know about this place?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Alang",
+  "#Gujarat",
+  "#Bhavnagar",
+  "#ShipRecycling",
+  "#HowItWorks"
+ ],
+ "sources": [
+  {
+   "claim": "Alang on the Gulf of Khambhat, Bhavnagar district; first ship MV Kota Tenjong beached 13 Feb 1983; ships beached on mud flats during high tide",
+   "title": "Alang Ship Breaking Yard, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alang_Ship_Breaking_Yard"
+  },
+  {
+   "claim": "More than 8,600 vessels dismantled since 1983; ships beached at high tide; steel goes to induction furnaces and rerolling mills about 50 km away in Bhavnagar and becomes TMT bars and construction material",
+   "title": "'No work': India's Alang, the world's largest graveyard of ships, is dying, Al Jazeera (Dec 2025)",
+   "url": "https://www.aljazeera.com/news/2025/12/15/no-work-indias-alang-the-worlds-largest-graveyard-of-ships-is-dying"
+  },
+  {
+   "claim": "Alang suits ship breaking because of high tidal amplitude (up to 12 m) and its beach; max spring tide at Bhavnagar 12.5 m",
+   "title": "Gulf of Khambhat, National Centre for Coastal Research (MoES)",
+   "url": "https://nccr.gov.in/sites/default/files/GulfofKhambhat.PDF"
+  },
+  {
+   "claim": "Alang: 150 plots, 115 Hong Kong Convention compliant yards; impermeable working surfaces and drainage systems; Recycling of Ships Act 2019",
+   "title": "Ship recycling in India, Directorate General of Shipping",
+   "url": "https://dgma.gov.in/engineering-wing/ew-ship-recycling-in-india"
+  },
+  {
+   "claim": "Ship rides in on the tide, front hits the shore and it lurches forward onto the beach; natural slope makes it easy to run a ship ashore",
+   "title": "How Alang Shipyard Works, HowStuffWorks",
+   "url": "https://science.howstuffworks.com/environmental/green-science/alang-shipyard.htm"
+  },
+  {
+   "claim": "Very high tidal gradient leaves vessels out of the water at low tide",
+   "title": "Up for the scrap: in defence of beaching ships for recycling, Lloyd's List",
+   "url": "https://lloydslist.maritimeintelligence.informa.com/LL053897/Up-for-the-scrap-in-defence-of-beaching-ships-for-recycling"
+  }
+ ],
+ "_fact_check_notes": "Picked (scores: uncommon 4, curiosity 5, your life 3, visual 5, verifiable 4 = 21; HOW + OFFBEAT after a HISTGEO reel; hook style impossible, last 2 were mystery/question). Runner-up: cotton banknotes + RBI's coming polymer Rs 10/20 notes (22 on paper, but its crux, fibres holding together when wet, can't be drawn with any studio kind; queued). Checked: 1983 first ship (Wikipedia), 8,600+ ships (Al Jazeera Dec 2025), tide 'up to 12 m' (NCCR govt report; IIMS says ~13 m, so 'up to 12' is the safe figure; 12 m = about four storeys at ~3 m a floor), 115 HKC-compliant yards and sealed (impermeable) floors with drains (DG Shipping page). Softened: did not say 'world's largest' or 'a third of the world's ships' (true historically per Wikipedia/Al Jazeera, but Alang's volumes fell sharply in 2024-25 and Al Jazeera says only ~20 plots now work, which conflicts with DG Shipping's '128 operational', so no plot-activity number is used). Did not claim ships go 'at full speed' (common in press, not in a solid source); script says it 'rides the tide straight at the shore'. Rods line says 'some may have sailed the world': Alang steel becomes TMT bars in Bhavnagar mills, but most Indian rebar is new steel. Gujarati 'say' spellings (અલંગ, ભાવનગર, ગુજરાત) are the standard Gujarati names but were not copied from a page today (Wikipedia's Alang page shows no native script); please check. The ship is drawn with the diorama 'boat' element (a small wooden boat); a large cargo-ship element would show it better."
+}
