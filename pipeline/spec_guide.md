@@ -110,13 +110,20 @@ Always `"docu-pluck"` (Vishnu's pick, Dec 10; the mixer uses it whatever is writ
 - Beats: hook (line 0) → open loop + "it's in your life" moment (lines 1-3) → explanation in 3 quick
   beats with one analogy → twist (pays off the loop) → payoff that echoes the hook → the quiz
   question as the very last line. No "hi guys", no "follow for more".
-- **Voice and pronunciation (Dec 10):** the voice is Thoma, an Indian English voice (Indic
-  Parler-TTS). It says Indian names right on its own, so **write names normally** (Leh, dal,
-  Mumbai, Chennai, Mirzapur). Respellings in braces are ignored for plain words; braces are only
-  for numbers and symbols. Pauses are added automatically: about half a second after a full stop,
-  a little more after a question, a short one after a comma, and a breath at each new scene. So
-  punctuate the way you want it spoken: end sentences with full stops, use commas for natural
-  breaths, and don't run two thoughts together in one line.
+- **Voice and pronunciation (Dec 12):** the voice is Gemini **Charon**, a deep voice that is
+  NOT Indian-accented, so it mispronounces Indian names unless told how. Write names normally in
+  `lines` (captions use them), and add a top-level `"say"` map giving **every Indian place, person,
+  food or word** in the script that is not already in `pipeline/pronounce.json` in its **own
+  script**, copied from a reliable source (Wikipedia's native-name field, the official site):
+  Malayalam for Kerala, Tamil for Tamil Nadu, Kannada for Karnataka, Devanagari for Hindi-belt
+  names; always the place's own language, never Hindi for a non-Hindi place (Kerala = കേരളം, not केरल), e.g. `"say": {"Kuttanad": "കുട്ടനാട്", "Thrissur": "തൃശ്ശൂർ", "Varanasi": "वाराणसी"}`.
+  **Never invent an English phonetic respelling** (Vishnu, Dec 12: a guessed "koot-tuh-naad" named a
+  different place). The multilingual voice reads native script correctly. Also add any English word a US voice might
+  stumble on in context. Braces stay only for numbers and symbols. Real pauses are spliced in
+  after every sentence (about half a second after a full stop, a little more after a question,
+  a breath at each new scene), so punctuate the way you want it spoken: end sentences with full
+  stops, use commas for natural breaths, and don't run two thoughts together in one line.
+  (If Gemini fails, the Indic Parler voice reads the plain spelling instead.)
 - Spoken English, short words. Numbers must be written so a TTS voice reads them right. Use
   `{display|spoken}` for anything with digits or symbols: `{82.5°|eighty-two point five degrees}`,
   `{1948|nineteen forty-eight}`, `{₹10|ten rupees}`, `{3,500 m|three thousand five hundred metres}`.

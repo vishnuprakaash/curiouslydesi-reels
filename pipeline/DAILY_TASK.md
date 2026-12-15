@@ -46,6 +46,8 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    Add a `"cover"` block (spec_guide "cover"): a click-bait but true 3-6 word cover line, its
    punch word, and the most dramatic studio scene to freeze. The pipeline renders the cover and
    sends it to Telegram with the reel (RULE, Vishnu Dec 13).
+   Add a `"say"` map giving every Indian name or word not already in `pipeline/pronounce.json` in its
+   own script, copied from a source, never a guessed English respelling (spec_guide "Voice and pronunciation").
 4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
    line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll
    past? If line 0 is a statement, does line 1 raise the "why"? Is there an open loop that the twist

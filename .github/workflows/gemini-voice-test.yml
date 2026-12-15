@@ -1,0 +1,27 @@
+name: Gemini voice test
+# Free Gemini quota is ~10 requests/day per project and the daily reel needs one: run this sparingly.
+
+on:
+  push:
+    branches: [main, claude/project-thread-s236eu]
+    paths: ["tests/gemini_voice_test.txt"]
+  workflow_dispatch:
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy soundfile faster-whisper
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_VOICE: Charon
+        run: python pipeline/gemini_voice_test.py
