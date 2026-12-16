@@ -1,0 +1,26 @@
+name: Litterbox test (temporary)
+on:
+  push:
+    branches: [claude/project-thread-buhrd2]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload a tiny test video to litterbox and fetch it back
+        run: |
+          ffmpeg -loglevel error -f lavfi -i color=c=black:s=320x568:d=3 -c:v libx264 -pix_fmt yuv420p -y /tmp/t.mp4
+          head -c 30000000 /dev/urandom > /tmp/big.bin
+          cat > /tmp/lb.py <<'PY'
+          import sys, time, urllib.request
+          sys.path.insert(0, "pipeline")
+          from post_instagram import litterbox
+          for f in sys.argv[1:]:
+              t = time.time(); url = litterbox(f); print(f, "->", url, f"{time.time()-t:.1f}s")
+              req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "facebookexternalhit/1.1"})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  print("HEAD", r.status, r.headers.get("Content-Type"), r.headers.get("Content-Length"))
+          PY
+          cp /tmp/big.bin /tmp/big.mp4
+          python /tmp/lb.py /tmp/t.mp4 /tmp/big.mp4
