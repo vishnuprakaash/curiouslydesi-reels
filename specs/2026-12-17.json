@@ -1,0 +1,1099 @@
+{
+ "topic": "Roopkund, the Skeleton Lake of Uttarakhand, and what DNA revealed about who died there",
+ "length": "long",
+ "title": "Whose skeletons fill this Himalayan lake?",
+ "hook": {
+  "style": "mystery",
+  "kicker": "THIS HIMALAYAN LAKE",
+  "big": "SKELETONS",
+  "small": "HUNDREDS OF THEM",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "Who were the people in this Himalayan lake?",
+    "cover": "WHO DIED HERE?"
+   },
+   {
+    "style": "you",
+    "line": "Your bones are keeping a diary of your meals.",
+    "cover": "YOUR BONES REMEMBER"
+   }
+  ]
+ },
+ "cover": {
+  "text": "A LAKE FULL OF SKELETONS",
+  "highlight": "SKELETONS",
+  "kicker": "STILL UNSOLVED",
+  "scene_line": 8,
+  "at": 0.8
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Roopkund": "रूपकुंड",
+  "Uttarakhand": "उत्तराखंड",
+  "bajra": "बाजरा",
+  "jowar": "ज्वार",
+  "roti": "रोटी",
+  "chai": "चाय"
+ },
+ "lines": [
+  "This Himalayan lake is full of skeletons.",
+  "Hundreds of them. And for decades, nobody knew whose.",
+  "This is Roopkund, in Uttarakhand, over {5,000 m|five thousand metres} up.",
+  "And the clue that told them apart is hiding in your bones too.",
+  "The lake is frozen most of the year. The bones show only when the ice melts.",
+  "A forest ranger reported them in {1942|nineteen forty-two}, and some feared they were enemy soldiers from the war.",
+  "But the bones were far older.",
+  "Then scientists saw short, deep cracks on many skulls, only on top, as if struck from above.",
+  "Their best guess? A sudden hailstorm, with hailstones the size of cricket balls.",
+  "That sounded like the end. It wasn't.",
+  "In {2019|twenty nineteen}, a team read the DNA of {38|thirty-eight} skeletons.",
+  "Twenty-three were South Asian, and died over a thousand years ago.",
+  "But fourteen had ancestry like people in Greece and Crete today.",
+  "And they died around {1800|eighteen hundred}, a thousand years after the first group.",
+  "So this wasn't one disaster, but at least two.",
+  "Here's where your bones come in.",
+  "Millets like bajra and jowar leave a carbon mark in the bones of anyone who eats them.",
+  "The South Asians had eaten a mix of foods. The Mediterranean group, almost no millet.",
+  "Your bones keep the same diary: years of meals, from bajra roti to the sugar in your chai.",
+  "Why the Mediterranean group died up here, nobody knows yet.",
+  "Quick quiz: which group died at Roopkund first? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 79.7317,
+    "lat": 30.2622,
+    "width": 5
+   }
+  },
+  {
+   "from_line": 1,
+   "headline": {
+    "text": "WHOSE BONES?",
+    "sub": "HUNDREDS OF THEM",
+    "color": "chili",
+    "at": "whose."
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      44
+     ],
+     [
+      14,
+      52
+     ],
+     [
+      28,
+      40
+     ],
+     [
+      38,
+      26
+     ],
+     [
+      64,
+      26
+     ],
+     [
+      74,
+      38
+     ],
+     [
+      88,
+      54
+     ],
+     [
+      100,
+      58
+     ]
+    ],
+    "elements": [
+     {
+      "type": "mountain",
+      "x": 12,
+      "height": 70,
+      "width": 34,
+      "snow": true
+     },
+     {
+      "type": "mountain",
+      "x": 90,
+      "height": 64,
+      "width": 30,
+      "snow": true
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 36,
+      "x1": 66,
+      "level": 30
+     },
+     {
+      "type": "label",
+      "x": 30,
+      "y": 36,
+      "text": "BONES",
+      "color": "white",
+      "at": "Hundreds"
+     },
+     {
+      "type": "label",
+      "x": 70,
+      "y": 40,
+      "text": "BONES",
+      "color": "white",
+      "at": "decades,"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 40,
+     "zoom": 1.4
+    }
+   }
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 79.6,
+    "lat": 30.1,
+    "width": 7
+   },
+   "headline": {
+    "text": "5,000+ M",
+    "sub": "UTTARAKHAND",
+    "color": "saffron",
+    "at": "5,000"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "ROOPKUND",
+     "lon": 79.7317,
+     "lat": 30.2622,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "Roopkund,"
+    },
+    {
+     "type": "region",
+     "name": "Uttarakhand",
+     "color": "teal",
+     "label": "",
+     "at": "Uttarakhand,"
+    }
+   ]
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 79.7317,
+    "lat": 30.2622,
+    "width": 4
+   },
+   "headline": {
+    "text": "THE CLUE",
+    "sub": "IS IN YOUR BONES TOO",
+    "color": "gold",
+    "at": "bones"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "ROOPKUND",
+     "lon": 79.7317,
+     "lat": 30.2622,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true
+    }
+   ]
+  },
+  {
+   "from_line": 4,
+   "studio": {
+    "kind": "wipe",
+    "at": "melts.",
+    "before_label": "MOST OF THE YEAR",
+    "after_label": "WHEN ICE MELTS",
+    "before": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 4,
+     "ground": [
+      [
+       0,
+       44
+      ],
+      [
+       14,
+       52
+      ],
+      [
+       28,
+       40
+      ],
+      [
+       38,
+       26
+      ],
+      [
+       64,
+       26
+      ],
+      [
+       74,
+       38
+      ],
+      [
+       88,
+       54
+      ],
+      [
+       100,
+       58
+      ]
+     ],
+     "elements": [
+      {
+       "type": "mountain",
+       "x": 12,
+       "height": 70,
+       "width": 34,
+       "snow": true
+      },
+      {
+       "type": "mountain",
+       "x": 90,
+       "height": 64,
+       "width": 30,
+       "snow": true
+      },
+      {
+       "type": "water",
+       "kind": "lake",
+       "x0": 36,
+       "x1": 66,
+       "level": 30
+      },
+      {
+       "type": "label",
+       "x": 51,
+       "y": 34,
+       "text": "FROZEN",
+       "color": "white"
+      }
+     ],
+     "sun": false
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 1,
+     "ground": [
+      [
+       0,
+       44
+      ],
+      [
+       14,
+       52
+      ],
+      [
+       28,
+       40
+      ],
+      [
+       38,
+       26
+      ],
+      [
+       64,
+       26
+      ],
+      [
+       74,
+       38
+      ],
+      [
+       88,
+       54
+      ],
+      [
+       100,
+       58
+      ]
+     ],
+     "elements": [
+      {
+       "type": "mountain",
+       "x": 12,
+       "height": 70,
+       "width": 34,
+       "snow": true
+      },
+      {
+       "type": "mountain",
+       "x": 90,
+       "height": 64,
+       "width": 30,
+       "snow": true
+      },
+      {
+       "type": "water",
+       "kind": "lake",
+       "x0": 36,
+       "x1": 66,
+       "level": 30
+      },
+      {
+       "type": "label",
+       "x": 30,
+       "y": 36,
+       "text": "BONES",
+       "color": "white"
+      },
+      {
+       "type": "label",
+       "x": 72,
+       "y": 42,
+       "text": "BONES",
+       "color": "white"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 5,
+   "camera": {
+    "lon": 80,
+    "lat": 26,
+    "width": 30
+   },
+   "headline": {
+    "text": "1942",
+    "sub": "A FOREST RANGER REPORTS THEM",
+    "color": "gold",
+    "at": "1942,"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "ROOPKUND",
+     "lon": 79.7317,
+     "lat": 30.2622,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true
+    }
+   ]
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 80,
+    "lat": 26,
+    "width": 30
+   },
+   "graphic": {
+    "type": "strike",
+    "text": "WARTIME SOLDIERS"
+   },
+   "headline": {
+    "text": "FAR OLDER",
+    "color": "saffron",
+    "at": "older."
+   }
+  },
+  {
+   "from_line": 7,
+   "headline": {
+    "text": "CRACKS ON TOP",
+    "sub": "ONLY ON TOP OF THE SKULL",
+    "color": "chili",
+    "at": "cracks"
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      44
+     ],
+     [
+      14,
+      52
+     ],
+     [
+      28,
+      40
+     ],
+     [
+      38,
+      26
+     ],
+     [
+      64,
+      26
+     ],
+     [
+      74,
+      38
+     ],
+     [
+      88,
+      54
+     ],
+     [
+      100,
+      58
+     ]
+    ],
+    "elements": [
+     {
+      "type": "mountain",
+      "x": 12,
+      "height": 70,
+      "width": 34,
+      "snow": true
+     },
+     {
+      "type": "mountain",
+      "x": 90,
+      "height": 64,
+      "width": 30,
+      "snow": true
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 36,
+      "x1": 66,
+      "level": 30
+     },
+     {
+      "type": "label",
+      "x": 30,
+      "y": 36,
+      "text": "SKULLS",
+      "color": "white"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       30,
+       70
+      ],
+      "to": [
+       30,
+       42
+      ],
+      "color": "chili",
+      "label": "FROM ABOVE",
+      "at": "above."
+     }
+    ],
+    "frame": {
+     "x": 32,
+     "y": 42,
+     "zoom": 2.4
+    }
+   }
+  },
+  {
+   "from_line": 8,
+   "hero": "hailstorm,",
+   "headline": {
+    "text": "HAILSTORM?",
+    "sub": "CRICKET-BALL HAIL",
+    "color": "teal",
+    "at": "hailstorm,"
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "clouds": 6,
+    "ground": [
+     [
+      0,
+      44
+     ],
+     [
+      14,
+      52
+     ],
+     [
+      28,
+      40
+     ],
+     [
+      38,
+      26
+     ],
+     [
+      64,
+      26
+     ],
+     [
+      74,
+      38
+     ],
+     [
+      88,
+      54
+     ],
+     [
+      100,
+      58
+     ]
+    ],
+    "elements": [
+     {
+      "type": "mountain",
+      "x": 12,
+      "height": 70,
+      "width": 34,
+      "snow": true
+     },
+     {
+      "type": "mountain",
+      "x": 90,
+      "height": 64,
+      "width": 30,
+      "snow": true
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 36,
+      "x1": 66,
+      "level": 30
+     },
+     {
+      "type": "arrow",
+      "from": [
+       30,
+       92
+      ],
+      "to": [
+       34,
+       44
+      ],
+      "color": "white",
+      "label": "HAIL",
+      "at": "hailstorm,"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       68,
+       92
+      ],
+      "to": [
+       64,
+       44
+      ],
+      "color": "white",
+      "at": "cricket"
+     }
+    ],
+    "rain": true,
+    "sun": false,
+    "frame": {
+     "x": 50,
+     "y": 50,
+     "zoom": 1.3,
+     "to": {
+      "x": 50,
+      "y": 40,
+      "zoom": 1.8
+     },
+     "to_at": "cricket",
+     "to_s": 2
+    }
+   }
+  },
+  {
+   "from_line": 9,
+   "camera": {
+    "lon": 79.7317,
+    "lat": 30.2622,
+    "width": 8
+   },
+   "graphic": {
+    "type": "stamp",
+    "text": "NOT THE END",
+    "color": "chili"
+   }
+  },
+  {
+   "from_line": 10,
+   "headline": {
+    "text": "38 SKELETONS",
+    "sub": "DNA READ IN 2019",
+    "color": "teal",
+    "at": "38"
+   },
+   "studio": {
+    "kind": "iso",
+    "grid": [
+     "MMMMMMMM",
+     "MMLLLLMM",
+     "MLLCCLLM",
+     "MLCCCCLM",
+     "MLCCCCLM",
+     "MLLCCLLM",
+     "MMLLLLMM",
+     "MMMMMMMM"
+    ],
+    "labels": [
+     {
+      "text": "DNA",
+      "r": 3,
+      "c": 3,
+      "at": "DNA",
+      "color": "white"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 80,
+    "lat": 23,
+    "width": 36
+   },
+   "headline": {
+    "text": "23 SOUTH ASIANS",
+    "sub": "OVER 1,000 YEARS AGO",
+    "color": "saffron",
+    "at": "Twenty-three"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron",
+     "label": "SOUTH ASIAN",
+     "at": "South"
+    },
+    {
+     "type": "place",
+     "name": "ROOPKUND",
+     "lon": 79.7317,
+     "lat": 30.2622,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true
+    }
+   ]
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 52,
+    "lat": 30,
+    "width": 70
+   },
+   "headline": {
+    "text": "14 MEDITERRANEAN",
+    "sub": "LIKE GREECE AND CRETE TODAY",
+    "color": "gold",
+    "at": "fourteen"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "CRETE",
+     "lon": 24.9,
+     "lat": 35.2,
+     "color": "gold",
+     "side": "t",
+     "at": "ancestry"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       24.9,
+       35.2
+      ],
+      [
+       79.7317,
+       30.2622
+      ]
+     ],
+     "curved": true,
+     "color": "gold",
+     "at": "people"
+    },
+    {
+     "type": "place",
+     "name": "ROOPKUND",
+     "lon": 79.7317,
+     "lat": 30.2622,
+     "color": "saffron",
+     "side": "t"
+    }
+   ]
+  },
+  {
+   "from_line": 13,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "~800 CE",
+      "label": "SOUTH ASIAN GROUP",
+      "icon": "🏔️",
+      "color": "saffron"
+     },
+     {
+      "year": "~1800",
+      "label": "MEDITERRANEAN GROUP",
+      "icon": "🧭",
+      "color": "gold",
+      "at": "1800,"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 14,
+   "headline": {
+    "text": "AT LEAST TWO",
+    "sub": "NOT ONE DISASTER",
+    "color": "chili",
+    "at": "two."
+   },
+   "studio": {
+    "kind": "wipe",
+    "at": "two.",
+    "before_label": "~800 CE",
+    "after_label": "~1800",
+    "before": {
+     "kind": "diorama",
+     "sky": "dusk",
+     "clouds": 3,
+     "ground": [
+      [
+       0,
+       44
+      ],
+      [
+       14,
+       52
+      ],
+      [
+       28,
+       40
+      ],
+      [
+       38,
+       26
+      ],
+      [
+       64,
+       26
+      ],
+      [
+       74,
+       38
+      ],
+      [
+       88,
+       54
+      ],
+      [
+       100,
+       58
+      ]
+     ],
+     "elements": [
+      {
+       "type": "mountain",
+       "x": 12,
+       "height": 70,
+       "width": 34,
+       "snow": true
+      },
+      {
+       "type": "mountain",
+       "x": 90,
+       "height": 64,
+       "width": 30,
+       "snow": true
+      },
+      {
+       "type": "water",
+       "kind": "lake",
+       "x0": 36,
+       "x1": 66,
+       "level": 30
+      },
+      {
+       "type": "label",
+       "x": 30,
+       "y": 36,
+       "text": "GROUP 1",
+       "color": "saffron"
+      }
+     ],
+     "frame": {
+      "x": 40,
+      "y": 36,
+      "zoom": 1.6
+     }
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 1,
+     "ground": [
+      [
+       0,
+       44
+      ],
+      [
+       14,
+       52
+      ],
+      [
+       28,
+       40
+      ],
+      [
+       38,
+       26
+      ],
+      [
+       64,
+       26
+      ],
+      [
+       74,
+       38
+      ],
+      [
+       88,
+       54
+      ],
+      [
+       100,
+       58
+      ]
+     ],
+     "elements": [
+      {
+       "type": "mountain",
+       "x": 12,
+       "height": 70,
+       "width": 34,
+       "snow": true
+      },
+      {
+       "type": "mountain",
+       "x": 90,
+       "height": 64,
+       "width": 30,
+       "snow": true
+      },
+      {
+       "type": "water",
+       "kind": "lake",
+       "x0": 36,
+       "x1": 66,
+       "level": 30
+      },
+      {
+       "type": "label",
+       "x": 70,
+       "y": 42,
+       "text": "GROUP 2",
+       "color": "gold"
+      }
+     ],
+     "frame": {
+      "x": 60,
+      "y": 36,
+      "zoom": 1.6
+     }
+    }
+   }
+  },
+  {
+   "from_line": 15,
+   "camera": {
+    "lon": 79,
+    "lat": 24,
+    "width": 30
+   },
+   "headline": {
+    "text": "YOUR BONES",
+    "sub": "COME IN HERE",
+    "color": "gold",
+    "at": "bones"
+   }
+  },
+  {
+   "from_line": 16,
+   "graphic": {
+    "type": "icons",
+    "flow": true,
+    "items": [
+     {
+      "icon": "🫓",
+      "label": "BAJRA ROTI"
+     },
+     {
+      "icon": "🦴",
+      "label": "YOUR BONES"
+     },
+     {
+      "icon": "🔬",
+      "label": "CARBON MARK"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 17,
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🍛",
+     "title": "SOUTH ASIANS",
+     "value": "MIXED DIET"
+    },
+    "right": {
+     "icon": "🚫",
+     "title": "MEDITERRANEAN",
+     "value": "ALMOST NO MILLET"
+    },
+    "at_right": "Mediterranean"
+   }
+  },
+  {
+   "from_line": 18,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "headline": {
+    "text": "YOUR BONES",
+    "sub": "KEEP A FOOD DIARY",
+    "color": "leaf",
+    "at": "diary:"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "leaf",
+     "label": "",
+     "at": "meals,"
+    }
+   ]
+  },
+  {
+   "from_line": 19,
+   "camera": {
+    "lon": 79.7317,
+    "lat": 30.2622,
+    "width": 5
+   },
+   "headline": {
+    "text": "STILL UNSOLVED",
+    "color": "chili",
+    "at": "nobody"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "ROOPKUND",
+     "lon": 79.7317,
+     "lat": 30.2622,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true
+    }
+   ]
+  },
+  {
+   "from_line": 20,
+   "camera": {
+    "lon": 79.7317,
+    "lat": 30.2622,
+    "width": 6
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "Which group died at Roopkund first?",
+  "options": [
+   "The South Asian group",
+   "The Mediterranean group",
+   "Both died together"
+  ],
+  "answer": 0
+ },
+ "caption": "Roopkund, over 5,000 m up in Uttarakhand, is a small lake full of human bones. For years the story was one deadly hailstorm. Then DNA showed two groups, about a thousand years apart, one with ancestry like people in Greece and Crete. Why do you think they were up there?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Roopkund",
+  "#Uttarakhand",
+  "#SkeletonLake",
+  "#Himalayas",
+  "#IndianHistory"
+ ],
+ "sources": [
+  {
+   "claim": "Whole genomes of 38 individuals: 23 with South Asian-related ancestry (7th-10th century CE, possibly several events), 14 eastern Mediterranean (Crete/Greece), 1 Southeast Asian (17th-20th c.); groups about 1,000 years apart; not one event; Mediterranean group ate very little millet; Indian group had variable C3/C4 diets; 'still not clear' why they came or how they died; lake over 5,000 m",
+   "title": "Biomolecular analyses of Roopkund skeletons show Mediterranean migrants in Indian Himalayas, Max Planck Institute (2019)",
+   "url": "https://www.shh.mpg.de/1438702/roopkund-lake-nayak"
+  },
+  {
+   "claim": "Peer-reviewed study (Harney et al., Nature Communications 2019)",
+   "title": "Ancient DNA from the skeletons of Roopkund Lake reveals Mediterranean migrants in India, Penn State",
+   "url": "https://pure.psu.edu/en/publications/ancient-dna-from-the-skeletons-of-roopkund-lake-reveals-mediterra/"
+  },
+  {
+   "claim": "Chamoli district, Uttarakhand; about 5,020 m; skeletons rediscovered 1942 by forest ranger H. K. Madhwal; remains of more than 300 people; 23 died ~800 CE, 14 ~1800 CE",
+   "title": "Roopkund, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Roopkund"
+  },
+  {
+   "claim": "Lake frozen 11 months a year; up to 800 skeletons; hailstorm theory; Mediterranean group died around 1800, likely in one event",
+   "title": "DNA study deepens mystery of lake full of skeletons, National Geographic",
+   "url": "https://www.nationalgeographic.com/culture/article/dna-study-deepens-mystery-lake-skeletons-roopkund"
+  },
+  {
+   "claim": "Short, deep cracks on top of skulls only, blunt round objects the size of cricket balls, 'extremely large hailstones' (Walimbe, Deccan College); WWII-era probe ruled out Japanese soldiers; reported 1942 by a forest guard; about 5,000 m",
+   "title": "Skeleton Lake, Down To Earth",
+   "url": "https://www.downtoearth.org.in/environment/skeleton--lake-10032"
+  },
+  {
+   "claim": "Bone collagen carbon isotopes reflect diet over many years; millet, sorghum, maize and sugarcane are C4 plants; wheat and barley are C3",
+   "title": "What bones tell us: diet, Smithsonian National Museum of Natural History",
+   "url": "https://naturalhistory.si.edu/sites/default/files/media/file/wibdeterminedietfinal.pdf"
+  }
+ ],
+ "_fact_check_notes": "Picked (scores: uncommon 3, curiosity 5, your life 3, visual 4, verifiable 5 = 20; HISTGEO + OFFBEAT after a HOW reel; hook style mystery as a slow reveal, last 2 were question/impossible). Runners-up: indelible ink from Mysuru (19, but its crux has no studio picture), Loktak floating park (19). Scouted today: Kerala red rain 2001, Majuli shrinking island, Dholavira's water reservoirs, Patalkot valley; Keibul Lamjao was already queued. Checked: over 5,000 m (MPI; Wikipedia text says 5,020 m, its infobox 4,536 m, so 'over 5,000' follows MPI/DTE); frozen most of the year (NatGeo: 11 months); 1942 forest ranger (Wikipedia, DTE); wartime fear of Japanese soldiers (DTE says a WWII-era probe ruled it out, script says 'some feared'); cracks only on top of skulls and cricket-ball hail (Walimbe via DTE), called 'their best guess' since the 2019 study did not confirm a cause; 2019, 38 genomes, 23 South Asian dated 7th-10th c. ('over a thousand years ago'), 14 with ancestry like present-day Greece/Crete ('ancestry like', not 'came from'), ~1800 (Wikipedia, NatGeo; MPI says 17th-20th c.), groups ~1,000 years apart (MPI). Softened: 'at least two' disasters (MPI says the South Asians may have died in several events); left out the single Southeast Asian person to keep it simple; diet line follows MPI wording (variable diets vs very little millet). Bones-diary payoff: Smithsonian says bone carbon reflects diet over many years and lists millet, sorghum (jowar) and sugarcane as C4; most Indian sugar is cane. Scenes: no skeleton, ice or hail element exists, so bones/ice/hail are labels and arrows on the mountain-lake diorama; a 'skull/bones' prop, a frozen-lake surface and a hail effect would show the crux better. Hindi 'say' spellings from Hindi Wikipedia (रूपकुंड, उत्तराखंड)."
+}
