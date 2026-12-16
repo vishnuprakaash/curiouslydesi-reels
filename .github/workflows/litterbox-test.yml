@@ -27,4 +27,9 @@ jobs:
               with urllib.request.urlopen(req, timeout=60) as r:
                   print("HEAD", r.status, r.headers.get("Content-Type"), r.headers.get("Content-Length"))
           PY
-          python /tmp/lb.py /tmp/reel/reel.mp4
+          head -c 2000 /tmp/reel/reel.mp4 > /tmp/small.mp4
+          for f in /tmp/small.mp4 /tmp/reel/reel.mp4; do
+            echo "== curl $f"; curl -sS -m 300 -w '\nHTTP %{http_code} %{time_total}s\n' -F reqtype=fileupload -F time=12h -F "fileToUpload=@$f" https://litterbox.catbox.moe/resources/internals/api.php || true
+          done
+          echo "== catbox (permanent host) small file, for comparison only"; curl -sS -m 60 -w '\nHTTP %{http_code}\n' -F reqtype=fileupload -F "fileToUpload=@/tmp/small.mp4" https://catbox.moe/user/api.php || true
+          python /tmp/lb.py /tmp/small.mp4 /tmp/reel/reel.mp4
