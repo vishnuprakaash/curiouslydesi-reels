@@ -2,6 +2,9 @@ name: Litterbox test (temporary)
 on:
   push:
     branches: [claude/project-thread-buhrd2]
+permissions:
+  contents: read
+  actions: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -9,9 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Upload a tiny test video to litterbox and fetch it back
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          ffmpeg -loglevel error -f lavfi -i color=c=black:s=320x568:d=3 -c:v libx264 -pix_fmt yuv420p -y /tmp/t.mp4
-          head -c 30000000 /dev/urandom > /tmp/big.bin
+          RUN=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=reel-2026-12-16&per_page=20" --jq '[.artifacts[]|select(.expired==false)]|sort_by(.created_at)|last|.workflow_run.id')
+          gh run download "$RUN" -n reel-2026-12-16 -D /tmp/reel && ls -la /tmp/reel
           cat > /tmp/lb.py <<'PY'
           import sys, time, urllib.request
           sys.path.insert(0, "pipeline")
@@ -22,5 +27,4 @@ jobs:
               with urllib.request.urlopen(req, timeout=60) as r:
                   print("HEAD", r.status, r.headers.get("Content-Type"), r.headers.get("Content-Length"))
           PY
-          cp /tmp/big.bin /tmp/big.mp4
-          python /tmp/lb.py /tmp/t.mp4 /tmp/big.mp4
+          python /tmp/lb.py /tmp/reel/reel.mp4
