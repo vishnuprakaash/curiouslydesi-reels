@@ -2,7 +2,7 @@
 
   python pipeline/make_reel.py specs/2026-12-09.json [--no-deliver]
 
-Steps: validate spec -> Supertonic voice + Whisper timings -> sound cues -> render frames ->
+Steps: validate spec -> visual check (blocks a spec that breaks the visual rules) -> Supertonic voice + Whisper timings -> sound cues -> render frames ->
 mix audio -> mux (fits Telegram's 50 MB limit) -> QA contact sheet -> cover image -> Telegram.
 Output folder: out/<spec name>/ (reel.mp4, cover.jpg, qa/sheet.jpg, spec.json, timing.json ...).
 """
@@ -38,13 +38,35 @@ def validate(spec):
     return spec
 
 
+def visual_gate(spec, name, notify=False):
+    """Hard stop (Vishnu, Dec 17): a spec that breaks the visual rules is not rendered, so a reel that
+    is mostly narration over a bare map can never ship. Runs before the voice, so it costs no TTS quota."""
+    import visual_check
+    errors, stats = visual_check.run(spec)
+    if not errors:
+        return
+    if notify and os.environ.get("TELEGRAM_BOT_TOKEN"):
+        try:
+            import deliver
+            tok = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+            deliver.call(tok, "sendMessage", {"chat_id": deliver.chat_id(tok), "disable_web_page_preview": True,
+                "text": (f"⛔ Reel {name} NOT rendered: its scenes break the visual rules.\n"
+                         + visual_check.summary(stats) + "\n\n" + "\n".join("• " + e for e in errors))[:3900]})
+        except Exception as e:
+            print("telegram alert failed:", e)
+    raise SystemExit("visual check FAILED: fix the scenes in the spec (see FAIL lines above); "
+                     "nothing was rendered")
+
+
 def main():
     spec_path = os.path.abspath(sys.argv[1])
     name = os.path.splitext(os.path.basename(spec_path))[0]
     work = os.path.join(ROOT, "out", name)
     os.makedirs(work, exist_ok=True)
     spec = validate(json.load(open(spec_path, encoding="utf-8")))
+    visual_gate(spec, name, notify="--check" not in sys.argv)
     if "--check" in sys.argv:
+        print("spec ok (visual check passed)")
         return
     json.dump(spec, open(os.path.join(work, "spec.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
@@ -76,6 +98,12 @@ def main():
         cover.make(work)
     except Exception as e:
         print("cover image failed:", e)
+    try:  # the same check on the real voice timings, reported with the reel
+        import visual_check
+        _, st = visual_check.run(spec, json.load(open(os.path.join(work, "timing.json"))))
+        json.dump(st, open(os.path.join(work, "visual_check.json"), "w"))
+    except Exception as e:
+        print("visual report failed:", e)
     if "--no-deliver" not in sys.argv and os.environ.get("TELEGRAM_BOT_TOKEN"):
         run(PY, "pipeline/deliver.py", work)
 

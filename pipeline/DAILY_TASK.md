@@ -75,8 +75,16 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
 5. **Fact-check pass.** Re-read every line against your sources as a sceptical editor. Fix anything
    overstated. Put a short note on what you checked or softened in a `"_fact_check_notes"` field
    (it is sent to Vishnu with the reel, not shown in the video).
-6. **Validate locally:** `python pipeline/make_reel.py specs/<date>.json --check` must print
-   `spec ok`. Then render a still contact sheet with fake timing to eyeball the layout:
+6. **Validate locally:** `python pipeline/make_reel.py specs/<date>.json --check` must end with
+   `spec ok (visual check passed)`. It runs `pipeline/visual_check.py`, which measures the scenes
+   against the visual rules: 4-8 studio scenes, at least 3 studio kinds, no repeated shot, every
+   studio scene animates the thing its line names (a text label popping in is not enough), studio
+   scenes fill at least 40% of the reel, and never more than 4 s (15% in total) with nothing new on
+   screen (bare map, headline, stamp/strike only). **The render refuses a spec that fails, and no
+   reel goes out that day**, so fix every `FAIL` line: give the bare line its own studio scene or a
+   map reveal on its words, merge or drop a studio scene, animate the element the line names. Never
+   push a failing spec, never edit the check's limits. If the crux truly cannot be drawn with the
+   existing studio kinds, switch to the runner-up topic instead of filling the reel with map time. Then render a still contact sheet with fake timing to eyeball the layout:
    `python pipeline/preview.py specs/<date>.json` writes `out/<date>-preview/qa/sheet.jpg` (map) and
    `qa/studio.jpg` (one still per studio scene) and `qa/cover.jpg` (the Instagram cover). Look at all three and fix
    overlaps, off-screen labels or empty-looking scenes.

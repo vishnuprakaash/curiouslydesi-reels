@@ -209,6 +209,10 @@ Every reel must SHOW the thing the story is about, animated, not just a map with
 The map sets the place; studio scenes show the crux (the fields below sea level, the mud wall, the
 pump pushing water out, the lake being drained, the cooker trapping steam). A reel that is only map
 + icon cards is a "map explainer" and is not acceptable.
+- **Enforced (Dec 17):** `pipeline/visual_check.py` measures these rules and the render refuses a
+  spec that breaks them (see DAILY_TASK step 6): 4-8 studio scenes, 3+ kinds, no repeated shot, each
+  studio scene animates something on a spoken word, studio >= 40% of the reel, and at most 4 s
+  (15% in total) with nothing new on screen. Labels alone never count as showing a thing.
 - Use **4 to 8 studio scenes** per reel, on the lines that explain HOW or WHY (usually the middle
   of the reel). Keep the map for the hook, the "where", the twist and the payoff.
 - Build the studio scenes of one reel as ONE consistent illustrated world (same ground profile and
