@@ -85,3 +85,8 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [HISTGEO] [OFFBEAT] Majuli, the Brahmaputra river island that has lost much of its land to erosion | "India's biggest river island is shrinking."
 - [ ] [HOW] [OFFBEAT] Dholavira: how a 4,500-year-old Harappan city in the Rann of Kutch stored every drop of rain in giant reservoirs (wait 2+ weeks after Alang) | "A desert city saved every drop, 4,500 years ago."
 - [ ] [FAKE] [OFFBEAT] Patalkot, the deep horseshoe valley in Chhindwara where villages sit far below the plateau | "In this MP valley, villages live deep below the ground level."
+- [x] 2026-12-18 [HOW] [OFFBEAT] East Kolkata Wetlands: fish ponds where sunlight, algae and bacteria clean Kolkata's sewage, then grow fish and vegetables | "Kolkata cleans its sewage with sunlight and fish."
+- [ ] [FAKE] [OFFBEAT] Odisha Police's carrier pigeon service: ran until 2008, carried messages in floods and cyclones, and the birds are still kept | "Indian police sent messages by pigeon until 2008."
+- [ ] [SCIENCE] [OFFBEAT] Kavaratti's desalination plant (NIOT, 2005) that uses cold deep-sea water to make drinking water from warm surface water | "This island drinks the sea, using the ocean's cold."
+- [ ] [HOW] [OFFBEAT] Kallanai (Grand Anicut), a Chola-era stone dam on the Kaveri still in use (wait 2+ weeks after the Shivanasamudra reel) | "This dam is about 2,000 years old. It still works."
+- [ ] [DECODED] [OFFBEAT] Surat: how most of the world's diamonds get cut and polished in one Indian city (check share claims, sources vary) | "Most of the world's diamonds pass through Surat."

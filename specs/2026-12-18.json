@@ -1,0 +1,948 @@
+{
+ "topic": "East Kolkata Wetlands: fish ponds that clean Kolkata's sewage with sunlight, algae and bacteria",
+ "length": "long",
+ "title": "How Kolkata cleans its sewage with sunlight",
+ "hook": {
+  "style": "impossible",
+  "kicker": "KOLKATA CLEANS",
+  "big": "SEWAGE",
+  "small": "WITH SUNLIGHT",
+  "alternates": [
+   {
+    "style": "you",
+    "line": "Your flush water could end up as fish.",
+    "cover": "FROM FLUSH TO FISH"
+   },
+   {
+    "style": "question",
+    "line": "How do fish ponds clean a city's sewage?",
+    "cover": "PONDS THAT CLEAN SEWAGE"
+   }
+  ]
+ },
+ "cover": {
+  "text": "SUNLIGHT CLEANS THIS SEWAGE",
+  "highlight": "SUNLIGHT",
+  "kicker": "NO MACHINES",
+  "scene_line": 10,
+  "at": 0.9
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Kolkata": "কলকাতা",
+  "Kolkata's": "কলকাতার",
+  "bheris": "ভেড়ি",
+  "bheri": "ভেড়ি",
+  "Dhrubajyoti Ghosh": "ধ্রুবজ্যোতি ঘোষ",
+  "macher jhol": "মাছের ঝোল"
+ },
+ "lines": [
+  "Kolkata cleans its sewage with sunlight and fish.",
+  "No giant machines, no chemical tanks. So how?",
+  "And the people who figured it out weren't engineers.",
+  "Start with your home. Every flush, every washed plate, goes down the drain.",
+  "Most cities clean that water in plants that run on electricity.",
+  "Kolkata sends more than half of its sewage east, over {75 crore litres|seventy-five crore litres} a day.",
+  "It flows into the East Kolkata Wetlands, a maze of shallow fish ponds called bheris.",
+  "Here's the strange part. The cleaning crew is almost invisible.",
+  "First, the dirty water sits still in the shallow ponds, and the heavy muck settles.",
+  "Then bacteria eat the waste. But they need oxygen to do it.",
+  "That's where sunlight comes in. It makes tiny algae bloom, and the algae give off oxygen.",
+  "Then the fish move in, and feast on the plankton.",
+  "The cleaner water flows on, into rice fields and vegetable plots.",
+  "That's about {10,500 tonnes|ten thousand five hundred tonnes} of fish a year, and {150 tonnes|a hundred and fifty tonnes} of vegetables a day.",
+  "Local fish farmers worked this out in the {1930s|nineteen thirties}, when their dying river carried mostly city sewage.",
+  "Decades later, engineer Dhrubajyoti Ghosh mapped it, and showed it was a free, solar-powered treatment plant.",
+  "The catch? New buildings keep eating into the ponds.",
+  "So next time you flush, remember. In Kolkata, that water is on its way to becoming someone's macher jhol.",
+  "Quick quiz: what gives the bacteria in these ponds their oxygen? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 88.4,
+    "lat": 22.56,
+    "width": 5
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 88.38,
+    "lat": 22.57,
+    "width": 4
+   },
+   "headline": {
+    "text": "NO MACHINES?",
+    "sub": "NO CHEMICAL TANKS",
+    "color": "chili",
+    "at": "machines,"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KOLKATA",
+     "lon": 88.36,
+     "lat": 22.57,
+     "color": "saffron",
+     "side": "l",
+     "pulse": true
+    }
+   ]
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 88.45,
+    "lat": 22.54,
+    "width": 5
+   },
+   "headline": {
+    "text": "NOT ENGINEERS",
+    "color": "teal",
+    "at": "engineers."
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KOLKATA",
+     "lon": 88.36,
+     "lat": 22.57,
+     "color": "saffron",
+     "side": "l"
+    },
+    {
+     "type": "zone",
+     "lon": 88.47,
+     "lat": 22.53,
+     "radius_km": 7,
+     "color": "leaf",
+     "at": "figured"
+    }
+   ]
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 88.4,
+    "lat": 22.56,
+    "width": 6
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🚽",
+      "label": "YOUR FLUSH"
+     },
+     {
+      "icon": "🚰",
+      "label": "DRAIN"
+     },
+     {
+      "icon": "🏭",
+      "label": "TREATMENT PLANT"
+     },
+     {
+      "icon": "⚡",
+      "label": "ELECTRICITY"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 5,
+   "camera": {
+    "lon": 88.42,
+    "lat": 22.55,
+    "width": 5
+   },
+   "headline": {
+    "text": "75 CRORE LITRES",
+    "sub": "EVERY DAY",
+    "color": "saffron",
+    "at": "75 crore litres"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KOLKATA",
+     "lon": 88.36,
+     "lat": 22.57,
+     "color": "saffron",
+     "side": "l"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       88.36,
+       22.57
+      ],
+      [
+       88.41,
+       22.56
+      ],
+      [
+       88.46,
+       22.54
+      ],
+      [
+       88.5,
+       22.52
+      ]
+     ],
+     "color": "chili",
+     "label": "SEWAGE",
+     "at": "east,"
+    }
+   ]
+  },
+  {
+   "from_line": 6,
+   "headline": {
+    "text": "BHERIS",
+    "sub": "SHALLOW FISH PONDS",
+    "color": "leaf",
+    "at": "bheris."
+   },
+   "studio": {
+    "kind": "iso",
+    "grid": [
+     "HHLLLLLL",
+     "HCCCCCCL",
+     "LLCCLCCL",
+     "LLCCLCCL",
+     "LLCLLLCL",
+     "LLCCLCCL",
+     "LLCCLCCL",
+     "LLLLLLLL"
+    ],
+    "salt_at": "flows",
+    "labels": [
+     {
+      "text": "SEWAGE",
+      "r": 1,
+      "c": 3,
+      "at": "flows",
+      "color": "chili"
+     },
+     {
+      "text": "FISH PONDS",
+      "r": 5,
+      "c": 5,
+      "at": "maze",
+      "color": "saffron"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 7,
+   "camera": {
+    "lon": 88.47,
+    "lat": 22.53,
+    "width": 4
+   },
+   "headline": {
+    "text": "INVISIBLE CREW",
+    "color": "teal",
+    "at": "crew"
+   },
+   "map": [
+    {
+     "type": "zone",
+     "lon": 88.47,
+     "lat": 22.53,
+     "radius_km": 7,
+     "color": "leaf",
+     "label": "WETLANDS",
+     "at": "strange"
+    }
+   ]
+  },
+  {
+   "from_line": 8,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      32
+     ],
+     [
+      16,
+      32
+     ],
+     [
+      18,
+      24
+     ],
+     [
+      25,
+      24
+     ],
+     [
+      27,
+      32
+     ],
+     [
+      31,
+      32
+     ],
+     [
+      33,
+      26
+     ],
+     [
+      69,
+      26
+     ],
+     [
+      71,
+      32
+     ],
+     [
+      100,
+      32
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 5
+     },
+     {
+      "type": "house",
+      "x": 11
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 17,
+      "x1": 26,
+      "level": 30,
+      "salt": true
+     },
+     {
+      "type": "palm",
+      "x": 29,
+      "size": 0.7
+     },
+     {
+      "type": "field",
+      "x0": 73,
+      "x1": 98,
+      "crop": "rice"
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 32,
+      "x1": 70,
+      "level": 30
+     },
+     {
+      "type": "arrow",
+      "from": [
+       50,
+       32
+      ],
+      "to": [
+       50,
+       27
+      ],
+      "color": "gold",
+      "label": "MUCK SETTLES",
+      "at": "settles."
+     },
+     {
+      "type": "arrow",
+      "from": [
+       24,
+       34
+      ],
+      "to": [
+       36,
+       31
+      ],
+      "color": "chili",
+      "label": "SEWAGE IN",
+      "at": "dirty"
+     }
+    ],
+    "frame": {
+     "x": 40,
+     "y": 30,
+     "zoom": 1.7
+    }
+   }
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      32
+     ],
+     [
+      16,
+      32
+     ],
+     [
+      18,
+      24
+     ],
+     [
+      25,
+      24
+     ],
+     [
+      27,
+      32
+     ],
+     [
+      31,
+      32
+     ],
+     [
+      33,
+      26
+     ],
+     [
+      69,
+      26
+     ],
+     [
+      71,
+      32
+     ],
+     [
+      100,
+      32
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 5
+     },
+     {
+      "type": "house",
+      "x": 11
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 17,
+      "x1": 26,
+      "level": 30,
+      "salt": true
+     },
+     {
+      "type": "palm",
+      "x": 29,
+      "size": 0.7
+     },
+     {
+      "type": "field",
+      "x0": 73,
+      "x1": 98,
+      "crop": "rice"
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 32,
+      "x1": 70,
+      "level": 30
+     },
+     {
+      "type": "label",
+      "x": 50,
+      "y": 28,
+      "text": "BACTERIA",
+      "color": "white",
+      "at": "bacteria"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       40,
+       29
+      ],
+      "to": [
+       47,
+       28
+      ],
+      "color": "chili",
+      "label": "EAT WASTE",
+      "at": "eat"
+     },
+     {
+      "type": "label",
+      "x": 50,
+      "y": 35,
+      "text": "NEED OXYGEN",
+      "color": "chili",
+      "at": "oxygen"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 29,
+     "zoom": 2.4,
+     "to": {
+      "x": 56,
+      "y": 34,
+      "zoom": 1.5
+     },
+     "to_at": "oxygen",
+     "to_s": 1.6
+    }
+   }
+  },
+  {
+   "from_line": 10,
+   "hero": "algae",
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      32
+     ],
+     [
+      16,
+      32
+     ],
+     [
+      18,
+      24
+     ],
+     [
+      25,
+      24
+     ],
+     [
+      27,
+      32
+     ],
+     [
+      31,
+      32
+     ],
+     [
+      33,
+      26
+     ],
+     [
+      69,
+      26
+     ],
+     [
+      71,
+      32
+     ],
+     [
+      100,
+      32
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 5
+     },
+     {
+      "type": "house",
+      "x": 11
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 17,
+      "x1": 26,
+      "level": 30,
+      "salt": true
+     },
+     {
+      "type": "palm",
+      "x": 29,
+      "size": 0.7
+     },
+     {
+      "type": "field",
+      "x0": 73,
+      "x1": 98,
+      "crop": "rice"
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 32,
+      "x1": 70,
+      "level": 30
+     },
+     {
+      "type": "arrow",
+      "from": [
+       74,
+       48
+      ],
+      "to": [
+       58,
+       32
+      ],
+      "color": "gold",
+      "label": "SUNLIGHT",
+      "at": "sunlight"
+     },
+     {
+      "type": "label",
+      "x": 44,
+      "y": 28,
+      "text": "ALGAE",
+      "color": "leaf",
+      "at": "algae"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       40,
+       27
+      ],
+      "to": [
+       40,
+       31
+      ],
+      "color": "teal",
+      "label": "OXYGEN",
+      "at": "oxygen."
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 11,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      32
+     ],
+     [
+      16,
+      32
+     ],
+     [
+      18,
+      24
+     ],
+     [
+      25,
+      24
+     ],
+     [
+      27,
+      32
+     ],
+     [
+      31,
+      32
+     ],
+     [
+      33,
+      26
+     ],
+     [
+      69,
+      26
+     ],
+     [
+      71,
+      32
+     ],
+     [
+      100,
+      32
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 5
+     },
+     {
+      "type": "house",
+      "x": 11
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 17,
+      "x1": 26,
+      "level": 30,
+      "salt": true
+     },
+     {
+      "type": "palm",
+      "x": 29,
+      "size": 0.7
+     },
+     {
+      "type": "field",
+      "x0": 73,
+      "x1": 98,
+      "crop": "rice"
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 32,
+      "x1": 70,
+      "level": 30
+     },
+     {
+      "type": "boat",
+      "x0": 36,
+      "x1": 64,
+      "loop": false,
+      "secs": 4,
+      "label": "FISHERMEN",
+      "at": "fish"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 30,
+     "zoom": 2.0,
+     "to": {
+      "x": 56,
+      "y": 30,
+      "zoom": 2.2
+     },
+     "to_at": "plankton.",
+     "to_s": 2
+    }
+   }
+  },
+  {
+   "from_line": 12,
+   "studio": {
+    "kind": "iso",
+    "grid": [
+     "HHHLLLLL",
+     "HHCCLLLL",
+     "LLLCCCCL",
+     "LLCCCCCL",
+     "LLCCCCCL",
+     "LLLLCLLL",
+     "LRRRCRRL",
+     "LRRRRRRL"
+    ],
+    "labels": [
+     {
+      "text": "CITY",
+      "r": 0,
+      "c": 1,
+      "color": "white"
+     },
+     {
+      "text": "PONDS",
+      "r": 3,
+      "c": 4,
+      "color": "teal"
+     },
+     {
+      "text": "RICE FIELDS",
+      "r": 7,
+      "c": 3,
+      "at": "rice",
+      "color": "leaf"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 88.47,
+    "lat": 22.53,
+    "width": 5
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🐟",
+     "title": "FISH",
+     "value": "10,500 T/YR"
+    },
+    "right": {
+     "icon": "🥬",
+     "title": "VEGETABLES",
+     "value": "150 T/DAY"
+    },
+    "at_right": "vegetables"
+   }
+  },
+  {
+   "from_line": 14,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "1930s",
+      "label": "FISH FARMERS USE SEWAGE",
+      "icon": "🎣",
+      "color": "gold"
+     },
+     {
+      "year": "1980s",
+      "label": "ENGINEER MAPS IT",
+      "icon": "🗺️",
+      "at": "mapped",
+      "color": "teal"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 16,
+   "studio": {
+    "kind": "wipe",
+    "at": "eating",
+    "before_label": "PONDS",
+    "after_label": "BUILDINGS",
+    "before": {
+     "kind": "iso",
+     "grid": [
+      "HHHLLLLL",
+      "HHCCLLLL",
+      "LLLCCCCL",
+      "LLCCCCCL",
+      "LLCCCCCL",
+      "LLLLCLLL",
+      "LRRRCRRL",
+      "LRRRRRRL"
+     ]
+    },
+    "after": {
+     "kind": "iso",
+     "grid": [
+      "HHHLLLLL",
+      "HHHHHLLL",
+      "LLHHHCCL",
+      "LLHHCCCL",
+      "LLCCCCCL",
+      "LLLLCLLL",
+      "LRRRCRRL",
+      "LRRRRRRL"
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 88.42,
+    "lat": 22.56,
+    "width": 7
+   },
+   "headline": {
+    "text": "FROM FLUSH TO FISH",
+    "color": "saffron",
+    "at": "flush,"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KOLKATA",
+     "lon": 88.36,
+     "lat": 22.57,
+     "color": "saffron",
+     "side": "l"
+    },
+    {
+     "type": "zone",
+     "lon": 88.47,
+     "lat": 22.53,
+     "radius_km": 7,
+     "color": "leaf",
+     "label": "WETLANDS"
+    }
+   ]
+  },
+  {
+   "from_line": 18,
+   "camera": {
+    "lon": 88.4,
+    "lat": 22.56,
+    "width": 8
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What gives the bacteria in Kolkata's sewage-fed ponds their oxygen?",
+  "options": [
+   "Air pumps",
+   "Algae",
+   "Fish"
+  ],
+  "answer": 1
+ },
+ "caption": "Kolkata sends more than half of its sewage into the East Kolkata Wetlands, where sunlight, algae and bacteria clean it, and the ponds grow about 10,500 tonnes of fish a year. Local fish farmers worked it out decades before engineers studied it. Did you know your city's waste could feed it?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Kolkata",
+  "#EastKolkataWetlands",
+  "#Wetlands",
+  "#Sewage",
+  "#HowItWorks",
+  "#IndiaFacts"
+ ],
+ "sources": [
+  {
+   "claim": "Wetlands cover about 125 sq km; about 910 million litres of sewage flow in daily; treats about 60% of Kolkata's sewage free; sunlight + sewage make plankton bloom that feeds carp and tilapia; runoff irrigates paddy; ~10,500 tons fish a year, ~150 tons vegetables a day; urbanisation shrinking the ponds",
+   "title": "'Kidneys of Kolkata': Indian wetlands under threat (AP, via Phys.org, 2023)",
+   "url": "https://phys.org/news/2023-07-kidneys-kolkata-indian-wetlands-threat.pdf"
+  },
+  {
+   "claim": "12,500 ha; ponds act as solar reactors; about 800 to 1,000 million litres of sewage a day; about 10,500 tonnes of fish a year; about 150 tonnes of vegetables a day; paddy downstream",
+   "title": "Ramsar Information Sheet: East Calcutta Wetlands (site 1208)",
+   "url": "https://rsis.ramsar.org/RISapp/files/RISrep/IN1208RIS.pdf"
+  },
+  {
+   "claim": "Ramsar site since 19 August 2002; treats about 60-80% of Kolkata's sewage; Dhrubajyoti Ghosh found it works as a natural sewage plant",
+   "title": "East Kolkata Wetlands, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/East_Kolkata_Wetlands"
+  },
+  {
+   "claim": "Kolkata produces about 750 million litres of wastewater a day; it settles, then bacteria, algae and plants clean it, sped up by sunlight; Ghosh began studying and mapping it in 1981; Ramsar 2002",
+   "title": "East Kolkata Wetlands and Dhrubajyoti Ghosh, The Better India",
+   "url": "https://thebetterindia.com/84746/east-kolkata-westland-dhrubajyoti-ghosh-organic-sewage-management"
+  },
+  {
+   "claim": "In the 1930s the Bidyadhari carried only city sewage and fish farmers began sewage-fed fisheries; algae and bacteria work together, algal photosynthesis powering the clean-up; pond effluent irrigates paddy",
+   "title": "Calcutta's wetlands: wastewater, agriculture and fishponds, EcoTipping Points",
+   "url": "https://ecotippingpoints.org/our-stories/indepth/india-calcutta-wetland-wastewater-agriculture-fishpond.html"
+  }
+ ],
+ "_fact_check_notes": "Picked over 8 queue lines + 5 scouted: scores uncommon 4, curiosity 5, touches life 4, visual 3, verifiable 5 = 21 (next best: Chand Baori 19, Jaipur Foot 18, Indian Ocean geoid low 18). Sewage volume varies by source (750M/day TBI, 800-1,000M Ramsar, 910M AP, 980M IWP), so the reel says 'over 75 crore litres'. Share: AP says about 60%, Wikipedia 60-80%, so 'more than half'. Fish 10,500 t/yr and vegetables 150 t/day are in both Ramsar sheet and AP. 1930s: EcoTipping says that's when the river carried only sewage and sewage-fed fishing began; exact first year unknown, so not claimed. 'Algae give off oxygen for bacteria' is the standard algae-bacteria symbiosis the sources describe (EcoTipping, AP plankton bloom). Area of actual ponds is smaller than 125 sq km (wetland area includes farms), so the line says 125 sq km of wetland with ponds... softened to 'about'. Skipped the $64M/yr saving (single study). Studio has no fish, algae or microbe props: a 'pond life' diorama element (fish, algae, bubbles) would show this crux better."
+}
