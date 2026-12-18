@@ -1,0 +1,849 @@
+{
+ "topic": "Petrichor and Kannauj's mitti attar",
+ "title": "Why first rain smells so good, and who bottled it",
+ "hook": {
+  "style": "you",
+  "kicker": "YOU CAN BUY THE",
+  "big": "SMELL",
+  "small": "OF FIRST RAIN",
+  "alternates": [
+   {
+    "style": "myth",
+    "line": "That rain smell isn't the rain at all.",
+    "cover": "IT'S NOT THE RAIN"
+   },
+   {
+    "style": "question",
+    "line": "Why does first rain smell so good?",
+    "cover": "WHY RAIN SMELLS"
+   }
+  ]
+ },
+ "cover": {
+  "text": "YOU CAN BUY RAIN'S SMELL",
+  "highlight": "RAIN'S SMELL",
+  "kicker": "BOTTLED IN UP",
+  "scene_line": 6,
+  "at": 0.92
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Kannauj": "कन्नौज",
+  "Uttar Pradesh": "उत्तर प्रदेश",
+  "mitti attar": "मिट्टी अत्तर",
+  "Attar": "अत्तर"
+ },
+ "lines": [
+  "You can buy the smell of first rain.",
+  "Real earth, in a tiny bottle. But what is that smell?",
+  "You know the feeling. Weeks of heat, then first drops on dry ground.",
+  "In those dry weeks, plant oils build up in soil and rocks.",
+  "Soil bacteria add geosmin, a chemical whose name means earth smell.",
+  "Your nose can catch it at a few parts per trillion.",
+  "Then the rain. Each gentle drop traps tiny air bubbles as it lands.",
+  "They burst like fizz, flinging the scent into the air you breathe.",
+  "Scientists named this smell petrichor only in {1964|nineteen sixty-four}.",
+  "But Indian perfumers were already bottling it.",
+  "This happens in Kannauj, Uttar Pradesh, India's perfume capital.",
+  "Attar makers boil baked clay with water in big copper pots.",
+  "The earthy steam flows through a bamboo pipe into sandalwood oil.",
+  "The oil soaks it up for days. That's mitti attar, bottled petrichor.",
+  "Geosmin also makes some pond fish taste muddy. Lemon's acid breaks it down.",
+  "So when first rain hits your street, breathe in. Kannauj bottled it first.",
+  "Quick quiz: what bursts out of raindrops to carry the smell? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 79.92,
+    "lat": 27.06,
+    "width": 8
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 79.92,
+    "lat": 27.06,
+    "width": 7
+   },
+   "headline": {
+    "text": "WHAT IS IT?",
+    "sub": "THAT FIRST-RAIN SMELL",
+    "color": "teal",
+    "at": "smell?"
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🌧️",
+      "label": "RAIN SMELL"
+     },
+     {
+      "icon": "🪨",
+      "label": "REAL EARTH"
+     },
+     {
+      "icon": "🧴",
+      "label": "IN A BOTTLE"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 2,
+   "studio": {
+    "kind": "wipe",
+    "at": "drops",
+    "before_label": "WEEKS OF HEAT",
+    "after_label": "FIRST RAIN",
+    "before": {
+     "kind": "diorama",
+     "sky": "day",
+     "sun": true,
+     "clouds": 0,
+     "ground": [
+      [
+       0,
+       30
+      ],
+      [
+       30,
+       30
+      ],
+      [
+       42,
+       33
+      ],
+      [
+       56,
+       33
+      ],
+      [
+       66,
+       30
+      ],
+      [
+       100,
+       30
+      ]
+     ],
+     "elements": [
+      {
+       "type": "house",
+       "x": 10
+      },
+      {
+       "type": "house",
+       "x": 19
+      },
+      {
+       "type": "palm",
+       "x": 32
+      },
+      {
+       "type": "field",
+       "x0": 44,
+       "x1": 62,
+       "crop": "ripe"
+      },
+      {
+       "type": "palm",
+       "x": 74
+      },
+      {
+       "type": "house",
+       "x": 88
+      }
+     ]
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "day",
+     "sun": false,
+     "clouds": 3,
+     "rain": true,
+     "ground": [
+      [
+       0,
+       30
+      ],
+      [
+       30,
+       30
+      ],
+      [
+       42,
+       33
+      ],
+      [
+       56,
+       33
+      ],
+      [
+       66,
+       30
+      ],
+      [
+       100,
+       30
+      ]
+     ],
+     "elements": [
+      {
+       "type": "house",
+       "x": 10
+      },
+      {
+       "type": "house",
+       "x": 19
+      },
+      {
+       "type": "palm",
+       "x": 32
+      },
+      {
+       "type": "field",
+       "x0": 44,
+       "x1": 62,
+       "crop": "ripe"
+      },
+      {
+       "type": "palm",
+       "x": 74
+      },
+      {
+       "type": "house",
+       "x": 88
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 3,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "soil": "rock",
+    "ground": [
+     [
+      0,
+      30
+     ],
+     [
+      30,
+      30
+     ],
+     [
+      42,
+      33
+     ],
+     [
+      56,
+      33
+     ],
+     [
+      66,
+      30
+     ],
+     [
+      100,
+      30
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 10
+     },
+     {
+      "type": "house",
+      "x": 19
+     },
+     {
+      "type": "palm",
+      "x": 32
+     },
+     {
+      "type": "field",
+      "x0": 44,
+      "x1": 62,
+      "crop": "ripe"
+     },
+     {
+      "type": "palm",
+      "x": 74
+     },
+     {
+      "type": "house",
+      "x": 88
+     },
+     {
+      "type": "arrow",
+      "from": [
+       32,
+       37
+      ],
+      "to": [
+       32,
+       22
+      ],
+      "color": "gold",
+      "label": "PLANT OILS",
+      "at": "plant"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       74,
+       37
+      ],
+      "to": [
+       74,
+       22
+      ],
+      "color": "gold",
+      "at": "oils"
+     },
+     {
+      "type": "label",
+      "x": 53,
+      "y": 20,
+      "text": "SOIL AND ROCK",
+      "color": "white",
+      "at": "rocks."
+     }
+    ],
+    "frame": {
+     "x": 52,
+     "y": 28,
+     "zoom": 1.5
+    }
+   }
+  },
+  {
+   "from_line": 4,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      30
+     ],
+     [
+      30,
+      30
+     ],
+     [
+      42,
+      33
+     ],
+     [
+      56,
+      33
+     ],
+     [
+      66,
+      30
+     ],
+     [
+      100,
+      30
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 10
+     },
+     {
+      "type": "house",
+      "x": 19
+     },
+     {
+      "type": "palm",
+      "x": 32
+     },
+     {
+      "type": "field",
+      "x0": 44,
+      "x1": 62,
+      "crop": "ripe"
+     },
+     {
+      "type": "palm",
+      "x": 74
+     },
+     {
+      "type": "house",
+      "x": 88
+     },
+     {
+      "type": "label",
+      "x": 40,
+      "y": 22,
+      "text": "BACTERIA",
+      "color": "leaf",
+      "at": "bacteria"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       40,
+       25
+      ],
+      "to": [
+       40,
+       42
+      ],
+      "color": "leaf",
+      "label": "GEOSMIN",
+      "at": "geosmin,"
+     },
+     {
+      "type": "label",
+      "x": 19,
+      "y": 45,
+      "text": "YOUR NOSE",
+      "color": "saffron",
+      "at": "nose"
+     }
+    ],
+    "frame": {
+     "x": 40,
+     "y": 26,
+     "zoom": 2.4,
+     "to": {
+      "x": 30,
+      "y": 36,
+      "zoom": 1.5
+     },
+     "to_at": "nose",
+     "to_s": 1.5
+    }
+   }
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "sun": false,
+    "clouds": 3,
+    "rain": true,
+    "ground": [
+     [
+      0,
+      30
+     ],
+     [
+      30,
+      30
+     ],
+     [
+      42,
+      33
+     ],
+     [
+      56,
+      33
+     ],
+     [
+      66,
+      30
+     ],
+     [
+      100,
+      30
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 10
+     },
+     {
+      "type": "house",
+      "x": 19
+     },
+     {
+      "type": "palm",
+      "x": 32
+     },
+     {
+      "type": "field",
+      "x0": 44,
+      "x1": 62,
+      "crop": "rice"
+     },
+     {
+      "type": "palm",
+      "x": 74
+     },
+     {
+      "type": "house",
+      "x": 88
+     },
+     {
+      "type": "label",
+      "x": 53,
+      "y": 35,
+      "text": "AIR BUBBLES",
+      "color": "teal",
+      "at": "bubbles"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       47,
+       33
+      ],
+      "to": [
+       47,
+       41
+      ],
+      "color": "gold",
+      "at": "burst"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       53,
+       33
+      ],
+      "to": [
+       53,
+       44
+      ],
+      "color": "gold",
+      "label": "SCENT IN THE AIR",
+      "at": "flinging"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       59,
+       33
+      ],
+      "to": [
+       59,
+       41
+      ],
+      "color": "gold",
+      "at": "burst"
+     }
+    ],
+    "frame": {
+     "x": 53,
+     "y": 34,
+     "zoom": 2.6,
+     "to": {
+      "x": 50,
+      "y": 36,
+      "zoom": 1.2
+     },
+     "to_at": "flinging",
+     "to_s": 1.6
+    }
+   }
+  },
+  {
+   "from_line": 8,
+   "hero": "bottling",
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "1964",
+      "label": "SCIENCE NAMES IT",
+      "icon": "🔬",
+      "at": "petrichor",
+      "color": "teal"
+     },
+     {
+      "year": "INDIA",
+      "label": "ALREADY BOTTLING IT",
+      "icon": "🧴",
+      "at": "bottling",
+      "color": "saffron"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 10,
+   "camera": {
+    "lon": 79.92,
+    "lat": 27.06,
+    "width": 6
+   },
+   "headline": {
+    "text": "PERFUME CAPITAL",
+    "sub": "OF INDIA",
+    "color": "saffron",
+    "at": "perfume"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Uttar Pradesh",
+     "color": "teal",
+     "label": "UTTAR PRADESH",
+     "at": "Uttar"
+    },
+    {
+     "type": "place",
+     "name": "KANNAUJ",
+     "lon": 79.92,
+     "lat": 27.06,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "Kannauj,"
+    }
+   ]
+  },
+  {
+   "from_line": 11,
+   "studio": {
+    "kind": "pot",
+    "flame": true,
+    "bubbles": 1,
+    "stamp": "BAKED CLAY + WATER"
+   }
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 79.92,
+    "lat": 27.06,
+    "width": 6
+   },
+   "headline": {
+    "text": "MITTI ATTAR",
+    "sub": "BOTTLED PETRICHOR",
+    "color": "gold",
+    "at": "mitti"
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "♨️",
+      "label": "EARTHY STEAM"
+     },
+     {
+      "icon": "🫙",
+      "label": "SANDALWOOD OIL"
+     },
+     {
+      "icon": "🧴",
+      "label": "MITTI ATTAR"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 79.92,
+    "lat": 27.06,
+    "width": 9
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🐟",
+     "title": "POND FISH",
+     "value": "MUDDY TASTE"
+    },
+    "right": {
+     "icon": "🍋",
+     "title": "LEMON",
+     "value": "ACID FIXES IT"
+    },
+    "at_right": "Lemon's"
+   }
+  },
+  {
+   "from_line": 15,
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "sun": false,
+    "clouds": 3,
+    "rain": true,
+    "ground": [
+     [
+      0,
+      30
+     ],
+     [
+      30,
+      30
+     ],
+     [
+      42,
+      33
+     ],
+     [
+      56,
+      33
+     ],
+     [
+      66,
+      30
+     ],
+     [
+      100,
+      30
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 10
+     },
+     {
+      "type": "house",
+      "x": 19
+     },
+     {
+      "type": "palm",
+      "x": 32
+     },
+     {
+      "type": "field",
+      "x0": 44,
+      "x1": 62,
+      "crop": "rice"
+     },
+     {
+      "type": "palm",
+      "x": 74
+     },
+     {
+      "type": "house",
+      "x": 88
+     },
+     {
+      "type": "label",
+      "x": 19,
+      "y": 45,
+      "text": "BREATHE IN",
+      "color": "saffron",
+      "at": "breathe"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       53,
+       33
+      ],
+      "to": [
+       53,
+       43
+      ],
+      "color": "gold",
+      "label": "PETRICHOR",
+      "at": "street,"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 80.5,
+    "lat": 24.5,
+    "width": 16
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What bursts out of raindrops to carry the first-rain smell into the air?",
+  "options": [
+   "Tiny air bubbles",
+   "Dust grains",
+   "Salt crystals"
+  ],
+  "answer": 0
+ },
+ "caption": "That first-rain smell has a name, petrichor, and a town in Uttar Pradesh has been bottling it as mitti attar. Plant oils, soil bacteria and tiny bursting bubbles do the rest. What smell takes you straight back to the monsoon?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Petrichor",
+  "#MittiAttar",
+  "#Kannauj",
+  "#Monsoon",
+  "#ScienceExplained",
+  "#IndiaFacts"
+ ],
+ "sources": [
+  {
+   "claim": "Petrichor named in 1964 by CSIRO's Bear and Thomas in Nature; oil trapped in rocks and soil, released by moisture; Indian perfumers had already captured the scent in sandalwood oil as 'matti ka attar'",
+   "title": "The smell of rain: how CSIRO invented a new word (The Conversation)",
+   "url": "https://theconversation.com/the-smell-of-rain-how-csiro-invented-a-new-word-39231"
+  },
+  {
+   "claim": "Scent from compounds exuded by plants during dry periods; MIT bubble mechanism; more noticeable after light rain",
+   "title": "Petrichor (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Petrichor"
+  },
+  {
+   "claim": "Geosmin made by Streptomyces soil bacteria; name means 'earth smell'; detected at a few parts per trillion (about 5-400 ppt; 6-10 ppt in water); muddy taste in carp/catfish; acid breaks it down, why acidic ingredients go in fish recipes",
+   "title": "Geosmin (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Geosmin"
+  },
+  {
+   "claim": "Geosmin produced by Streptomyces; humans detect it at tiny concentrations (100 parts per trillion cited)",
+   "title": "Research unearths the science behind the smell of spring (John Innes Centre, 2020)",
+   "url": "https://www.jic.ac.uk/press-release/research-unearths-the-science-behind-the-smell-of-spri"
+  },
+  {
+   "claim": "Raindrops on porous soil trap air bubbles that rise and burst in a fizz of aerosols; more in light rain",
+   "title": "Rainfall can release aerosols, study finds (MIT News, 2015)",
+   "url": "https://news.mit.edu/2015/rainfall-can-release-aerosols-0114"
+  },
+  {
+   "claim": "Kannauj is India's perfume capital; mitti attar distils baked clay in copper degs (deg bhapka); sandalwood oil base",
+   "title": "This ancient city is the perfume capital of India (National Geographic)",
+   "url": "https://www.nationalgeographic.com/travel/article/how-did-kannauj-become-a-perfume-capital"
+  },
+  {
+   "claim": "Clay and water boiled in a copper deg; steam through an angled bamboo pipe into a bhapka of sandalwood oil; process repeats for at least 10 days",
+   "title": "Mitti attar: the perfume that smells like rain (Big Think)",
+   "url": "https://bigthink.com/high-culture/mitti-attar-rain-perfume/"
+  }
+ ],
+ "_visual_audit": [
+  "0 hook: satellite map dives to Kannauj (the place of the story) under the hook card",
+  "1 'real earth, tiny bottle, what is that smell': rain/earth/bottle flow card + WHAT IS IT? headline on 'smell'",
+  "2 'weeks of heat, then first drops': sunny dry diorama wipes to rain on 'drops'",
+  "3 'plant oils build up in soil and rocks': rock cut-away, gold arrows from the trees down into the ground on 'plant'/'oils', SOIL AND ROCK on 'rocks'",
+  "4 'soil bacteria add geosmin': close-up underground, BACTERIA label, GEOSMIN arrow rising out of the soil",
+  "5 'your nose catches it': camera moves up to the houses, YOUR NOSE on 'nose'",
+  "6 'drop traps tiny air bubbles': rain close-up on the ground, AIR BUBBLES on 'bubbles'",
+  "7 'they burst, flinging the scent into the air': gold arrows shoot up from the ground on 'burst', camera pulls out on 'flinging'",
+  "8 'scientists named it petrichor in 1964': timeline 1964 SCIENCE NAMES IT on 'petrichor'",
+  "9 'Indian perfumers already bottling it': timeline INDIA ALREADY BOTTLING IT on 'bottling' (hero)",
+  "10 'Kannauj, Uttar Pradesh, perfume capital': map, UP outlined on 'Uttar', Kannauj pin on 'Kannauj', PERFUME CAPITAL headline",
+  "11 'boil baked clay with water in copper pots': pot on a flame, boiling, BAKED CLAY + WATER stamp",
+  "12-13 'steam through bamboo pipe into sandalwood oil; mitti attar': steam -> sandalwood oil -> attar bottle flow card (arrow = the pipe; no bamboo emoji exists that reads as a pipe), MITTI ATTAR headline on 'mitti'",
+  "14 'pond fish taste muddy, lemon's acid breaks it down': fish card, lemon card on 'lemon's'",
+  "15 'first rain hits your street, breathe in': dusk rain over the same houses, PETRICHOR arrow rising on 'street', BREATHE IN on 'breathe'",
+  "16 quiz card over the map"
+ ],
+ "_fact_check_notes": "Picked over 8 queue lines + 5 scouted (Great Hedge of India 21, RBI notes' tactile marks 20, Neelakurinji 19, Gol Gumbaz 17; root bridges failed variety, Meghalaya was Dec 14): petrichor + Kannauj mitti attar scored uncommon 4, curiosity 5, touches life 4, visual 4, verifiable 5 = 22. Softened: I could not confirm that Bear and Thomas's 1964 paper itself mentioned India (paywalled), so the reel only says Indian perfumers were 'already bottling it' by then (The Conversation). Detection threshold varies by source (Wikipedia 5-400 ppt, JIC 100 ppt), so the reel says 'a few parts per trillion' without a number. Plant oils: Wikipedia credits Bear and Thomas with plant compounds from dry periods; The Conversation says the oil sits in rocks and soil. 'Lemon's acid': Wikipedia says acid breaks geosmin down and acidic ingredients like vinegar are used in fish recipes; lemon is my everyday example. 'Over days': Big Think says the distillation repeats for at least 10 days. Dropped the '400 years of attar' line to keep the reel under 190 words. Studio gap: no still/condenser element, so the bamboo pipe into sandalwood oil is an icon card; a 'deg-bhapka still' kind (pot + pipe + receiver) would show it better. Raindrop bubbles are a label, since diorama has no bubble prop."
+}
