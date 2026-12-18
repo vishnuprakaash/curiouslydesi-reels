@@ -238,7 +238,7 @@ class Proj:
 # shots (a city, a wetland, a river mouth: so movement is clearly visible, Vishnu Dec 18) we stream
 # Sentinel-2 cloudless 2016 tiles by EOX (s2maps.eu, CC BY 4.0, 10 m) at render time, cached on disk.
 # Any fetch failure falls back to the built-in mosaic, so a reel never breaks on it.
-MIN_WIDTH = 0.35
+MIN_WIDTH = 0.1  # Sentinel-2 is ~10 m/px; tiles capped at zoom 13 and upscaled below that
 DETAIL_BELOW = 4.0
 DETAIL_URL = os.environ.get("DETAIL_TILES", "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg")
 DETAIL_CREDIT = "Sentinel-2 cloudless 2016 by EOX (CC BY 4.0)"
@@ -273,7 +273,7 @@ def detail_map(pr):
     """Web-mercator tiles resampled to this frame's lon/lat grid, or None."""
     if _DETAIL_OFF[0]:
         return None
-    z = int(min(16, max(6, math.ceil(math.log2(pr.ppd * 360 / 256)))))
+    z = int(min(13, max(6, math.ceil(math.log2(pr.ppd * 360 / 256)))))
     n = 2 ** z
     lon = pr.lon + (np.arange(W, dtype=np.float64) - W / 2) / pr.ppd
     lat = pr.lat - (np.arange(H, dtype=np.float64) - H / 2) / (pr.ppd * K)
