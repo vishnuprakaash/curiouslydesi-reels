@@ -237,7 +237,7 @@ Go through the lines and give each scene the style that shows what that line say
 
 | What the line does | Style |
 |---|---|
-| Where it happens, the route, the twist "it's right here" | satellite map (default scenes) |
+| Any line that names or discusses a place (HARD RULE, Vishnu Dec 18) | satellite map, always |
 | How or why something works (the crux) | `diorama`, `iso`, `aerial`, `wipe` |
 | A process in steps ("first... then... then...") | `flow` |
 | What something is made of, what's inside, layers | `layers` |
@@ -246,13 +246,18 @@ Go through the lines and give each scene the style that shows what that line say
 | People, an anecdote, a moment in history | `cutout` (paper silhouettes, with `year`), `timeline` for dates |
 | Kitchen science | `pot` |
 | A cinematic opener or closer for a big idea (journeys, exploration, "keep going") | film clip `horizon` |
-| A place popping up from a paper map, as a stylised accent next to the satellite map | film clip `vox` |
+| A stylised paper-map recap AFTER the satellite map has shown the place, on a line that names no place | film clip `vox` |
 | Inside a phone or gadget | film clip `breakdown3d` |
 | "Your commute / your trip" analogy in a city | film clip `route` |
 | A playful game-style punchline ("MISSION PASSED") | film clip `game` |
 
-- Keep the satellite map for the hook's "where", the twist and the payoff; spend the middle of the
-  reel on the styles above. Change style every scene or two: never 3 scenes in a row in one style.
+- **Locations (HARD RULE, Vishnu Dec 18):** wherever a location is discussed, use our satellite
+  map. Other styles never replace it: they cover the lines that name no place, or follow the map.
+  `make_reel --check` fails if a studio scene's lines name a place marked on the reel's map.
+- **One reel, not a collage (Vishnu Dec 18):** consecutive studio scenes dissolve into each other and
+  map -> studio opens with the circle reveal, so style changes never hard-cut. Keep the subject
+  continuous across a style change (the same pond, the same wall), switch styles at a sentence
+  boundary, and keep to the shared palette (saffron, teal, gold, leaf, sky, chili) and type. Change style every scene or two: never 3 scenes in a row in one style.
 - Film clips are slow to render (about 10 minutes each), so **at most 1 film clip per reel**, and
   only when it is clearly the best picture for that line. The light styles cost nothing: use them freely.
 - Film clips carry their own on-screen text, so don't give that scene a `headline`. They have fixed

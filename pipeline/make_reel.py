@@ -33,9 +33,39 @@ def validate(spec):
         bare = re.sub(r"\{[^}]*\}", "", ln)
         if re.search(r"\d", bare):
             print(f"warning: line {i} has digits outside {{display|spoken}}: {ln}")
+    place_rule(spec)
     words = sum(len(re.sub(r"\{([^|}]*)\|([^}]*)\}", r"\2", l).split()) for l in spec["lines"])
     print(f"spec ok: {n} lines, {words} words, {len(spec['scenes'])} scenes")
     return spec
+
+
+PLACE_TYPES = ("place", "region", "zone")
+
+
+def place_rule(spec):
+    """HARD RULE (Vishnu, Dec 18): wherever a location is discussed, show our satellite map. A scene
+    whose spoken lines name a place that the reel marks on the map must be a map scene, not a studio
+    style (the other styles cover non-location lines, or follow the map, never replace it)."""
+    names = set()
+    for sc in spec["scenes"]:
+        for m in sc.get("map") or []:
+            if m.get("type") in PLACE_TYPES:
+                for k in ("name", "label"):
+                    if m.get(k):
+                        names.add(str(m[k]).lower())
+    n, bad = len(spec["lines"]), []
+    starts = [sc["from_line"] for sc in spec["scenes"]] + [n]
+    for k, sc in enumerate(spec["scenes"]):
+        if not sc.get("studio"):
+            continue
+        said = " ".join(re.sub(r"\{([^|}]*)\|([^}]*)\}", r"\2", spec["lines"][i]).lower()
+                        for i in range(sc["from_line"], max(sc["from_line"] + 1, starts[k + 1])))
+        hit = [nm for nm in names if re.search(r"\b" + re.escape(nm) + r"\b", said)]
+        if hit:
+            bad.append(f"line {sc['from_line']}: names {', '.join(sorted(hit)).upper()} but uses studio "
+                       f"'{sc['studio'].get('kind')}'; location lines must use the satellite map")
+    if bad:
+        raise SystemExit("place rule failed:\n  " + "\n  ".join(bad))
 
 
 def main():

@@ -79,7 +79,7 @@ const Wipe = ({ st, at }: { st: any; at: (w?: string, fb?: number) => number }) 
   );
 };
 
-export const Studio = ({ scene, dur, enter, exit, chunks }: { scene: Scene; dur: number; enter: boolean; exit: boolean; chunks?: Chunk[] }) => {
+export const Studio = ({ scene, dur, enter, exit, dissolve = 0, chunks }: { scene: Scene; dur: number; enter: boolean; exit: boolean; dissolve?: number; chunks?: Chunk[] }) => {
   // seconds from scene start at which a spoken word (first match inside this scene) begins
   const words = (chunks || []).flatMap((c) => c.words).filter((w) => w.start >= scene.t0 - 0.05 && w.start < scene.t1);
   const at = (w?: string, fallback = 0.3) => {
@@ -90,7 +90,8 @@ export const Studio = ({ scene, dur, enter, exit, chunks }: { scene: Scene; dur:
   };
   const f = useCurrentFrame();
   const r = enter ? interpolate(f, [0, 12], [0, 150], { extrapolateRight: "clamp", extrapolateLeft: "clamp" }) : 150;
-  const op = exit ? interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  const op = (exit ? interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1)
+    * (dissolve ? interpolate(f, [0, dissolve], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1);
   const st = scene.studio || {};
   if (CLIP_KINDS.includes(st.kind)) {
     // the clip ends on its payoff: if the scene is shorter than the clip, skip into it
@@ -98,6 +99,8 @@ export const Studio = ({ scene, dur, enter, exit, chunks }: { scene: Scene; dur:
     return (
       <AbsoluteFill style={{ clipPath: `circle(${r}% at 50% 48%)`, opacity: op, backgroundColor: "#050a18" }}>
         <OffthreadVideo src={staticFile(`clips/s${scene.i}.mp4`)} startFrom={skip} muted />
+        {/* same brand mark as every other scene, so the clip reads as part of the reel */}
+        <div style={{ position: "absolute", left: 60, top: 150, fontFamily: XBOLD, fontSize: 32, color: "rgba(255,255,255,0.85)", textShadow: shadow }}>@curiouslydesi</div>
       </AbsoluteFill>
     );
   }
