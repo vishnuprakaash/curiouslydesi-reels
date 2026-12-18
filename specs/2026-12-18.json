@@ -129,27 +129,32 @@
     "lat": 22.56,
     "width": 6
    },
-   "graphic": {
-    "type": "icons",
-    "items": [
+   "studio": {
+    "kind": "flow",
+    "from_color": "brown",
+    "to_color": "grey",
+    "stages": [
      {
       "icon": "🚽",
-      "label": "YOUR FLUSH"
+      "label": "Your flush",
+      "at": "flush,"
      },
      {
       "icon": "🚰",
-      "label": "DRAIN"
+      "label": "Drain",
+      "at": "drain."
      },
      {
       "icon": "🏭",
-      "label": "TREATMENT PLANT"
+      "label": "Treatment plant",
+      "at": "plants"
      },
      {
       "icon": "⚡",
-      "label": "ELECTRICITY"
+      "label": "Electricity",
+      "at": "electricity."
      }
-    ],
-    "flow": true
+    ]
    }
   },
   {
@@ -202,41 +207,137 @@
   },
   {
    "from_line": 6,
-   "headline": {
-    "text": "BHERIS",
-    "sub": "SHALLOW FISH PONDS",
-    "color": "leaf",
-    "at": "bheris."
-   },
    "studio": {
-    "kind": "iso",
-    "grid": [
-     "HHLLLLLL",
-     "HCCCCCCL",
-     "LLCCLCCL",
-     "LLCCLCCL",
-     "LLCLLLCL",
-     "LLCCLCCL",
-     "LLCCLCCL",
-     "LLLLLLLL"
+    "kind": "vox",
+    "center": [
+     22.53,
+     88.43
     ],
-    "salt_at": "flows",
-    "labels": [
-     {
-      "text": "SEWAGE",
-      "r": 1,
-      "c": 3,
-      "at": "flows",
-      "color": "chili"
-     },
-     {
-      "text": "FISH PONDS",
-      "r": 5,
-      "c": 5,
-      "at": "maze",
-      "color": "saffron"
-     }
-    ]
+    "scale": 190,
+    "inland": true,
+    "rivers": [
+     [
+      [
+       22.8,
+       88.37
+      ],
+      [
+       22.72,
+       88.365
+      ],
+      [
+       22.655,
+       88.357
+      ],
+      [
+       22.62,
+       88.355
+      ],
+      [
+       22.585,
+       88.347
+      ],
+      [
+       22.565,
+       88.335
+      ],
+      [
+       22.548,
+       88.318
+      ],
+      [
+       22.545,
+       88.3
+      ],
+      [
+       22.53,
+       88.27
+      ],
+      [
+       22.505,
+       88.22
+      ],
+      [
+       22.48,
+       88.17
+      ],
+      [
+       22.47,
+       88.12
+      ],
+      [
+       22.44,
+       88.09
+      ],
+      [
+       22.38,
+       88.08
+      ]
+     ]
+    ],
+    "area": [
+     [
+      22.605,
+      88.415
+     ],
+     [
+      22.6,
+      88.455
+     ],
+     [
+      22.585,
+      88.49
+     ],
+     [
+      22.56,
+      88.515
+     ],
+     [
+      22.525,
+      88.525
+     ],
+     [
+      22.49,
+      88.515
+     ],
+     [
+      22.462,
+      88.49
+     ],
+     [
+      22.455,
+      88.455
+     ],
+     [
+      22.468,
+      88.425
+     ],
+     [
+      22.5,
+      88.408
+     ],
+     [
+      22.54,
+      88.402
+     ],
+     [
+      22.575,
+      88.405
+     ]
+    ],
+    "pin": [
+     22.567,
+     88.352
+    ],
+    "from": "KOLKATA",
+    "region": "BHERIS",
+    "pop": "water",
+    "title": [
+     "Where the",
+     "sewage goes"
+    ],
+    "highlight": "sewage",
+    "label": "shallow fish ponds"
    }
   },
   {
@@ -385,129 +486,30 @@
   {
    "from_line": 9,
    "studio": {
-    "kind": "diorama",
-    "sky": "day",
-    "clouds": 2,
-    "ground": [
-     [
-      0,
-      32
-     ],
-     [
-      16,
-      32
-     ],
-     [
-      18,
-      24
-     ],
-     [
-      25,
-      24
-     ],
-     [
-      27,
-      32
-     ],
-     [
-      31,
-      32
-     ],
-     [
-      33,
-      26
-     ],
-     [
-      69,
-      26
-     ],
-     [
-      71,
-      32
-     ],
-     [
-      100,
-      32
-     ]
-    ],
-    "elements": [
+    "kind": "layers",
+    "shape": "disc",
+    "explode_at": "bacteria",
+    "layers": [
      {
-      "type": "house",
-      "x": 5
+      "name": "Pond water",
+      "note": "needs oxygen",
+      "color": "water",
+      "look": "water",
+      "at": "oxygen"
      },
      {
-      "type": "house",
-      "x": 11
-     },
-     {
-      "type": "water",
-      "kind": "canal",
-      "x0": 17,
-      "x1": 26,
-      "level": 30,
-      "salt": true
-     },
-     {
-      "type": "palm",
-      "x": 29,
-      "size": 0.7
-     },
-     {
-      "type": "field",
-      "x0": 73,
-      "x1": 98,
-      "crop": "rice"
-     },
-     {
-      "type": "water",
-      "kind": "lake",
-      "x0": 32,
-      "x1": 70,
-      "level": 30
-     },
-     {
-      "type": "label",
-      "x": 50,
-      "y": 28,
-      "text": "BACTERIA",
-      "color": "white",
-      "at": "bacteria"
-     },
-     {
-      "type": "arrow",
-      "from": [
-       40,
-       29
-      ],
-      "to": [
-       47,
-       28
-      ],
-      "color": "chili",
-      "label": "EAT WASTE",
+      "name": "Bacteria",
+      "note": "eat the waste",
+      "color": "teal",
+      "look": "dots",
       "at": "eat"
      },
      {
-      "type": "label",
-      "x": 50,
-      "y": 35,
-      "text": "NEED OXYGEN",
-      "color": "chili",
-      "at": "oxygen"
+      "name": "Settled muck",
+      "color": "soil",
+      "look": "soil"
      }
-    ],
-    "frame": {
-     "x": 50,
-     "y": 29,
-     "zoom": 2.4,
-     "to": {
-      "x": 56,
-      "y": 34,
-      "zoom": 1.5
-     },
-     "to_at": "oxygen",
-     "to_s": 1.6
-    }
+    ]
    }
   },
   {
@@ -779,28 +781,60 @@
   },
   {
    "from_line": 13,
-   "camera": {
-    "lon": 88.47,
-    "lat": 22.53,
-    "width": 5
-   },
-   "graphic": {
-    "type": "compare",
-    "left": {
-     "icon": "🐟",
-     "title": "FISH",
-     "value": "10,500 T/YR"
-    },
-    "right": {
-     "icon": "🥬",
-     "title": "VEGETABLES",
-     "value": "150 T/DAY"
-    },
-    "at_right": "vegetables"
+   "studio": {
+    "kind": "chart",
+    "type": "count",
+    "value": 10500,
+    "display": "10,500",
+    "suffix": " T",
+    "label": "of fish a year",
+    "count_at": "fish",
+    "stamp": "+150 T VEG A DAY",
+    "stamp_at": "vegetables"
    }
   },
   {
    "from_line": 14,
+   "studio": {
+    "kind": "cutout",
+    "time": "dawn",
+    "backdrop": "fields",
+    "year": "1930S",
+    "year_at": "1930s,",
+    "dolly": "left",
+    "props": [
+     {
+      "kind": "hut",
+      "x": 16
+     },
+     {
+      "kind": "pond",
+      "x": 52,
+      "at": "river"
+     },
+     {
+      "kind": "palm",
+      "x": 86,
+      "scale": 1.1
+     }
+    ],
+    "people": [
+     {
+      "pose": "fish",
+      "x": 36,
+      "at": "fish"
+     },
+     {
+      "pose": "carry",
+      "x": 66,
+      "flip": true,
+      "at": "worked"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 15,
    "studio": {
     "kind": "timeline",
     "items": [
