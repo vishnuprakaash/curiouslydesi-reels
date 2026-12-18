@@ -2,11 +2,12 @@ import { AbsoluteFill, Audio, OffthreadVideo, Sequence, continueRender, delayRen
 import { useEffect, useState } from "react";
 import { Studio } from "./scenes/Studio";
 import { Captions } from "./Captions";
+import { Show } from "./Show";
 import { BLACK, BOLD, FPS, XBOLD } from "./theme";
 
 export type Word = { w: string; start: number; end: number };
 export type Chunk = { words: Word[]; start: number; hold: number };
-export type Scene = { i: number; t0: number; t1: number; studio?: any; headline?: any };
+export type Scene = { i: number; t0: number; t1: number; studio?: any; headline?: any; show?: any[] };
 export type Plan = { T: number; scenes: Scene[]; chunks: Chunk[] };
 export type ReelProps = { plan: Plan | null };
 
@@ -41,6 +42,10 @@ export const Reel = ({ plan }: ReelProps) => {
           </Sequence>
         );
       })}
+      {sc.map((s, k) => s.show && s.show.length ? (
+        <Sequence key={"show" + k} from={Math.round(s.t0 * FPS)} durationInFrames={Math.max(1, Math.round((s.t1 - s.t0) * FPS))}>
+          <Show scene={s} chunks={plan.chunks} />
+        </Sequence>) : null)}
       <Captions chunks={plan.chunks} spans={studioSpans} t={frame / FPS} T={plan.T} />
       <Audio src={staticFile("mix.wav")} />
     </AbsoluteFill>

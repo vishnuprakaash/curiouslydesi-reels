@@ -13,7 +13,7 @@ PY = sys.executable
 
 
 def has_studio(spec):
-    return any(s.get("studio") for s in spec.get("scenes", []))
+    return any(s.get("studio") or s.get("show") for s in spec.get("scenes", []))
 
 
 def composite(work):

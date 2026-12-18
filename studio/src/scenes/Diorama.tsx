@@ -130,6 +130,7 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
   };
 
   const waters = els.map((e, k) => ({ e, k })).filter(({ e }) => e.type === "water");
+  const wide = waters.slice().sort((a, b) => ((b.e.x1 ?? 0) - (b.e.x0 ?? 0)) - ((a.e.x1 ?? 0) - (a.e.x0 ?? 0)))[0];   // fish, algae, bubbles live in the biggest water
   const levelOf = (e: El, k: number) => {
     if (e.to == null) return e.level ?? 40;
     const t0 = p.at(e.to_at ?? e.at, 1.2);
@@ -349,6 +350,56 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
                     return <circle key={`sp${i}`} cx={x + Math.sin(a) * 120 * s * ph} cy={y - (Math.cos(a) * 170 * ph - 140 * ph * ph) * s} r={7 * s} fill="#ffb347" opacity={o * (1 - ph)} />;
                   })}
                 </g>;
+              }
+              case "sun": {  // a big sun with turning rays; `beams` true sends light shafts down into the water
+                const x = px(e.x ?? 80), y = py(e.y ?? (HI - (HI - LO) * 0.12)), r = 46 * (e.size ?? 1) * (0.6 + 0.4 * o), sp = t * 18;
+                if (e.label) labels.push(<Label key={`su${k}`} x={x} y={y + r + 70} text={e.label} color={C.gold} o={o} />);
+                const wl = wide ? py(levelOf(wide.e, wide.k)) : YBOT - 80;
+                return <g key={k} opacity={o}>
+                  {e.beams && [-0.5, -0.2, 0.1, 0.4].map((d, i) => <polygon key={i} points={`${x},${y} ${x - 260 + i * 120 + d * 40},${wl + 60} ${x - 200 + i * 120 + d * 40},${wl + 60}`} fill="rgba(255,220,120,0.16)" opacity={0.6 + 0.4 * Math.sin(t * 2 + i)} />)}
+                  {Array.from({ length: 12 }).map((_, i) => { const a = (i * 30 + sp) * Math.PI / 180; return <line key={i} x1={x + Math.cos(a) * r * 1.25} y1={y + Math.sin(a) * r * 1.25} x2={x + Math.cos(a) * r * 1.7} y2={y + Math.sin(a) * r * 1.7} stroke={C.gold} strokeWidth={8} strokeLinecap="round" />; })}
+                  <circle cx={x} cy={y} r={r} fill="#ffd34d" style={{ filter: "drop-shadow(0 0 30px rgba(255,200,60,.8))" }} />
+                </g>;
+              }
+              case "fish": {  // a shoal swimming in the first water body (or x0..x1 at `level`); `eat` = plankton dots vanish as they pass
+                const w = wide?.e; const lv = e.level ?? (wide ? levelOf(w, wide.k) : 40);
+                const xa = e.x0 ?? (w?.x0 ?? 20), xb = e.x1 ?? (w?.x1 ?? 80), n = e.count ?? 6, top = py(lv) + 30, bot = top + Math.max(40, sh(Math.max(4, lv - groundY(g, (xa + xb) / 2)))) - 40;
+                if (e.label) labels.push(<Label key={`fi${k}`} x={px((xa + xb) / 2)} y={py(lv) - 40} text={e.label} color={col(e.color, C.gold)} o={o} />);
+                const items: React.ReactNode[] = [];
+                if (e.eat) for (let i = 0; i < 26; i++) { const xx = px(xa) + (px(xb) - px(xa)) * rnd(i * 3), yy = top + (bot - top) * rnd(i * 5 + 1); const gone = clamp((t - t0 - rnd(i) * 2.5) / 0.3); items.push(<circle key={"p" + i} cx={xx} cy={yy} r={5} fill="#9be36a" opacity={(1 - gone) * 0.9} />); }
+                for (let i = 0; i < n; i++) {
+                  const sp = 0.10 + 0.05 * rnd(i + 9), u = ((t - t0) * sp + rnd(i)) % 1, dir = i % 2 ? -1 : 1;
+                  const xx = dir > 0 ? px(xa) + (px(xb) - px(xa)) * u : px(xb) - (px(xb) - px(xa)) * u, yy = top + (bot - top) * (0.15 + 0.7 * rnd(i + 4)) + Math.sin(t * 3 + i) * 6, s = 0.8 + 0.5 * rnd(i + 2);
+                  const wig = Math.sin(t * 10 + i) * 6;
+                  items.push(<g key={"f" + i} transform={`translate(${xx} ${yy}) scale(${dir * s} ${s})`} opacity={o}>
+                    <path d={`M -34 0 L -52 ${-14 + wig * 0.3} L -50 ${14 + wig * 0.3} Z`} fill="#e9a23b" />
+                    <ellipse cx={0} cy={0} rx={36} ry={15} fill="#f2b84b" stroke="#9a5a12" strokeWidth={2.5} />
+                    <circle cx={20} cy={-4} r={3.5} fill="#1b1b1b" />
+                  </g>);
+                }
+                return <g key={k}>{items}</g>;
+              }
+              case "algae": {  // green bloom spreading through the water from `at`
+                const w = wide?.e; const lv = wide ? levelOf(w, wide.k) : 40;
+                const xa = e.x0 ?? (w?.x0 ?? 20), xb = e.x1 ?? (w?.x1 ?? 80), d = grow(t0, 2.0), top = py(lv) + 8;
+                if (e.label) labels.push(<Label key={`al${k}`} x={px((xa + xb) / 2)} y={top - 50} text={e.label} color={C.leaf} o={o} />);
+                return <g key={k}>{Array.from({ length: 60 }).map((_, i) => { const on = rnd(i + 11) < d; const xx = px(xa) + (px(xb) - px(xa)) * rnd(i * 7), yy = top + 10 + 90 * rnd(i * 13); return on ? <circle key={i} cx={xx + Math.sin(t + i) * 4} cy={yy} r={6 + 8 * rnd(i)} fill="#5fd15a" opacity={0.55} /> : null; })}</g>;
+              }
+              case "bubbles": {  // oxygen bubbles rising through the water, optional label (e.g. "OXYGEN")
+                const w = wide?.e; const lv = wide ? levelOf(w, wide.k) : 40;
+                const xa = e.x0 ?? (w?.x0 ?? 20), xb = e.x1 ?? (w?.x1 ?? 80), top = py(lv), bot = top + 160;
+                if (e.label) labels.push(<Label key={`bu${k}`} x={px((xa + xb) / 2)} y={top - 50} text={e.label} color={C.sky} o={o} />);
+                return <g key={k} opacity={o}>{Array.from({ length: 22 }).map((_, i) => { const u = ((t - t0) * 0.5 + rnd(i)) % 1; const xx = px(xa) + (px(xb) - px(xa)) * rnd(i * 3 + 2) + Math.sin(t * 3 + i) * 5; return <circle key={i} cx={xx} cy={bot - (bot - top) * u} r={4 + 5 * rnd(i + 1)} fill="none" stroke="rgba(220,245,255,0.9)" strokeWidth={3} />; })}</g>;
+              }
+              case "solar": {  // a row of solar panels on the ground at x, catching light
+                const x = px(e.x ?? 50), y = gx(e.x ?? 50), n = e.count ?? 3;
+                if (e.label) labels.push(<Label key={`so${k}`} x={x} y={y - 140} text={e.label} color={C.gold} o={o} />);
+                return <g key={k} opacity={o}>{Array.from({ length: n }).map((_, i) => <g key={i} transform={`translate(${x + (i - (n - 1) / 2) * 90} ${y}) scale(${0.6 + 0.4 * o})`}>
+                  <line x1={0} y1={0} x2={0} y2={-40} stroke="#555" strokeWidth={6} />
+                  <polygon points="-40,-40 40,-40 30,-80 -30,-80" fill="#1d3f8a" stroke="#cfd8e8" strokeWidth={3} />
+                  <line x1={-35} y1={-60} x2={35} y2={-60} stroke="#cfd8e8" strokeWidth={2} /><line x1={0} y1={-40} x2={0} y2={-80} stroke="#cfd8e8" strokeWidth={2} />
+                  <polygon points="-10,-80 10,-80 0,-40" fill="rgba(255,255,255,0.25)" opacity={0.5 + 0.5 * Math.sin(t * 3 + i)} />
+                </g>)}</g>;
               }
               case "label":
                 labels.push(<Label key={`la${k}`} x={px(e.x ?? 50)} y={py(e.y ?? 80)} text={e.text || e.label || ""} color={c} o={o} size={e.size ?? 36} />);

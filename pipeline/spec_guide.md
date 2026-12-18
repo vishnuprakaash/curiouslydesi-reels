@@ -294,6 +294,10 @@ to_x/to_y), `arrow` (`from`/`to` [x,y], animated flow: salt water, wind, monsoon
 (`from`/`to` [x,y], `thick`: a tectonic plate band with chevrons sliding along it), `magma`
 (`points` [[x,y],...] from a glowing chamber at the first point, rising along the path; `chamber_w`,
 `chamber_h`, `secs`), `plume` (eruption at `x`,`y`: glow, spatter and a rising ash cloud; `size`).
+Pond life (Dec 18): `sun` (x, y, size, `beams`: rays down to the water, label), `fish` (`count`,
+`eat`: they nibble at algae, label; swim in the widest water body), `algae` (green bloom on the
+widest water), `bubbles` (oxygen rising, label), `solar` (a solar panel). Use these for anything
+that lives, grows or breathes in water; never a `boat` for fish.
 Points may go below the ground line (y below the lowest ground): the picture fits them in. Every element takes `at` (appears on that spoken word) and most take `label`
 and `color`. Ground and water are drawn in cross-section, so underground things (aquifers, tunnels,
 roots, a lake bed) can be shown by the ground profile and water bodies.
@@ -336,6 +340,9 @@ emoji), label, at, color}. Each stage lights up on its word.
 **`"kind": "chart"`**: `"type": "count"`: a big number counts up over a rising line: `value`,
 `display` (final text, e.g. "10,500"), `prefix`, `suffix`, `label`, `count_at`. `"type": "bars"`:
 `items` 2-5 of {label, value, display, icon, color, at}. Numbers only from the script and sources.
+`"type": "picto"`: the default for amounts of THINGS (tonnes of fish, crates of vegetables, people):
+`items` 1-3 of {icon (emoji of the thing itself), display, label, n (icons in the row), at}. Rows of
+fish and vegetables read at a glance; a bare line or bar does not (Vishnu, Dec 18).
 
 **`"kind": "scale"`**: 2-4 things side by side at true relative height: `items` of {label, size (real
 height, one unit for all), shape person|tower|building|tree|bus|wall|ship|box|stack, tag, color, at}.
@@ -344,6 +351,8 @@ height, one unit for all), shape person|tower|building|tree|bus|wall|ship|box|st
 `backdrop` hills|city|sea|fields, `year` (big paper tag, e.g. "1930S") + `year_at`, `props` [{kind
 hut|house|temple|fort|factory|tree|palm|boat|pond|tower, x 0-100, scale, at}], `people` [{pose
 stand|walk|fish|carry|point|sit|crowd, x, scale, flip, at, label}], `dolly` left|right|in.
+`river` {label, `sewage`: true draws it wide and brown}: a river in front of the ground strip, for
+"the river carried...", "a river of sewage".
 
 **Film clips** (rendered with HyperFrames; at most 1 per reel):
 - `horizon`: one locked horizon while worlds hard-cut around a tiny traveller, then a white serif
@@ -365,6 +374,30 @@ stand|walk|fish|carry|point|sit|crowd, x, scale, flip, at, label}], `dolly` left
 If a topic's crux cannot be drawn with these, pick the closest honest picture (most systems can be
 shown as a cut-away with water, walls, arrows and labels), and add a note in `_fact_check_notes`
 naming the scene kind that would have shown it better, so it can be built.
+
+### Show what you say (STANDING RULE, Vishnu Dec 18, for every reel)
+The viewer must SEE what each line says, at the moment it is said. Not a mood, not a nearby idea:
+the nouns and actions in the line.
+- Every showable noun or action gets drawn: "sunlight and fish" shows a sun and a fish; "no giant
+  machines, no chemical tanks" shows machines and tanks crossed out; "solar-powered plant" shows the
+  sun doing the work; "a river carried sewage" shows a big brown river labelled sewage.
+- Never a blank map while the line names something showable. On map scenes use `show` (below).
+- No mismatched props: a boat is not "fish move in"; boxy fields are not "rice fields" if a
+  better element exists. If nothing honest exists, say so in `_fact_check_notes` (kind to build).
+- Numbers about things are pictograms of those things (`chart` type `picto`), not bare graphs.
+- Zoom so movement is clearly visible: a route needs a camera `width` no more than 4x the route's
+  own extent (checked); city-scale stories use width 0.1-1 (close-up satellite imagery loads below
+  4). A whole-country camera for "flows east of Kolkata" is wrong.
+- `_visual_audit` (required, checked): one entry per line, `{"line": i, "nouns": [showable nouns and
+  actions in the line], "shows": "what on screen draws each of them"}`. Write it line by line AFTER
+  the scenes; any noun with nothing drawing it means fix the scene, not the audit. `"shows":
+  "none showable"` only for lines with no showable noun (then `nouns` is []).
+
+**`show` (any scene, map ones especially)**: word-timed pictograms over the scene, up to 4 per
+scene: `"show": [{"icon": "🐟", "label": "FISH", "at": "fish"}, {"icon": "🏭", "label": "MACHINES",
+"at": "machines", "strike": true, "strike_at": "no"}]`. `count` adds a number under the icon,
+`color` tints the label. `show_y` (default 640) moves the row; keep it clear of headlines, place
+labels and captions (check the preview). Labels max 18 characters.
 
 ### Topics that are not geographic
 Still open on the map where the story happens, then carry the explanation in studio scenes, and

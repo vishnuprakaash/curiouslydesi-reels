@@ -60,5 +60,32 @@ const Count = (p: ChartProps & { at: (w?: string, fb?: number) => number }) => {
   );
 };
 
+// "picto": the thing itself, counted: each row is a big number + a row of icons of WHAT is counted
+// (fish, vegetables, trucks...) popping in one by one. items: [{icon, display, label, n?, at?, color?}]
+const Picto = ({ items, at }: { items: (Bar & { n?: number })[]; at: (w?: string, fb?: number) => number }) => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig();
+  const B = items.slice(0, 3), rowH = Math.min(260, 700 / Math.max(1, B.length)), top = 500;
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      {B.map((b, i) => {
+        const t0 = at(b.at, 0.3 + i * 0.9), y = top + i * rowH, n = Math.max(3, Math.min(10, b.n || 8)), c = col(b.color, [C.gold, C.leaf, C.sky][i % 3]);
+        const k = spring({ frame: f - t0 * fps, fps, config: { damping: 13 } });
+        if (k <= 0.01) return null;
+        const sz = Math.min(92, 900 / n);
+        return (
+          <g key={i} opacity={clamp(k * 1.4)}>
+            <text x={90} y={y + 70} fontFamily={BLACK} fontSize={84} fill={c} style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,.6))" }}>{(b.display || String(b.value)).toUpperCase()}</text>
+            <text x={92} y={y + 112} fontFamily={XBOLD} fontSize={34} fill={C.white} opacity={0.92}>{b.label.toUpperCase()}</text>
+            {Array.from({ length: n }).map((_, j) => {
+              const s = spring({ frame: f - (t0 + 0.25 + j * 0.07) * fps, fps, config: { damping: 10, stiffness: 200 } });
+              return s > 0.01 ? <text key={j} x={90 + j * sz * 1.0 + sz / 2} y={y + 120 + sz * 1.05} textAnchor="middle" fontSize={sz * s}>{b.icon || "●"}</text> : null;
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
 export const Chart = (p: ChartProps & { at: (w?: string, fb?: number) => number }) =>
-  p.type === "count" ? <Count {...p} /> : <Bars items={p.items || []} at={p.at} />;
+  p.type === "count" ? <Count {...p} /> : p.type === "picto" ? <Picto items={(p.items || []) as any} at={p.at} /> : <Bars items={p.items || []} at={p.at} />;
