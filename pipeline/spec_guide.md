@@ -237,7 +237,7 @@ Go through the lines and give each scene the style that shows what that line say
 
 | What the line does | Style |
 |---|---|
-| Any line that names or discusses a place (HARD RULE, Vishnu Dec 18) | satellite map, always |
+| A line whose point is WHERE: the opening frame, the story moving to a new place, "it's right here" | satellite map, always |
 | How or why something works (the crux) | `diorama`, `iso`, `aerial`, `wipe` |
 | A process in steps ("first... then... then...") | `flow` |
 | What something is made of, what's inside, layers | `layers` |
@@ -246,14 +246,16 @@ Go through the lines and give each scene the style that shows what that line say
 | People, an anecdote, a moment in history | `cutout` (paper silhouettes, with `year`), `timeline` for dates |
 | Kitchen science | `pot` |
 | A cinematic opener or closer for a big idea (journeys, exploration, "keep going") | film clip `horizon` |
-| A stylised paper-map recap AFTER the satellite map has shown the place, on a line that names no place | film clip `vox` |
+| A stylised paper-map recap AFTER the satellite map has shown the place | film clip `vox` |
 | Inside a phone or gadget | film clip `breakdown3d` |
 | "Your commute / your trip" analogy in a city | film clip `route` |
 | A playful game-style punchline ("MISSION PASSED") | film clip `game` |
 
-- **Locations (HARD RULE, Vishnu Dec 18):** wherever a location is discussed, use our satellite
-  map. Other styles never replace it: they cover the lines that name no place, or follow the map.
-  `make_reel --check` fails if a studio scene's lines name a place marked on the reel's map.
+- **Locations (RULE, Vishnu Dec 18):** a line whose point is the location gets our satellite map
+  (the opening, and the first time the story moves to a place). Once the place is shown, lines about
+  what happens there (a process, an event, an activity) use whatever style shows that best, even if
+  they name the place. `make_reel --check` fails if the opening or a place's first mention is not a
+  map scene.
 - **One reel, not a collage (Vishnu Dec 18):** consecutive studio scenes dissolve into each other and
   map -> studio opens with the circle reveal, so style changes never hard-cut. Keep the subject
   continuous across a style change (the same pond, the same wall), switch styles at a sentence

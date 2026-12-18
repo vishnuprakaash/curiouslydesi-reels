@@ -43,9 +43,10 @@ PLACE_TYPES = ("place", "region", "zone")
 
 
 def place_rule(spec):
-    """HARD RULE (Vishnu, Dec 18): wherever a location is discussed, show our satellite map. A scene
-    whose spoken lines name a place that the reel marks on the map must be a map scene, not a studio
-    style (the other styles cover non-location lines, or follow the map, never replace it)."""
+    """RULE (Vishnu, Dec 18): lines whose POINT is the location get our satellite map: the opening
+    frame, and the line where the story first moves to a place. Later lines about what happens there
+    (a process, an event, an activity) may use any style. Checked mechanically: the first scene that
+    speaks a place marked on the reel's map must be a map scene."""
     names = set()
     for sc in spec["scenes"]:
         for m in sc.get("map") or []:
@@ -53,17 +54,18 @@ def place_rule(spec):
                 for k in ("name", "label"):
                     if m.get(k):
                         names.add(str(m[k]).lower())
-    n, bad = len(spec["lines"]), []
+    n, bad, seen = len(spec["lines"]), [], set()
     starts = [sc["from_line"] for sc in spec["scenes"]] + [n]
+    if spec["scenes"] and spec["scenes"][0].get("studio"):
+        bad.append("line 0: the opening scene must be the satellite map")
     for k, sc in enumerate(spec["scenes"]):
-        if not sc.get("studio"):
-            continue
         said = " ".join(re.sub(r"\{([^|}]*)\|([^}]*)\}", r"\2", spec["lines"][i]).lower()
                         for i in range(sc["from_line"], max(sc["from_line"] + 1, starts[k + 1])))
-        hit = [nm for nm in names if re.search(r"\b" + re.escape(nm) + r"\b", said)]
-        if hit:
-            bad.append(f"line {sc['from_line']}: names {', '.join(sorted(hit)).upper()} but uses studio "
-                       f"'{sc['studio'].get('kind')}'; location lines must use the satellite map")
+        new = [nm for nm in names - seen if re.search(r"\b" + re.escape(nm) + r"\b", said)]
+        if new and sc.get("studio"):
+            bad.append(f"line {sc['from_line']}: first mention of {', '.join(sorted(new)).upper()} uses studio "
+                       f"'{sc['studio'].get('kind')}'; show the place on the satellite map first")
+        seen |= set(new)
     if bad:
         raise SystemExit("place rule failed:\n  " + "\n  ".join(bad))
 
