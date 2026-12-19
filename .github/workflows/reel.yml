@@ -46,6 +46,14 @@ jobs:
           echo "name=$(basename "$SPEC" .json)" >> "$GITHUB_OUTPUT"
           echo "Rendering $SPEC"
 
+      - name: Free disk space (Dec 19 render died with "No space left on device")
+        run: |
+          df -h / | tail -1
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo docker image prune -af > /dev/null 2>&1 || true
+          df -h / | tail -1
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -84,6 +92,21 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IG_AUTOPOST: ${{ secrets.IG_ACCESS_TOKEN != '' && '1' || '' }}
         run: python pipeline/make_reel.py "${{ steps.pick.outputs.spec }}"
+
+      - name: Tell Telegram the render failed
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python - <<'PY' || true
+          import os, sys
+          sys.path.insert(0, "pipeline")
+          import deliver
+          t = os.environ.get("TELEGRAM_BOT_TOKEN")
+          cid = deliver.chat_id(t) if t else None
+          if cid:
+              deliver.call(t, "sendMessage", {"chat_id": cid, "text": "⚠️ Reel render FAILED for ${{ steps.pick.outputs.name }}. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"})
+          PY
 
       - name: Keep a copy (downloadable for 3 days, then auto-deleted)
         if: always()
