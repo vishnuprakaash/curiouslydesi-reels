@@ -1,0 +1,958 @@
+{
+ "topic": "The Great Hedge of India (Inland Customs Line)",
+ "title": "The thorn hedge the British grew across India to tax salt",
+ "length": "long",
+ "hook": {
+  "style": "mystery",
+  "kicker": "A THORN HEDGE",
+  "big": "SPLIT INDIA",
+  "small": "IN TWO",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "Why did the British grow a hedge across India?",
+    "cover": "WHY A HEDGE?"
+   },
+   {
+    "style": "number",
+    "line": "Fourteen thousand men once guarded a hedge in India.",
+    "cover": "14,000 GUARDS"
+   }
+  ]
+ },
+ "cover": {
+  "text": "A HEDGE TO TAX SALT",
+  "highlight": "SALT",
+  "kicker": "FORGOTTEN",
+  "scene_line": 6,
+  "at": 0.95
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Etawah": "इटावा",
+  "Uttar Pradesh": "उत्तर प्रदेश",
+  "Odisha": "ଓଡ଼ିଶା",
+  "ber": "बेर",
+  "babool": "बबूल",
+  "Agra": "आगरा",
+  "Delhi": "दिल्ली",
+  "Bengal": "বাংলা"
+ },
+ "lines": [
+  "A thorn hedge once split India in two.",
+  "Taller than a man, guarded day and night. So why?",
+  "And how did India forget it?",
+  "The clue is in your kitchen right now.",
+  "It began in the {1840s|eighteen forties}, under British rule.",
+  "Thorny ber, babool and prickly pear were planted in a line.",
+  "In places, it grew {12 feet|twelve feet} tall and {14 feet|fourteen feet} thick.",
+  "By {1872|eighteen seventy-two}, over {14,000|fourteen thousand} men guarded it.",
+  "They searched every cart and traveller for one thing.",
+  "Salt.",
+  "The British taxed salt heavily in Bengal and nearby provinces.",
+  "Salt from the west and princely states was cheaper, so people smuggled it in.",
+  "The hedge was there to stop them.",
+  "This was the Great Hedge of India, on a customs line about {4,000 km|four thousand kilometres} long.",
+  "It ran from today's Pakistan, past Delhi and Agra, towards Odisha.",
+  "That's longer than India, top to bottom.",
+  "The tax hurt. A family paid about {₹2|two rupees} a year, two months of a labourer's pay.",
+  "Inside the line, people ate far less salt, by one estimate, half.",
+  "In {1879|eighteen seventy-nine}, Britain started taxing salt at its source, and dropped the hedge.",
+  "Roads later covered much of its path.",
+  "In {1995|nineteen ninety-five}, a London book conservator spotted it in an old memoir.",
+  "In {1998|nineteen ninety-eight}, he found one last raised strip near Etawah, Uttar Pradesh.",
+  "Next time you add a pinch of salt, remember: it once needed a hedge.",
+  "Quick quiz: what was the Great Hedge built to stop? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 77.5,
+    "lat": 25.5,
+    "width": 24
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 77,
+    "lat": 25,
+    "width": 24
+   },
+   "headline": {
+    "text": "WHY GROW IT?",
+    "color": "teal",
+    "at": "why?"
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       70.94,
+       30.96
+      ],
+      [
+       71.47,
+       30.2
+      ],
+      [
+       74.03,
+       30.4
+      ],
+      [
+       77.21,
+       28.61
+      ],
+      [
+       78.01,
+       27.18
+      ],
+      [
+       79.02,
+       26.78
+      ],
+      [
+       76.23,
+       21.31
+      ],
+      [
+       83.91,
+       20.84
+      ]
+     ],
+     "color": "leaf",
+     "label": "THORN HEDGE",
+     "at": "Taller"
+    }
+   ]
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 78.5,
+    "lat": 24,
+    "width": 28
+   },
+   "headline": {
+    "text": "FORGOTTEN",
+    "color": "white",
+    "at": "forget"
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       70.94,
+       30.96
+      ],
+      [
+       71.47,
+       30.2
+      ],
+      [
+       74.03,
+       30.4
+      ],
+      [
+       77.21,
+       28.61
+      ],
+      [
+       78.01,
+       27.18
+      ],
+      [
+       79.02,
+       26.78
+      ],
+      [
+       76.23,
+       21.31
+      ],
+      [
+       83.91,
+       20.84
+      ]
+     ],
+     "color": "leaf"
+    },
+    {
+     "type": "zone",
+     "lon": 76.5,
+     "lat": 27.5,
+     "radius_km": 250,
+     "color": "gold",
+     "label": "WHERE DID IT GO?",
+     "at": "forget"
+    }
+   ]
+  },
+  {
+   "from_line": 3,
+   "headline": {
+    "text": "THE CLUE",
+    "sub": "IN YOUR KITCHEN",
+    "color": "saffron",
+    "at": "clue"
+   },
+   "studio": {
+    "kind": "pot",
+    "flame": true,
+    "cooker": true,
+    "steam": true,
+    "steamLabel": "YOUR KITCHEN"
+   }
+  },
+  {
+   "from_line": 4,
+   "headline": {
+    "text": "1840s",
+    "sub": "UNDER BRITISH RULE",
+    "color": "gold",
+    "at": "British"
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      30
+     ],
+     [
+      100,
+      30
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 10
+     },
+     {
+      "type": "palm",
+      "x": 22
+     },
+     {
+      "type": "palm",
+      "x": 30
+     },
+     {
+      "type": "field",
+      "x0": 62,
+      "x1": 92,
+      "crop": "wheat"
+     },
+     {
+      "type": "wall",
+      "x": 45,
+      "height": 12,
+      "width": 4,
+      "kind": "mud",
+      "label": "THORN HEDGE",
+      "at": "planted"
+     },
+     {
+      "type": "label",
+      "x": 75,
+      "y": 46,
+      "text": "BER, BABOOL",
+      "color": "leaf",
+      "at": "babool"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      30
+     ],
+     [
+      100,
+      30
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 10
+     },
+     {
+      "type": "palm",
+      "x": 22
+     },
+     {
+      "type": "palm",
+      "x": 30
+     },
+     {
+      "type": "field",
+      "x0": 62,
+      "x1": 92,
+      "crop": "wheat"
+     },
+     {
+      "type": "wall",
+      "x": 45,
+      "height": 12,
+      "width": 4,
+      "kind": "mud"
+     },
+     {
+      "type": "measure",
+      "x": 50,
+      "y0": 30,
+      "y1": 42,
+      "label": "12 FT TALL",
+      "at": "tall"
+     },
+     {
+      "type": "label",
+      "x": 33,
+      "y": 45,
+      "text": "14 FT THICK",
+      "color": "saffron",
+      "at": "thick."
+     }
+    ],
+    "frame": {
+     "x": 46,
+     "y": 35,
+     "zoom": 2.3
+    }
+   }
+  },
+  {
+   "from_line": 7,
+   "studio": {
+    "kind": "iso",
+    "grid": [
+     "FFLMLRRR",
+     "FFHMLRRR",
+     "FFLMLRRR",
+     "LLLMHLLL",
+     "FFLMLRRR",
+     "FFHMLRRR",
+     "FFLMLRRR",
+     "LLLMHLLL"
+    ],
+    "labels": [
+     {
+      "text": "THE HEDGE",
+      "r": 0,
+      "c": 3,
+      "color": "leaf"
+     },
+     {
+      "text": "14,000 MEN",
+      "r": 6,
+      "c": 1,
+      "at": "14,000",
+      "color": "saffron"
+     },
+     {
+      "text": "CHECK POSTS",
+      "r": 3,
+      "c": 4,
+      "at": "searched",
+      "color": "white"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 9,
+   "camera": {
+    "lon": 77.5,
+    "lat": 25,
+    "width": 20
+   },
+   "hero": "Salt.",
+   "graphic": {
+    "type": "stamp",
+    "text": "SALT",
+    "color": "saffron"
+   }
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      30
+     ],
+     [
+      100,
+      30
+     ]
+    ],
+    "elements": [
+     {
+      "type": "palm",
+      "x": 8
+     },
+     {
+      "type": "house",
+      "x": 18
+     },
+     {
+      "type": "wall",
+      "x": 40,
+      "height": 12,
+      "width": 4,
+      "kind": "mud"
+     },
+     {
+      "type": "wall",
+      "x": 60,
+      "height": 12,
+      "width": 4,
+      "kind": "mud"
+     },
+     {
+      "type": "house",
+      "x": 80
+     },
+     {
+      "type": "house",
+      "x": 90
+     },
+     {
+      "type": "label",
+      "x": 85,
+      "y": 48,
+      "text": "HIGH SALT TAX",
+      "color": "chili",
+      "at": "taxed"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       12,
+       36
+      ],
+      "to": [
+       46,
+       36
+      ],
+      "color": "gold",
+      "label": "CHEAP SALT",
+      "at": "smuggled"
+     },
+     {
+      "type": "gate",
+      "x": 50,
+      "top": 43,
+      "width": 8,
+      "label": "STOP",
+      "at": "stop"
+     }
+    ],
+    "frame": {
+     "x": 55,
+     "y": 36,
+     "zoom": 1.1,
+     "to": {
+      "x": 50,
+      "y": 36,
+      "zoom": 2.0
+     },
+     "to_at": "stop",
+     "to_s": 1.2
+    }
+   }
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 78,
+    "lat": 24.5,
+    "width": 30
+   },
+   "headline": {
+    "text": "THE GREAT HEDGE",
+    "sub": "OF INDIA",
+    "color": "leaf",
+    "at": "Great"
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       70.94,
+       30.96
+      ],
+      [
+       71.47,
+       30.2
+      ],
+      [
+       74.03,
+       30.4
+      ],
+      [
+       77.21,
+       28.61
+      ],
+      [
+       78.01,
+       27.18
+      ],
+      [
+       79.02,
+       26.78
+      ],
+      [
+       76.23,
+       21.31
+      ],
+      [
+       83.91,
+       20.84
+      ]
+     ],
+     "color": "leaf",
+     "label": "≈ 4,000 KM",
+     "at": "4,000"
+    }
+   ]
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 75.5,
+    "lat": 24.5,
+    "width": 32
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       70.94,
+       30.96
+      ],
+      [
+       71.47,
+       30.2
+      ],
+      [
+       74.03,
+       30.4
+      ],
+      [
+       77.21,
+       28.61
+      ],
+      [
+       78.01,
+       27.18
+      ],
+      [
+       79.02,
+       26.78
+      ],
+      [
+       76.23,
+       21.31
+      ],
+      [
+       83.91,
+       20.84
+      ]
+     ],
+     "color": "leaf"
+    },
+    {
+     "type": "region",
+     "name": "Pakistan",
+     "color": "white",
+     "label": "PAKISTAN",
+     "at": "Pakistan,"
+    },
+    {
+     "type": "place",
+     "name": "DELHI",
+     "lon": 77.21,
+     "lat": 28.61,
+     "color": "teal",
+     "side": "b",
+     "at": "Delhi"
+    },
+    {
+     "type": "region",
+     "name": "Odisha",
+     "color": "saffron",
+     "label": "ODISHA",
+     "at": "Odisha."
+    }
+   ]
+  },
+  {
+   "from_line": 15,
+   "camera": {
+    "lon": 80,
+    "lat": 21,
+    "width": 34
+   },
+   "headline": {
+    "text": "LONGER THAN INDIA",
+    "sub": "TOP TO BOTTOM",
+    "color": "saffron",
+    "at": "longer"
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       70.94,
+       30.96
+      ],
+      [
+       71.47,
+       30.2
+      ],
+      [
+       74.03,
+       30.4
+      ],
+      [
+       77.21,
+       28.61
+      ],
+      [
+       78.01,
+       27.18
+      ],
+      [
+       79.02,
+       26.78
+      ],
+      [
+       76.23,
+       21.31
+      ],
+      [
+       83.91,
+       20.84
+      ]
+     ],
+     "color": "leaf"
+    },
+    {
+     "type": "span",
+     "from": [
+      90,
+      8.1
+     ],
+     "to": [
+      90,
+      35.5
+     ],
+     "label": "TOP TO BOTTOM",
+     "at": "top"
+    }
+   ]
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 79,
+    "lat": 24,
+    "width": 26
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🧂",
+      "label": "₹2 TAX A YEAR"
+     },
+     {
+      "icon": "🗓️",
+      "label": "2 MONTHS' PAY"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 79,
+    "lat": 24,
+    "width": 26
+   },
+   "graphic": {
+    "type": "bars",
+    "title": "SALT PER PERSON A YEAR",
+    "unit": " KG",
+    "decimals": 1,
+    "data": [
+     {
+      "label": "INSIDE",
+      "value": 3.6,
+      "icon": "🧂"
+     },
+     {
+      "label": "OUTSIDE",
+      "value": 7.3,
+      "icon": "🧂"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 18,
+   "studio": {
+    "kind": "wipe",
+    "at": "Roads",
+    "before_label": "HEDGE",
+    "after_label": "ABANDONED",
+    "before": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 2,
+     "ground": [
+      [
+       0,
+       30
+      ],
+      [
+       100,
+       30
+      ]
+     ],
+     "elements": [
+      {
+       "type": "house",
+       "x": 10
+      },
+      {
+       "type": "palm",
+       "x": 22
+      },
+      {
+       "type": "palm",
+       "x": 30
+      },
+      {
+       "type": "field",
+       "x0": 62,
+       "x1": 92,
+       "crop": "wheat"
+      },
+      {
+       "type": "house",
+       "x": 54
+      },
+      {
+       "type": "wall",
+       "x": 45,
+       "height": 12,
+       "width": 4,
+       "kind": "mud"
+      }
+     ],
+     "frame": {
+      "x": 45,
+      "y": 34,
+      "zoom": 1.4
+     }
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 2,
+     "ground": [
+      [
+       0,
+       30
+      ],
+      [
+       100,
+       30
+      ]
+     ],
+     "elements": [
+      {
+       "type": "house",
+       "x": 10
+      },
+      {
+       "type": "palm",
+       "x": 22
+      },
+      {
+       "type": "palm",
+       "x": 30
+      },
+      {
+       "type": "field",
+       "x0": 62,
+       "x1": 92,
+       "crop": "wheat"
+      },
+      {
+       "type": "wall",
+       "x": 45,
+       "height": 1,
+       "width": 9,
+       "kind": "concrete",
+       "label": "ROAD",
+       "at": "Roads"
+      }
+     ],
+     "frame": {
+      "x": 45,
+      "y": 34,
+      "zoom": 1.4
+     }
+    }
+   }
+  },
+  {
+   "from_line": 20,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "1879",
+      "label": "HEDGE ABANDONED",
+      "icon": "🌿",
+      "color": "leaf"
+     },
+     {
+      "year": "1995",
+      "label": "FOUND IN OLD MEMOIR",
+      "icon": "📖",
+      "at": "memoir.",
+      "color": "saffron"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 21,
+   "camera": {
+    "lon": 79.02,
+    "lat": 26.78,
+    "width": 6
+   },
+   "headline": {
+    "text": "1998",
+    "sub": "ONE LAST STRIP",
+    "color": "gold",
+    "at": "found"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Uttar Pradesh",
+     "color": "teal",
+     "label": "UTTAR PRADESH",
+     "at": "Uttar"
+    },
+    {
+     "type": "place",
+     "name": "ETAWAH",
+     "lon": 79.02,
+     "lat": 26.78,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "Etawah,"
+    }
+   ]
+  },
+  {
+   "from_line": 22,
+   "headline": {
+    "text": "A PINCH OF SALT",
+    "color": "saffron",
+    "at": "pinch"
+   },
+   "studio": {
+    "kind": "pot",
+    "flame": true,
+    "bubbles": 1,
+    "stamp": "IT NEEDED A HEDGE"
+   }
+  },
+  {
+   "from_line": 23,
+   "camera": {
+    "lon": 79,
+    "lat": 23,
+    "width": 30
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What was the Great Hedge of India built to stop?",
+  "options": [
+   "Wild tigers",
+   "Salt smugglers",
+   "Invading armies"
+  ],
+  "answer": 1
+ },
+ "caption": "For about 30 years, a hedge of thorns taller than a man ran across British India, guarded by thousands of men, all to tax salt. Then it was abandoned and almost forgotten, until one man went looking for it. What else in your kitchen do you think has a wild history?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#GreatHedgeOfIndia",
+  "#SaltTax",
+  "#IndianHistory",
+  "#ForgottenHistory",
+  "#Etawah",
+  "#IndiaFacts"
+ ],
+ "sources": [
+  {
+   "claim": "Customs line 4,030 km (2,504 mi) after 1869; hedge probably begun in 1840s; at least 8 ft high and 4 ft thick, up to 12 ft high and 14 ft thick; Indian plum (ber), babool, karonda, Euphorbia, prickly pear; 14,188 men in 1872; family paid about 2 rupees a year in salt tax = two months' income for a labourer; salt use inside the line ~3.6 kg vs up to 7.3 kg outside; abandoned 1 April 1879 when salt was taxed at the point of manufacture (Sambhar); roads laid over much of the route; Moxham found a mention in Sleeman's work in 1995 and a raised embankment in Etawah district in 1998; route Layyah/Multan, Sutlej-Yamuna, Delhi, Agra, Burhanpur, east to Sonapur",
+   "title": "Inland Customs Line (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Inland_Customs_Line"
+  },
+  {
+   "claim": "Hedge more than 1,100 miles by 1878; up to 12 ft tall and 14 ft across; plum, babool, prickly pear, bamboo; abandoned 1879; parts of the path later reused as roads; Moxham's search",
+   "title": "The British Once Built a 1,100-Mile Hedge Through the Middle of India (Atlas Obscura)",
+   "url": "https://www.atlasobscura.com/articles/colonial-india-british-hedge-salt-tax"
+  },
+  {
+   "claim": "Over 14,000 guards; family spent two rupees = two months of average income on salt; Moxham found the surviving embankment in Etawah district in 1998; line abolished 1 April 1879",
+   "title": "The Great Hedge of India (Live History India)",
+   "url": "https://livehistoryindia.com/story/religious-places/the-great-hedge-of-india"
+  },
+  {
+   "claim": "Roy Moxham, book conservator, author of The Great Hedge of India (2001)",
+   "title": "The Great Hedge of India by Roy Moxham (Hachette)",
+   "url": "https://www.hachette.co.uk/titles/roy-moxham/the-great-hedge-of-india/9781841194677"
+  },
+  {
+   "claim": "India measures 3,214 km from north to south",
+   "title": "Know India: Profile (Government of India)",
+   "url": "https://knowindia.india.gov.in/profile/"
+  }
+ ],
+ "_fact_check_notes": "Scores: uncommon 5, curiosity 5, your life 3 (salt in your kitchen), visual 4, verifiable 4 = 21 (PIN code 21 but GK-page staple; FASTag 20; One Grid skipped, too close to the Shivanasamudra power-line reel). Hedge vs line: the 4,000 km figure is the whole customs line (hedge plus dry hedge, walls and river stretches); the living hedge itself was 1,100+ miles, so the script says 'a customs line about 4,000 km long'. 'Half as much salt' softened to 'by one estimate' (Wikipedia: 3.6 kg inside vs up to 7.3 kg outside). Started 'in the 1840s' (Wikipedia: dry hedge probably began in the 1840s; customs posts from 1803). '₹2 a year = two months of a labourer's pay' as stated by Wikipedia and Live History India. Moxham called a 'book conservator' (University of London library conservator); found a passing mention in Sleeman's memoir in 1995, the Etawah embankment in 1998. Map route simplified through named points (Layyah, Multan, Sutlej, Delhi, Agra, Etawah, Burhanpur, east to Odisha); the exact eastern end (Sonapur) is uncertain, so it ends at Sonepur on the Mahanadi and the script only says 'towards Odisha'. Studio gap: no hedge/bush element, so the thorn hedge is drawn as a mud wall with a green top; a green thorny 'hedge' diorama element would show it better."
+}
