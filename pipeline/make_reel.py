@@ -2,7 +2,7 @@
 
   python pipeline/make_reel.py specs/2026-12-09.json [--no-deliver]
 
-Steps: validate spec -> Supertonic voice + Whisper timings -> sound cues -> render frames ->
+Steps: validate spec -> visual check (blocks a spec that breaks the visual rules) -> Supertonic voice + Whisper timings -> sound cues -> render frames ->
 mix audio -> mux (fits Telegram's 50 MB limit) -> QA contact sheet -> cover image -> Telegram.
 Output folder: out/<spec name>/ (reel.mp4, cover.jpg, qa/sheet.jpg, spec.json, timing.json ...).
 """
@@ -38,13 +38,111 @@ def validate(spec):
     return spec
 
 
+PLACE_TYPES = ("place", "region", "zone")
+
+
+def place_rule(spec):
+    """RULE (Vishnu, Dec 18): lines whose POINT is the location get our satellite map: the opening
+    frame, and the line where the story first moves to a place. Later lines about what happens there
+    (a process, an event, an activity) may use any style. Checked mechanically: the first scene that
+    speaks a place marked on the reel's map must be a map scene."""
+    names = set()
+    for sc in spec["scenes"]:
+        for m in sc.get("map") or []:
+            if m.get("type") in PLACE_TYPES:
+                for k in ("name", "label"):
+                    if m.get(k):
+                        names.add(str(m[k]).lower())
+    n, bad, seen = len(spec["lines"]), [], set()
+    starts = [sc["from_line"] for sc in spec["scenes"]] + [n]
+    if spec["scenes"] and spec["scenes"][0].get("studio"):
+        bad.append("line 0: the opening scene must be the satellite map")
+    for k, sc in enumerate(spec["scenes"]):
+        said = " ".join(re.sub(r"\{([^|}]*)\|([^}]*)\}", r"\2", spec["lines"][i]).lower()
+                        for i in range(sc["from_line"], max(sc["from_line"] + 1, starts[k + 1])))
+        new = [nm for nm in names - seen if re.search(r"\b" + re.escape(nm) + r"\b", said)]
+        if new and sc.get("studio"):
+            bad.append(f"line {sc['from_line']}: first mention of {', '.join(sorted(new)).upper()} uses studio "
+                       f"'{sc['studio'].get('kind')}'; show the place on the satellite map first")
+        seen |= set(new)
+    return ["place rule: " + b for b in bad]
+
+
+ROUTE_ZOOM = 4.0  # camera width may be at most this many times a route's own extent
+
+
+def show_rule(spec):
+    """STANDING RULE (Vishnu, Dec 18): what each line says must be visible on screen.
+    1. `_visual_audit` has one entry per line: {"line": i, "nouns": [...], "shows": "..."} naming every
+       showable noun/action in the line and the scene element that draws it (or "none showable").
+    2. A map scene that draws a route must be zoomed in enough for the movement to be clearly seen."""
+    bad = []
+    lines = spec["lines"]
+    audit = spec.get("_visual_audit")
+    if not isinstance(audit, list):
+        bad.append("_visual_audit is missing: audit every line (see spec_guide 'Show what you say')")
+        audit = []
+    got = {}
+    for a in audit:
+        if isinstance(a, dict) and isinstance(a.get("line"), int):
+            got[a["line"]] = a
+    if audit:
+        for i in range(len(lines)):
+            a = got.get(i)
+            if not a or not str(a.get("shows", "")).strip():
+                bad.append(f"line {i}: no _visual_audit entry saying what shows it")
+            elif a.get("nouns") and str(a.get("shows")).strip().lower().startswith("none"):
+                bad.append(f"line {i}: names {', '.join(map(str, a['nouns']))} but shows none of it")
+    for sc in spec["scenes"]:
+        cam = sc.get("camera") or {}
+        if sc.get("studio") or not cam.get("width"):
+            continue
+        for m in sc.get("map") or []:
+            pts = m.get("points") if m.get("type") == "route" else None
+            if not pts or len(pts) < 2:
+                continue
+            ext = max(max(p[0] for p in pts) - min(p[0] for p in pts),
+                      max(p[1] for p in pts) - min(p[1] for p in pts), 1e-6)
+            if cam["width"] > ROUTE_ZOOM * ext:
+                bad.append(f"line {sc['from_line']}: route spans {ext:.2f} deg but camera width is "
+                           f"{cam['width']} (max {ROUTE_ZOOM * ext:.2f}): zoom in so the movement is visible")
+    return ["show what you say: " + b for b in bad]
+
+
+def visual_gate(spec, name, notify=False):
+    """Hard stop (Vishnu, Dec 17): a spec that breaks the visual rules is not rendered, so a reel that
+    is mostly narration over a bare map can never ship. Runs before the voice, so it costs no TTS quota."""
+    import visual_check
+    import named_check
+    errors, stats = visual_check.run(spec)
+    more = place_rule(spec) + show_rule(spec) + named_check.check(spec)
+    for e in more:
+        print("  FAIL:", e)
+    errors += more
+    if not errors:
+        return
+    if notify and os.environ.get("TELEGRAM_BOT_TOKEN"):
+        try:
+            import deliver
+            tok = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+            deliver.call(tok, "sendMessage", {"chat_id": deliver.chat_id(tok), "disable_web_page_preview": True,
+                "text": (f"⛔ Reel {name} NOT rendered: its scenes break the visual rules.\n"
+                         + visual_check.summary(stats) + "\n\n" + "\n".join("• " + e for e in errors))[:3900]})
+        except Exception as e:
+            print("telegram alert failed:", e)
+    raise SystemExit("visual check FAILED: fix the scenes in the spec (see FAIL lines above); "
+                     "nothing was rendered")
+
+
 def main():
     spec_path = os.path.abspath(sys.argv[1])
     name = os.path.splitext(os.path.basename(spec_path))[0]
     work = os.path.join(ROOT, "out", name)
     os.makedirs(work, exist_ok=True)
     spec = validate(json.load(open(spec_path, encoding="utf-8")))
+    visual_gate(spec, name, notify="--check" not in sys.argv)
     if "--check" in sys.argv:
+        print("spec ok (visual check passed)")
         return
     json.dump(spec, open(os.path.join(work, "spec.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
@@ -76,6 +174,12 @@ def main():
         cover.make(work)
     except Exception as e:
         print("cover image failed:", e)
+    try:  # the same check on the real voice timings, reported with the reel
+        import visual_check
+        _, st = visual_check.run(spec, json.load(open(os.path.join(work, "timing.json"))))
+        json.dump(st, open(os.path.join(work, "visual_check.json"), "w"))
+    except Exception as e:
+        print("visual report failed:", e)
     if "--no-deliver" not in sys.argv and os.environ.get("TELEGRAM_BOT_TOKEN"):
         run(PY, "pipeline/deliver.py", work)
 

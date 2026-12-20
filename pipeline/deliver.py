@@ -87,6 +87,12 @@ def main(work):
                      "Reply \"skip\" here before then to stop it.")
     if extra:
         call(token, "sendMessage", {"chat_id": cid, "text": "\n\n".join(extra)[:3900], "disable_web_page_preview": True})
+    vc = os.path.join(work, "visual_check.json")
+    if os.path.exists(vc):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import visual_check
+        extra_vc = "🎞️ Visual check (real timings): " + visual_check.summary(json.load(open(vc)))
+        call(token, "sendMessage", {"chat_id": cid, "text": extra_vc, "disable_web_page_preview": True})
     notes = spec.get("_fact_check_notes")
     if notes:
         call(token, "sendMessage", {"chat_id": cid, "text": "🔎 Fact-check notes:\n" + str(notes)[:3900], "disable_web_page_preview": True})

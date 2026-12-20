@@ -1,0 +1,9 @@
+{
+  "name": "curiouslydesi-anim-kit",
+  "private": true,
+  "description": "three.js + GSAP for the film-style clips (anim/skills, from github.com/artemnovitckii/claude-animation-skills, MIT). Rendered with HyperFrames via npx.",
+  "dependencies": {
+    "gsap": "3.12.5",
+    "three": "0.169.0"
+  }
+}

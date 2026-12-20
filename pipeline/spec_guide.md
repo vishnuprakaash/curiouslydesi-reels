@@ -209,6 +209,10 @@ Every reel must SHOW the thing the story is about, animated, not just a map with
 The map sets the place; studio scenes show the crux (the fields below sea level, the mud wall, the
 pump pushing water out, the lake being drained, the cooker trapping steam). A reel that is only map
 + icon cards is a "map explainer" and is not acceptable.
+- **Enforced (Dec 17):** `pipeline/visual_check.py` measures these rules and the render refuses a
+  spec that breaks them (see DAILY_TASK step 6): 4-8 studio scenes, 3+ kinds, no repeated shot, each
+  studio scene animates something on a spoken word, studio >= 40% of the reel, and at most 4 s
+  (15% in total) with nothing new on screen. Labels alone never count as showing a thing.
 - Use **4 to 8 studio scenes** per reel, on the lines that explain HOW or WHY (usually the middle
   of the reel). Keep the map for the hook, the "where", the twist and the payoff.
 - Build the studio scenes of one reel as ONE consistent illustrated world (same ground profile and
@@ -218,7 +222,8 @@ pump pushing water out, the lake being drained, the cooker trapping steam). A re
   (`frame.to` + `to_at`), and a top-down `aerial` view. Never two consecutive studio scenes with the
   same kind and the same framing. Mix in map scenes between them.
 - **Variety (PERMANENT RULE, Vishnu Dec 12):** each reel must use **at least 3 different studio
-  kinds** (from diorama, aerial, iso, wipe, timeline, pot), plus map scenes, and vary the look
+  kinds** (from diorama, aerial, iso, wipe, timeline, pot, layers, flow, chart, scale, cutout and
+  the film clips), plus map scenes, and vary the look
   within a kind (wide / close-up / camera move; day, dusk, night, rain; green or ripe crops). Never
   two consecutive studio scenes of the same kind with the same framing. One picture repeated with
   small changes is a fail.
@@ -229,7 +234,43 @@ pump pushing water out, the lake being drained, the cooker trapping steam). A re
 - A studio scene replaces the map picture for that scene: do not also give it a `graphic`. A
   `headline` still shows above the picture.
 
-Studio kinds: diorama, aerial, iso, wipe, timeline, pot. Add `"studio": {...}` to a scene:
+### Pick the style for each scene from what the line does (RULE, Vishnu Dec 18)
+The goal is a reel that conveys the story perfectly and keeps the viewer hooked through visual
+variety: an appropriate MIX of styles, chosen line by line, never one style for the whole reel.
+Go through the lines and give each scene the style that shows what that line says best:
+
+| What the line does | Style |
+|---|---|
+| A line whose point is WHERE: the opening frame, the story moving to a new place, "it's right here" | satellite map, always |
+| How or why something works (the crux) | `diorama`, `iso`, `aerial`, `wipe` |
+| A process in steps ("first... then... then...") | `flow` |
+| What something is made of, what's inside, layers | `layers` |
+| A number that should land (tonnes, crore, km, %) | `chart` (`count` for one number, `bars` to compare) |
+| "As big as / taller than / smaller than" | `scale` |
+| People, an anecdote, a moment in history | `cutout` (paper silhouettes, with `year`), `timeline` for dates |
+| Kitchen science | `pot` |
+| A cinematic opener or closer for a big idea (journeys, exploration, "keep going") | film clip `horizon` |
+| A stylised paper-map recap AFTER the satellite map has shown the place | film clip `vox` |
+| Inside a phone or gadget | film clip `breakdown3d` |
+| "Your commute / your trip" analogy in a city | film clip `route` |
+| A playful game-style punchline ("MISSION PASSED") | film clip `game` |
+
+- **Locations (RULE, Vishnu Dec 18):** a line whose point is the location gets our satellite map
+  (the opening, and the first time the story moves to a place). Once the place is shown, lines about
+  what happens there (a process, an event, an activity) use whatever style shows that best, even if
+  they name the place. `make_reel --check` fails if the opening or a place's first mention is not a
+  map scene.
+- **One reel, not a collage (Vishnu Dec 18):** consecutive studio scenes dissolve into each other and
+  map -> studio opens with the circle reveal, so style changes never hard-cut. Keep the subject
+  continuous across a style change (the same pond, the same wall), switch styles at a sentence
+  boundary, and keep to the shared palette (saffron, teal, gold, leaf, sky, chili) and type. Change style every scene or two: never 3 scenes in a row in one style.
+- Film clips are slow to render (about 10 minutes each), so **at most 1 film clip per reel**, and
+  only when it is clearly the best picture for that line. The light styles cost nothing: use them freely.
+- Film clips carry their own on-screen text, so don't give that scene a `headline`. They have fixed
+  inner timing (they don't follow `at` words); put them on a line of 4-8 seconds.
+
+Studio kinds: diorama, aerial, iso, wipe, timeline, pot, layers, flow, chart, scale, cutout, and the
+film clips horizon, vox, breakdown3d, route, game. Add `"studio": {...}` to a scene:
 
 **`"kind": "diorama"`**: a side-view, cut-away illustrated landscape (sky, ground in section,
 water, objects). x is 0-100 across the screen; y is elevation (any scale; the picture auto-fits).
@@ -257,6 +298,15 @@ to_x/to_y), `arrow` (`from`/`to` [x,y], animated flow: salt water, wind, monsoon
 (`from`/`to` [x,y], `thick`: a tectonic plate band with chevrons sliding along it), `magma`
 (`points` [[x,y],...] from a glowing chamber at the first point, rising along the path; `chamber_w`,
 `chamber_h`, `secs`), `plume` (eruption at `x`,`y`: glow, spatter and a rising ash cloud; `size`).
+Pond life (Dec 18): `sun` (x, y, size, `beams`: rays down to the water, label), `fish` (`count`,
+`eat`: they nibble at algae, label; swim in the widest water body), `algae` (green bloom on the
+widest water), `bubbles` (oxygen rising, label), `solar` (a solar panel). Use these for anything
+that lives, grows or breathes in water; never a `boat` for fish.
+People and goods (Dec 20): `hedge` (a living green thorn hedge from `x0` to `x1`, `height`, grows
+up on `at`; `cactus: false` drops the prickly-pear paddles; NEVER draw a hedge as a mud `wall`),
+`person` (`kind`: guard (turban + lathi) / traveller (head bundle) / villager, `count` 1-8 in a row,
+`spacing`, `to_x` + `secs` to walk), `cart` (bullock cart rolling from `x` to `to_x` over `secs`;
+`load`: "salt" or "sacks"), `salt` (`kind`: "pile" (white sparkling heap) or "sacks" with `count`).
 Points may go below the ground line (y below the lowest ground): the picture fits them in. Every element takes `at` (appears on that spoken word) and most take `label`
 and `color`. Ground and water are drawn in cross-section, so underground things (aquifers, tunnels,
 roots, a lake bed) can be shown by the ground profile and water bodies.
@@ -287,9 +337,76 @@ divider sweeps across on the word `at`. `before_label`, `after_label` (e.g. "186
 **`"kind": "pot"`**: a pot or pressure cooker on a flame (kitchen science): `air`, `steam`,
 `bubbles`, `flame`, `cooker`, `trapped`, `thermo`/`thermoFrom`, `bowl`, `stamp`.
 
+**`"kind": "layers"`**: an exploded view; a stack of slabs (or discs) lifts apart on `explode_at`,
+each with a leader line and label. `shape` slab|disc; `layers` top first, 2-6 of {name, note,
+color, look, at}; look plain|water|soil|rock|grid|dots|glow|leaf; color a theme name, water, soil,
+rock, grey, dark, paper, green or #hex. For banknotes, roads, ponds, soil under a stepwell, a dam.
+
+**`"kind": "flow"`**: a process on a winding pipe; particles travel stage to stage and change colour
+from `from_color` to `to_color` (e.g. brown to teal = dirty to clean). `stages` 2-5 of {icon (one
+emoji), label, at, color}. Each stage lights up on its word.
+
+**`"kind": "chart"`**: `"type": "count"`: a big number counts up over a rising line: `value`,
+`display` (final text, e.g. "10,500"), `prefix`, `suffix`, `label`, `count_at`. `"type": "bars"`:
+`items` 2-5 of {label, value, display, icon, color, at}. Numbers only from the script and sources.
+`"type": "picto"`: the default for amounts of THINGS (tonnes of fish, crates of vegetables, people):
+`items` 1-3 of {icon (emoji of the thing itself), display, label, n (icons in the row), at}. Rows of
+fish and vegetables read at a glance; a bare line or bar does not (Vishnu, Dec 18).
+
+**`"kind": "scale"`**: 2-4 things side by side at true relative height: `items` of {label, size (real
+height, one unit for all), shape person|tower|building|tree|bus|wall|ship|box|stack, tag, color, at}.
+
+**`"kind": "cutout"`**: a paper-cutout story scene with parallax: `time` dawn|day|dusk|night,
+`backdrop` hills|city|sea|fields, `year` (big paper tag, e.g. "1930S") + `year_at`, `props` [{kind
+hut|house|temple|fort|factory|tree|palm|boat|pond|tower, x 0-100, scale, at}], `people` [{pose
+stand|walk|fish|carry|point|sit|crowd, x, scale, flip, at, label}], `dolly` left|right|in.
+`river` {label, `sewage`: true draws it wide and brown}: a river in front of the ground strip, for
+"the river carried...", "a river of sewage".
+
+**Film clips** (rendered with HyperFrames; at most 1 per reel):
+- `horizon`: one locked horizon while worlds hard-cut around a tiny traveller, then a white serif
+  `title` (max 16 chars). `worlds` 2-10 from savanna, steppe, sea, dune, ice, orbit, moon, mars
+  (don't end on ice).
+- `vox`: paper map on a desk; red yarn runs from `pin` [lat, lon] into `area` (polygon of [lat, lon],
+  real outline), which pops up like a pop-up book under a serif headline. `center` [lat, lon],
+  `scale` (1 = Asia, 25 = a state, 190 = a city), `inland` true when no coast is in view, `rivers`
+  [[[lat, lon], ...]], `title` 1-2 lines (max 16 chars), `highlight`, `label` (max 18), `region`
+  (word on the cut-out), `from` (pin tag), `pop` water (sun, ponds, fish) | mountains. Put the pin
+  10-30% of the map width away from the area.
+- `breakdown3d`: a phone comes apart into 6 labelled layers: `labels` 6 of [name, note], `title`,
+  `subtitle`, `time`.
+- `route`: a white 3D city with a route drawing itself to a pin: `destination`, `minutes`,
+  `distance`, `unit`, `places` (5 small labels). The city is not real geography: analogies only.
+- `game`: an early-2000s video game moment (a car chase ending in a big gold title): `title` (max
+  16), `sub` (max 26), `prompt` (max 22, one of ✕ ○ □ △), `plate`, `stars` 1-5.
+
 If a topic's crux cannot be drawn with these, pick the closest honest picture (most systems can be
 shown as a cut-away with water, walls, arrows and labels), and add a note in `_fact_check_notes`
 naming the scene kind that would have shown it better, so it can be built.
+
+### Show what you say (STANDING RULE, Vishnu Dec 18, for every reel)
+The viewer must SEE what each line says, at the moment it is said. Not a mood, not a nearby idea:
+the nouns and actions in the line.
+- Every showable noun or action gets drawn: "sunlight and fish" shows a sun and a fish; "no giant
+  machines, no chemical tanks" shows machines and tanks crossed out; "solar-powered plant" shows the
+  sun doing the work; "a river carried sewage" shows a big brown river labelled sewage.
+- Never a blank map while the line names something showable. On map scenes use `show` (below).
+- No mismatched props: a boat is not "fish move in"; boxy fields are not "rice fields" if a
+  better element exists. If nothing honest exists, say so in `_fact_check_notes` (kind to build).
+- Numbers about things are pictograms of those things (`chart` type `picto`), not bare graphs.
+- Zoom so movement is clearly visible: a route needs a camera `width` no more than 4x the route's
+  own extent (checked); city-scale stories use width 0.1-1 (close-up satellite imagery loads below
+  4). A whole-country camera for "flows east of Kolkata" is wrong.
+- `_visual_audit` (required, checked): one entry per line, `{"line": i, "nouns": [showable nouns and
+  actions in the line], "shows": "what on screen draws each of them"}`. Write it line by line AFTER
+  the scenes; any noun with nothing drawing it means fix the scene, not the audit. `"shows":
+  "none showable"` only for lines with no showable noun (then `nouns` is []).
+
+**`show` (any scene, map ones especially)**: word-timed pictograms over the scene, up to 4 per
+scene: `"show": [{"icon": "🐟", "label": "FISH", "at": "fish"}, {"icon": "🏭", "label": "MACHINES",
+"at": "machines", "strike": true, "strike_at": "no"}]`. `count` adds a number under the icon,
+`color` tints the label. `show_y` (default 640) moves the row; keep it clear of headlines, place
+labels and captions (check the preview). Labels max 18 characters.
 
 ### Topics that are not geographic
 Still open on the map where the story happens, then carry the explanation in studio scenes, and

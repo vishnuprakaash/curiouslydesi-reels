@@ -1,10 +1,19 @@
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BLACK, BOLD, C, XBOLD, col, shadow } from "../theme";
 import { Pot } from "./Pot";
 import { Diorama, Stamp } from "./Diorama";
 import { Aerial } from "./Aerial";
 import { Iso } from "./Iso";
 import { Timeline } from "./Timeline";
+import { Layers } from "./Layers";
+import { Flow } from "./Flow";
+import { Chart } from "./Chart";
+import { Scale } from "./Scale";
+import { Cutout } from "./Cutout";
+
+// Film-style clips (3D / shader looks) are rendered before Remotion by pipeline/anim_clips.py into
+// public/clips/s<scene index>.mp4 and simply played full-frame here; they carry their own text.
+export const CLIP_KINDS = ["horizon", "vox", "breakdown3d", "route", "game"];
 import type { Chunk, Scene } from "../Reel";
 
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -43,6 +52,11 @@ const Kind = ({ st, at }: { st: any; at: (w?: string, fb?: number) => number }) 
     {st.kind === "aerial" && <Aerial {...st} at={at} />}
     {st.kind === "iso" && <Iso {...st} at={at} />}
     {st.kind === "timeline" && <Timeline {...st} at={at} />}
+    {st.kind === "layers" && <Layers {...st} at={at} />}
+    {st.kind === "flow" && <Flow {...st} at={at} />}
+    {st.kind === "chart" && <Chart {...st} at={at} />}
+    {st.kind === "scale" && <Scale {...st} at={at} />}
+    {st.kind === "cutout" && <Cutout {...st} at={at} />}
   </>
 );
 
@@ -65,7 +79,7 @@ const Wipe = ({ st, at }: { st: any; at: (w?: string, fb?: number) => number }) 
   );
 };
 
-export const Studio = ({ scene, dur, enter, exit, chunks }: { scene: Scene; dur: number; enter: boolean; exit: boolean; chunks?: Chunk[] }) => {
+export const Studio = ({ scene, dur, enter, exit, dissolve = 0, chunks }: { scene: Scene; dur: number; enter: boolean; exit: boolean; dissolve?: number; chunks?: Chunk[] }) => {
   // seconds from scene start at which a spoken word (first match inside this scene) begins
   const words = (chunks || []).flatMap((c) => c.words).filter((w) => w.start >= scene.t0 - 0.05 && w.start < scene.t1);
   const at = (w?: string, fallback = 0.3) => {
@@ -76,8 +90,20 @@ export const Studio = ({ scene, dur, enter, exit, chunks }: { scene: Scene; dur:
   };
   const f = useCurrentFrame();
   const r = enter ? interpolate(f, [0, 12], [0, 150], { extrapolateRight: "clamp", extrapolateLeft: "clamp" }) : 150;
-  const op = exit ? interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  const op = (exit ? interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1)
+    * (dissolve ? interpolate(f, [0, dissolve], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1);
   const st = scene.studio || {};
+  if (CLIP_KINDS.includes(st.kind)) {
+    // the clip ends on its payoff: if the scene is shorter than the clip, skip into it
+    const skip = Math.max(0, Math.round(((st._clip_len ?? 0) - dur / 30) * 30));
+    return (
+      <AbsoluteFill style={{ clipPath: `circle(${r}% at 50% 48%)`, opacity: op, backgroundColor: "#050a18" }}>
+        <OffthreadVideo src={staticFile(`clips/s${scene.i}.mp4`)} startFrom={skip} muted />
+        {/* same brand mark as every other scene, so the clip reads as part of the reel */}
+        <div style={{ position: "absolute", left: 60, top: 150, fontFamily: XBOLD, fontSize: 32, color: "rgba(255,255,255,0.85)", textShadow: shadow }}>@curiouslydesi</div>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ clipPath: `circle(${r}% at 50% 48%)`, opacity: op }}>
       <Background />

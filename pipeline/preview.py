@@ -21,6 +21,9 @@ for raw in spec["lines"]:
     t += 0.3
 json.dump({"duration": round(t, 3), "lines": lines}, open(os.path.join(work, "timing.json"), "w"))
 print(f"estimated length {t:.1f}s (target 45-59)")
+sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+import visual_check  # noqa: E402  (same check make_reel.py enforces; shown here so it can be fixed while laying out)
+visual_check.run(spec, json.load(open(os.path.join(work, "timing.json"))))
 subprocess.run([sys.executable, os.path.join(ROOT, "pipeline", "render.py"), work, "sheet"], check=True)
 print("sheet:", os.path.join(work, "qa", "sheet.jpg"))
 
@@ -46,8 +49,8 @@ if any(s.get("studio") for s in spec.get("scenes", [])):
         from PIL import Image
         ims = []
         for sc in json.load(open(os.path.join(work, "plan.json")))["scenes"]:
-            if not sc.get("studio"):
-                continue
+            if not sc.get("studio") or sc["studio"].get("kind") in ("horizon", "vox", "breakdown3d", "route", "game"):
+                continue  # film-style clips are rendered only in the real reel run
             png = os.path.join(work, "qa", f"studio_{sc['i']:02d}.png")
             cmd = ["npx", "remotion", "still", "src/index.ts", "Reel", png, f"--frame={int((sc['t1'] - 0.25) * 30)}", "--log=error"]
             if browser:

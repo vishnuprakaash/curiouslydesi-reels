@@ -130,7 +130,7 @@ class Plan:
     def _cam(s):
         c = s.get("camera") or {}
         lon = float(c.get("lon", 80)); lat = float(c.get("lat", 22)); w = float(c.get("width", 34))
-        w = max(4.0, min(330.0, w))
+        w = max(MIN_WIDTH, min(330.0, w))
         lat = max(-80 + w * 0.95, min(80 - w * 0.95, lat)) if w < 80 else max(-30.0, min(30.0, lat))
         return lon, lat, w
 
@@ -233,7 +233,75 @@ class Proj:
         return self.lat - (y - H / 2) / (self.ppd * K)
 
 
+# ---------------------------------------------------------------- close-up imagery (city / district zoom)
+# The built-in mosaics stop at 60 px per degree, so below ~4 degrees the picture goes soft. For close
+# shots (a city, a wetland, a river mouth: so movement is clearly visible, Vishnu Dec 18) we stream
+# Sentinel-2 cloudless 2016 tiles by EOX (s2maps.eu, CC BY 4.0, 10 m) at render time, cached on disk.
+# Any fetch failure falls back to the built-in mosaic, so a reel never breaks on it.
+MIN_WIDTH = 0.1  # Sentinel-2 is ~10 m/px; tiles capped at zoom 13 and upscaled below that
+DETAIL_BELOW = 4.0
+DETAIL_URL = os.environ.get("DETAIL_TILES", "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg")
+DETAIL_CREDIT = "Sentinel-2 cloudless 2016 by EOX (CC BY 4.0)"
+_TILES, _DETAIL_OFF = {}, [False]
+USED_DETAIL = [False]
+
+
+def _tile(z, x, y):
+    k = (z, x, y)
+    if k in _TILES:
+        return _TILES[k]
+    cache = os.path.join(os.path.expanduser("~"), ".cache", "reel-tiles", str(z), str(x))
+    path = os.path.join(cache, f"{y}.jpg")
+    im = None
+    try:
+        if not os.path.exists(path):
+            import urllib.request
+            os.makedirs(cache, exist_ok=True)
+            req = urllib.request.Request(DETAIL_URL.format(z=z, x=x, y=y), headers={"User-Agent": "reel-renderer"})
+            with urllib.request.urlopen(req, timeout=20) as r, open(path + ".part", "wb") as f:
+                f.write(r.read())
+            os.replace(path + ".part", path)
+        im = np.asarray(Image.open(path).convert("RGB").resize((256, 256)), dtype=np.uint8)
+    except Exception as e:
+        print("detail tiles off:", e, flush=True)
+        _DETAIL_OFF[0] = True
+    _TILES[k] = im
+    return im
+
+
+def detail_map(pr):
+    """Web-mercator tiles resampled to this frame's lon/lat grid, or None."""
+    if _DETAIL_OFF[0]:
+        return None
+    z = int(min(13, max(6, math.ceil(math.log2(pr.ppd * 360 / 256)))))
+    n = 2 ** z
+    lon = pr.lon + (np.arange(W, dtype=np.float64) - W / 2) / pr.ppd
+    lat = pr.lat - (np.arange(H, dtype=np.float64) - H / 2) / (pr.ppd * K)
+    gx = (lon + 180) / 360 * n * 256
+    lr = np.radians(np.clip(lat, -85, 85))
+    gy = (1 - np.log(np.tan(lr) + 1 / np.cos(lr)) / math.pi) / 2 * n * 256
+    tx0, tx1 = int(gx.min() // 256), int(gx.max() // 256)
+    ty0, ty1 = int(gy.min() // 256), int(gy.max() // 256)
+    if (tx1 - tx0 + 1) * (ty1 - ty0 + 1) > 120:
+        return None
+    mos = np.zeros(((ty1 - ty0 + 1) * 256, (tx1 - tx0 + 1) * 256, 3), np.uint8)
+    for ty in range(ty0, ty1 + 1):
+        for tx in range(tx0, tx1 + 1):
+            t = _tile(z, tx % n, ty)
+            if t is None:
+                return None
+            mos[(ty - ty0) * 256:(ty - ty0 + 1) * 256, (tx - tx0) * 256:(tx - tx0 + 1) * 256] = t
+    xi = np.clip((gx - tx0 * 256).astype(np.int32), 0, mos.shape[1] - 1)
+    yi = np.clip((gy - ty0 * 256).astype(np.int32), 0, mos.shape[0] - 1)
+    USED_DETAIL[0] = True
+    return Image.fromarray(mos[yi[:, None], xi[None, :]], "RGB")
+
+
 def base_map(pr):
+    if pr.w < DETAIL_BELOW:
+        d = detail_map(pr)
+        if d is not None:
+            return d
     lonL, lonR = pr.lon - pr.w / 2, pr.lon + pr.w / 2
     latT, latB = pr.lat_at(0), pr.lat_at(H)
     pick = LEVELS[0]
@@ -885,7 +953,9 @@ def overlays(plan, t, pr):
 def render_frame(plan, f):
     t = f / FPS
     pr = Proj(plan.camera(t))
+    USED_DETAIL[0] = False
     img = base_map(pr)
+    detail = USED_DETAIL[0]
     L = overlays(plan, t, pr)
     arr = np.asarray(img, dtype=np.float32)
     if L.terminator:
@@ -904,6 +974,8 @@ def render_frame(plan, f):
     arr = arr * (1 - 0.75 * sh)
     base = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
     base.alpha_composite(L.sharp)
+    if detail:  # licence credit for the close-up imagery
+        ImageDraw.Draw(base).text((W - 24, H - 40), DETAIL_CREDIT, font=font(F_BOLD, 18), fill=(255, 255, 255, 150), anchor="rs")
     return base.convert("RGB")
 
 
