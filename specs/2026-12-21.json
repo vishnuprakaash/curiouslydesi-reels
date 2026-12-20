@@ -1,0 +1,1276 @@
+{
+ "topic": "Chand Baori stepwell: how it followed the water table",
+ "title": "Why dig 3,500 steps just to reach water?",
+ "hook": {
+  "style": "question",
+  "kicker": "WHY DIG",
+  "big": "3,500",
+  "small": "STEPS FOR WATER?",
+  "alternates": [
+   {
+    "style": "mystery",
+    "line": "This Rajasthan well goes thirteen storeys down.",
+    "cover": "13 STOREYS DOWN"
+   },
+   {
+    "style": "number",
+    "line": "Thirty-five hundred steps, just to reach water.",
+    "cover": "3,500 STEPS"
+   }
+  ]
+ },
+ "cover": {
+  "text": "3,500 STEPS FOR WATER",
+  "highlight": "3,500 STEPS",
+  "kicker": "1,000+ YEARS OLD",
+  "scene_line": 8,
+  "at": 0.95
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Chand Baori": "चाँद बावड़ी",
+  "Rajasthan": "राजस्थान",
+  "Paheli": "पहेली",
+  "Abhaneri": "आभानेरी"
+ },
+ "lines": [
+  "Why dig {3,500|thirty-five hundred} steps just to reach water?",
+  "This is Chand Baori in Rajasthan, over a thousand years old.",
+  "You may have seen it in films like Paheli.",
+  "But its real job connects to your tap water.",
+  "Here's the problem: Rajasthan gets about {90%|ninety percent} of its rain in four monsoon months.",
+  "That rain soaks down and fills the water underground.",
+  "After the monsoon, it sits high. By summer, it sinks deep.",
+  "A pond would dry up, so the builders dug down after it.",
+  "Then they lined three sides with steps, {13|thirteen} storeys deep.",
+  "As the water sank, more steps appeared, so anyone could walk down.",
+  "And down there, out of the sun, the air is about {5-6°C|five to six degrees} cooler.",
+  "In summer, people gathered here to escape the heat.",
+  "Under British rule, pipes and pumps replaced many stepwells.",
+  "Today, borewells pump it up instead.",
+  "India now uses about a quarter of the world's groundwater.",
+  "Nearly {80%|eighty percent} of our drinking water comes from underground.",
+  "So your tap water may well come from where Chand Baori reached.",
+  "Quick quiz: how many storeys deep is Chand Baori? Comment below."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 76.6064,
+    "lat": 27.0072,
+    "width": 6
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 76.20639999999999,
+    "lat": 27.0072,
+    "width": 5
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "CHAND BAORI",
+     "sub": "ABHANERI",
+     "lon": 76.6064,
+     "lat": 27.0072,
+     "color": "saffron",
+     "side": "l",
+     "pulse": true,
+     "at": "Chand"
+    },
+    {
+     "type": "region",
+     "name": "Rajasthan",
+     "color": "gold",
+     "label": "RAJASTHAN",
+     "at": "Rajasthan"
+    },
+    {
+     "type": "zone",
+     "lon": 76.6064,
+     "lat": 27.0072,
+     "radius_km": 12,
+     "color": "teal",
+     "at": "films"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🎬",
+     "label": "FILMS",
+     "at": "films"
+    }
+   ]
+  },
+  {
+   "from_line": 3,
+   "headline": {
+    "text": "ITS REAL JOB",
+    "color": "teal",
+    "at": "job"
+   },
+   "studio": {
+    "kind": "flow",
+    "from_color": "sky",
+    "to_color": "teal",
+    "stages": [
+     {
+      "icon": "🪜",
+      "label": "STEPWELL",
+      "at": "job"
+     },
+     {
+      "icon": "💧",
+      "label": "WATER",
+      "at": "tap"
+     },
+     {
+      "icon": "🚰",
+      "label": "YOUR TAP",
+      "at": "water."
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 4,
+   "camera": {
+    "lon": 73.8,
+    "lat": 26.6,
+    "width": 14
+   },
+   "headline": {
+    "text": "~90% IN 4 MONTHS",
+    "sub": "JUNE TO SEPTEMBER",
+    "color": "saffron",
+    "at": "90%"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Rajasthan",
+     "color": "gold",
+     "at": "Rajasthan"
+    },
+    {
+     "type": "sweep",
+     "from_lon": 78.5,
+     "to_lon": 69.5,
+     "label": "MONSOON",
+     "at": "monsoon"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🌧️",
+     "label": "RAIN",
+     "at": "rain"
+    }
+   ]
+  },
+  {
+   "from_line": 5,
+   "studio": {
+    "kind": "layers",
+    "shape": "slab",
+    "explode_at": "soaks",
+    "layers": [
+     {
+      "name": "SOIL",
+      "note": "RAIN SOAKS IN",
+      "color": "soil",
+      "look": "soil",
+      "at": "soaks"
+     },
+     {
+      "name": "ROCK",
+      "note": "WATER SEEPS DOWN",
+      "color": "rock",
+      "look": "rock",
+      "at": "down"
+     },
+     {
+      "name": "GROUNDWATER",
+      "note": "STORED BELOW",
+      "color": "water",
+      "look": "water",
+      "at": "underground."
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "🌧️",
+     "label": "RAIN",
+     "at": "rain"
+    }
+   ],
+   "show_y": 420
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "wipe",
+    "at": "summer",
+    "before_label": "AFTER MONSOON",
+    "after_label": "SUMMER",
+    "before": {
+     "kind": "diorama",
+     "sky": "dusk",
+     "rain": true,
+     "clouds": 3,
+     "ground": [
+      [
+       0,
+       50
+      ],
+      [
+       8,
+       50
+      ],
+      [
+       11,
+       45
+      ],
+      [
+       29,
+       45
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       61,
+       12
+      ],
+      [
+       71,
+       12
+      ],
+      [
+       72,
+       50
+      ],
+      [
+       100,
+       50
+      ]
+     ],
+     "elements": [
+      {
+       "type": "water",
+       "kind": "lake",
+       "x0": 8,
+       "x1": 33,
+       "level": 49
+      },
+      {
+       "type": "water",
+       "kind": "lake",
+       "x0": 60,
+       "x1": 72,
+       "level": 48
+      },
+      {
+       "type": "label",
+       "x": 20,
+       "y": 62,
+       "text": "POND",
+       "color": "sky"
+      },
+      {
+       "type": "label",
+       "x": 66,
+       "y": 62,
+       "text": "DEEP PIT",
+       "color": "gold"
+      }
+     ]
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 0,
+     "ground": [
+      [
+       0,
+       50
+      ],
+      [
+       8,
+       50
+      ],
+      [
+       11,
+       45
+      ],
+      [
+       29,
+       45
+      ],
+      [
+       32,
+       50
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       61,
+       12
+      ],
+      [
+       71,
+       12
+      ],
+      [
+       72,
+       50
+      ],
+      [
+       100,
+       50
+      ]
+     ],
+     "elements": [
+      {
+       "type": "water",
+       "kind": "lake",
+       "x0": 8,
+       "x1": 33,
+       "level": 44
+      },
+      {
+       "type": "water",
+       "kind": "lake",
+       "x0": 60,
+       "x1": 72,
+       "level": 20
+      },
+      {
+       "type": "sun",
+       "x": 90,
+       "y": 80,
+       "size": 1.1
+      },
+      {
+       "type": "label",
+       "x": 20,
+       "y": 62,
+       "text": "DRIED UP",
+       "color": "chili",
+       "at": "dry"
+      },
+      {
+       "type": "label",
+       "x": 58,
+       "y": 62,
+       "text": "STILL WATER",
+       "color": "teal",
+       "at": "dug"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 8,
+   "headline": {
+    "text": "13 STOREYS",
+    "sub": "STEPS ON 3 SIDES",
+    "color": "saffron",
+    "at": "13"
+   },
+   "studio": {
+    "kind": "diorama",
+    "soil": "rock",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      60
+     ],
+     [
+      12,
+      60
+     ],
+     [
+      12.01,
+      56.0
+     ],
+     [
+      15.2,
+      56.0
+     ],
+     [
+      15.21,
+      52.0
+     ],
+     [
+      18.4,
+      52.0
+     ],
+     [
+      18.41,
+      48.0
+     ],
+     [
+      21.6,
+      48.0
+     ],
+     [
+      21.61,
+      44.0
+     ],
+     [
+      24.8,
+      44.0
+     ],
+     [
+      24.81,
+      40.0
+     ],
+     [
+      28.0,
+      40.0
+     ],
+     [
+      28.01,
+      36.0
+     ],
+     [
+      31.2,
+      36.0
+     ],
+     [
+      31.21,
+      32.0
+     ],
+     [
+      34.4,
+      32.0
+     ],
+     [
+      34.41,
+      28.0
+     ],
+     [
+      37.6,
+      28.0
+     ],
+     [
+      37.61,
+      24.0
+     ],
+     [
+      40.8,
+      24.0
+     ],
+     [
+      40.81,
+      20.0
+     ],
+     [
+      44.0,
+      20.0
+     ],
+     [
+      56.0,
+      20
+     ],
+     [
+      56.01,
+      24.0
+     ],
+     [
+      59.2,
+      24.0
+     ],
+     [
+      59.21,
+      28.0
+     ],
+     [
+      62.4,
+      28.0
+     ],
+     [
+      62.41,
+      32.0
+     ],
+     [
+      65.6,
+      32.0
+     ],
+     [
+      65.61,
+      36.0
+     ],
+     [
+      68.8,
+      36.0
+     ],
+     [
+      68.81,
+      40.0
+     ],
+     [
+      72.0,
+      40.0
+     ],
+     [
+      72.01,
+      44.0
+     ],
+     [
+      75.2,
+      44.0
+     ],
+     [
+      75.21,
+      48.0
+     ],
+     [
+      78.4,
+      48.0
+     ],
+     [
+      78.41,
+      52.0
+     ],
+     [
+      81.6,
+      52.0
+     ],
+     [
+      81.61,
+      56.0
+     ],
+     [
+      84.8,
+      56.0
+     ],
+     [
+      84.81,
+      60.0
+     ],
+     [
+      88.0,
+      60.0
+     ],
+     [
+      100,
+      60
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 10,
+      "x1": 90,
+      "level": 50,
+      "to": 24,
+      "to_at": "sank",
+      "to_s": 3.0
+     },
+     {
+      "type": "measure",
+      "x": 47,
+      "y0": 60,
+      "y1": 20,
+      "label": "13 STOREYS",
+      "color": "saffron",
+      "at": "13"
+     },
+     {
+      "type": "person",
+      "kind": "villager",
+      "count": 2,
+      "spacing": 4,
+      "x": 8,
+      "to_x": 40,
+      "secs": 3.5,
+      "at": "walk"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 40,
+     "zoom": 1.0,
+     "to": {
+      "x": 36,
+      "y": 34,
+      "zoom": 1.7
+     },
+     "to_at": "walk",
+     "to_s": 2.2
+    }
+   },
+   "hero": "steps"
+  },
+  {
+   "from_line": 10,
+   "headline": {
+    "text": "5-6°C COOLER",
+    "color": "teal",
+    "at": "cooler."
+   },
+   "studio": {
+    "kind": "diorama",
+    "soil": "rock",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      60
+     ],
+     [
+      12,
+      60
+     ],
+     [
+      12.01,
+      56.0
+     ],
+     [
+      15.2,
+      56.0
+     ],
+     [
+      15.21,
+      52.0
+     ],
+     [
+      18.4,
+      52.0
+     ],
+     [
+      18.41,
+      48.0
+     ],
+     [
+      21.6,
+      48.0
+     ],
+     [
+      21.61,
+      44.0
+     ],
+     [
+      24.8,
+      44.0
+     ],
+     [
+      24.81,
+      40.0
+     ],
+     [
+      28.0,
+      40.0
+     ],
+     [
+      28.01,
+      36.0
+     ],
+     [
+      31.2,
+      36.0
+     ],
+     [
+      31.21,
+      32.0
+     ],
+     [
+      34.4,
+      32.0
+     ],
+     [
+      34.41,
+      28.0
+     ],
+     [
+      37.6,
+      28.0
+     ],
+     [
+      37.61,
+      24.0
+     ],
+     [
+      40.8,
+      24.0
+     ],
+     [
+      40.81,
+      20.0
+     ],
+     [
+      44.0,
+      20.0
+     ],
+     [
+      56.0,
+      20
+     ],
+     [
+      56.01,
+      24.0
+     ],
+     [
+      59.2,
+      24.0
+     ],
+     [
+      59.21,
+      28.0
+     ],
+     [
+      62.4,
+      28.0
+     ],
+     [
+      62.41,
+      32.0
+     ],
+     [
+      65.6,
+      32.0
+     ],
+     [
+      65.61,
+      36.0
+     ],
+     [
+      68.8,
+      36.0
+     ],
+     [
+      68.81,
+      40.0
+     ],
+     [
+      72.0,
+      40.0
+     ],
+     [
+      72.01,
+      44.0
+     ],
+     [
+      75.2,
+      44.0
+     ],
+     [
+      75.21,
+      48.0
+     ],
+     [
+      78.4,
+      48.0
+     ],
+     [
+      78.41,
+      52.0
+     ],
+     [
+      81.6,
+      52.0
+     ],
+     [
+      81.61,
+      56.0
+     ],
+     [
+      84.8,
+      56.0
+     ],
+     [
+      84.81,
+      60.0
+     ],
+     [
+      88.0,
+      60.0
+     ],
+     [
+      100,
+      60
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 10,
+      "x1": 90,
+      "level": 24
+     },
+     {
+      "type": "sun",
+      "x": 82,
+      "y": 82,
+      "size": 1.2,
+      "label": "HOT SUN",
+      "at": "sun"
+     },
+     {
+      "type": "person",
+      "kind": "villager",
+      "count": 3,
+      "spacing": 5,
+      "x": 50,
+      "at": "down"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       50,
+       40
+      ],
+      "to": [
+       50,
+       27
+      ],
+      "color": "teal",
+      "label": "COOL AIR",
+      "at": "air"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 26,
+     "zoom": 2.2,
+     "to": {
+      "x": 55,
+      "y": 50,
+      "zoom": 1.05
+     },
+     "to_at": "sun",
+     "to_s": 1.8
+    }
+   }
+  },
+  {
+   "from_line": 11,
+   "studio": {
+    "kind": "cutout",
+    "time": "day",
+    "backdrop": "fields",
+    "dolly": "in",
+    "props": [
+     {
+      "kind": "tree",
+      "x": 12,
+      "scale": 1.1
+     },
+     {
+      "kind": "fort",
+      "x": 82,
+      "scale": 0.9
+     }
+    ],
+    "people": [
+     {
+      "pose": "crowd",
+      "x": 45,
+      "scale": 1.0,
+      "at": "people",
+      "label": "GATHERED HERE"
+     },
+     {
+      "pose": "sit",
+      "x": 64,
+      "scale": 0.9,
+      "at": "gathered"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "☀️",
+     "label": "SUMMER HEAT",
+     "at": "heat."
+    }
+   ],
+   "show_y": 420
+  },
+  {
+   "from_line": 12,
+   "headline": {
+    "text": "BRITISH RULE",
+    "sub": "PIPES AND PUMPS",
+    "color": "gold",
+    "at": "British"
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      50
+     ],
+     [
+      100,
+      50
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 80
+     },
+     {
+      "type": "house",
+      "x": 90
+     },
+     {
+      "type": "palm",
+      "x": 10
+     },
+     {
+      "type": "pump",
+      "x": 38,
+      "to_x": 76,
+      "label": "PUMP",
+      "at": "pumps"
+     },
+     {
+      "type": "level",
+      "y": 22,
+      "label": "GROUNDWATER",
+      "color": "sky",
+      "at": "borewells"
+     },
+     {
+      "type": "measure",
+      "x": 30,
+      "y0": 50,
+      "y1": 22,
+      "label": "BOREWELL",
+      "color": "teal",
+      "at": "borewells"
+     }
+    ],
+    "frame": {
+     "x": 55,
+     "y": 44,
+     "zoom": 1.6,
+     "to": {
+      "x": 50,
+      "y": 38,
+      "zoom": 1.0
+     },
+     "to_at": "Today",
+     "to_s": 1.8
+    }
+   }
+  },
+  {
+   "from_line": 14,
+   "studio": {
+    "kind": "chart",
+    "type": "picto",
+    "items": [
+     {
+      "icon": "💧",
+      "display": "~25%",
+      "label": "OF THE WORLD'S GROUNDWATER",
+      "n": 4,
+      "at": "quarter",
+      "color": "sky"
+     },
+     {
+      "icon": "🚰",
+      "display": "~80%",
+      "label": "OF OUR DRINKING WATER",
+      "n": 8,
+      "at": "80%",
+      "color": "teal"
+     }
+    ]
+   },
+   "headline": {
+    "text": "INDIA TODAY",
+    "color": "saffron",
+    "at": "India"
+   }
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 76.6064,
+    "lat": 27.0072,
+    "width": 0.6
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "CHAND BAORI",
+     "lon": 76.6064,
+     "lat": 27.0072,
+     "color": "saffron",
+     "side": "r",
+     "at": "Chand"
+    },
+    {
+     "type": "zone",
+     "lon": 76.6064,
+     "lat": 27.0072,
+     "radius_km": 0.6,
+     "color": "teal",
+     "at": "tap"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🚰",
+     "label": "YOUR TAP",
+     "at": "tap"
+    },
+    {
+     "icon": "💧",
+     "label": "GROUNDWATER",
+     "at": "reached."
+    }
+   ]
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 76.6064,
+    "lat": 27.0072,
+    "width": 3
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "How many storeys deep is Chand Baori?",
+  "options": [
+   "3",
+   "13",
+   "30"
+  ],
+  "answer": 1
+ },
+ "caption": "Chand Baori in Rajasthan has about 3,500 steps on three sides, 13 storeys deep. They weren't for show: they let people follow the water as it rose in the monsoon and sank by summer. Today most of India's drinking water still comes from underground. Have you seen a stepwell near you?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#ChandBaori",
+  "#Stepwell",
+  "#Rajasthan",
+  "#Groundwater",
+  "#IndianHistory",
+  "#WaterConservation"
+ ],
+ "sources": [
+  {
+   "claim": "Chand Baori: Abhaneri, Dausa, Rajasthan; c. 800-900 CE; 3,500 steps; 13 storeys; ~30 m; air at bottom 5-6°C cooler; gathering place in heat; films incl. Paheli",
+   "title": "Chand Baori - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chand_Baori"
+  },
+  {
+   "claim": "3,500 steps; 9th century; designed for water conservation; total depth over 98 feet",
+   "title": "Chand Baori - Incredible India (Ministry of Tourism)",
+   "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/chand-baori"
+  },
+  {
+   "claim": "Stairs on three sides, inverted pyramid, 13 floors; bottom 5-6 degrees cooler; built 800-900 CE",
+   "title": "Chand Baori - The Better India",
+   "url": "https://thebetterindia.com/265223/chand-baori-rajasthan-king-chanda-batman-water-conservation-harvesting-history"
+  },
+  {
+   "claim": "Stepwells cope with seasonal water fluctuation; groundwater seeps in; British replaced them with pipes and pumps",
+   "title": "Stepwell - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stepwell"
+  },
+  {
+   "claim": "Stairs submerged when water is plentiful, usable as the level falls",
+   "title": "Rebuilding Rainwater Collection in India - Smithsonian Magazine",
+   "url": "https://www.smithsonianmag.com/arts-culture/rebuilding-rainwater-collection-in-india-91752783/"
+  },
+  {
+   "claim": "Monsoon (June-September) brings about 90% of Rajasthan's annual rainfall",
+   "title": "Southwest monsoon causes heavy rainfall in Rajasthan - Drishti IAS",
+   "url": "https://www.drishtiias.com/state-pcs-current-affairs/southwest-monsoon-causes-heavy-rainfall-in-rajasthan"
+  },
+  {
+   "claim": "India ~25% of global groundwater withdrawals; groundwater meets nearly 80% of drinking water needs (Public Accounts Committee, Lok Sabha, Apr 2026)",
+   "title": "India accounts for 25% of global groundwater use, says committee - ThePrint (PTI)",
+   "url": "https://theprint.in/india/india-accounts-for-25-of-global-groundwater-use-says-committee-flags-over-extraction/2897248/"
+  }
+ ],
+ "_fact_check_notes": "Picked: Chand Baori stepwell [HOW OFFBEAT] scores uncommon 3, curiosity 4, your life 4, visual 5, verifiable 4 = 20 (beat mustard-tadka 18, Noctiluca 17, FASTag 16, Everest/Sikdar 16; railway topics blocked by the Dec 12 Dhanushkodi reel, Meghalaya/Ladakh ones by Kongthong/Leh). Depth is given as 13 storeys (Wikipedia, Better India, India Water Portal agree) instead of metres, because sources disagree (19.8 m vs ~30 m). Builder not named: Wikipedia says the Raja Chanda attribution has no inscription behind it. 'Over a thousand years old' = 8th-9th century. 90% monsoon share: Drishti IAS (IMD gives only the 435.6 mm June-Sept normal), said as 'about'. 25% and 80% groundwater figures: Lok Sabha Public Accounts Committee report via PTI/ThePrint, April 2026. Payoff softened to 'may well', since city taps often draw river or lake water. Films: only Paheli named (Wikipedia list). Studio gap: no stone-stepwell element; drew it as a stepped rock cut-away; a 'stepwell' diorama element with stone colour and side galleries would show it better.",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "steps",
+    "water"
+   ],
+   "shows": "opening satellite dive onto Abhaneri; the hook card says 3,500 STEPS FOR WATER (steps and water are drawn from line 8 on)"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "Chand Baori",
+    "Rajasthan"
+   ],
+   "shows": "pulsing CHAND BAORI place dot at 'Chand', Rajasthan region fills at 'Rajasthan'"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "films"
+   ],
+   "shows": "🎬 FILMS pictogram at 'films' + zone around the stepwell"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "job",
+    "tap water"
+   ],
+   "shows": "flow: 🪜 STEPWELL -> 💧 WATER -> 🚰 YOUR TAP stages light up"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "Rajasthan",
+    "rain",
+    "monsoon"
+   ],
+   "shows": "Rajasthan region, 🌧️ RAIN pictogram at 'rain', MONSOON sweep across the state at 'monsoon'"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "rain",
+    "soaks down",
+    "water underground"
+   ],
+   "shows": "🌧️ RAIN pictogram; layers SOIL / ROCK / GROUNDWATER explode on 'soaks', groundwater slab on 'underground'"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "monsoon",
+    "sits high",
+    "summer",
+    "sinks deep"
+   ],
+   "shows": "wipe: before = rain falling, pond and deep pit full; after (on 'summer') = sun out, pit water low"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "pond",
+    "dry up",
+    "dug down"
+   ],
+   "shows": "same wipe: pond dried (DRIED UP label), deep pit still holds water (STILL WATER)"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "three sides",
+    "steps",
+    "13 storeys"
+   ],
+   "shows": "stepped rock cut-away of the well, 13 STOREYS measure rises on '13'"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "water sank",
+    "steps appeared",
+    "walk down"
+   ],
+   "shows": "water level drops on 'sank' uncovering steps; two villagers walk down the steps on 'walk', camera follows"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "down there",
+    "sun",
+    "cooler air"
+   ],
+   "shows": "close-up at the bottom with three people, camera pulls up to the big sun at 'sun'; teal COOL AIR arrow at 'air'"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "people",
+    "gathered",
+    "heat"
+   ],
+   "shows": "cutout crowd + seated person at 'people'/'gathered', ☀️ SUMMER HEAT pictogram at 'heat'"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "British rule",
+    "pipes",
+    "pumps",
+    "stepwells replaced"
+   ],
+   "shows": "pump with pipe running to the houses appears at 'pumps' (the stepwell is gone from the picture)"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "borewells",
+    "pump"
+   ],
+   "shows": "BOREWELL measure down to the GROUNDWATER line at 'borewells'; pump keeps running"
+  },
+  {
+   "line": 14,
+   "nouns": [
+    "India",
+    "quarter",
+    "groundwater"
+   ],
+   "shows": "picto row of 💧 with ~25% at 'quarter'"
+  },
+  {
+   "line": 15,
+   "nouns": [
+    "drinking water",
+    "underground"
+   ],
+   "shows": "picto row of 🚰 with ~80% at '80%'"
+  },
+  {
+   "line": 16,
+   "nouns": [
+    "tap water",
+    "Chand Baori"
+   ],
+   "shows": "close satellite view of the stepwell with its place dot, 🚰 YOUR TAP at 'tap', 💧 GROUNDWATER at 'reached'"
+  },
+  {
+   "line": 17,
+   "nouns": [
+    "quiz"
+   ],
+   "shows": "quiz card"
+  }
+ ]
+}
