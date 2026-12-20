@@ -46,8 +46,8 @@ if any(s.get("studio") for s in spec.get("scenes", [])):
         from PIL import Image
         ims = []
         for sc in json.load(open(os.path.join(work, "plan.json")))["scenes"]:
-            if not sc.get("studio"):
-                continue
+            if not sc.get("studio") or sc["studio"].get("kind") in ("horizon", "vox", "breakdown3d", "route", "game"):
+                continue  # film-style clips are rendered only in the real reel run
             png = os.path.join(work, "qa", f"studio_{sc['i']:02d}.png")
             cmd = ["npx", "remotion", "still", "src/index.ts", "Reel", png, f"--frame={int((sc['t1'] - 0.25) * 30)}", "--log=error"]
             if browser:

@@ -61,23 +61,30 @@
   {
    "from_line": 0,
    "camera": {
-    "lon": 88.4,
-    "lat": 22.56,
-    "width": 5
-   }
+    "lon": 88.41,
+    "lat": 22.55,
+    "width": 0.9
+   },
+   "show_y": 880,
+   "show": [
+    {
+     "icon": "☀️",
+     "label": "SUNLIGHT",
+     "at": "sunlight"
+    },
+    {
+     "icon": "🐟",
+     "label": "FISH",
+     "at": "fish."
+    }
+   ]
   },
   {
    "from_line": 1,
    "camera": {
     "lon": 88.38,
-    "lat": 22.57,
-    "width": 4
-   },
-   "headline": {
-    "text": "NO MACHINES?",
-    "sub": "NO CHEMICAL TANKS",
-    "color": "chili",
-    "at": "machines,"
+    "lat": 22.56,
+    "width": 0.6
    },
    "map": [
     {
@@ -89,19 +96,33 @@
      "side": "l",
      "pulse": true
     }
-   ]
+   ],
+   "show": [
+    {
+     "icon": "🏭",
+     "label": "MACHINES",
+     "at": "machines,",
+     "strike": true
+    },
+    {
+     "icon": "🧪",
+     "label": "CHEMICAL TANKS",
+     "at": "tanks.",
+     "strike": true
+    }
+   ],
+   "headline": {
+    "text": "SO HOW?",
+    "color": "saffron",
+    "at": "how?"
+   }
   },
   {
    "from_line": 2,
    "camera": {
-    "lon": 88.45,
-    "lat": 22.54,
-    "width": 5
-   },
-   "headline": {
-    "text": "NOT ENGINEERS",
-    "color": "teal",
-    "at": "engineers."
+    "lon": 88.42,
+    "lat": 22.55,
+    "width": 0.7
    },
    "map": [
     {
@@ -120,6 +141,14 @@
      "color": "leaf",
      "at": "figured"
     }
+   ],
+   "show": [
+    {
+     "icon": "👷",
+     "label": "ENGINEERS",
+     "at": "engineers.",
+     "strike": true
+    }
    ]
   },
   {
@@ -129,35 +158,40 @@
     "lat": 22.56,
     "width": 6
    },
-   "graphic": {
-    "type": "icons",
-    "items": [
+   "studio": {
+    "kind": "flow",
+    "from_color": "brown",
+    "to_color": "grey",
+    "stages": [
      {
       "icon": "🚽",
-      "label": "YOUR FLUSH"
+      "label": "Your flush",
+      "at": "flush,"
      },
      {
       "icon": "🚰",
-      "label": "DRAIN"
+      "label": "Drain",
+      "at": "drain."
      },
      {
       "icon": "🏭",
-      "label": "TREATMENT PLANT"
+      "label": "Treatment plant",
+      "at": "plants"
      },
      {
       "icon": "⚡",
-      "label": "ELECTRICITY"
+      "label": "Electricity",
+      "at": "electricity."
      }
-    ],
-    "flow": true
+    ]
    }
   },
   {
    "from_line": 5,
    "camera": {
-    "lon": 88.42,
-    "lat": 22.55,
-    "width": 5
+    "lon": 88.41,
+    "lat": 22.555,
+    "width": 0.4
    },
    "headline": {
     "text": "75 CRORE LITRES",
@@ -178,20 +212,24 @@
      "type": "route",
      "points": [
       [
-       88.36,
-       22.57
+       88.352,
+       22.567
+      ],
+      [
+       88.38,
+       22.565
       ],
       [
        88.41,
-       22.56
+       22.556
       ],
       [
-       88.46,
-       22.54
+       88.44,
+       22.545
       ],
       [
-       88.5,
-       22.52
+       88.465,
+       22.535
       ]
      ],
      "color": "chili",
@@ -202,64 +240,59 @@
   },
   {
    "from_line": 6,
+   "camera": {
+    "lon": 88.465,
+    "lat": 22.53,
+    "width": 0.28
+   },
    "headline": {
     "text": "BHERIS",
     "sub": "SHALLOW FISH PONDS",
     "color": "leaf",
     "at": "bheris."
    },
-   "studio": {
-    "kind": "iso",
-    "grid": [
-     "HHLLLLLL",
-     "HCCCCCCL",
-     "LLCCLCCL",
-     "LLCCLCCL",
-     "LLCLLLCL",
-     "LLCCLCCL",
-     "LLCCLCCL",
-     "LLLLLLLL"
-    ],
-    "salt_at": "flows",
-    "labels": [
-     {
-      "text": "SEWAGE",
-      "r": 1,
-      "c": 3,
-      "at": "flows",
-      "color": "chili"
-     },
-     {
-      "text": "FISH PONDS",
-      "r": 5,
-      "c": 5,
-      "at": "maze",
-      "color": "saffron"
-     }
-    ]
-   }
+   "map": [
+    {
+     "type": "zone",
+     "lon": 88.47,
+     "lat": 22.53,
+     "radius_km": 6,
+     "color": "leaf",
+     "label": "EAST KOLKATA WETLANDS",
+     "at": "wetlands,"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🐟",
+     "label": "SHALLOW FISH PONDS",
+     "at": "ponds"
+    }
+   ]
   },
   {
    "from_line": 7,
    "camera": {
     "lon": 88.47,
-    "lat": 22.53,
-    "width": 4
-   },
-   "headline": {
-    "text": "INVISIBLE CREW",
-    "color": "teal",
-    "at": "crew"
+    "lat": 22.525,
+    "width": 0.12
    },
    "map": [
     {
      "type": "zone",
      "lon": 88.47,
      "lat": 22.53,
-     "radius_km": 7,
+     "radius_km": 3,
      "color": "leaf",
-     "label": "WETLANDS",
+     "label": "BHERIS",
      "at": "strange"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🦠",
+     "label": "TOO SMALL TO SEE",
+     "at": "invisible."
     }
    ]
   },
@@ -385,129 +418,30 @@
   {
    "from_line": 9,
    "studio": {
-    "kind": "diorama",
-    "sky": "day",
-    "clouds": 2,
-    "ground": [
-     [
-      0,
-      32
-     ],
-     [
-      16,
-      32
-     ],
-     [
-      18,
-      24
-     ],
-     [
-      25,
-      24
-     ],
-     [
-      27,
-      32
-     ],
-     [
-      31,
-      32
-     ],
-     [
-      33,
-      26
-     ],
-     [
-      69,
-      26
-     ],
-     [
-      71,
-      32
-     ],
-     [
-      100,
-      32
-     ]
-    ],
-    "elements": [
+    "kind": "layers",
+    "shape": "disc",
+    "explode_at": "bacteria",
+    "layers": [
      {
-      "type": "house",
-      "x": 5
+      "name": "Pond water",
+      "note": "needs oxygen",
+      "color": "water",
+      "look": "water",
+      "at": "oxygen"
      },
      {
-      "type": "house",
-      "x": 11
-     },
-     {
-      "type": "water",
-      "kind": "canal",
-      "x0": 17,
-      "x1": 26,
-      "level": 30,
-      "salt": true
-     },
-     {
-      "type": "palm",
-      "x": 29,
-      "size": 0.7
-     },
-     {
-      "type": "field",
-      "x0": 73,
-      "x1": 98,
-      "crop": "rice"
-     },
-     {
-      "type": "water",
-      "kind": "lake",
-      "x0": 32,
-      "x1": 70,
-      "level": 30
-     },
-     {
-      "type": "label",
-      "x": 50,
-      "y": 28,
-      "text": "BACTERIA",
-      "color": "white",
-      "at": "bacteria"
-     },
-     {
-      "type": "arrow",
-      "from": [
-       40,
-       29
-      ],
-      "to": [
-       47,
-       28
-      ],
-      "color": "chili",
-      "label": "EAT WASTE",
+      "name": "Bacteria",
+      "note": "eat the waste",
+      "color": "teal",
+      "look": "dots",
       "at": "eat"
      },
      {
-      "type": "label",
-      "x": 50,
-      "y": 35,
-      "text": "NEED OXYGEN",
-      "color": "chili",
-      "at": "oxygen"
+      "name": "Settled muck",
+      "color": "soil",
+      "look": "soil"
      }
-    ],
-    "frame": {
-     "x": 50,
-     "y": 29,
-     "zoom": 2.4,
-     "to": {
-      "x": 56,
-      "y": 34,
-      "zoom": 1.5
-     },
-     "to_at": "oxygen",
-     "to_s": 1.6
-    }
+    ]
    }
   },
   {
@@ -595,38 +529,19 @@
       "level": 30
      },
      {
-      "type": "arrow",
-      "from": [
-       74,
-       48
-      ],
-      "to": [
-       58,
-       32
-      ],
-      "color": "gold",
+      "type": "sun",
+      "x": 80,
+      "beams": true,
       "label": "SUNLIGHT",
       "at": "sunlight"
      },
      {
-      "type": "label",
-      "x": 44,
-      "y": 28,
-      "text": "ALGAE",
-      "color": "leaf",
+      "type": "algae",
+      "label": "ALGAE",
       "at": "algae"
      },
      {
-      "type": "arrow",
-      "from": [
-       40,
-       27
-      ],
-      "to": [
-       40,
-       31
-      ],
-      "color": "teal",
+      "type": "bubbles",
       "label": "OXYGEN",
       "at": "oxygen."
      }
@@ -717,23 +632,21 @@
       "level": 30
      },
      {
-      "type": "boat",
-      "x0": 36,
-      "x1": 64,
-      "loop": false,
-      "secs": 4,
-      "label": "FISHERMEN",
+      "type": "fish",
+      "count": 7,
+      "eat": true,
+      "label": "FISH",
       "at": "fish"
      }
     ],
     "frame": {
      "x": 50,
-     "y": 30,
-     "zoom": 2.0,
+     "y": 28,
+     "zoom": 2.2,
      "to": {
-      "x": 56,
-      "y": 30,
-      "zoom": 2.2
+      "x": 52,
+      "y": 28,
+      "zoom": 2.6
      },
      "to_at": "plankton.",
      "to_s": 2
@@ -743,81 +656,217 @@
   {
    "from_line": 12,
    "studio": {
-    "kind": "iso",
-    "grid": [
-     "HHHLLLLL",
-     "HHCCLLLL",
-     "LLLCCCCL",
-     "LLCCCCCL",
-     "LLCCCCCL",
-     "LLLLCLLL",
-     "LRRRCRRL",
-     "LRRRRRRL"
-    ],
-    "labels": [
+    "kind": "flow",
+    "from_color": "teal",
+    "to_color": "leaf",
+    "stages": [
      {
-      "text": "CITY",
-      "r": 0,
-      "c": 1,
-      "color": "white"
+      "icon": "🐟",
+      "label": "Fish ponds",
+      "at": "cleaner"
      },
      {
-      "text": "PONDS",
-      "r": 3,
-      "c": 4,
-      "color": "teal"
+      "icon": "💧",
+      "label": "Cleaner water",
+      "at": "flows"
      },
      {
-      "text": "RICE FIELDS",
-      "r": 7,
-      "c": 3,
-      "at": "rice",
-      "color": "leaf"
+      "icon": "🌾",
+      "label": "Rice fields",
+      "at": "rice"
+     },
+     {
+      "icon": "🥬",
+      "label": "Vegetable plots",
+      "at": "vegetable"
      }
     ]
    }
   },
   {
    "from_line": 13,
-   "camera": {
-    "lon": 88.47,
-    "lat": 22.53,
-    "width": 5
-   },
-   "graphic": {
-    "type": "compare",
-    "left": {
-     "icon": "🐟",
-     "title": "FISH",
-     "value": "10,500 T/YR"
-    },
-    "right": {
-     "icon": "🥬",
-     "title": "VEGETABLES",
-     "value": "150 T/DAY"
-    },
-    "at_right": "vegetables"
+   "studio": {
+    "kind": "chart",
+    "type": "picto",
+    "items": [
+     {
+      "icon": "🐟",
+      "display": "10,500 T",
+      "label": "fish a year",
+      "value": 10500,
+      "n": 9,
+      "at": "fish"
+     },
+     {
+      "icon": "🥬",
+      "display": "150 T",
+      "label": "vegetables a day",
+      "value": 150,
+      "n": 9,
+      "at": "vegetables"
+     }
+    ]
    }
   },
   {
    "from_line": 14,
    "studio": {
-    "kind": "timeline",
-    "items": [
+    "kind": "cutout",
+    "time": "dawn",
+    "backdrop": "fields",
+    "year": "1930S",
+    "year_at": "1930s,",
+    "dolly": "left",
+    "props": [
      {
-      "year": "1930s",
-      "label": "FISH FARMERS USE SEWAGE",
-      "icon": "🎣",
-      "color": "gold"
+      "kind": "river",
+      "x": 50,
+      "scale": 1.6,
+      "sewage": true,
+      "label": "CITY SEWAGE",
+      "at": "river"
      },
      {
-      "year": "1980s",
-      "label": "ENGINEER MAPS IT",
-      "icon": "🗺️",
-      "at": "mapped",
-      "color": "teal"
+      "kind": "hut",
+      "x": 14
+     },
+     {
+      "kind": "palm",
+      "x": 88,
+      "scale": 1.1
+     }
+    ],
+    "people": [
+     {
+      "pose": "fish",
+      "x": 34,
+      "at": "fish"
+     },
+     {
+      "pose": "carry",
+      "x": 66,
+      "flip": true,
+      "at": "worked"
      }
     ]
+   }
+  },
+  {
+   "from_line": 15,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      32
+     ],
+     [
+      16,
+      32
+     ],
+     [
+      18,
+      24
+     ],
+     [
+      25,
+      24
+     ],
+     [
+      27,
+      32
+     ],
+     [
+      31,
+      32
+     ],
+     [
+      33,
+      26
+     ],
+     [
+      69,
+      26
+     ],
+     [
+      71,
+      32
+     ],
+     [
+      100,
+      32
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 5
+     },
+     {
+      "type": "house",
+      "x": 11
+     },
+     {
+      "type": "water",
+      "kind": "canal",
+      "x0": 17,
+      "x1": 26,
+      "level": 30,
+      "salt": true
+     },
+     {
+      "type": "palm",
+      "x": 29,
+      "size": 0.7
+     },
+     {
+      "type": "field",
+      "x0": 73,
+      "x1": 98,
+      "crop": "rice"
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 32,
+      "x1": 70,
+      "level": 30
+     },
+     {
+      "type": "sun",
+      "x": 78,
+      "size": 1.4,
+      "beams": true,
+      "label": "SOLAR-POWERED",
+      "at": "solar"
+     },
+     {
+      "type": "fish",
+      "count": 5
+     },
+     {
+      "type": "algae"
+     },
+     {
+      "type": "bubbles"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 34,
+     "zoom": 1.3,
+     "to": {
+      "x": 50,
+      "y": 34,
+      "zoom": 1.0
+     },
+     "to_at": "free,",
+     "to_s": 2
+    },
+    "stamp": "FREE TREATMENT PLANT",
+    "stamp_at": "treatment"
    }
   },
   {
@@ -858,14 +907,9 @@
   {
    "from_line": 17,
    "camera": {
-    "lon": 88.42,
-    "lat": 22.56,
-    "width": 7
-   },
-   "headline": {
-    "text": "FROM FLUSH TO FISH",
-    "color": "saffron",
-    "at": "flush,"
+    "lon": 88.41,
+    "lat": 22.55,
+    "width": 0.9
    },
    "map": [
     {
@@ -883,6 +927,23 @@
      "radius_km": 7,
      "color": "leaf",
      "label": "WETLANDS"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🚽",
+     "label": "YOUR FLUSH",
+     "at": "flush,"
+    },
+    {
+     "icon": "🐟",
+     "label": "FISH",
+     "at": "water"
+    },
+    {
+     "icon": "🍛",
+     "label": "MACHER JHOL",
+     "at": "macher"
     }
    ]
   },
@@ -944,5 +1005,176 @@
    "url": "https://ecotippingpoints.org/our-stories/indepth/india-calcutta-wetland-wastewater-agriculture-fishpond.html"
   }
  ],
- "_fact_check_notes": "Picked over 8 queue lines + 5 scouted: scores uncommon 4, curiosity 5, touches life 4, visual 3, verifiable 5 = 21 (next best: Chand Baori 19, Jaipur Foot 18, Indian Ocean geoid low 18). Sewage volume varies by source (750M/day TBI, 800-1,000M Ramsar, 910M AP, 980M IWP), so the reel says 'over 75 crore litres'. Share: AP says about 60%, Wikipedia 60-80%, so 'more than half'. Fish 10,500 t/yr and vegetables 150 t/day are in both Ramsar sheet and AP. 1930s: EcoTipping says that's when the river carried only sewage and sewage-fed fishing began; exact first year unknown, so not claimed. 'Algae give off oxygen for bacteria' is the standard algae-bacteria symbiosis the sources describe (EcoTipping, AP plankton bloom). Area of actual ponds is smaller than 125 sq km (wetland area includes farms), so the line says 125 sq km of wetland with ponds... softened to 'about'. Skipped the $64M/yr saving (single study). Studio has no fish, algae or microbe props: a 'pond life' diorama element (fish, algae, bubbles) would show this crux better."
+ "_fact_check_notes": "Picked over 8 queue lines + 5 scouted: scores uncommon 4, curiosity 5, touches life 4, visual 3, verifiable 5 = 21 (next best: Chand Baori 19, Jaipur Foot 18, Indian Ocean geoid low 18). Sewage volume varies by source (750M/day TBI, 800-1,000M Ramsar, 910M AP, 980M IWP), so the reel says 'over 75 crore litres'. Share: AP says about 60%, Wikipedia 60-80%, so 'more than half'. Fish 10,500 t/yr and vegetables 150 t/day are in both Ramsar sheet and AP. 1930s: EcoTipping says that's when the river carried only sewage and sewage-fed fishing began; exact first year unknown, so not claimed. 'Algae give off oxygen for bacteria' is the standard algae-bacteria symbiosis the sources describe (EcoTipping, AP plankton bloom). Area of actual ponds is smaller than 125 sq km (wetland area includes farms), so the line says 125 sq km of wetland with ponds... softened to 'about'. Skipped the $64M/yr saving (single study). Studio has no fish, algae or microbe props: a 'pond life' diorama element (fish, algae, bubbles) would show this crux better.",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "Kolkata",
+    "sewage",
+    "sunlight",
+    "fish"
+   ],
+   "shows": "map on Kolkata + show icons SUNLIGHT, FISH; headline SEWAGE WITH SUNLIGHT"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "machines",
+    "chemical tanks"
+   ],
+   "shows": "show icons MACHINES and CHEMICAL TANKS, both struck out"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "people",
+    "engineers"
+   ],
+   "shows": "show icon ENGINEERS, struck out"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "home",
+    "flush",
+    "plate",
+    "drain"
+   ],
+   "shows": "flow: flush -> drain steps"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "plants",
+    "electricity"
+   ],
+   "shows": "flow continues: treatment plant -> electricity"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "Kolkata",
+    "sewage",
+    "east",
+    "75 crore litres"
+   ],
+   "shows": "map zoomed to city, route drawing east, headline 75 CRORE LITRES"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "wetlands",
+    "shallow fish ponds",
+    "bheris"
+   ],
+   "shows": "map close-up on the wetlands zone, headline BHERIS, show icon SHALLOW FISH PONDS"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "cleaning crew",
+    "invisible"
+   ],
+   "shows": "map close-up of the ponds, show icon TOO SMALL TO SEE"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "dirty water",
+    "ponds",
+    "muck settles"
+   ],
+   "shows": "diorama: still pond, muck settling to the bed"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "bacteria",
+    "waste",
+    "oxygen"
+   ],
+   "shows": "layers: pond water needs oxygen / bacteria eat the waste / settled muck"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "sunlight",
+    "algae",
+    "oxygen"
+   ],
+   "shows": "diorama: sun with beams, algae blooming, OXYGEN bubbles"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "fish",
+    "plankton"
+   ],
+   "shows": "diorama: fish swim in and eat"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "cleaner water",
+    "rice fields",
+    "vegetable plots"
+   ],
+   "shows": "flow: ponds -> cleaner water -> rice fields -> vegetable plots"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "10,500 tonnes fish",
+    "150 tonnes vegetables"
+   ],
+   "shows": "chart picto: fish icons + 10,500 T, vegetable icons + 150 T"
+  },
+  {
+   "line": 14,
+   "nouns": [
+    "fish farmers",
+    "1930s",
+    "river",
+    "sewage"
+   ],
+   "shows": "cutout: fisher + carrier figures, 1930S tag, brown sewage river labelled CITY SEWAGE"
+  },
+  {
+   "line": 15,
+   "nouns": [
+    "engineer",
+    "mapped",
+    "solar-powered treatment plant"
+   ],
+   "shows": "diorama: sun SOLAR-POWERED over pond life, stamp FREE TREATMENT PLANT"
+  },
+  {
+   "line": 16,
+   "nouns": [
+    "new buildings",
+    "ponds"
+   ],
+   "shows": "wipe: ponds before / buildings after"
+  },
+  {
+   "line": 17,
+   "nouns": [
+    "flush",
+    "Kolkata",
+    "water",
+    "macher jhol"
+   ],
+   "shows": "map back on Kolkata + show icons YOUR FLUSH, FISH, MACHER JHOL"
+  },
+  {
+   "line": 18,
+   "nouns": [
+    "quiz",
+    "bacteria",
+    "oxygen"
+   ],
+   "shows": "quiz card"
+  }
+ ]
 }

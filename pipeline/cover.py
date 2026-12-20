@@ -25,7 +25,9 @@ def cover_text(spec):
 
 
 def pick_scene(spec, plan, c):
-    studio = [s for s in plan["scenes"] if s.get("studio")]
+    # film-style clips carry their own titles: only use one for the cover when scene_line names it
+    clip = lambda s: s["studio"].get("kind") in ("horizon", "vox", "breakdown3d", "route", "game")
+    studio = [s for s in plan["scenes"] if s.get("studio") and (not clip(s) or c.get("scene_line") is not None)]
     if not studio:
         return None
     by_line = {i: sc.get("from_line", 0) for i, sc in enumerate(spec["scenes"])}

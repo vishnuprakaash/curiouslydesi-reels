@@ -33,9 +33,84 @@ def validate(spec):
         bare = re.sub(r"\{[^}]*\}", "", ln)
         if re.search(r"\d", bare):
             print(f"warning: line {i} has digits outside {{display|spoken}}: {ln}")
+    place_rule(spec)
+    show_rule(spec)
     words = sum(len(re.sub(r"\{([^|}]*)\|([^}]*)\}", r"\2", l).split()) for l in spec["lines"])
     print(f"spec ok: {n} lines, {words} words, {len(spec['scenes'])} scenes")
     return spec
+
+
+PLACE_TYPES = ("place", "region", "zone")
+
+
+def place_rule(spec):
+    """RULE (Vishnu, Dec 18): lines whose POINT is the location get our satellite map: the opening
+    frame, and the line where the story first moves to a place. Later lines about what happens there
+    (a process, an event, an activity) may use any style. Checked mechanically: the first scene that
+    speaks a place marked on the reel's map must be a map scene."""
+    names = set()
+    for sc in spec["scenes"]:
+        for m in sc.get("map") or []:
+            if m.get("type") in PLACE_TYPES:
+                for k in ("name", "label"):
+                    if m.get(k):
+                        names.add(str(m[k]).lower())
+    n, bad, seen = len(spec["lines"]), [], set()
+    starts = [sc["from_line"] for sc in spec["scenes"]] + [n]
+    if spec["scenes"] and spec["scenes"][0].get("studio"):
+        bad.append("line 0: the opening scene must be the satellite map")
+    for k, sc in enumerate(spec["scenes"]):
+        said = " ".join(re.sub(r"\{([^|}]*)\|([^}]*)\}", r"\2", spec["lines"][i]).lower()
+                        for i in range(sc["from_line"], max(sc["from_line"] + 1, starts[k + 1])))
+        new = [nm for nm in names - seen if re.search(r"\b" + re.escape(nm) + r"\b", said)]
+        if new and sc.get("studio"):
+            bad.append(f"line {sc['from_line']}: first mention of {', '.join(sorted(new)).upper()} uses studio "
+                       f"'{sc['studio'].get('kind')}'; show the place on the satellite map first")
+        seen |= set(new)
+    if bad:
+        raise SystemExit("place rule failed:\n  " + "\n  ".join(bad))
+
+
+ROUTE_ZOOM = 4.0  # camera width may be at most this many times a route's own extent
+
+
+def show_rule(spec):
+    """STANDING RULE (Vishnu, Dec 18): what each line says must be visible on screen.
+    1. `_visual_audit` has one entry per line: {"line": i, "nouns": [...], "shows": "..."} naming every
+       showable noun/action in the line and the scene element that draws it (or "none showable").
+    2. A map scene that draws a route must be zoomed in enough for the movement to be clearly seen."""
+    bad = []
+    lines = spec["lines"]
+    audit = spec.get("_visual_audit")
+    if not isinstance(audit, list):
+        bad.append("_visual_audit is missing: audit every line (see spec_guide 'Show what you say')")
+        audit = []
+    got = {}
+    for a in audit:
+        if isinstance(a, dict) and isinstance(a.get("line"), int):
+            got[a["line"]] = a
+    if audit:
+        for i in range(len(lines)):
+            a = got.get(i)
+            if not a or not str(a.get("shows", "")).strip():
+                bad.append(f"line {i}: no _visual_audit entry saying what shows it")
+            elif a.get("nouns") and str(a.get("shows")).strip().lower().startswith("none"):
+                bad.append(f"line {i}: names {', '.join(map(str, a['nouns']))} but shows none of it")
+    for sc in spec["scenes"]:
+        cam = sc.get("camera") or {}
+        if sc.get("studio") or not cam.get("width"):
+            continue
+        for m in sc.get("map") or []:
+            pts = m.get("points") if m.get("type") == "route" else None
+            if not pts or len(pts) < 2:
+                continue
+            ext = max(max(p[0] for p in pts) - min(p[0] for p in pts),
+                      max(p[1] for p in pts) - min(p[1] for p in pts), 1e-6)
+            if cam["width"] > ROUTE_ZOOM * ext:
+                bad.append(f"line {sc['from_line']}: route spans {ext:.2f} deg but camera width is "
+                           f"{cam['width']} (max {ROUTE_ZOOM * ext:.2f}): zoom in so the movement is visible")
+    if bad:
+        raise SystemExit("show-what-you-say rule failed:\n  " + "\n  ".join(bad))
 
 
 def main():

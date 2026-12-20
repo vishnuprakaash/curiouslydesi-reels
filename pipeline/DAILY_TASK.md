@@ -67,6 +67,15 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    illustrated world, with a different shot each time (wide, close-up, camera move, aerial).
    Use at least 3 different studio kinds per reel (permanent rule). Map + icon cards alone fail
    this check, and so does the same shot repeated.
+   **Style check (Vishnu, Dec 18):** for every scene, name what the line does and confirm it uses
+   the style from the table in spec_guide "Pick the style for each scene" (flow for steps, layers
+   for what's inside, chart for numbers, scale for size, cutout for people/history, map for where).
+   No 3 scenes in a row in one style; at most 1 film clip.
+   **Show-what-you-say audit (Vishnu, Dec 18, every reel):** go line by line. List every showable
+   noun and action in the line and point to what on screen draws it, at that word. Fix any gap
+   (add a `show` pictogram, a diorama element, a picto chart, zoom the map) before writing it into
+   `_visual_audit` (spec_guide "Show what you say"). `make_reel --check` fails without a full audit
+   or with a route the camera is too far out to show moving.
    **Text check (Vishnu, Dec 12):** in the preview sheet, no label, headline, caption or card may
    overlap another. Fix by moving `side`, dropping a label or splitting the scene.
    **Flow check (Vishnu, Dec 10):** read the lines aloud in order. Does each one follow from the
