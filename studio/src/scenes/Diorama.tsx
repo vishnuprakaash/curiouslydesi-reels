@@ -86,6 +86,7 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
       if (typeof e.level === "number") ys.push(e.level); if (e.type === "water" && typeof e.to === "number") ys.push(e.to); if (typeof e.y === "number") ys.push(e.y);
       if (e.type === "wall") ys.push(groundY(g, e.x ?? 50) + (e.height ?? 20));
       if (e.type === "mountain") ys.push(groundY(g, e.x ?? 50) + (e.height ?? 60));
+      if (e.type === "hedge") ys.push(groundY(g, ((e.x0 ?? 30) + (e.x1 ?? 70)) / 2) + (e.height ?? 14));
       if (e.top != null) ys.push(e.top);
       [e.from, e.to].forEach((q: any) => { if (e.type !== "arrow" && Array.isArray(q)) ys.push(q[1]); });
       (e.points || []).forEach((q: number[]) => ys.push(q[1]));
@@ -400,6 +401,82 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
                   <line x1={-35} y1={-60} x2={35} y2={-60} stroke="#cfd8e8" strokeWidth={2} /><line x1={0} y1={-40} x2={0} y2={-80} stroke="#cfd8e8" strokeWidth={2} />
                   <polygon points="-10,-80 10,-80 0,-40" fill="rgba(255,255,255,0.25)" opacity={0.5 + 0.5 * Math.sin(t * 3 + i)} />
                 </g>)}</g>;
+              }
+              case "hedge": {  // a living thorn hedge (ber, babool, prickly pear) from x0 to x1 that grows up on `at`
+                const x0 = e.x0 ?? 30, x1 = e.x1 ?? 70, H = sh(e.height ?? 14), d = grow(t0, 1.4), n = Math.max(4, Math.round((x1 - x0) / 2.2));
+                if (e.label) labels.push(<Label key={`he${k}`} x={px((x0 + x1) / 2)} y={gx((x0 + x1) / 2) - H * d - 40} text={e.label} color={col(e.color, C.leaf)} o={o} />);
+                const bush: React.ReactNode[] = [], thorns: React.ReactNode[] = [];
+                for (let i = 0; i < n; i++) {
+                  const u = (i + 0.5) / n, x = px(x0 + (x1 - x0) * u), base = gx(x0 + (x1 - x0) * u), sw = Math.sin(t * 1.4 + i) * 3;
+                  const hh = H * d * (0.82 + 0.3 * rnd(i + k)), r = Math.max(22, (px(x1) - px(x0)) / n * 0.9);
+                  bush.push(<g key={i}>
+                    <path d={`M ${x} ${base} L ${x + sw} ${base - hh * 0.55}`} stroke="#5a3a1c" strokeWidth={8} />
+                    <ellipse cx={x + sw} cy={base - hh * 0.45} rx={r * 1.05} ry={hh * 0.5} fill="#2f6b2a" />
+                    <ellipse cx={x + sw - r * 0.3} cy={base - hh * 0.62} rx={r * 0.8} ry={hh * 0.36} fill="#3f8a34" />
+                    <ellipse cx={x + sw + r * 0.35} cy={base - hh * 0.78} rx={r * 0.6} ry={hh * 0.24} fill="#57a845" />
+                  </g>);
+                  if (d > 0.4) for (let j = 0; j < 5; j++) {
+                    const a = rnd(i * 7 + j) * Math.PI * 2, rr = 0.6 + 0.4 * rnd(i + j * 3), cx = x + sw + Math.cos(a) * r * rr, cy = base - hh * 0.5 + Math.sin(a) * hh * 0.45 * rr;
+                    thorns.push(<line key={`${i}-${j}`} x1={cx} y1={cy} x2={cx + Math.cos(a) * 16} y2={cy + Math.sin(a) * 16} stroke="#e8dcb0" strokeWidth={3} strokeLinecap="round" opacity={clamp((d - 0.4) * 2)} />);
+                  }
+                  if (e.cactus !== false && i % 3 === 1) bush.push(<g key={`c${i}`} opacity={d}>
+                    <ellipse cx={x + r * 0.5} cy={base - hh * 0.25} rx={14} ry={26} fill="#6fae4a" stroke="#3f6b2a" strokeWidth={3} transform={`rotate(-18 ${x + r * 0.5} ${base - hh * 0.25})`} />
+                    <ellipse cx={x + r * 0.75} cy={base - hh * 0.5} rx={12} ry={22} fill="#7cc052" stroke="#3f6b2a" strokeWidth={3} transform={`rotate(20 ${x + r * 0.75} ${base - hh * 0.5})`} />
+                  </g>);
+                }
+                return <g key={k}>{bush}{thorns}</g>;
+              }
+              case "person": {  // people standing or walking: kind guard (turban + lathi) / traveller (bundle) / villager; count in a row
+                const n = Math.max(1, Math.min(8, e.count ?? 1)), gap = e.spacing ?? 6, s = (e.size ?? 1) * (0.7 + 0.3 * o);
+                const walking = e.to_x != null, u = walking ? clamp((t - t0) / Math.max(1, e.secs ?? 4)) : 0;
+                const xs = Array.from({ length: n }).map((_, i) => (e.x ?? 50) + (i - (n - 1) / 2) * gap + (walking ? (e.to_x - (e.x ?? 50)) * u : 0));
+                if (e.label) labels.push(<Label key={`pe${k}`} x={px(xs.reduce((a, b) => a + b, 0) / n)} y={gx(xs[0]) - 175 * s} text={e.label} color={col(e.color, C.saffron)} o={o} />);
+                const kind = e.kind || "villager", cloth = kind === "guard" ? "#c0392b" : kind === "traveller" ? "#d9a441" : "#f2efe8";
+                return <g key={k} opacity={o}>{xs.map((x, i) => {
+                  const X = px(x), Y = gx(x), leg = walking && u < 1 ? Math.sin((t - t0) * 8 + i) * 10 : 0, dir = walking && e.to_x < (e.x ?? 50) ? -1 : 1;
+                  return <g key={i} transform={`translate(${X} ${Y}) scale(${dir * s} ${s})`}>
+                    <g stroke="#3a2a1f" strokeWidth={8} strokeLinecap="round"><line x1={0} y1={-50} x2={-8 + leg} y2={0} /><line x1={0} y1={-50} x2={8 - leg} y2={0} /></g>
+                    <path d="M -16 -50 L -12 -100 L 12 -100 L 16 -50 Z" fill={cloth} stroke="#3a2a1f" strokeWidth={3} />
+                    <circle cx={0} cy={-114} r={14} fill="#8a5a3c" />
+                    {kind === "guard" && <><path d="M -16 -118 Q 0 -140 16 -118 Z" fill="#f2efe8" stroke="#3a2a1f" strokeWidth={2} /><line x1={20} y1={-130} x2={20} y2={0} stroke="#6b4426" strokeWidth={6} /><line x1={12} y1={-88} x2={20} y2={-80} stroke="#3a2a1f" strokeWidth={6} /></>}
+                    {kind === "traveller" && <><circle cx={-18} cy={-140} r={16} fill="#e8d6a8" stroke="#6b4426" strokeWidth={3} /><line x1={-12} y1={-100} x2={-16} y2={-126} stroke="#3a2a1f" strokeWidth={6} /></>}
+                  </g>;
+                })}</g>;
+              }
+              case "cart": {  // a bullock cart rolling from x to to_x; load "salt" (white heap) or "sacks"
+                const xa = e.x ?? 15, xb = e.to_x ?? xa, u = clamp((t - t0) / Math.max(1, e.secs ?? 4)), x = xa + (xb - xa) * u, X = px(x), Y = gx(x), s = (e.size ?? 1) * (0.7 + 0.3 * o);
+                const dir = xb < xa ? -1 : 1, spin = (xb - xa) * u * 25;
+                if (e.label) labels.push(<Label key={`ca${k}`} x={X} y={Y - 190 * s} text={e.label} color={col(e.color, C.gold)} o={o} />);
+                return <g key={k} opacity={o} transform={`translate(${X} ${Y}) scale(${dir * s} ${s})`}>
+                  {/* bullock */}
+                  <ellipse cx={95} cy={-58} rx={42} ry={24} fill="#d8cfc0" stroke="#5a4a3a" strokeWidth={3} />
+                  <circle cx={140} cy={-70} r={15} fill="#d8cfc0" stroke="#5a4a3a" strokeWidth={3} /><path d="M 134 -84 l -6 -14 M 146 -84 l 6 -14" stroke="#5a4a3a" strokeWidth={4} />
+                  {[70, 82, 108, 120].map((lx, i) => <line key={i} x1={lx} y1={-40} x2={lx + (u < 1 && xb !== xa ? Math.sin(t * 8 + i) * 6 : 0)} y2={0} stroke="#5a4a3a" strokeWidth={6} />)}
+                  <line x1={40} y1={-50} x2={80} y2={-58} stroke="#6b4426" strokeWidth={6} />
+                  {/* cart */}
+                  <rect x={-60} y={-80} width={100} height={30} fill="#9a6a3a" stroke="#5a3a1c" strokeWidth={3} />
+                  {e.load === "salt" && <path d="M -56 -80 Q -10 -130 36 -80 Z" fill="#f7f7f2" stroke="#c8c8c0" strokeWidth={3} />}
+                  {e.load === "sacks" && [-40, -10, 18].map((sx, i) => <rect key={i} x={sx} y={-112} width={26} height={32} rx={8} fill="#e8d6a8" stroke="#8a6a3a" strokeWidth={3} />)}
+                  <g transform={`rotate(${spin} -10 -34)`}><circle cx={-10} cy={-34} r={32} fill="none" stroke="#5a3a1c" strokeWidth={7} />
+                    {[0, 45, 90, 135].map((a) => <line key={a} x1={-42} y1={-34} x2={22} y2={-34} stroke="#5a3a1c" strokeWidth={4} transform={`rotate(${a} -10 -34)`} />)}</g>
+                </g>;
+              }
+              case "salt": {  // salt on the ground: kind "pile" (white heap that sparkles) or "sacks" (count, stamped SALT)
+                const X = px(e.x ?? 50), Y = gx(e.x ?? 50), s = (e.size ?? 1) * (0.6 + 0.4 * o);
+                if (e.label) labels.push(<Label key={`sa${k}`} x={X} y={Y - 150 * s} text={e.label} color={col(e.color, C.white)} o={o} />);
+                if (e.kind === "sacks") {
+                  const n = Math.max(1, Math.min(6, e.count ?? 3));
+                  return <g key={k} opacity={o} transform={`translate(${X} ${Y}) scale(${s})`}>{Array.from({ length: n }).map((_, i) => {
+                    const row = i < Math.ceil(n / 2) ? 0 : 1, col_ = row ? i - Math.ceil(n / 2) : i, cnt = row ? n - Math.ceil(n / 2) : Math.ceil(n / 2);
+                    const sx = (col_ - (cnt - 1) / 2) * 62, sy = -row * 58;
+                    return <g key={i} transform={`translate(${sx} ${sy})`}><path d="M -28 0 Q -32 -50 -18 -60 L 18 -60 Q 32 -50 28 0 Z" fill="#efe6cf" stroke="#8a6a3a" strokeWidth={3} />
+                      <text x={0} y={-22} textAnchor="middle" fontFamily={BLACK} fontSize={15} fill="#8a6a3a">SALT</text></g>;
+                  })}</g>;
+                }
+                return <g key={k} opacity={o} transform={`translate(${X} ${Y}) scale(${s})`}>
+                  <path d="M -90 0 Q -40 -95 0 -100 Q 40 -95 90 0 Z" fill="#fbfbf6" stroke="#cfd3d8" strokeWidth={4} />
+                  {Array.from({ length: 6 }).map((_, i) => { const a = 0.5 + 0.5 * Math.sin(t * 4 + i * 1.7); return <path key={i} d="M 0 -9 L 2 -2 L 9 0 L 2 2 L 0 9 L -2 2 L -9 0 L -2 -2 Z" fill="#ffffff" opacity={a} transform={`translate(${-55 + i * 22} ${-30 - 40 * rnd(i + 3)}) scale(${0.6 + a * 0.6})`} />; })}
+                </g>;
               }
               case "label":
                 labels.push(<Label key={`la${k}`} x={px(e.x ?? 50)} y={py(e.y ?? 80)} text={e.text || e.label || ""} color={c} o={o} size={e.size ?? 36} />);

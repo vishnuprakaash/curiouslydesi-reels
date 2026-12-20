@@ -209,6 +209,10 @@ Every reel must SHOW the thing the story is about, animated, not just a map with
 The map sets the place; studio scenes show the crux (the fields below sea level, the mud wall, the
 pump pushing water out, the lake being drained, the cooker trapping steam). A reel that is only map
 + icon cards is a "map explainer" and is not acceptable.
+- **Enforced (Dec 17):** `pipeline/visual_check.py` measures these rules and the render refuses a
+  spec that breaks them (see DAILY_TASK step 6): 4-8 studio scenes, 3+ kinds, no repeated shot, each
+  studio scene animates something on a spoken word, studio >= 40% of the reel, and at most 4 s
+  (15% in total) with nothing new on screen. Labels alone never count as showing a thing.
 - Use **4 to 8 studio scenes** per reel, on the lines that explain HOW or WHY (usually the middle
   of the reel). Keep the map for the hook, the "where", the twist and the payoff.
 - Build the studio scenes of one reel as ONE consistent illustrated world (same ground profile and
@@ -298,6 +302,11 @@ Pond life (Dec 18): `sun` (x, y, size, `beams`: rays down to the water, label), 
 `eat`: they nibble at algae, label; swim in the widest water body), `algae` (green bloom on the
 widest water), `bubbles` (oxygen rising, label), `solar` (a solar panel). Use these for anything
 that lives, grows or breathes in water; never a `boat` for fish.
+People and goods (Dec 20): `hedge` (a living green thorn hedge from `x0` to `x1`, `height`, grows
+up on `at`; `cactus: false` drops the prickly-pear paddles; NEVER draw a hedge as a mud `wall`),
+`person` (`kind`: guard (turban + lathi) / traveller (head bundle) / villager, `count` 1-8 in a row,
+`spacing`, `to_x` + `secs` to walk), `cart` (bullock cart rolling from `x` to `to_x` over `secs`;
+`load`: "salt" or "sacks"), `salt` (`kind`: "pile" (white sparkling heap) or "sacks" with `count`).
 Points may go below the ground line (y below the lowest ground): the picture fits them in. Every element takes `at` (appears on that spoken word) and most take `label`
 and `color`. Ground and water are drawn in cross-section, so underground things (aquifers, tunnels,
 roots, a lake bed) can be shown by the ground profile and water bodies.
