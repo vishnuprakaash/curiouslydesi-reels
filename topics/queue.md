@@ -103,3 +103,8 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [SCIENCE] [OFFBEAT] Ladakh's ice stupas: cone-shaped artificial glaciers that store winter water for spring sowing (wait 2+ weeks after any Ladakh reel) | "Ladakh grows its own glaciers."
 - [ ] [HOW] [OFFBEAT] Meghalaya's bamboo drip irrigation: spring water carried down hillsides in split bamboo, arriving as drops at each plant (wait 2+ weeks after Kongthong) | "This drip irrigation runs on bamboo, not pipes."
 - [ ] [KNOW] [OFFBEAT] PIN codes starting with 9 belong to no state: they are the Army Postal Service (field post offices) | "No Indian state has a PIN code starting with 9."
+- [x] 2026-12-22 [FAKE] [OFFBEAT] Ramappa Temple, Telangana: 13th-century bricks light enough to float, over a sand-filled foundation | "This temple's bricks can float on water."
+- [ ] [SCIENCE] [OFFBEAT] St Mary's Islands, Karnataka: basalt columns from when India split from Madagascar about 88 million years ago (wait 2+ weeks after Barren Island) | "These Karnataka rocks remember Madagascar."
+- [ ] [HOW] [OFFBEAT] Burhanpur's Kundi Bhandara: Mughal-era tunnels (1615) that still bring water by gravity alone (wait 2+ weeks after Chand Baori) | "This 400-year-old water supply has no pump."
+- [ ] [FAKE] [OFFBEAT] Chandipur, Odisha: the beach where the sea pulls back up to about 5 km at low tide (wait 2+ weeks after Alang; check distance) | "At this beach, the sea leaves twice a day."
+- [ ] [KNOW] [OFFBEAT] Khichan, Rajasthan: the village that feeds thousands of migrating demoiselle cranes every winter (now a Ramsar site) | "Every winter, this village feeds thousands of foreign guests."

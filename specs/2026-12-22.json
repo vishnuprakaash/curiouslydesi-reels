@@ -1,0 +1,915 @@
+{
+ "topic": "Ramappa Temple's floating bricks and sand-pit foundation",
+ "title": "Why do this temple's bricks float?",
+ "length": "long",
+ "hook": {
+  "style": "impossible",
+  "kicker": "THIS TEMPLE'S",
+  "big": "BRICKS",
+  "small": "FLOAT ON WATER",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "Why would anyone build with floating bricks?",
+    "cover": "BRICKS THAT FLOAT?"
+   },
+   {
+    "style": "you",
+    "line": "Your flat may share an 800-year-old secret.",
+    "cover": "YOUR FLAT'S OLD SECRET"
+   }
+  ]
+ },
+ "cover": {
+  "text": "THESE BRICKS FLOAT",
+  "highlight": "FLOAT",
+  "kicker": "800 YEARS OLD",
+  "scene_line": 11,
+  "at": 0.95
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Ramappa": "రామప్ప",
+  "Ramappa's": "రామప్ప's",
+  "Telangana": "తెలంగాణ",
+  "Kakatiya": "కాకతీయ"
+ },
+ "lines": [
+  "This temple's bricks can float on water.",
+  "It's the Ramappa Temple in Telangana, about eight hundred years old.",
+  "So who builds with bricks that float, and why?",
+  "Strangely, the same idea may be in the walls of your flat.",
+  "Work began in {1213|twelve thirteen}, under the Kakatiya kings.",
+  "They wanted a tall tower on top, and that meant a problem: weight.",
+  "The heavier the tower, the harder it pushes on everything below.",
+  "So the builders made a lighter brick, mixing clay with wood and chaff.",
+  "In the fire, bits like that burn away and leave tiny holes.",
+  "Think of bread: full of air, so it's light.",
+  "An ordinary brick is about twice as heavy as water, so it sinks.",
+  "But these bricks are slightly lighter than water, so they float.",
+  "So the tower pressed down less. And there was one more trick.",
+  "Under the temple, they dug a pit and filled it with sand.",
+  "When the ground shakes, experts say, the sand soaks up part of the jolt.",
+  "One engineer says nearby houses fell in old earthquakes, but the temple stood.",
+  "Today, many new buildings use {AAC|A A C} blocks, made light by tiny air bubbles.",
+  "They weigh only about a third as much as normal brick.",
+  "So eight centuries later, we're still filling our bricks with air.",
+  "Quick quiz: why do Ramappa's bricks float? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 79.9432,
+    "lat": 18.2592,
+    "width": 7
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 79.6,
+    "lat": 18.0,
+    "width": 7.5
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Telangana",
+     "color": "teal",
+     "at": "Telangana"
+    },
+    {
+     "type": "place",
+     "name": "RAMAPPA TEMPLE",
+     "sub": "PALAMPET",
+     "lon": 79.9432,
+     "lat": 18.2592,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "Ramappa"
+    },
+    {
+     "type": "zone",
+     "lon": 79.9432,
+     "lat": 18.2592,
+     "radius_km": 14,
+     "color": "teal",
+     "at": "builds"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🛕",
+     "label": "~800 YEARS OLD",
+     "at": "eight"
+    },
+    {
+     "icon": "🧱",
+     "label": "FLOATING BRICK?",
+     "at": "bricks"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 79.6,
+    "lat": 18.0,
+    "width": 6
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🧱",
+      "label": "TEMPLE BRICK",
+      "at": "idea"
+     },
+     {
+      "icon": "🏢",
+      "label": "YOUR FLAT",
+      "at": "walls"
+     }
+    ],
+    "flow": true
+   }
+  },
+  {
+   "from_line": 4,
+   "studio": {
+    "kind": "cutout",
+    "time": "dawn",
+    "backdrop": "hills",
+    "dolly": "in",
+    "year": "1213",
+    "year_at": "1213",
+    "props": [
+     {
+      "kind": "temple",
+      "x": 62,
+      "scale": 1.2,
+      "at": "began"
+     },
+     {
+      "kind": "tree",
+      "x": 90
+     }
+    ],
+    "people": [
+     {
+      "pose": "carry",
+      "x": 16,
+      "at": "Work"
+     },
+     {
+      "pose": "carry",
+      "x": 30,
+      "scale": 0.95,
+      "at": "under"
+     },
+     {
+      "pose": "point",
+      "x": 46,
+      "scale": 1.1,
+      "at": "kings"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 5,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 3,
+    "ground": [
+     [
+      0,
+      40
+     ],
+     [
+      100,
+      40
+     ]
+    ],
+    "elements": [
+     {
+      "type": "wall",
+      "x": 50,
+      "height": 44,
+      "width": 15,
+      "kind": "stone",
+      "label": "TALL TOWER",
+      "at": "tower"
+     },
+     {
+      "type": "person",
+      "kind": "villager",
+      "count": 3,
+      "spacing": 5,
+      "x": 12
+     },
+     {
+      "type": "arrow",
+      "from": [
+       36,
+       82
+      ],
+      "to": [
+       36,
+       43
+      ],
+      "color": "chili",
+      "label": "WEIGHT",
+      "at": "weight"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       50,
+       38
+      ],
+      "to": [
+       50,
+       31
+      ],
+      "color": "chili",
+      "at": "pushes"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       42,
+       38
+      ],
+      "to": [
+       39,
+       32
+      ],
+      "color": "chili",
+      "at": "pushes"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       58,
+       38
+      ],
+      "to": [
+       61,
+       32
+      ],
+      "color": "chili",
+      "at": "pushes"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 75,
+     "zoom": 1.0,
+     "to": {
+      "x": 50,
+      "y": 63,
+      "zoom": 1.35
+     },
+     "to_at": "heavier",
+     "to_s": 2.2
+    }
+   }
+  },
+  {
+   "from_line": 7,
+   "studio": {
+    "kind": "flow",
+    "from_color": "brown",
+    "to_color": "gold",
+    "stages": [
+     {
+      "icon": "🟤",
+      "label": "CLAY",
+      "at": "clay"
+     },
+     {
+      "icon": "🪵",
+      "label": "WOOD + CHAFF",
+      "at": "wood"
+     },
+     {
+      "icon": "🔥",
+      "label": "BURNS AWAY",
+      "at": "fire",
+      "color": "chili"
+     },
+     {
+      "icon": "🍞",
+      "label": "TINY HOLES",
+      "at": "holes",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "chart",
+    "type": "bars",
+    "items": [
+     {
+      "label": "Water",
+      "value": 1,
+      "display": "1×",
+      "icon": "💧",
+      "color": "sky",
+      "at": "An"
+     },
+     {
+      "label": "Ordinary brick",
+      "value": 2,
+      "display": "~2×",
+      "icon": "🧱",
+      "color": "chili",
+      "at": "twice"
+     }
+    ]
+   },
+   "headline": {
+    "text": "IT SINKS",
+    "sub": "SAME SIZE, MORE WEIGHT",
+    "color": "chili",
+    "at": "sinks"
+   }
+  },
+  {
+   "from_line": 11,
+   "studio": {
+    "kind": "iso",
+    "grid": [
+     "SSSSSS",
+     "SWSSWS",
+     "SSSSSS",
+     "SSWSSS",
+     "SSSSWS",
+     "SSSSSS"
+    ],
+    "walls_at": "bricks"
+   },
+   "headline": {
+    "text": "THESE FLOAT",
+    "sub": "JUST LIGHTER THAN WATER",
+    "color": "teal",
+    "at": "float"
+   },
+   "hero": "float"
+  },
+  {
+   "from_line": 12,
+   "studio": {
+    "kind": "layers",
+    "shape": "slab",
+    "explode_at": "pressed",
+    "layers": [
+     {
+      "name": "BRICK TOWER",
+      "note": "LIGHT, FULL OF AIR",
+      "color": "#c4673f",
+      "look": "dots",
+      "at": "tower"
+     },
+     {
+      "name": "STONE TEMPLE",
+      "color": "grey",
+      "look": "plain",
+      "at": "temple"
+     },
+     {
+      "name": "SAND PIT",
+      "note": "FILLED WITH SAND",
+      "color": "#e3c27a",
+      "look": "dots",
+      "at": "sand"
+     },
+     {
+      "name": "GROUND",
+      "color": "soil",
+      "look": "soil",
+      "at": "pit"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 14,
+   "studio": {
+    "kind": "wipe",
+    "at": "fell",
+    "before_label": "QUAKE",
+    "after_label": "AFTER",
+    "before": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 2,
+     "ground": [
+      [
+       0,
+       40
+      ],
+      [
+       36,
+       40
+      ],
+      [
+       37,
+       24
+      ],
+      [
+       63,
+       24
+      ],
+      [
+       64,
+       40
+      ],
+      [
+       100,
+       40
+      ]
+     ],
+     "elements": [
+      {
+       "type": "wall",
+       "x": 50,
+       "height": 44,
+       "width": 15,
+       "kind": "stone"
+      },
+      {
+       "type": "house",
+       "x": 12
+      },
+      {
+       "type": "house",
+       "x": 26
+      },
+      {
+       "type": "house",
+       "x": 86
+      },
+      {
+       "type": "arrow",
+       "from": [
+        12,
+        6
+       ],
+       "to": [
+        12,
+        34
+       ],
+       "color": "chili",
+       "at": "shakes"
+      },
+      {
+       "type": "arrow",
+       "from": [
+        86,
+        6
+       ],
+       "to": [
+        86,
+        34
+       ],
+       "color": "chili",
+       "at": "shakes"
+      },
+      {
+       "type": "arrow",
+       "from": [
+        50,
+        2
+       ],
+       "to": [
+        50,
+        20
+       ],
+       "color": "gold",
+       "label": "SAND",
+       "at": "sand"
+      }
+     ]
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "dusk",
+     "clouds": 2,
+     "ground": [
+      [
+       0,
+       40
+      ],
+      [
+       36,
+       40
+      ],
+      [
+       37,
+       24
+      ],
+      [
+       63,
+       24
+      ],
+      [
+       64,
+       40
+      ],
+      [
+       100,
+       40
+      ]
+     ],
+     "elements": [
+      {
+       "type": "wall",
+       "x": 50,
+       "height": 44,
+       "width": 15,
+       "kind": "stone"
+      },
+      {
+       "type": "wall",
+       "x": 12,
+       "height": 4,
+       "width": 6,
+       "kind": "mud"
+      },
+      {
+       "type": "wall",
+       "x": 26,
+       "height": 3,
+       "width": 5,
+       "kind": "mud"
+      },
+      {
+       "type": "wall",
+       "x": 86,
+       "height": 4,
+       "width": 6,
+       "kind": "mud"
+      },
+      {
+       "type": "label",
+       "x": 19,
+       "y": 54,
+       "text": "FELL",
+       "color": "chili",
+       "at": "fell"
+      },
+      {
+       "type": "label",
+       "x": 50,
+       "y": 92,
+       "text": "STOOD",
+       "color": "teal",
+       "at": "stood"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 79.6,
+    "lat": 18.0,
+    "width": 9
+   },
+   "graphic": {
+    "type": "icons",
+    "items": [
+     {
+      "icon": "🏢",
+      "label": "NEW BUILDINGS"
+     },
+     {
+      "icon": "⬜",
+      "label": "AAC BLOCK"
+     },
+     {
+      "icon": "🫧",
+      "label": "AIR BUBBLES"
+     }
+    ],
+    "flow": false
+   }
+  },
+  {
+   "from_line": 17,
+   "studio": {
+    "kind": "chart",
+    "type": "picto",
+    "items": [
+     {
+      "icon": "🧱",
+      "display": "Normal brick",
+      "label": " ",
+      "n": 9,
+      "at": "They",
+      "color": "gold"
+     },
+     {
+      "icon": "⬜",
+      "display": "AAC: ~1/3",
+      "label": " ",
+      "n": 3,
+      "at": "third",
+      "color": "teal"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 18,
+   "camera": {
+    "lon": 79.9432,
+    "lat": 18.2592,
+    "width": 1.2
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "RAMAPPA TEMPLE",
+     "sub": "PALAMPET",
+     "lon": 79.9432,
+     "lat": 18.2592,
+     "color": "saffron",
+     "side": "b",
+     "pulse": true,
+     "at": "eight"
+    },
+    {
+     "type": "zone",
+     "lon": 79.9432,
+     "lat": 18.2592,
+     "radius_km": 5,
+     "color": "teal",
+     "at": "filling"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🧱",
+     "label": "BRICKS",
+     "at": "bricks"
+    },
+    {
+     "icon": "🫧",
+     "label": "AIR",
+     "at": "air"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 19,
+   "camera": {
+    "lon": 79.6,
+    "lat": 18.0,
+    "width": 5
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "Why do Ramappa's bricks float?",
+  "options": [
+   "HOLLOW INSIDE",
+   "TINY AIR HOLES",
+   "COATED IN WAX"
+  ],
+  "answer": 1
+ },
+ "caption": "The tower of Telangana's 800-year-old Ramappa Temple uses bricks so full of tiny holes that they float on water. Lighter bricks meant less load on the walls and the sand-filled foundation below. Many new Indian buildings now use light, air-filled blocks too. Did you know this about Ramappa?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#RamappaTemple",
+  "#Telangana",
+  "#IndianEngineering",
+  "#Kakatiya",
+  "#UNESCO",
+  "#HiddenIndia"
+ ],
+ "sources": [
+  {
+   "claim": "Lightweight porous 'floating bricks' reduced roof weight; sandbox foundation; work began 1213 CE, about 40 years; inscribed 2021",
+   "title": "Kakatiya Rudreshwara (Ramappa) Temple, Telangana - UNESCO World Heritage Centre",
+   "url": "https://whc.unesco.org/en/list/1570"
+  },
+  {
+   "claim": "Brick density 0.85-0.9 g/cc vs water 1 and ordinary brick ~2.2; clay mixed with acacia wood, chaff, myrobalan; pit filled with sand absorbs seismic waves; survived 17th-18th century quakes while nearby houses collapsed (Prof Pandu Ranga Rao, retired NIT Warangal)",
+   "title": "'Floating' bricks, sandbox tech - ThePrint",
+   "url": "https://theprint.in/india/floating-bricks-sandbox-tech-engineering-skill-behind-13th-c-telangana-temples-unesco-tag/706524/"
+  },
+  {
+   "claim": "Foundation dug 3 m deep and filled with sand; bricks light enough to float",
+   "title": "800-yr-old Kakatiya era temple nominated for UNESCO tag - The News Minute",
+   "url": "https://www.thenewsminute.com/article/800-yr-old-kakatiya-era-temple-warangal-nominated-unesco-world-heritage-tag-97857"
+  },
+  {
+   "claim": "Organic bits in clay burn off in firing, leaving pores and lowering brick density",
+   "title": "Wood sawdust in fired clay bricks - peer-reviewed study (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12373783"
+  },
+  {
+   "claim": "AAC blocks 550-650 kg/m3 vs about 1,800 for clay brick; bubbles formed by aluminium powder and hydrogen",
+   "title": "Autoclaved Aerated Concrete blocks - The Constructor",
+   "url": "https://theconstructor.org/building/autoclaved-aerated-cement-blocks-aac-properties-advantages/37211/"
+  },
+  {
+   "claim": "AAC introduced in India in the early 1990s; used in high-rise construction",
+   "title": "Autoclaved aerated concrete - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ytong"
+  }
+ ],
+ "_fact_check_notes": "Picked: Ramappa floating bricks [FAKE OFFBEAT] scores uncommon 3, curiosity 5, your life 4, visual 4, verifiable 4 = 20 (beat Digboi 16, Loktak 17, St Mary's Islands 17, Odisha police pigeons 17, Surat diamonds 16; Kavaratti desalination and the geoid low sit too close to the Leh and Barren Island reels). Softened: the earthquake story (temple stood, nearby houses fell) comes from one engineer, Prof Pandu Ranga Rao, so the line says so, and the sand cushioning is given as 'experts say'. Not claimed: that the technique is unique to Ramappa (ICOMOS says light bricks and sand-box foundations are not), or that the temple is undamaged (floors have settled as sand leaks). Brick recipe is Rao's (acacia wood, chaff, myrobalan); other accounts differ (Wikipedia: kaolinite clay with resins). That organic bits burn off and leave pores is from a modern brick study, not a test on Ramappa bricks. 'About twice as heavy as water' covers 1.8-2.2 g/cc in sources. 'Your flat' is a 'may', since not every building uses AAC. Studio gaps: no single brick that sinks or floats, no sand fill and no temple element in diorama; bricks are drawn as brown blocks in isometric water and the temple as a stone tower.",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "temple",
+    "bricks",
+    "float",
+    "water"
+   ],
+   "shows": "opening satellite dive to the temple's spot; hook card reads BRICKS THAT FLOAT; bricks floating are drawn at line 11"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "temple",
+    "Telangana",
+    "800 years"
+   ],
+   "shows": "RAMAPPA TEMPLE pin, Telangana region fill, 🛕 pictogram at 'eight'"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "builds",
+    "bricks"
+   ],
+   "shows": "🧱 pictogram at 'bricks', glow zone on the temple at 'builds'"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "walls",
+    "flat"
+   ],
+   "shows": "icon flow: 🧱 TEMPLE BRICK, arrow to 🏢 YOUR FLAT at 'walls'"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "work",
+    "1213",
+    "kings"
+   ],
+   "shows": "cutout: people carrying loads, temple rising, 1213 tag, a figure giving orders at 'kings'"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "tall tower",
+    "weight"
+   ],
+   "shows": "stone tower rises at 'tower' beside small people, red WEIGHT arrow at 'weight'"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "tower",
+    "pushes",
+    "below"
+   ],
+   "shows": "camera moves to the base, red arrows press into the ground at 'pushes'"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "clay",
+    "wood",
+    "chaff"
+   ],
+   "shows": "flow: 🟤 CLAY then 🪵 WOOD + CHAFF light up"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "fire",
+    "burn away",
+    "holes"
+   ],
+   "shows": "flow: 🔥 BURNS AWAY at 'fire', TINY HOLES stage at 'holes'"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "bread",
+    "air"
+   ],
+   "shows": "flow: 🍞 bread stage stays lit"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "ordinary brick",
+    "water",
+    "twice as heavy",
+    "sinks"
+   ],
+   "shows": "bars: 💧 water 1x against 🧱 brick ~2x, IT SINKS headline"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "bricks",
+    "water",
+    "float"
+   ],
+   "shows": "isometric water with brick-brown blocks rising to the surface at 'bricks'"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "tower",
+    "pressed down"
+   ],
+   "shows": "layers: light BRICK TOWER slab lifts off the stone temple"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "temple",
+    "pit",
+    "sand"
+   ],
+   "shows": "layers: STONE TEMPLE, SAND PIT and GROUND slabs named on their words"
+  },
+  {
+   "line": 14,
+   "nouns": [
+    "ground shakes",
+    "sand",
+    "jolt"
+   ],
+   "shows": "cut-away: red shock arrows rise under the houses at 'shakes', a gold arrow into the sand pit under the temple"
+  },
+  {
+   "line": 15,
+   "nouns": [
+    "houses",
+    "fell",
+    "temple stood"
+   ],
+   "shows": "wipe at 'fell': houses become rubble mounds, temple still up, FELL / STOOD labels"
+  },
+  {
+   "line": 16,
+   "nouns": [
+    "new buildings",
+    "AAC blocks",
+    "air bubbles"
+   ],
+   "shows": "icon card: 🏢, ⬜ AAC BLOCK, 🫧 AIR BUBBLES"
+  },
+  {
+   "line": 17,
+   "nouns": [
+    "weigh",
+    "a third",
+    "normal brick"
+   ],
+   "shows": "picto rows: 3 light blocks against 9 bricks"
+  },
+  {
+   "line": 18,
+   "nouns": [
+    "bricks",
+    "air"
+   ],
+   "shows": "back on the temple by satellite, 🧱 at 'bricks' and 🫧 at 'air'"
+  },
+  {
+   "line": 19,
+   "nouns": [
+    "quiz"
+   ],
+   "shows": "quiz card"
+  }
+ ]
+}
