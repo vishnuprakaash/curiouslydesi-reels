@@ -84,6 +84,7 @@ again line by line against your spec.
    (add a `show` pictogram, a diorama element, a picto chart, zoom the map) before writing it into
    `_visual_audit` (spec_guide "Show what you say"). `make_reel --check` fails without a full audit
    or with a route the camera is too far out to show moving.
+   **Mechanism check (Vishnu, Dec 22):** for every scene explaining a scientific or physical idea (refraction, curvature, pressure, heat, forces...), say in `_visual_audit` what visibly happens on screen (e.g. a ray bends through the layers, the horizon curves up and hides the base). Labelled slabs, icons or text standing in for the mechanism fail; redraw it, in a painting prompt for film style too.
    **Text check (Vishnu, Dec 12):** in the preview sheet, no label, headline, caption or card may
    overlap another. Fix by moving `side`, dropping a label or splitting the scene.
    **Flow check (Vishnu, Dec 10):** read the lines aloud in order. Does each one follow from the
