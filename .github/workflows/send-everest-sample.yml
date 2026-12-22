@@ -18,13 +18,17 @@ jobs:
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -u
+          if [ -z "$CHAT" ]; then
+            CHAT=$(TELEGRAM_BOT_TOKEN="$TOKEN" python3 -c "import sys;sys.path.insert(0,'pipeline');import deliver,os;print(deliver.chat_id(os.environ['TELEGRAM_BOT_TOKEN']))")
+          fi
+          [ -n "$CHAT" ] && echo "chat id resolved"
           for i in 1 2 3; do
             code=$(curl -sS -o resp.json -w '%{http_code}' --max-time 600 \
               "https://api.telegram.org/bot${TOKEN}/sendVideo" \
               --form-string "chat_id=${CHAT}" \
               --form-string "caption=Everest film sample (50 s)" \
               --form-string "supports_streaming=true" \
-              --form-string "width=640" --form-string "height=1136" \
+              --form-string "width=1080" --form-string "height=1920" \
               -F "video=@send/everest-film-sample.mp4" \
               -F "thumbnail=@send/cover.jpg" ) || code=curlfail
             ok=$(python3 -c "import json;print(json.load(open('resp.json')).get('ok'))" 2>/dev/null || echo none)
