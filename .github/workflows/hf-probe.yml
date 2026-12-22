@@ -1,0 +1,17 @@
+name: HF probe
+on:
+  push:
+    branches: [claude/project-thread-nvf5cj]
+    paths: [.github/workflows/hf-probe.yml]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for q in "FLUX.2-klein-4B" "FLUX.2-klein" "flux-2-klein-4b"; do
+            echo "== search $q"; curl -s "https://huggingface.co/api/models?search=$q&limit=30" | python3 -c "import sys,json;[print(m['id']) for m in json.load(sys.stdin)]"
+          done
+          for r in leejet/FLUX.2-klein-4B-GGUF unsloth/FLUX.2-klein-4B-GGUF black-forest-labs/FLUX.2-klein-4B Comfy-Org/flux2-klein-4B Qwen/Qwen3-4B-GGUF; do
+            echo "== $r"; curl -s "https://huggingface.co/api/models/$r" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('gated'),[s['rfilename'] for s in d.get('siblings',[])] if 'siblings' in d else d)" 2>&1 | head -c 1500
+          done
