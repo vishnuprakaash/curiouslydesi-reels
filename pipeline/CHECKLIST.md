@@ -31,6 +31,7 @@ A newer correction replaces an older one: edit the line, do not add a second one
 - Mix styles to suit each line, with soft transitions, one palette and one type style. No jarring breaks.
 - [auto] The satellite map for the opening and the first move to a place. Never replace it with another map style.
 - Zoom until movement is obvious. Nothing mismatched (no boat for "fish move in", no kidney beans for dal).
+- A graphic for a scientific or physical idea must literally DEPICT the mechanism (Vishnu, Dec 22: stacked labelled slabs for "air bends light, Earth curves" showed nothing): a light ray visibly bending through the layers, a curved horizon hiding the base. Never a generic stand-in with labels.
 - Amounts of things are pictograms of those things, not bare graphs.
 - No overlapping text. Look at the stills yourself before sending anything.
 
@@ -38,8 +39,11 @@ A newer correction replaces an older one: edit the line, do not add a second one
 - Illustrated, never photo-real (no Instagram AI label needed, and no fake "real" footage).
 - Check each image: the named thing is clearly there, dress and tools fit the year, no garbled lettering,
   no broken hands or faces. Never present a painted face as a real person's likeness.
+- A painted scene for a physical idea paints the mechanism itself (ray refracting, horizon curving over the base), with a drawn addition animating it.
 - A painted scene must move: camera, depth, light, weather or drawn additions. A still picture is a slide.
 - Free tools and licences that allow commercial use only.
+
+- Film style is the daily style from Dec 23 2026: `film` block in every spec (spec_guide "Film style"), old-style scenes kept as the fallback.
 
 ## Delivery and working rules
 - Free only. No paid APIs, credits or subscriptions. Secrets go in GitHub secrets, never in chat.
