@@ -1,0 +1,1 @@
+Test A: 2.5D depth parallax (free Depth Anything V2 small on CPU). Same 4 Everest paintings, now with real depth: foreground and background slide at different speeds, drifting mist, flying birds. 20 s clip made in 26 s on a 4-core CPU. Prototype, not tuned.

@@ -1,0 +1,16 @@
+name: Motion samples
+# One-off: pushing files under motion-samples/ sends the videos there to Telegram.
+on:
+  push:
+    paths: ["motion-samples/**"]
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 pipeline/send_motion_samples.py
