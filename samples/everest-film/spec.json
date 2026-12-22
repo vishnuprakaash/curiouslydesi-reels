@@ -1,0 +1,44 @@
+{
+ "lines": [
+  "Everest was measured without going near it.",
+  "You learnt its height in school. Here is how they first got it.",
+  "In {1849|eighteen forty-nine}, surveyors on India's northern plains aimed a heavy brass telescope at a tiny white tip.",
+  "It was more than {170 km|a hundred and seventy kilometres} away, and they called it Peak {15|fifteen}.",
+  "Six different spots gave six different heights. The average was {29,002|twenty-nine thousand and two} feet, the highest on Earth.",
+  "In Kolkata, Radhanath Sikdar headed the survey's human computers. Historians still argue how big his part was.",
+  "Today, with satellites, it's only about {30|thirty} feet higher.",
+  "Quick quiz: what did the surveyors call Everest? Comment your answer, and take today's quiz on {DailyQuiz.in|Daily Quiz dot in}."
+ ],
+ "scenes": [
+  {
+   "from_line": 0
+  },
+  {
+   "from_line": 1
+  },
+  {
+   "from_line": 2
+  },
+  {
+   "from_line": 3
+  },
+  {
+   "from_line": 4
+  },
+  {
+   "from_line": 5
+  },
+  {
+   "from_line": 6
+  },
+  {
+   "from_line": 7
+  }
+ ],
+ "say": {
+  "Kolkata": "কলকাতা",
+  "Radhanath Sikdar": "রাধানাথ শিকদার",
+  "Radhanath": "রাধানাথ",
+  "Sikdar": "শিকদার"
+ }
+}

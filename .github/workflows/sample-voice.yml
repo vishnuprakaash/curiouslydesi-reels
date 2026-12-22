@@ -1,0 +1,31 @@
+name: Sample voice (branch only)
+# One Gemini request: voices samples/*/spec.json with the daily reel's voice settings and commits the audio back.
+on:
+  push:
+    branches: [claude/project-thread-gf360o]
+    paths: ["samples/everest-film/spec.json"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy soundfile faster-whisper
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_VOICE: Charon
+          GEMINI_STYLE: "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal"
+        run: |
+          W=samples/everest-film
+          python pipeline/voice.py $W --engine gemini
+          grep -q '"engine": "gemini"' $W/timing.json
+          git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"
+          git add $W/voice.wav $W/timing.json
+          git commit -qm "Sample voice [skip ci]" && git push -q
