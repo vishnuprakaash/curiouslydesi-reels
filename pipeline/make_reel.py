@@ -109,6 +109,9 @@ def show_rule(spec):
     return ["show what you say: " + b for b in bad]
 
 
+GATE_EXIT = 3  # reel.yml reads this: the script was refused, so an automatic retry cannot help
+
+
 def visual_gate(spec, name, notify=False):
     """Hard stop (Vishnu, Dec 17): a spec that breaks the visual rules is not rendered, so a reel that
     is mostly narration over a bare map can never ship. Runs before the voice, so it costs no TTS quota."""
@@ -130,8 +133,8 @@ def visual_gate(spec, name, notify=False):
                          + visual_check.summary(stats) + "\n\n" + "\n".join("• " + e for e in errors))[:3900]})
         except Exception as e:
             print("telegram alert failed:", e)
-    raise SystemExit("visual check FAILED: fix the scenes in the spec (see FAIL lines above); "
-                     "nothing was rendered")
+    print("visual check FAILED: fix the scenes in the spec (see FAIL lines above); nothing was rendered", file=sys.stderr)
+    raise SystemExit(GATE_EXIT)
 
 
 def main():

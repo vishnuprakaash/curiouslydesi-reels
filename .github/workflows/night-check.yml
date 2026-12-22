@@ -1,0 +1,38 @@
+name: Night check
+
+# Is today's reel made? If the script is there but the reel is not, start the render again; if there
+# is no script, say so on Telegram. The Claude safety task starts this at 2:17 and 5:17 AM IST
+# (pipeline/NIGHT_CHECK.md). GitHub's own timer (4:10 and 8:40 AM IST, often hours late) is the backup
+# for a night when Claude itself is unreachable.
+on:
+  schedule:
+    - cron: "40 22 * * *"
+    - cron: "10 3 * * *"
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "Only send this text to Telegram (blank = check today's reel)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: night-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MESSAGE: ${{ github.event.inputs.message }}
+        run: |
+          if [ -n "$MESSAGE" ]; then python3 pipeline/night_check.py alert; else python3 pipeline/night_check.py check; fi

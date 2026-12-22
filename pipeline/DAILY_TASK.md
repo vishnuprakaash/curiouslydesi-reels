@@ -1,4 +1,4 @@
-# Daily script task (run by the scheduled Claude task each morning)
+# Daily script task (run by the scheduled Claude task at 12:05 AM IST)
 
 You are writing today's Curiously Desi reel. The GitHub Action renders it automatically once
 your spec file is pushed, so your whole job is a correct, well-researched `specs/<date>.json`.
@@ -109,5 +109,13 @@ your spec file is pushed, so your whole job is a correct, well-researched `specs
    `main`. Use today's date in India (Asia/Kolkata) for `<date>`, format YYYY-MM-DD. Do not commit
    anything under `out/`.
 
-If something blocks you (no web search, a push refused), stop and say so plainly in your final
-message instead of pushing a half-checked script.
+## If something fails
+It is the middle of the night, so nobody can help: retry first, then hand over to the next check.
+- **Any network step** (clone, pip/npm install, web search, preview): try up to 4 times, waiting about
+  30 s, 2 min and 5 min in between.
+- **Push refused or connection lost:** `git fetch origin main`. If `specs/<date>.json` is now on
+  main, another run finished first: drop your commit and stop. Otherwise `git pull --rebase origin main`
+  and push again, up to 5 tries with the same waits. Afterwards confirm the commit is on `origin/main`.
+- **Still blocked:** never push a half-checked script. Say plainly in your final message what blocked
+  you. The safety check at 2:17 and 5:17 AM IST (`pipeline/NIGHT_CHECK.md`) writes a missing script
+  or restarts a missing render. A failed render restarts itself, so do not start one from here.
