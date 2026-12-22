@@ -1,0 +1,578 @@
+{
+ "duration": 48.166,
+ "engine": "gemini",
+ "voice": "Charon",
+ "model": "gemini-3.8-flash-tts",
+ "tempo": 0.95,
+ "lines": [
+  {
+   "text": "Everest was measured without going near it.",
+   "spoken": "Everest was measured without going near it.",
+   "start": 0.0,
+   "end": 3.12,
+   "words": [
+    {
+     "w": "Everest",
+     "start": 0.0,
+     "end": 0.48
+    },
+    {
+     "w": "was",
+     "start": 0.48,
+     "end": 0.84
+    },
+    {
+     "w": "measured",
+     "start": 0.84,
+     "end": 1.34
+    },
+    {
+     "w": "without",
+     "start": 1.34,
+     "end": 1.8
+    },
+    {
+     "w": "going",
+     "start": 1.8,
+     "end": 2.54
+    },
+    {
+     "w": "near",
+     "start": 2.54,
+     "end": 2.84
+    },
+    {
+     "w": "it.",
+     "start": 2.84,
+     "end": 3.12
+    }
+   ]
+  },
+  {
+   "text": "You learnt its height in school. Here is how they first got it.",
+   "spoken": "You learnt its height in school. Here is how they first got it.",
+   "start": 3.82,
+   "end": 7.0,
+   "words": [
+    {
+     "w": "You",
+     "start": 3.82,
+     "end": 3.94
+    },
+    {
+     "w": "learnt",
+     "start": 3.94,
+     "end": 4.08
+    },
+    {
+     "w": "its",
+     "start": 4.08,
+     "end": 4.28
+    },
+    {
+     "w": "height",
+     "start": 4.28,
+     "end": 4.44
+    },
+    {
+     "w": "in",
+     "start": 4.44,
+     "end": 4.58
+    },
+    {
+     "w": "school.",
+     "start": 4.58,
+     "end": 4.8
+    },
+    {
+     "w": "Here",
+     "start": 5.46,
+     "end": 5.72
+    },
+    {
+     "w": "is",
+     "start": 5.72,
+     "end": 5.96
+    },
+    {
+     "w": "how",
+     "start": 5.96,
+     "end": 6.12
+    },
+    {
+     "w": "they",
+     "start": 6.12,
+     "end": 6.24
+    },
+    {
+     "w": "first",
+     "start": 6.24,
+     "end": 6.52
+    },
+    {
+     "w": "got",
+     "start": 6.52,
+     "end": 6.78
+    },
+    {
+     "w": "it.",
+     "start": 6.78,
+     "end": 7.0
+    }
+   ]
+  },
+  {
+   "text": "In 1849, surveyors on India's northern plains aimed a heavy brass telescope at a tiny white tip.",
+   "spoken": "In eighteen forty nine, surveyors on India's northern plains aimed a heavy brass telescope at a tiny white tip.",
+   "start": 7.74,
+   "end": 15.62,
+   "words": [
+    {
+     "w": "In",
+     "start": 7.74,
+     "end": 7.82
+    },
+    {
+     "w": "1849,",
+     "start": 7.82,
+     "end": 9.3
+    },
+    {
+     "w": "surveyors",
+     "start": 9.3,
+     "end": 10.02
+    },
+    {
+     "w": "on",
+     "start": 10.02,
+     "end": 10.14
+    },
+    {
+     "w": "India's",
+     "start": 10.14,
+     "end": 10.72
+    },
+    {
+     "w": "northern",
+     "start": 10.72,
+     "end": 11.08
+    },
+    {
+     "w": "plains",
+     "start": 11.08,
+     "end": 11.5
+    },
+    {
+     "w": "aimed",
+     "start": 11.5,
+     "end": 12.16
+    },
+    {
+     "w": "a",
+     "start": 12.16,
+     "end": 12.42
+    },
+    {
+     "w": "heavy",
+     "start": 12.42,
+     "end": 12.8
+    },
+    {
+     "w": "brass",
+     "start": 12.8,
+     "end": 13.14
+    },
+    {
+     "w": "telescope",
+     "start": 13.14,
+     "end": 13.84
+    },
+    {
+     "w": "at",
+     "start": 13.84,
+     "end": 14.42
+    },
+    {
+     "w": "a",
+     "start": 14.42,
+     "end": 14.54
+    },
+    {
+     "w": "tiny",
+     "start": 14.54,
+     "end": 14.96
+    },
+    {
+     "w": "white",
+     "start": 14.96,
+     "end": 15.32
+    },
+    {
+     "w": "tip.",
+     "start": 15.32,
+     "end": 15.62
+    }
+   ]
+  },
+  {
+   "text": "It was about 160 km away, and they called it Peak 15.",
+   "spoken": "It was about a hundred and sixty kilometres away, and they called it Peak fifteen.",
+   "start": 16.38,
+   "end": 21.78,
+   "words": [
+    {
+     "w": "It",
+     "start": 16.38,
+     "end": 16.5
+    },
+    {
+     "w": "was",
+     "start": 16.5,
+     "end": 16.6
+    },
+    {
+     "w": "about",
+     "start": 16.6,
+     "end": 16.8
+    },
+    {
+     "w": "160 km",
+     "start": 16.8,
+     "end": 18.26
+    },
+    {
+     "w": "away,",
+     "start": 18.26,
+     "end": 18.84
+    },
+    {
+     "w": "and",
+     "start": 19.42,
+     "end": 19.52
+    },
+    {
+     "w": "they",
+     "start": 19.52,
+     "end": 19.62
+    },
+    {
+     "w": "called",
+     "start": 19.62,
+     "end": 19.82
+    },
+    {
+     "w": "it",
+     "start": 19.82,
+     "end": 20.0
+    },
+    {
+     "w": "Peak",
+     "start": 20.0,
+     "end": 20.26
+    },
+    {
+     "w": "15.",
+     "start": 20.26,
+     "end": 21.78
+    }
+   ]
+  },
+  {
+   "text": "Six different spots gave six different heights. The average was 29,002 feet, the highest on Earth.",
+   "spoken": "Six different spots gave six different heights. The average was twenty nine thousand and two feet, the highest on Earth.",
+   "start": 21.78,
+   "end": 29.88,
+   "words": [
+    {
+     "w": "Six",
+     "start": 21.78,
+     "end": 22.82
+    },
+    {
+     "w": "different",
+     "start": 22.82,
+     "end": 23.12
+    },
+    {
+     "w": "spots",
+     "start": 23.12,
+     "end": 23.48
+    },
+    {
+     "w": "gave",
+     "start": 23.48,
+     "end": 23.96
+    },
+    {
+     "w": "six",
+     "start": 23.96,
+     "end": 24.4
+    },
+    {
+     "w": "different",
+     "start": 24.4,
+     "end": 24.74
+    },
+    {
+     "w": "heights.",
+     "start": 24.74,
+     "end": 25.02
+    },
+    {
+     "w": "The",
+     "start": 25.68,
+     "end": 25.76
+    },
+    {
+     "w": "average",
+     "start": 25.76,
+     "end": 25.98
+    },
+    {
+     "w": "was",
+     "start": 25.98,
+     "end": 26.32
+    },
+    {
+     "w": "29,002",
+     "start": 26.32,
+     "end": 27.98
+    },
+    {
+     "w": "feet,",
+     "start": 27.98,
+     "end": 28.26
+    },
+    {
+     "w": "the",
+     "start": 28.64,
+     "end": 28.88
+    },
+    {
+     "w": "highest",
+     "start": 28.88,
+     "end": 29.26
+    },
+    {
+     "w": "on",
+     "start": 29.26,
+     "end": 29.64
+    },
+    {
+     "w": "Earth.",
+     "start": 29.64,
+     "end": 29.88
+    }
+   ]
+  },
+  {
+   "text": "In Kolkata, Radhanath Sikdar headed the survey's human computers. Historians still argue how big his part was.",
+   "spoken": "In Kolkata, Radhanath Sikdar headed the survey's human computers. Historians still argue how big his part was.",
+   "start": 29.88,
+   "end": 38.74,
+   "words": [
+    {
+     "w": "In",
+     "start": 29.88,
+     "end": 31.7
+    },
+    {
+     "w": "Kolkata,",
+     "start": 31.7,
+     "end": 32.12
+    },
+    {
+     "w": "Radhanath",
+     "start": 32.6,
+     "end": 33.12
+    },
+    {
+     "w": "Sikdar",
+     "start": 33.12,
+     "end": 33.56
+    },
+    {
+     "w": "headed",
+     "start": 33.56,
+     "end": 33.98
+    },
+    {
+     "w": "the",
+     "start": 33.98,
+     "end": 34.18
+    },
+    {
+     "w": "survey's",
+     "start": 34.18,
+     "end": 34.68
+    },
+    {
+     "w": "human",
+     "start": 34.68,
+     "end": 35.0
+    },
+    {
+     "w": "computers.",
+     "start": 35.0,
+     "end": 35.4
+    },
+    {
+     "w": "Historians",
+     "start": 36.38,
+     "end": 36.82
+    },
+    {
+     "w": "still",
+     "start": 36.82,
+     "end": 37.16
+    },
+    {
+     "w": "argue",
+     "start": 37.16,
+     "end": 37.4
+    },
+    {
+     "w": "how",
+     "start": 37.4,
+     "end": 37.74
+    },
+    {
+     "w": "big",
+     "start": 37.74,
+     "end": 38.0
+    },
+    {
+     "w": "his",
+     "start": 38.0,
+     "end": 38.24
+    },
+    {
+     "w": "part",
+     "start": 38.24,
+     "end": 38.44
+    },
+    {
+     "w": "was.",
+     "start": 38.44,
+     "end": 38.74
+    }
+   ]
+  },
+  {
+   "text": "Today, with satellites, it's only about 30 feet higher.",
+   "spoken": "Today, with satellites, it's only about thirty feet higher.",
+   "start": 39.56,
+   "end": 42.92,
+   "words": [
+    {
+     "w": "Today,",
+     "start": 39.56,
+     "end": 39.76
+    },
+    {
+     "w": "with",
+     "start": 40.02,
+     "end": 40.16
+    },
+    {
+     "w": "satellites,",
+     "start": 40.16,
+     "end": 40.42
+    },
+    {
+     "w": "it's",
+     "start": 41.18,
+     "end": 41.28
+    },
+    {
+     "w": "only",
+     "start": 41.28,
+     "end": 41.56
+    },
+    {
+     "w": "about",
+     "start": 41.56,
+     "end": 41.88
+    },
+    {
+     "w": "30",
+     "start": 41.88,
+     "end": 42.32
+    },
+    {
+     "w": "feet",
+     "start": 42.32,
+     "end": 42.62
+    },
+    {
+     "w": "higher.",
+     "start": 42.62,
+     "end": 42.92
+    }
+   ]
+  },
+  {
+   "text": "Quick quiz: what did the surveyors call Everest? Comment your answer.",
+   "spoken": "Quick quiz: what did the surveyors call Everest? Comment your answer.",
+   "start": 43.96,
+   "end": 47.54,
+   "words": [
+    {
+     "w": "Quick",
+     "start": 43.96,
+     "end": 43.96
+    },
+    {
+     "w": "quiz:",
+     "start": 43.96,
+     "end": 44.14
+    },
+    {
+     "w": "what",
+     "start": 44.86,
+     "end": 44.86
+    },
+    {
+     "w": "did",
+     "start": 44.86,
+     "end": 45.0
+    },
+    {
+     "w": "the",
+     "start": 45.0,
+     "end": 45.12
+    },
+    {
+     "w": "surveyors",
+     "start": 45.12,
+     "end": 45.62
+    },
+    {
+     "w": "call",
+     "start": 45.62,
+     "end": 45.96
+    },
+    {
+     "w": "Everest?",
+     "start": 45.96,
+     "end": 46.16
+    },
+    {
+     "w": "Comment",
+     "start": 46.94,
+     "end": 47.08
+    },
+    {
+     "w": "your",
+     "start": 47.08,
+     "end": 47.36
+    },
+    {
+     "w": "answer.",
+     "start": 47.36,
+     "end": 47.54
+    }
+   ]
+  }
+ ]
+}
