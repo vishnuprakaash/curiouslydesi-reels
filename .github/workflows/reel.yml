@@ -1,7 +1,8 @@
 name: Make reel
 
-# A new script lands in specs/ (written each morning by the scheduled Claude task) -> render it
-# and send it to Telegram. You can also run it by hand from the Actions tab for any spec.
+# A new script lands in specs/ (written just after midnight IST by the scheduled Claude task) -> render
+# it and send it to Telegram. A failed render alerts Telegram and starts itself again, up to 3 tries.
+# You can also run it by hand from the Actions tab for any spec.
 on:
   push:
     branches: [main]
@@ -16,6 +17,10 @@ on:
         description: "Send to Telegram"
         type: boolean
         default: true
+      attempt:
+        description: "Try number (set by the automatic retry; leave as 1)"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
@@ -29,6 +34,10 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 100
+    outputs:
+      spec: ${{ steps.pick.outputs.spec }}
+      gate: ${{ steps.make.outputs.gate }}
+      saved: ${{ steps.save.outcome == 'success' && 'yes' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,13 +70,16 @@ jobs:
 
       - name: Install tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
-          pip install -q -r requirements.txt
-          pip install -q git+https://github.com/huggingface/parler-tts.git
-          pip install -q -U "protobuf>=5.28" sentencepiece
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          retry pip install -q -r requirements.txt
+          retry pip install -q git+https://github.com/huggingface/parler-tts.git
+          retry pip install -q -U "protobuf>=5.28" sentencepiece
           TV=$(python -c "import importlib.metadata as m; print(m.version('torch').split('+')[0])")
           AV=$(python -c "import importlib.metadata as m; print(m.version('torchaudio').split('+')[0])" 2>/dev/null || echo "$TV")
-          pip install -q --force-reinstall --no-deps "torch==$TV" "torchaudio==$AV" --index-url https://download.pytorch.org/whl/cpu
+          retry pip install -q --force-reinstall --no-deps "torch==$TV" "torchaudio==$AV" --index-url https://download.pytorch.org/whl/cpu
+          (cd studio && retry npm ci --no-audit --no-fund)
 
       - name: Cache voice + Whisper models
         uses: actions/cache@v4
@@ -86,6 +98,7 @@ jobs:
           key: hyperframes-0.8.34-v1
 
       - name: Make the reel
+        id: make
         env:
           TELEGRAM_BOT_TOKEN: ${{ (github.event.inputs.deliver != 'false') && secrets.TELEGRAM_BOT_TOKEN || '' }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -98,27 +111,16 @@ jobs:
           GEMINI_VOICE: Charon
           GEMINI_STYLE: "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          IG_AUTOPOST: ${{ secrets.IG_ACCESS_TOKEN != '' && '1' || '' }}
-        run: python pipeline/make_reel.py "${{ steps.pick.outputs.spec }}"
-
-      - name: Tell Telegram the render failed
-        if: failure()
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python - <<'PY' || true
-          import os, sys
-          sys.path.insert(0, "pipeline")
-          import deliver
-          t = os.environ.get("TELEGRAM_BOT_TOKEN")
-          cid = deliver.chat_id(t) if t else None
-          if cid:
-              deliver.call(t, "sendMessage", {"chat_id": cid, "text": "⚠️ Reel render FAILED for ${{ steps.pick.outputs.name }}. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"})
-          PY
+          rc=0
+          python pipeline/make_reel.py "${{ steps.pick.outputs.spec }}" --no-deliver || rc=$?
+          # 3 = the visual check refused the script, so rendering the same script again is pointless
+          if [ "$rc" = 3 ]; then echo "gate=yes" >> "$GITHUB_OUTPUT"; fi
+          exit $rc
 
+      # Saved before sending, so a Telegram problem never costs a finished reel (the 7:05 PM post uses this copy).
       - name: Keep a copy (downloadable for 3 days, then auto-deleted)
-        if: always()
+        id: save
         uses: actions/upload-artifact@v4
         with:
           name: reel-${{ steps.pick.outputs.name }}
@@ -128,6 +130,16 @@ jobs:
             out/${{ steps.pick.outputs.name }}/qa/sheet.jpg
             out/${{ steps.pick.outputs.name }}/timing.json
           retention-days: 3
+
+      - name: Send to Telegram
+        if: github.event.inputs.deliver != 'false'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_RETRY_WAITS: "15,60,180"
+          IG_AUTOPOST: ${{ secrets.IG_ACCESS_TOKEN != '' && '1' || '' }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then python pipeline/deliver.py "out/${{ steps.pick.outputs.name }}"; fi
 
       - name: Save the Telegram chat id
         if: always()
@@ -150,3 +162,25 @@ jobs:
               gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" && echo "deleted $id"
             fi
           done
+
+  # A separate job on a fresh runner, so it still works when the render's machine died, filled up or timed out.
+  after-failure:
+    needs: render
+    if: ${{ !cancelled() && needs.render.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Alert Telegram and start another try
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SPEC: ${{ needs.render.outputs.spec }}
+          GATE: ${{ needs.render.outputs.gate }}
+          SAVED: ${{ needs.render.outputs.saved }}
+          ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
+          SEND: ${{ github.event.inputs.deliver || 'true' }}
+          REF: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 pipeline/night_check.py after-failure

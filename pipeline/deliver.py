@@ -4,7 +4,7 @@
 Env: TELEGRAM_BOT_TOKEN (required), TELEGRAM_CHAT_ID (optional: if missing, the chat of the most
 recent message sent to the bot is used, so just press Start on the bot once).
 """
-import json, os, sys, urllib.request, uuid
+import http.client, json, os, sys, time, urllib.error, urllib.request, uuid
 
 API = "https://api.telegram.org/bot{}/{}"
 
@@ -23,8 +23,19 @@ def call(token, method, fields=None, files=None):
         req = urllib.request.Request(url, data=bytes(body), headers={"Content-Type": f"multipart/form-data; boundary={b}"})
     else:
         req = urllib.request.Request(url, data=json.dumps(fields or {}).encode(), headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        res = json.load(r)
+    # Network drops, rate limits and Telegram's own errors are retried; a refused request is not.
+    waits = [int(w) for w in os.environ.get("TELEGRAM_RETRY_WAITS", "5,20,60").split(",") if w.strip()]
+    for wait in (*waits, None):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                res = json.load(r)
+            break
+        except (OSError, http.client.HTTPException) as e:
+            refused = isinstance(e, urllib.error.HTTPError) and e.code != 429 and e.code < 500
+            if refused or wait is None:
+                raise
+            print(f"Telegram {method}: {type(e).__name__} {e}; again in {wait}s", flush=True)
+            time.sleep(wait)
     if not res.get("ok"):
         raise RuntimeError(f"Telegram {method} failed: {res}")
     return res["result"]
