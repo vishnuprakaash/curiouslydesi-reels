@@ -3,6 +3,9 @@
 You are writing today's Curiously Desi reel. The GitHub Action renders it automatically once
 your spec file is pushed, so your whole job is a correct, well-researched `specs/<date>.json`.
 
+**Read `pipeline/CHECKLIST.md` first** (every correction Vishnu has made). Before pushing, go through it
+again line by line against your spec.
+
 0. **Already done?** If `specs/<today's IST date>.json` already exists on main (Vishnu sometimes
    has it made the night before), stop: do nothing and push nothing.
 1. **Pick the topic (scouting + scoring + variety).** This step replaces any instruction elsewhere

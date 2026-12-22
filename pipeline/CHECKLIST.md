@@ -1,0 +1,50 @@
+# Vishnu's corrections checklist (every reel, every style)
+
+Everything Vishnu has corrected since the first reel (Dec 8 to Dec 22, 2026), so no new style brings an old
+mistake back. Read it before writing a spec, and check the finished frames and audio against it.
+The detail lives in `spec_guide.md` and `DAILY_TASK.md`. "[auto]" marks rules `make_reel --check` enforces.
+A newer correction replaces an older one: edit the line, do not add a second one.
+
+## Story and script
+- Hook of at most 8 words, spoken first. A statement hook is followed at once by the "why".
+- The opening card says the same as line 0 and shows no number that has not been spoken.
+- Flow over length: every line follows from the one before. Never cram or cut connecting steps.
+- Explain with curiosity; show by line 3 how it touches the viewer's own life. Anecdotes and humour only where natural.
+- Quiet pride where it fits; sourced impact of national programmes where relevant. No party politics, religion or caste.
+- Uncommon topics, never repeated, pillars rotate. A slow-reveal story about 1 reel in 3, never twice running.
+- Check every claim in 2 reliable sources. If the queued hook is shaky, change the angle and say so.
+- Ends with a quiz question, comment prompt and the DailyQuiz.in tie-in. Sources go with every reel.
+
+## Voice and sound
+- Gemini **Charon**, brisk Instagram pace (tempo 0.95). No slow suspense delivery.
+- A clear pause after every sentence; lines must not sound pasted together.
+- Indian names and places in the script of their **own** language (Kerala = കേരളം, never Hindi for a non-Hindi
+  place). Never invent English phonetic or CAPS respellings.
+- Gemini allows about 10 voice requests a day. Do not spend them on tests.
+- Music: documentary pluck, clearly audible (14 LU under the voice). No bell, pop, click or beating sounds.
+
+## Pictures
+- [auto] Every showable noun and action is drawn while it is spoken, line 0 included. Labels do not count.
+- Never a bare map or a still screen while something is being said. Never plain text on slides.
+- Show the crux animated (the field, the wall, the lake), not icons over a map.
+- [auto] Real variety: 4 to 8 studio scenes of at least 3 kinds, never the same frame again from another angle.
+- Mix styles to suit each line, with soft transitions, one palette and one type style. No jarring breaks.
+- [auto] The satellite map for the opening and the first move to a place. Never replace it with another map style.
+- Zoom until movement is obvious. Nothing mismatched (no boat for "fish move in", no kidney beans for dal).
+- Amounts of things are pictograms of those things, not bare graphs.
+- No overlapping text. Look at the stills yourself before sending anything.
+
+## Painted or AI-made scenes
+- Illustrated, never photo-real (no Instagram AI label needed, and no fake "real" footage).
+- Check each image: the named thing is clearly there, dress and tools fit the year, no garbled lettering,
+  no broken hands or faces. Never present a painted face as a real person's likeness.
+- A painted scene must move: camera, depth, light, weather or drawn additions. A still picture is a slide.
+- Free tools and licences that allow commercial use only.
+
+## Delivery and working rules
+- Free only. No paid APIs, credits or subscriptions. Secrets go in GitHub secrets, never in chat.
+- A click-bait but true cover with every reel; reel, cover and caption go to Telegram.
+- Instagram posts at 7:05 PM IST; "skip" to the bot holds it. Dispatching post.yml by hand needs Vishnu's OK.
+- Never start a render or sample Vishnu did not ask for. Do not re-render a delivered reel unless he asks.
+- Merge routine fixes to this repo without asking, and report afterwards.
+- Do not make him wait or repeat himself: check the work before sending it, and save new corrections here.

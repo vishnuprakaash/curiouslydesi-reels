@@ -12,6 +12,8 @@ charts, timelines, comparisons, equations, icon grids, clocks, stamps). Big capt
 voice are added automatically. **Never plan a scene that is only text.** Every scene needs a map
 action (camera move, place, region, route...) or a graphic, and usually both.
 
+Every past correction from Vishnu is listed in `pipeline/CHECKLIST.md`; a spec must pass it.
+
 ## Output format
 
 Reply with ONE JSON object inside a ```json fenced block and nothing after it.
