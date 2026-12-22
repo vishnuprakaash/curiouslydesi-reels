@@ -1,0 +1,859 @@
+{
+ "topic": "Radhanath Sikdar and how Everest's height was found by triangles from the plains",
+ "title": "Everest was measured without anyone climbing it",
+ "hook": {
+  "style": "myth",
+  "kicker": "EVEREST WAS",
+  "big": "NEVER",
+  "small": "CLIMBED TO MEASURE",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "How do you measure a mountain you can't reach?",
+    "cover": "HOW TALL? NO CLIMB"
+   },
+   {
+    "style": "mystery",
+    "line": "A Kolkata man worked out Everest's height.",
+    "cover": "KOLKATA MEASURED EVEREST"
+   }
+  ]
+ },
+ "cover": {
+  "text": "EVEREST, MEASURED WITHOUT CLIMBING",
+  "highlight": "WITHOUT CLIMBING",
+  "kicker": "FROM FLAT GROUND",
+  "scene_line": 14,
+  "at": 0.95
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Radhanath Sikdar": "রাধানাথ শিকদার",
+  "Kolkata": "কলকাতা",
+  "Calcutta": "কলকাতা"
+ },
+ "lines": [
+  "Everest was measured without anyone climbing it.",
+  "So how do you measure a mountain you can't reach?",
+  "In the {1850s|eighteen fifties}, British surveyors in India faced exactly that.",
+  "They stood on flat plains, over {100 miles|a hundred miles} away.",
+  "From there, the peak was a faint spot they called Peak {XV|fifteen}.",
+  "Their trick was the triangle maths you learned in school.",
+  "Measure one line on the ground, then the angle up to the peak from each end.",
+  "One side and two angles are enough to fix the height.",
+  "Six stations did this, and each gave its own answer.",
+  "But air bends light and the Earth curves, so every reading was slightly off.",
+  "Fixing that fell to the chief computer in Calcutta, Radhanath Sikdar.",
+  "Born in Kolkata, he is widely credited with working out the final height.",
+  "His answer averaged out at exactly {29,000 feet|twenty-nine thousand feet}.",
+  "But the Surveyor General feared a round number would sound like a guess, so two feet were added.",
+  "In {1856|eighteen fifty-six}, Peak {XV|fifteen} was announced as the tallest, and later named Everest.",
+  "Today's figure, agreed in {2020|twenty twenty}, is under ten metres above that first answer.",
+  "All of it from angles measured on flat ground.",
+  "Quick quiz: why were two feet added to the answer? Comment below."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 86.925,
+    "lat": 27.9881,
+    "width": 6
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 86.925,
+    "lat": 27.9881,
+    "width": 4.5
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "MOUNT EVEREST",
+     "sub": "8,849 M TODAY",
+     "lon": 86.925,
+     "lat": 27.9881,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "mountain"
+    },
+    {
+     "type": "region",
+     "name": "Nepal",
+     "color": "teal",
+     "label": "NEPAL",
+     "at": "reach"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🧗",
+     "label": "NOBODY CLIMBED",
+     "at": "reach"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 2,
+   "studio": {
+    "kind": "cutout",
+    "time": "dawn",
+    "backdrop": "fields",
+    "dolly": "in",
+    "year": "1850S",
+    "year_at": "eighteen",
+    "props": [
+     {
+      "kind": "tower",
+      "x": 78,
+      "scale": 0.9,
+      "at": "surveyors"
+     },
+     {
+      "kind": "tree",
+      "x": 10
+     }
+    ],
+    "people": [
+     {
+      "pose": "point",
+      "x": 34,
+      "scale": 1.1,
+      "at": "surveyors",
+      "label": "SURVEYORS"
+     },
+     {
+      "pose": "stand",
+      "x": 52,
+      "scale": 1.0,
+      "at": "faced"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 3,
+   "camera": {
+    "lon": 86.4,
+    "lat": 27.1,
+    "width": 4
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "PLAINS STATION",
+     "lon": 85.9,
+     "lat": 26.3,
+     "color": "teal",
+     "side": "l",
+     "at": "flat"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       85.9,
+       26.3
+      ],
+      [
+       86.925,
+       27.9881
+      ]
+     ],
+     "color": "gold",
+     "label": "100+ MILES",
+     "at": "hundred"
+    },
+    {
+     "type": "place",
+     "name": "EVEREST",
+     "lon": 86.925,
+     "lat": 27.9881,
+     "color": "saffron",
+     "side": "r",
+     "at": "away"
+    }
+   ],
+   "show": [
+    {
+     "icon": "👀",
+     "label": "LOOKING NORTH",
+     "at": "stood"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 4,
+   "headline": {
+    "text": "SCHOOL MATHS",
+    "sub": "A TRIANGLE",
+    "color": "teal",
+    "at": "triangle"
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      20
+     ],
+     [
+      100,
+      20
+     ]
+    ],
+    "elements": [
+     {
+      "type": "person",
+      "kind": "traveller",
+      "count": 1,
+      "x": 8,
+      "at": "From"
+     },
+     {
+      "type": "mountain",
+      "x": 88,
+      "height": 60,
+      "width": 34,
+      "snow": true,
+      "label": "PEAK XV",
+      "at": "Peak"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       12,
+       32
+      ],
+      "to": [
+       78,
+       48
+      ],
+      "color": "gold",
+      "label": "FAINT SPOT",
+      "at": "faint"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 38,
+     "zoom": 1.0
+    }
+   }
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      20
+     ],
+     [
+      100,
+      20
+     ]
+    ],
+    "elements": [
+     {
+      "type": "mountain",
+      "x": 86,
+      "height": 60,
+      "width": 30,
+      "snow": true,
+      "label": "PEAK",
+      "at": "peak"
+     },
+     {
+      "type": "person",
+      "kind": "traveller",
+      "count": 1,
+      "x": 10,
+      "at": "Measure"
+     },
+     {
+      "type": "person",
+      "kind": "traveller",
+      "count": 1,
+      "x": 34,
+      "at": "end"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       12,
+       22
+      ],
+      "to": [
+       34,
+       22
+      ],
+      "color": "gold",
+      "label": "BASE LINE",
+      "at": "line"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       12,
+       34
+      ],
+      "to": [
+       78,
+       56
+      ],
+      "color": "teal",
+      "label": "ANGLE",
+      "at": "angle"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       36,
+       34
+      ],
+      "to": [
+       78,
+       56
+      ],
+      "color": "teal",
+      "at": "each"
+     },
+     {
+      "type": "measure",
+      "x": 86,
+      "y0": 20,
+      "y1": 70,
+      "label": "HEIGHT",
+      "color": "saffron",
+      "at": "height"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 38,
+     "zoom": 1.0,
+     "to": {
+      "x": 78,
+      "y": 50,
+      "zoom": 1.8
+     },
+     "to_at": "height",
+     "to_s": 2
+    }
+   }
+  },
+  {
+   "from_line": 8,
+   "studio": {
+    "kind": "chart",
+    "type": "picto",
+    "items": [
+     {
+      "icon": "🔭",
+      "display": "6 STATIONS",
+      "label": " ",
+      "n": 6,
+      "at": "Six",
+      "color": "teal"
+     },
+     {
+      "icon": "📏",
+      "display": "6 ANSWERS",
+      "label": " ",
+      "n": 6,
+      "at": "answer",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "layers",
+    "shape": "slab",
+    "explode_at": "bends",
+    "layers": [
+     {
+      "name": "WARM AIR",
+      "note": "BENDS THE LIGHT",
+      "color": "#e3a05a",
+      "look": "glow",
+      "at": "air"
+     },
+     {
+      "name": "COOL AIR",
+      "note": "BENDS IT AGAIN",
+      "color": "sky",
+      "look": "plain",
+      "at": "bends"
+     },
+     {
+      "name": "CURVED EARTH",
+      "note": "HIDES THE BASE",
+      "color": "soil",
+      "look": "soil",
+      "at": "curves"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 10,
+   "camera": {
+    "lon": 88.36,
+    "lat": 22.57,
+    "width": 5
+   },
+   "headline": {
+    "text": "RADHANATH SIKDAR",
+    "sub": "CHIEF COMPUTER",
+    "color": "gold",
+    "at": "Radhanath"
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "CALCUTTA",
+     "sub": "NOW KOLKATA",
+     "lon": 88.36,
+     "lat": 22.57,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "Calcutta,"
+    },
+    {
+     "type": "region",
+     "name": "West Bengal",
+     "color": "teal",
+     "label": "WEST BENGAL",
+     "at": "Born"
+    },
+    {
+     "type": "zone",
+     "lon": 88.36,
+     "lat": 22.57,
+     "radius_km": 30,
+     "color": "gold",
+     "at": "credited"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🧮",
+     "label": "COMPUTER = DOES THE MATHS",
+     "at": "computer"
+    },
+    {
+     "icon": "📐",
+     "label": "FINAL HEIGHT",
+     "at": "final"
+    }
+   ],
+   "show_y": 560
+  },
+  {
+   "from_line": 12,
+   "studio": {
+    "kind": "chart",
+    "type": "count",
+    "value": 29000,
+    "display": "29,000",
+    "suffix": " FT",
+    "label": "SIKDAR'S ANSWER",
+    "count_at": "exactly"
+   },
+   "headline": {
+    "text": "EXACTLY 29,000 FT",
+    "color": "saffron",
+    "at": "exactly"
+   }
+  },
+  {
+   "from_line": 13,
+   "headline": {
+    "text": "+2 FEET",
+    "sub": "SO IT DOESN'T LOOK ROUNDED",
+    "color": "chili",
+    "at": "two"
+   },
+   "studio": {
+    "kind": "flow",
+    "from_color": "gold",
+    "to_color": "saffron",
+    "stages": [
+     {
+      "icon": "📏",
+      "label": "29,000 FT",
+      "at": "round"
+     },
+     {
+      "icon": "🤔",
+      "label": "LOOKS LIKE A GUESS",
+      "at": "guess"
+     },
+     {
+      "icon": "➕",
+      "label": "+2 FT",
+      "at": "two"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 14,
+   "headline": {
+    "text": "29,002 FT",
+    "sub": "WORLD'S TALLEST",
+    "color": "saffron",
+    "at": "tallest,"
+   },
+   "hero": "tallest,",
+   "studio": {
+    "kind": "wipe",
+    "at": "Today's",
+    "before_label": "1856",
+    "after_label": "2020",
+    "before": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 1,
+     "ground": [
+      [
+       0,
+       20
+      ],
+      [
+       100,
+       20
+      ]
+     ],
+     "elements": [
+      {
+       "type": "mountain",
+       "x": 50,
+       "height": 80,
+       "width": 60,
+       "snow": true,
+       "label": "PEAK XV",
+       "at": "announced"
+      },
+      {
+       "type": "measure",
+       "x": 50,
+       "y0": 20,
+       "y1": 100,
+       "label": "29,002 FT",
+       "color": "saffron",
+       "at": "announced"
+      }
+     ],
+     "frame": {
+      "x": 50,
+      "y": 55,
+      "zoom": 1.1
+     }
+    },
+    "after": {
+     "kind": "diorama",
+     "sky": "day",
+     "clouds": 1,
+     "ground": [
+      [
+       0,
+       20
+      ],
+      [
+       100,
+       20
+      ]
+     ],
+     "elements": [
+      {
+       "type": "mountain",
+       "x": 50,
+       "height": 80.4,
+       "width": 60,
+       "snow": true,
+       "label": "EVEREST"
+      },
+      {
+       "type": "measure",
+       "x": 50,
+       "y0": 20,
+       "y1": 100,
+       "label": "8,848.86 M",
+       "color": "saffron"
+      }
+     ],
+     "frame": {
+      "x": 50,
+      "y": 55,
+      "zoom": 1.1
+     }
+    }
+   }
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 86.5,
+    "lat": 27.3,
+    "width": 3.5
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       85.9,
+       26.3
+      ],
+      [
+       86.925,
+       27.9881
+      ]
+     ],
+     "color": "gold",
+     "label": "FLAT GROUND TO EVEREST",
+     "at": "angles"
+    },
+    {
+     "type": "place",
+     "name": "EVEREST",
+     "lon": 86.925,
+     "lat": 27.9881,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "All"
+    }
+   ],
+   "show": [
+    {
+     "icon": "📐",
+     "label": "JUST ANGLES",
+     "at": "angles"
+    }
+   ],
+   "show_y": 560
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 86.5,
+    "lat": 27.3,
+    "width": 5
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "Why were two feet added to Sikdar's 29,000 ft?",
+  "options": [
+   "Snow on the summit",
+   "A round number sounded like a guess",
+   "The tripod was two feet tall"
+  ],
+  "answer": 1
+ },
+ "caption": "Nobody climbed Everest to measure it. Surveyors on flat ground used triangles, and Kolkata's Radhanath Sikdar is widely credited with working out the final height in the 1850s. Their answer was within about ten metres of today's. Which other everyday number do you think was worked out from far away?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Everest",
+  "#RadhanathSikdar",
+  "#GreatTrigonometricalSurvey",
+  "#IndianHistory",
+  "#HiddenIndia",
+  "#Kolkata"
+ ],
+ "sources": [
+  {
+   "claim": "Sikdar, Chief Computer from 1851, calculated Peak XV at 29,000 ft; Waugh added two feet; announced 1856; Bengali, born in Calcutta",
+   "title": "Radhanath Sikdar (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Radhanath_Sikdar"
+  },
+  {
+   "claim": "Observation stations in the Terai, more than 100 miles from the peak; six independent heights; refraction and curvature corrections; 29,002 ft announced March 1856",
+   "title": "Peak XV: the framework that measured Mount Everest (GPS World)",
+   "url": "https://www.gpsworld.com/peak-xv-the-framework-that-measured-mount-everest/"
+  },
+  {
+   "claim": "Credit debate over who computed the height",
+   "title": "Did Radhanath Sikdar measure the height of Mount Everest first? (The Wire Science)",
+   "url": "https://science.thewire.in/society/history/radhanath-sikdar-measure-height-mount-everest-first/"
+  },
+  {
+   "claim": "Current height 8,848.86 m announced jointly by Nepal and China, 8 Dec 2020",
+   "title": "It's official: Mount Everest is 8,848.86 metres tall (Kathmandu Post)",
+   "url": "https://kathmandupost.com/national/2020/12/08/it-s-official-mount-everest-is-8-848-86-metres-tall"
+  }
+ ],
+ "_fact_check_notes": "Picked: Everest/Sikdar [HOW OFFBEAT] scores uncommon 3, curiosity 4, your life 3, visual 4, verifiable 4 = 18 (hook was the queue's 'first man to calculate Everest was from Kolkata'). Softened: credit is debated (The Wire; Wikipedia says 'calculated' but accounts differ), so the line says 'widely credited'. 29,000 -> 29,002 ft (Waugh, announced 1856) from Wikipedia + GPS World; 'over 100 miles' and six stations/six heights from GPS World. 29,002 ft = 8,839.8 m so 2020 figure is ~9 m higher ('under ten metres'). Tallest claim per 1856 announcement. Not claimed: that Sikdar worked alone, or station names. Gap: no theodolite/surveyor-with-instrument element; people drawn as 'traveller' bundle-carriers in diorama - a surveyor kind would show it better.",
+ "length": "long",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "Everest",
+    "climbing"
+   ],
+   "shows": "satellite dive to Everest; hook card; climbing not drawn (it is the thing that did NOT happen)"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "mountain",
+    "reach"
+   ],
+   "shows": "EVEREST pin, Nepal fill, 🧗 pictogram 'NOBODY CLIMBED'"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "surveyors",
+    "India"
+   ],
+   "shows": "paper cutout surveyors beside a tower, year tag 1850S"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "plains",
+    "100 miles"
+   ],
+   "shows": "station pin, 100+ MILES route to Everest, 👀 pictogram"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "peak",
+    "spot"
+   ],
+   "shows": "diorama: traveller on flat ground, snowy mountain PEAK XV, arrow 'faint spot'"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "triangle",
+    "maths"
+   ],
+   "shows": "same diorama keeps the triangle idea: headline SCHOOL MATHS on 'triangle'"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "line on ground",
+    "angles",
+    "peak"
+   ],
+   "shows": "diorama: two figures, BASE LINE arrow, two ANGLE arrows to the peak"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "side",
+    "angles",
+    "height"
+   ],
+   "shows": "same diorama camera glides to the peak, HEIGHT marker on 'height'"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "six stations",
+    "answers"
+   ],
+   "shows": "picto rows: 6 telescopes, 6 rulers"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "air",
+    "light",
+    "Earth curves"
+   ],
+   "shows": "layers: warm air, cool air, curved earth"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "chief computer",
+    "Calcutta"
+   ],
+   "shows": "Calcutta pin, West Bengal fill, 🧮 on 'computer'"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "Kolkata",
+    "final height"
+   ],
+   "shows": "same map: zone on Kolkata, 📐 FINAL HEIGHT"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "29",
+    "000 feet"
+   ],
+   "shows": "count-up chart 29,000 FT"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "round number",
+    "guess",
+    "two feet"
+   ],
+   "shows": "flow: 29,000 FT, guess face, +2 FT"
+  },
+  {
+   "line": 14,
+   "nouns": [
+    "1856",
+    "peak",
+    "tallest",
+    "Everest"
+   ],
+   "shows": "wipe: snowy peak with 29,002 FT marker"
+  },
+  {
+   "line": 15,
+   "nouns": [
+    "2020 figure",
+    "ten metres"
+   ],
+   "shows": "wipe to 2020: same peak 8,848.86 M"
+  },
+  {
+   "line": 16,
+   "nouns": [
+    "flat ground",
+    "angles"
+   ],
+   "shows": "route from flat ground to Everest, 📐 JUST ANGLES"
+  },
+  {
+   "line": 17,
+   "nouns": [
+    "quiz"
+   ],
+   "shows": "quiz card"
+  }
+ ]
+}

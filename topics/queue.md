@@ -23,7 +23,7 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [SCIENCE] [OFFBEAT] Why some Indian beaches glow blue at night (Noctiluca bioluminescence) | "Some nights, India's waves glow blue."
 - [ ] [DECODED] India's digital public infrastructure (Aadhaar, UPI, DigiLocker): why other countries are adopting it | "Why are other countries copying India's digital plumbing?"
 - [ ] [SCIENCE] Why mustard seeds pop in tadka | "Every tadka has hundreds of tiny explosions in it."
-- [ ] [HOW] [OFFBEAT] How the British surveyors measured Everest from India, and Radhanath Sikdar's calculation | "The first man to calculate Everest's height was from Kolkata."
+- [x] 2026-12-23 [HOW] [OFFBEAT] How the British surveyors measured Everest from India, and Radhanath Sikdar's calculation | "The first man to calculate Everest's height was from Kolkata."
 - [ ] [DECODED] One Nation, One Grid: how India's power grid runs in sync | "A turbine in Assam and your fan in Chennai spin in sync."
 - [ ] [KNOW] 112, the single emergency number | "One number for police, fire and ambulance."
 - [ ] [KNOW] [OFFBEAT] The indelible election ink and the one Mysuru factory that makes it | "The ink on your finger comes from one factory in Mysuru."
