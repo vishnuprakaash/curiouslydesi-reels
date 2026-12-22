@@ -1,0 +1,36 @@
+name: Send Everest film sample
+on:
+  push:
+    branches: [claude/project-thread-sinc92]
+    paths: [.github/workflows/send-everest-sample.yml, send/**]
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-sinc92
+      - name: Send video to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -u
+          for i in 1 2 3; do
+            code=$(curl -sS -o resp.json -w '%{http_code}' --max-time 600 \
+              "https://api.telegram.org/bot${TOKEN}/sendVideo" \
+              --form-string "chat_id=${CHAT}" \
+              --form-string "caption=Everest film sample (50 s)" \
+              --form-string "supports_streaming=true" \
+              --form-string "width=640" --form-string "height=1136" \
+              -F "video=@send/everest-film-sample.mp4" \
+              -F "thumbnail=@send/cover.jpg" ) || code=curlfail
+            ok=$(python3 -c "import json;print(json.load(open('resp.json')).get('ok'))" 2>/dev/null || echo none)
+            echo "attempt $i http=$code ok=$ok"
+            if [ "$ok" = "True" ]; then exit 0; fi
+            python3 -c "import json;d=json.load(open('resp.json'));print(d.get('error_code'),d.get('description'))" 2>/dev/null || true
+            sleep 15
+          done
+          exit 1
