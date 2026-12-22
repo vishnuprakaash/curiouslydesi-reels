@@ -90,7 +90,7 @@ jobs:
 
       - name: Cache the painter (stable-diffusion.cpp build)
         id: sdc
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ~/sdcpp
           key: sdcpp-build-v1
@@ -110,9 +110,17 @@ jobs:
           cp "$(find build -type f -name sd-cli | head -n 1)" ~/sdcpp/sd-cli
           ls -la ~/sdcpp
 
+      - name: Keep the painter for next time
+        if: steps.sdc.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ~/sdcpp
+          key: sdcpp-build-v1
+
       - name: Cache the models
         id: models
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ~/film-models
           key: film-models-v1
@@ -123,11 +131,18 @@ jobs:
           mkdir -p ~/film-models && cd ~/film-models
           get() { out="$1"; shift; for u in "$@"; do for w in 15 60 180; do
             curl -fL --retry 3 -C - -o "$out" "$u" && return 0; echo "failed $u; again in ${w}s"; sleep $w; done; done; return 1; }
-          get flux-2-klein-4b-Q4_K_M.gguf https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf
+          get flux-2-klein-4b-Q4_K_M.gguf https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf
           get Qwen3-4B-Q8_0.gguf https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q8_0.gguf
-          get flux2-vae.safetensors https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/vae/diffusion_pytorch_model.safetensors \
-            https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/main/split_files/vae/flux2-vae.safetensors
-          ls -la
+          get flux2-vae.safetensors https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/vae/diffusion_pytorch_model.safetensors
+              ls -la
+
+      - name: Keep the models for next time
+        if: steps.models.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ~/film-models
+          key: film-models-v1
 
       - name: Paint ${{ matrix.id }}
         env:
