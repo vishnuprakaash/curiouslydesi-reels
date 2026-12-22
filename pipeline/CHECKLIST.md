@@ -41,6 +41,8 @@ A newer correction replaces an older one: edit the line, do not add a second one
 - A painted scene must move: camera, depth, light, weather or drawn additions. A still picture is a slide.
 - Free tools and licences that allow commercial use only.
 
+- Film style is the daily style from Dec 23 2026: `film` block in every spec (spec_guide "Film style"), old-style scenes kept as the fallback.
+
 ## Delivery and working rules
 - Free only. No paid APIs, credits or subscriptions. Secrets go in GitHub secrets, never in chat.
 - A click-bait but true cover with every reel; reel, cover and caption go to Telegram.

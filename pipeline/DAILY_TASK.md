@@ -51,6 +51,11 @@ again line by line against your spec.
    sends it to Telegram with the reel (RULE, Vishnu Dec 13).
    Add a `"say"` map giving every Indian name or word not already in `pipeline/pronounce.json` in its
    own script, copied from a source, never a guessed English respelling (spec_guide "Voice and pronunciation").
+   **Film block (permanent from Dec 23 2026, Vishnu approved the illustrated film style).** Every spec also carries a
+   `"film"` block (spec_guide "Film style"): 5-7 paintings, the segments that say which painting or satellite map
+   is on screen on which line, and a few big-number texts. The spec must STILL pass the full old-style checks
+   (studio scenes, `_visual_audit`...), because that is the fallback: if painting fails or runs late, the reel is
+   made in the old style and still ships. Write the old-style scenes first, then the film block.
 4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
    line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll
    past? If line 0 is a statement, does line 1 raise the "why"? Is there an open loop that the twist
@@ -87,7 +92,7 @@ again line by line against your spec.
 5. **Fact-check pass.** Re-read every line against your sources as a sceptical editor. Fix anything
    overstated. Put a short note on what you checked or softened in a `"_fact_check_notes"` field
    (it is sent to Vishnu with the reel, not shown in the video).
-6. **Validate locally:** `python pipeline/make_reel.py specs/<date>.json --check` must end with
+6. **Validate locally:** also run `python pipeline/film_paint.py check specs/<date>.json` (no output = fine). `python pipeline/make_reel.py specs/<date>.json --check` must end with
    `spec ok (visual check passed)`. It runs `pipeline/visual_check.py`, which measures the scenes
    against the visual rules: 4-8 studio scenes, at least 3 studio kinds, no repeated shot, every
    studio scene animates the thing its line names (a text label popping in is not enough), studio
@@ -111,6 +116,8 @@ again line by line against your spec.
    `topics/queue.md` and `topics/history.md` with the message `Reel script: <title>`, and push to
    `main`. Use today's date in India (Asia/Kolkata) for `<date>`, format YYYY-MM-DD. Do not commit
    anything under `out/`.
+   The render now first paints the film block's paintings (parallel jobs, free, about 40 min), then renders;
+   Telegram says whether the reel is film style or fell back to the old style.
 
 ## If something fails
 It is the middle of the night, so nobody can help: retry first, then hand over to the next check.

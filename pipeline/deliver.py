@@ -69,7 +69,7 @@ def main(work):
     tags = " ".join(spec.get("hashtags", [])[:5])
     src = "\n".join(f"• {s.get('title', '')}: {s.get('url', '')}" for s in spec.get("sources", []))
     with open(os.path.join(work, "reel.mp4"), "rb") as fh:
-        call(token, "sendVideo", {"chat_id": cid, "caption": f"🎬 {title}"[:1000], "supports_streaming": "true",
+        call(token, "sendVideo", {"chat_id": cid, "caption": f"🎬 {title}{' (film style)' if os.path.exists(os.path.join(work, 'film_used')) else ''}"[:1000], "supports_streaming": "true",
                                   "width": "1080", "height": "1920"},
              {"video": ("curiouslydesi-reel.mp4", fh.read(), "video/mp4")})
     cov = os.path.join(work, "cover.jpg")
@@ -104,6 +104,10 @@ def main(work):
         import visual_check
         extra_vc = "🎞️ Visual check (real timings): " + visual_check.summary(json.load(open(vc)))
         call(token, "sendMessage", {"chat_id": cid, "text": extra_vc, "disable_web_page_preview": True})
+    ff = os.path.join(work, "film_failed")
+    if os.path.exists(ff):
+        call(token, "sendMessage", {"chat_id": cid, "text": "⚠️ Film style did not work today, so this reel is in the old style: "
+                                    + open(ff).read()[:600]})
     notes = spec.get("_fact_check_notes")
     if notes:
         call(token, "sendMessage", {"chat_id": cid, "text": "🔎 Fact-check notes:\n" + str(notes)[:3900], "disable_web_page_preview": True})

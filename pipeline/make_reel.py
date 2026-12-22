@@ -137,6 +137,35 @@ def visual_gate(spec, name, notify=False):
     raise SystemExit(GATE_EXIT)
 
 
+def film_video(spec, work):
+    """Film style (Vishnu, Dec 22): painted scenes with camera moves. Returns True when it rendered.
+    Any problem (no film block, a painting missing because generation failed or ran out of time, a bad
+    spec, a render error) returns False and the reel is made in the old style instead, so one ships."""
+    import film_paint
+    if not film_paint.film(spec):
+        return False
+    img = os.environ.get("FILM_IMG") or os.path.join(work, "film_img")
+    try:
+        errs = film_paint.check(spec)
+        miss = [i for i in film_paint.ids(spec) if not os.path.exists(os.path.join(img, f"{i}.png"))]
+        if errs or miss:
+            raise RuntimeError("; ".join(errs) or "paintings missing: " + ", ".join(miss))
+        env = dict(os.environ, FILM_IMG=img)
+        subprocess.run([PY, "pipeline/film.py", work, "video"], check=True, cwd=ROOT, env=env)
+        subprocess.run([PY, "pipeline/film.py", work, "stills"], check=True, cwd=ROOT, env=env)
+        open(os.path.join(work, "film_used"), "w").write("film")
+        return True
+    except Exception as e:
+        print(f"FILM STYLE FAILED, making the reel in the old style: {type(e).__name__}: {e}", flush=True)
+        for f in ("video_noaudio.mp4", "list.txt"):
+            try:
+                os.remove(os.path.join(work, f))
+            except OSError:
+                pass
+        open(os.path.join(work, "film_failed"), "w").write(str(e)[:500])
+        return False
+
+
 def main():
     spec_path = os.path.abspath(sys.argv[1])
     name = os.path.splitext(os.path.basename(spec_path))[0]
@@ -156,11 +185,13 @@ def main():
     dur = json.load(open(os.path.join(work, "timing.json")))["duration"] + 1.0
     kbps = int(min(5000, 40 * 8000 / dur))  # keep the file under Telegram's 50 MB bot limit
     run(PY, "pipeline/render.py", work, "cues")
-    run(PY, "pipeline/render.py", work, "sheet")
-    run(PY, "pipeline/render.py", work, "video")
+    film_done = film_video(spec, work)
+    if not film_done:  # the old studio style: the fallback that always works
+        run(PY, "pipeline/render.py", work, "sheet")
+        run(PY, "pipeline/render.py", work, "video")
     run(PY, "pipeline/mix.py", work)
     import studio_mix as studio  # animated scenes of the subject (Remotion), composited over the map when the spec has any
-    raw = studio.composite(work)
+    raw = None if film_done else studio.composite(work)
     src = ["-i", raw, "-map", "0:v", "-map", "0:a"] if raw else \
         ["-i", os.path.join(work, "video_noaudio.mp4"), "-i", os.path.join(work, "mix.wav"), "-map", "0:v", "-map", "1:a"]
     run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *src, "-c:v", "libx264", "-preset", "medium",

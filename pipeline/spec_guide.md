@@ -480,3 +480,24 @@ be answerable from the reel, and one wrong option should be tempting.
 ### sources
 3 to 6 sources, reliable ones first (government, PIB, RBI, Census, ISRO, IMD, Britannica, major
 newspapers, peer-reviewed or university pages). Every number in `lines` must be covered.
+
+
+## Film style (permanent from Dec 23 2026; Vishnu approved the Everest sample)
+Added to every spec as `"film"`, on top of the normal scenes (which stay as the fallback). Painted, never photo-real.
+```
+"film": {
+ "paintings": {                       // 5-7 (max 7); each is painted by FLUX.2 klein on its own free runner, 640x1136
+   "A": {"seed": 71, "prompt": "<one scene in plain words: who/what, dress and tools of the year, light, composition; leave open sky or ground where captions go>",
+         "mist": [0.66, 0.13, 0.75],   // optional drifting mist band: [height 0-1, thickness, amount]
+         "fx": "snow"}                 // snow | stars | dust (default) | flicker (lamp/fire) | none
+ },
+ "segments": [                        // what is on screen from `at` until the next segment
+   {"at": {"line": 0, "word": "without", "offset": -0.1}, "image": "A", "move": [1.30, 1.04, 0.5, 0.42, 0.5, 0.5]},
+   {"at": 3, "image": "map"}          // "map" = our satellite map with the scene's map items (RULE Dec 18: opening + first move to a place)
+ ],                                    // move = [zoom start, zoom end, centre x/y start, centre x/y end] as picture fractions; every painting must move
+ "texts": [ {"text": "29,000 FT", "at": {"line": 12, "word": "29000"}, "until": 13, "y": 360, "size": 140, "color": "saffron"} ]
+}
+```
+Rules: the reel opens on the map (first painting starts after the opening words); every showable noun is painted while spoken;
+one painting per idea, shown 3-8 s; the quiz card still comes from the old scenes. Check each painting (named thing present, dress fits
+the year, no lettering, no broken hands/faces, no real person's likeness). Old-style headline cards are not drawn in film style, so put key numbers in `texts`.
