@@ -1,0 +1,930 @@
+{
+ "topic": "Thirumalapuram (Tenkasi) Iron Age urn burials and stone-slab chamber, Tamil Nadu State Archaeology Department",
+ "title": "A stone chamber lay hidden under a Tenkasi field",
+ "length": "long",
+ "hook": {
+  "style": "mystery",
+  "kicker": "UNDER A TENKASI FIELD",
+  "big": "A CHAMBER",
+  "small": "NOBODY KNEW",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "What was buried under a field in Tenkasi?",
+    "cover": "WHAT WAS BURIED?"
+   },
+   {
+    "style": "number",
+    "line": "Thirty-five stone slabs lay under Tenkasi.",
+    "cover": "35 STONE SLABS"
+   }
+  ]
+ },
+ "cover": {
+  "text": "WHO WAS BURIED HERE?",
+  "highlight": "BURIED",
+  "kicker": "TENKASI DIG",
+  "scene_line": 5,
+  "at": 0.9
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Tenkasi": "தென்காசி",
+  "Thirumalapuram": "திருமலாபுரம்",
+  "Adichanallur": "ஆதிச்சநல்லூர்",
+  "Tamil Nadu": "தமிழ்நாடு"
+ },
+ "lines": [
+  "A stone chamber lay hidden under Tenkasi.",
+  "Nobody knew it was there, so what was it for?",
+  "Archaeologists dug trenches near Thirumalapuram, a village in southern Tamil Nadu.",
+  "Fields like the ones you pass on any highway look ordinary, until someone digs.",
+  "Their {37|thirty-seven} trenches uncovered a whole burial ground.",
+  "Under the soil stood a rectangle of {35|thirty-five} stone slabs.",
+  "Cobblestones were packed inside it, about {1.5 metres|one and a half metres} deep.",
+  "Around it lay urns, big clay jars used to bury the dead.",
+  "Inside one urn were three tiny gold rings, each about five millimetres across.",
+  "In all, the dig listed {78|seventy-eight} objects of bone, gold, bronze and iron.",
+  "Some of the pottery carried white painted patterns, even what look like a deer and a mountain.",
+  "Pottery like this was found at Adichanallur, a famous burial site in the same region.",
+  "So archaeologists see a link between the two.",
+  "Early reports put it at over {4,000 years|four thousand years} old.",
+  "But that is only a preliminary estimate, and lab tests are still to confirm it.",
+  "If they do, the story of iron in the south may start earlier than we thought.",
+  "Until then, one question stays buried: who were these people?",
+  "Quick quiz: how many stone slabs built the chamber? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 77.3,
+    "lat": 8.98,
+    "width": 6
+   }
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 77.3,
+    "lat": 8.98,
+    "width": 3.2
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "TENKASI",
+     "lon": 77.31,
+     "lat": 8.96,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "Nobody"
+    },
+    {
+     "type": "place",
+     "name": "THIRUMALAPURAM",
+     "sub": "APPROX.",
+     "lon": 77.28,
+     "lat": 9.0,
+     "color": "teal",
+     "side": "l",
+     "at": "Thirumalapuram,"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🪨",
+     "label": "HIDDEN CHAMBER",
+     "at": "there"
+    },
+    {
+     "icon": "⛏️",
+     "label": "TRENCHES",
+     "at": "trenches"
+    },
+    {
+     "icon": "🏘️",
+     "label": "VILLAGE",
+     "at": "village"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 3,
+   "show": [
+    {
+     "icon": "🛣️",
+     "label": "HIGHWAY",
+     "at": "highway"
+    }
+   ],
+   "show_y": 560,
+   "studio": {
+    "kind": "cutout",
+    "time": "dawn",
+    "backdrop": "fields",
+    "dolly": "in",
+    "props": [
+     {
+      "kind": "tree",
+      "x": 12,
+      "scale": 1.0,
+      "at": "fields"
+     },
+     {
+      "kind": "hut",
+      "x": 80,
+      "scale": 0.9,
+      "at": "highway"
+     }
+    ],
+    "people": [
+     {
+      "pose": "walk",
+      "x": 18,
+      "scale": 1.0,
+      "flip": false,
+      "at": "pass",
+      "label": "YOU"
+     },
+     {
+      "pose": "point",
+      "x": 66,
+      "scale": 1.0,
+      "at": "digs",
+      "label": "SOMEONE DIGS"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 4,
+   "studio": {
+    "kind": "aerial",
+    "rows": 5,
+    "cols": 5,
+    "crop": "wheat",
+    "tilt": true,
+    "walls_at": "trenches",
+    "highlight": [
+     2,
+     2
+    ],
+    "labels": [
+     {
+      "text": "37 TRENCHES",
+      "r": 0,
+      "c": 1,
+      "at": "trenches",
+      "color": "teal"
+     },
+     {
+      "text": "BURIAL GROUND",
+      "r": 4,
+      "c": 3,
+      "at": "burial",
+      "color": "saffron"
+     }
+    ],
+    "stamp": "BURIAL GROUND",
+    "stamp_at": "whole"
+   }
+  },
+  {
+   "from_line": 5,
+   "studio": {
+    "kind": "layers",
+    "shape": "slab",
+    "explode_at": "Cobblestones",
+    "layers": [
+     {
+      "name": "TOPSOIL",
+      "note": "FIELD ABOVE",
+      "color": "soil",
+      "look": "soil",
+      "at": "soil"
+     },
+     {
+      "name": "35 STONE SLABS",
+      "note": "THE CHAMBER",
+      "color": "rock",
+      "look": "rock",
+      "at": "slabs"
+     },
+     {
+      "name": "COBBLESTONES",
+      "note": "ABOUT 1.5 M DEEP",
+      "color": "grey",
+      "look": "dots",
+      "at": "Cobblestones"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 7,
+   "studio": {
+    "kind": "wipe",
+    "at": "gold",
+    "before": {
+     "kind": "chart",
+     "type": "picto",
+     "items": [
+      {
+       "icon": "🏺",
+       "display": "URN BURIALS",
+       "label": " ",
+       "n": 3,
+       "at": "urns",
+       "color": "saffron"
+      }
+     ]
+    },
+    "after": {
+     "kind": "chart",
+     "type": "picto",
+     "items": [
+      {
+       "icon": "💍",
+       "display": "3 GOLD RINGS",
+       "label": " ",
+       "n": 3,
+       "at": "rings",
+       "color": "gold"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "chart",
+    "type": "count",
+    "value": 78,
+    "display": "78",
+    "suffix": " OBJECTS",
+    "label": "BONE, GOLD, BRONZE, IRON",
+    "count_at": "seventy-eight"
+   },
+   "show": [
+    {
+     "icon": "🦴",
+     "label": "BONE",
+     "at": "bone"
+    }
+   ],
+   "show_y": 940
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "flow",
+    "from_color": "chili",
+    "to_color": "gold",
+    "stages": [
+     {
+      "icon": "🏺",
+      "label": "RED POTTERY",
+      "at": "pottery"
+     },
+     {
+      "icon": "⚪",
+      "label": "WHITE PAINT",
+      "at": "white"
+     },
+     {
+      "icon": "🦌",
+      "label": "A DEER?",
+      "at": "deer"
+     },
+     {
+      "icon": "⛰️",
+      "label": "A MOUNTAIN?",
+      "at": "mountain"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 77.6,
+    "lat": 8.8,
+    "width": 2.3
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "ADICHANALLUR",
+     "lon": 77.91,
+     "lat": 8.63,
+     "color": "gold",
+     "side": "r",
+     "pulse": true,
+     "at": "Adichanallur,"
+    },
+    {
+     "type": "place",
+     "name": "TENKASI",
+     "lon": 77.31,
+     "lat": 8.96,
+     "color": "saffron",
+     "side": "l",
+     "at": "region"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       77.31,
+       8.96
+      ],
+      [
+       77.91,
+       8.63
+      ]
+     ],
+     "color": "gold",
+     "label": "A LINK",
+     "at": "link"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🏺",
+     "label": "SAME KIND OF POTTERY",
+     "at": "Pottery"
+    }
+   ],
+   "show_y": 560
+  },
+  {
+   "from_line": 13,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "3000-2500 BCE",
+      "label": "FIRST ESTIMATE",
+      "icon": "🏺",
+      "at": "Early",
+      "color": "gold"
+     },
+     {
+      "year": "2026",
+      "label": "TODAY",
+      "icon": "📅",
+      "at": "old",
+      "color": "teal"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 77.3,
+    "lat": 9.0,
+    "width": 2.4
+   },
+   "map": [
+    {
+     "type": "zone",
+     "lon": 77.28,
+     "lat": 9.0,
+     "radius_km": 8,
+     "color": "chili",
+     "at": "preliminary"
+    }
+   ],
+   "headline": {
+    "text": "PRELIMINARY",
+    "sub": "LAB TESTS PENDING",
+    "color": "chili",
+    "at": "preliminary"
+   },
+   "show": [
+    {
+     "icon": "🧪",
+     "label": "LAB TESTS",
+     "at": "lab"
+    },
+    {
+     "icon": "✅",
+     "label": "IF THEY CONFIRM",
+     "at": "confirm"
+    }
+   ],
+   "show_y": 600
+  },
+  {
+   "from_line": 15,
+   "camera": {
+    "lon": 78.0,
+    "lat": 10.4,
+    "width": 8
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Tamil Nadu",
+     "color": "saffron",
+     "label": "THE SOUTH",
+     "at": "south"
+    },
+    {
+     "type": "place",
+     "name": "TENKASI",
+     "lon": 77.31,
+     "lat": 8.96,
+     "color": "teal",
+     "side": "r",
+     "pulse": true,
+     "at": "story"
+    }
+   ],
+   "show": [
+    {
+     "icon": "⚒️",
+     "label": "IRON, EARLIER?",
+     "at": "iron"
+    }
+   ],
+   "show_y": 600
+  },
+  {
+   "from_line": 16,
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      20
+     ],
+     [
+      100,
+      20
+     ]
+    ],
+    "elements": [
+     {
+      "type": "person",
+      "kind": "villager",
+      "count": 4,
+      "x": 30,
+      "spacing": 6,
+      "at": "people",
+      "label": "WHO WERE THEY?"
+     },
+     {
+      "type": "wall",
+      "x": 70,
+      "height": 10,
+      "width": 3,
+      "kind": "stone",
+      "label": "SLABS",
+      "at": "buried"
+     },
+     {
+      "type": "palm",
+      "x": 90
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 28,
+     "zoom": 1.6
+    }
+   }
+  },
+  {
+   "from_line": 17,
+   "camera": {
+    "lon": 77.3,
+    "lat": 8.98,
+    "width": 4
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "How many stone slabs built the Thirumalapuram chamber?",
+  "options": [
+   "15",
+   "35",
+   "78"
+  ],
+  "answer": 1
+ },
+ "caption": "Under a field near Tenkasi, archaeologists found a chamber of 35 stone slabs, urn burials, three tiny gold rings and pots like those at Adichanallur. The dating is only preliminary and lab tests are still to confirm it. If you could ask one question about the people buried here, what would it be?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Tenkasi",
+  "#Thirumalapuram",
+  "#Adichanallur",
+  "#TamilNadu",
+  "#Archaeology",
+  "#HiddenIndia"
+ ],
+ "sources": [
+  {
+   "claim": "TNSDA first season at Thirumalapuram: 37 trenches, 35-slab chamber with cobblestones about 1.5 m deep, urn burials, 78 antiquities of bone, gold, bronze and iron, three gold rings about 4.8 mm, white-painted pots, tentative dating, tests pending",
+   "title": "Inside Tamil Nadu's Newest Archaeological Find: Thirumalapuram's Iron Age Burials (Outlook Traveller)",
+   "url": "https://www.outlooktraveller.com/News/inside-tamil-nadus-newest-archaeological-find-thirumalapurams-iron-age-burials-and-what-they-mean"
+  },
+  {
+   "claim": "Summary of The Hindu report (12 Oct 2025): rectangular 35-slab chamber, urn burials, similar to Adichanallur and Sivagalai, exact period to be confirmed by scientific analyses",
+   "title": "Recent digs in T.N.'s Tenkasi reveal presence of Iron Age culture (Legacy IAS, from The Hindu)",
+   "url": "https://www.legacyias.com/recent-digs-in-t-n-s-tenkasi-reveal-presence-of-iron-age-culture/"
+  },
+  {
+   "claim": "Repost of The Hindu article: 78 antiquities, three tiny gold rings in an urn, early-to-mid 3rd millennium BCE tentative, official sources say dating awaits analyses",
+   "title": "Thirumalapuram excavations confirm Iron Age culture akin to Adichanallur (The Hindu, repost)",
+   "url": "https://groups.google.com/g/tamilmanram/c/D4owwYbFCeg"
+  }
+ ],
+ "_fact_check_notes": "Picked at Vishnu's request (Dec 23, queue line 1, HISTGEO OFFBEAT); scores uncommon 5, curiosity 4, your life 2, visual 3, verifiable 3 = 17. Variety note: Roopkund (Dec 17, skeletons/DNA) is within 14 days and shares the burial theme, accepted because Vishnu asked for this topic. Said 'burials', never a skeleton count. HEDGED: dating is preliminary and the outlets disagree (early-mid 3rd millennium BCE vs 'Iron Age', which in South India is usually dated about 1200-300 BCE, and one report says nearly 3,000 years); the reel says only 'over 4,000 years' as an early report plus 'preliminary, lab tests pending', and 'may start earlier' for iron. Not used: gold ring weight (sources say under 1 mg, doubtful), the 8-ft spear / 5,300-year claim (single Times of India item), 35 acres (collides with 35 slabs). I did not read the TNSDA preliminary report itself; figures come from The Hindu as repeated by Outlook Traveller and others. Thirumalapuram pin is approximate (about 10 km NW of the present village per reports). Gaps: no urn, slab-in-pit or artefact element exists, so urns/rings use emoji pictograms; a pit diorama with slab and urn elements would show it better. Native-script names: Tenkasi, Adichanallur, Thirumalapuram (TNPSC Tamil page).",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "stone chamber",
+    "Tenkasi"
+   ],
+   "shows": "satellite dive to Tenkasi; hook card; the chamber itself is the mystery, held back"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "chamber",
+    "it"
+   ],
+   "shows": "TENKASI pin, 🪨 HIDDEN CHAMBER pictogram at 'there'"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "trenches",
+    "village",
+    "Thirumalapuram",
+    "Tamil Nadu"
+   ],
+   "shows": "THIRUMALAPURAM pin (approx.) and ⛏️ TRENCHES pictogram on the map"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "fields",
+    "highway",
+    "someone digs"
+   ],
+   "shows": "paper cutout fields, hut, a walker (YOU) and a pointing digger on the spoken words"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "trenches",
+    "burial ground"
+   ],
+   "shows": "aerial of field blocks, walls draw around each as trenches, label 37 TRENCHES and BURIAL GROUND stamp"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "soil",
+    "stone slabs",
+    "rectangle"
+   ],
+   "shows": "layers exploded: topsoil, 35 STONE SLABS chamber"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "cobblestones",
+    "1.5 metres deep"
+   ],
+   "shows": "COBBLESTONES layer with dots look and ABOUT 1.5 M DEEP note"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "urns",
+    "clay pots",
+    "dead"
+   ],
+   "shows": "before-picture of the wipe: three 🏺 urn burials"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "urn",
+    "three gold rings",
+    "five millimetres"
+   ],
+   "shows": "wipe sweeps on 'gold' to three 💍 labelled ABOUT 5 MM"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "78 objects",
+    "bone",
+    "gold",
+    "bronze",
+    "iron"
+   ],
+   "shows": "big counter 78 OBJECTS with label BONE, GOLD, BRONZE, IRON and a 🦴 BONE pictogram (other materials not individually drawn: gap)"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "pottery",
+    "white painted patterns",
+    "deer",
+    "mountain"
+   ],
+   "shows": "flow: 🏺 red pottery, ⚪ white paint, 🦌 deer?, ⛰️ mountain? lighting up on each word"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "Adichanallur",
+    "burial site",
+    "pottery",
+    "region"
+   ],
+   "shows": "ADICHANALLUR pin, TENKASI pin, gold route, 🏺 SAME KIND OF POTTERY"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "link between the two"
+   ],
+   "shows": "gold route labelled A LINK between the two pins"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "4,000 years old",
+    "early reports"
+   ],
+   "shows": "timeline: 🏺 FIRST ESTIMATE 3000-2500 BCE then TODAY; film style paints the urn with big text OVER 4,000 YEARS?"
+  },
+  {
+   "line": 14,
+   "nouns": [
+    "preliminary estimate",
+    "lab tests"
+   ],
+   "shows": "PRELIMINARY headline, 🧪 LAB TESTS pictogram"
+  },
+  {
+   "line": 15,
+   "nouns": [
+    "iron",
+    "south"
+   ],
+   "shows": "Tamil Nadu filled as THE SOUTH and ⚒️ IRON, EARLIER? pictogram"
+  },
+  {
+   "line": 16,
+   "nouns": [
+    "people",
+    "buried"
+   ],
+   "shows": "dusk diorama: four villager figures labelled WHO WERE THEY? beside a stone slab wall, a palm"
+  },
+  {
+   "line": 17,
+   "nouns": [
+    "quiz"
+   ],
+   "shows": "quiz card"
+  }
+ ],
+ "film": {
+  "paintings": {
+   "A": {
+    "seed": 61,
+    "fx": "dust",
+    "mist": [
+     0.55,
+     0.12,
+     0.5
+    ],
+    "prompt": "Wide green farmland near Tenkasi in Tamil Nadu at dawn, rows of crops and palmyra palms, the blue Western Ghats far away, a plain open field in the foreground with fresh brown soil, soft golden light, big open sky in the upper half."
+   },
+   "B": {
+    "seed": 17,
+    "fx": "dust",
+    "prompt": "Archaeologists in simple modern work clothes and sun hats, seen from behind, kneel at the edge of a neat square excavation trench in a farm field in southern India, measuring tapes and wooden pegs around it, more square trenches dug in a grid across the field behind them, morning light, open sky above."
+   },
+   "C": {
+    "seed": 29,
+    "fx": "dust",
+    "prompt": "A rectangular chamber made of upright flat granite stone slabs inside a deep excavation pit, filled with round cobblestones, seen from above at an angle, layers of brown soil around the edges, a small brush and trowel resting on a slab, warm light."
+   },
+   "D": {
+    "seed": 43,
+    "fx": "dust",
+    "mist": [
+     0.7,
+     0.1,
+     0.4
+    ],
+    "prompt": "A large round ancient clay burial urn with a wide mouth, red-brown with a black band, standing half buried in the soil of an excavation pit beside stone slabs, archaeologist's brush beside it, golden afternoon light, open space above."
+   },
+   "E": {
+    "seed": 37,
+    "fx": "flicker",
+    "prompt": "Extreme close-up of dark soil inside an opened clay urn, three tiny gold rings glowing in the earth, a small brush touching the soil, warm lamp light, dark vignette, open dark space at the top."
+   },
+   "F": {
+    "seed": 53,
+    "fx": "dust",
+    "prompt": "A red-slipped ancient clay pot on a plain cloth, decorated with dotted white painted designs of a small deer, a mountain and a tortoise, warm soft light, simple dark background, open space at the top."
+   },
+   "G": {
+    "seed": 71,
+    "fx": "flicker",
+    "mist": [
+     0.6,
+     0.12,
+     0.5
+    ],
+    "prompt": "At dusk, a group of ancient people in simple cloth wraps seen only as silhouettes from behind, standing around a stone-slab burial pit with large clay urns, oil lamps glowing, hills far away, deep blue and orange sky, open sky in the upper half."
+   }
+  },
+  "segments": [
+   {
+    "at": {
+     "line": 0,
+     "word": "hidden",
+     "offset": -0.1
+    },
+    "image": "A",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.45,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 1,
+    "image": "map"
+   },
+   {
+    "at": 3,
+    "image": "A",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.45,
+     0.55
+    ]
+   },
+   {
+    "at": 4,
+    "image": "B",
+    "move": [
+     1.05,
+     1.28,
+     0.5,
+     0.55,
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "at": 5,
+    "image": "C",
+    "move": [
+     1.25,
+     1.05,
+     0.45,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 7,
+    "image": "D",
+    "move": [
+     1.05,
+     1.28,
+     0.5,
+     0.5,
+     0.5,
+     0.55
+    ]
+   },
+   {
+    "at": 8,
+    "image": "E",
+    "move": [
+     1.05,
+     1.35,
+     0.5,
+     0.5,
+     0.5,
+     0.52
+    ]
+   },
+   {
+    "at": 10,
+    "image": "F",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.45,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 11,
+    "image": "map"
+   },
+   {
+    "at": 13,
+    "image": "D",
+    "move": [
+     1.28,
+     1.05,
+     0.5,
+     0.55,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 14,
+    "image": "map"
+   },
+   {
+    "at": 16,
+    "image": "G",
+    "move": [
+     1.05,
+     1.28,
+     0.5,
+     0.55,
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "at": 17,
+    "image": "map"
+   }
+  ],
+  "texts": [
+   {
+    "text": "35 STONE SLABS",
+    "at": {
+     "line": 5,
+     "word": "35"
+    },
+    "until": 6,
+    "y": 360,
+    "size": 110,
+    "color": "saffron"
+   },
+   {
+    "text": "78 OBJECTS",
+    "at": {
+     "line": 9,
+     "word": "78"
+    },
+    "until": 10,
+    "y": 360,
+    "size": 130,
+    "color": "saffron"
+   },
+   {
+    "text": "OVER 4,000 YEARS?",
+    "at": {
+     "line": 13,
+     "word": "4000"
+    },
+    "until": 14,
+    "y": 360,
+    "size": 100,
+    "color": "gold"
+   }
+  ]
+ }
+}
