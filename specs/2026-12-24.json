@@ -1,0 +1,849 @@
+{
+ "topic": "Mint marks on Indian coins: the diamond, star and dot under the year that tell which of the four government mints made it",
+ "title": "The tiny mark under the year on your coin",
+ "hook": {
+  "style": "you",
+  "kicker": "ON EVERY COIN",
+  "big": "A TINY MARK",
+  "small": "UNDER THE YEAR",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "Which city made the coin in your pocket?",
+    "cover": "WHERE WAS IT MADE?"
+   },
+   {
+    "style": "number",
+    "line": "Only four mints make every coin in India.",
+    "cover": "ONLY 4 MINTS"
+   }
+  ]
+ },
+ "cover": {
+  "text": "YOUR COIN HAS A SECRET",
+  "highlight": "SECRET",
+  "kicker": "CHECK YOUR POCKET",
+  "scene_line": 8,
+  "at": 1.0
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Mumbai": "मुंबई",
+  "Kolkata": "কলকাতা",
+  "Hyderabad": "హైదరాబాద్",
+  "Noida": "नोएडा"
+ },
+ "lines": [
+  "Look under the year on your coin.",
+  "There is a tiny mark there, and it tells you which city made it.",
+  "India's coins are all made at just four mints, owned by the government.",
+  "Every year, the {RBI|R B I} says how many coins the country needs, and the government orders them from the mints.",
+  "Those mints are in Mumbai and Kolkata,",
+  "and in Hyderabad and Noida.",
+  "So the coin you gave your chai seller today was struck in one of those four cities.",
+  "From the mint, it goes to an {RBI|R B I} office, then a currency chest, then a bank, and finally your hand.",
+  "So how do you tell which city made yours?",
+  "A diamond below the year means Mumbai.",
+  "A star means Hyderabad.",
+  "A dot means Noida.",
+  "And no mark at all means Kolkata.",
+  "Older and special coins can use other marks, so this works best on today's coins.",
+  "So next time you get change, flip the coin over and check the year.",
+  "Every coin in your pocket is carrying its birthplace.",
+  "Quick quiz: a star under the year means which city? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 79,
+    "lat": 21,
+    "width": 34
+   },
+   "show": [
+    {
+     "icon": "🪙",
+     "label": "YOUR COIN",
+     "at": "coin"
+    }
+   ],
+   "show_y": 560
+  },
+  {
+   "from_line": 1,
+   "studio": {
+    "kind": "layers",
+    "shape": "disc",
+    "explode_at": "tiny",
+    "layers": [
+     {
+      "name": "THE YEAR",
+      "note": "ON THE FACE",
+      "color": "gold",
+      "look": "plain",
+      "at": "tiny"
+     },
+     {
+      "name": "MINT MARK",
+      "note": "JUST BELOW IT",
+      "color": "saffron",
+      "look": "glow",
+      "at": "mark"
+     },
+     {
+      "name": "THE CITY",
+      "note": "WHERE IT WAS MADE",
+      "color": "grey",
+      "look": "grid",
+      "at": "city"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 2,
+   "studio": {
+    "kind": "chart",
+    "type": "count",
+    "value": 4,
+    "display": "4",
+    "label": "GOVERNMENT MINTS",
+    "count_at": "four"
+   },
+   "show": [
+    {
+     "icon": "🪙",
+     "label": "COINS",
+     "at": "coins"
+    }
+   ],
+   "show_y": 940
+  },
+  {
+   "from_line": 3,
+   "studio": {
+    "kind": "cutout",
+    "time": "dusk",
+    "backdrop": "city",
+    "dolly": "left",
+    "props": [
+     {
+      "kind": "tower",
+      "x": 22,
+      "scale": 1.0,
+      "at": "RBI"
+     },
+     {
+      "kind": "factory",
+      "x": 78,
+      "scale": 1.1,
+      "at": "mints"
+     }
+    ],
+    "people": [
+     {
+      "pose": "point",
+      "x": 45,
+      "scale": 0.9,
+      "at": "orders",
+      "label": "GOVT ORDERS"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "🪙",
+     "label": "HOW MANY COINS",
+     "at": "many"
+    },
+    {
+     "icon": "📜",
+     "label": "ORDER",
+     "at": "orders"
+    }
+   ],
+   "show_y": 560
+  },
+  {
+   "from_line": 4,
+   "camera": {
+    "lon": 79.5,
+    "lat": 22,
+    "width": 30
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "MUMBAI",
+     "lon": 72.84,
+     "lat": 18.94,
+     "color": "saffron",
+     "side": "l",
+     "at": "Mumbai",
+     "pulse": true
+    },
+    {
+     "type": "place",
+     "name": "KOLKATA",
+     "lon": 88.33,
+     "lat": 22.53,
+     "color": "teal",
+     "side": "r",
+     "at": "Kolkata,",
+     "pulse": true
+    },
+    {
+     "type": "place",
+     "name": "HYDERABAD",
+     "lon": 78.59,
+     "lat": 17.47,
+     "color": "gold",
+     "side": "r",
+     "at": "Hyderabad",
+     "pulse": true
+    },
+    {
+     "type": "place",
+     "name": "NOIDA",
+     "lon": 77.36,
+     "lat": 28.57,
+     "color": "leaf",
+     "side": "l",
+     "at": "Noida.",
+     "pulse": true
+    }
+   ],
+   "show": [
+    {
+     "icon": "🏭",
+     "label": "MINTS",
+     "at": "mints"
+    }
+   ],
+   "show_y": 420
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      20
+     ],
+     [
+      100,
+      20
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 72,
+      "label": "CHAI STALL",
+      "at": "chai"
+     },
+     {
+      "type": "person",
+      "kind": "traveller",
+      "count": 1,
+      "x": 30,
+      "at": "you",
+      "label": "YOU"
+     },
+     {
+      "type": "person",
+      "kind": "villager",
+      "count": 1,
+      "x": 58,
+      "at": "chai",
+      "label": "CHAI SELLER"
+     },
+     {
+      "type": "palm",
+      "x": 92
+     }
+    ],
+    "frame": {
+     "x": 55,
+     "y": 28,
+     "zoom": 1.7,
+     "to": {
+      "x": 50,
+      "y": 26,
+      "zoom": 1.3
+     },
+     "to_at": "struck",
+     "to_s": 2
+    }
+   },
+   "show": [
+    {
+     "icon": "🪙",
+     "label": "COIN",
+     "at": "coin"
+    },
+    {
+     "icon": "☕",
+     "label": "CHAI",
+     "at": "chai"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 7,
+   "studio": {
+    "kind": "flow",
+    "from_color": "gold",
+    "to_color": "teal",
+    "stages": [
+     {
+      "icon": "🏭",
+      "label": "MINT",
+      "at": "mint"
+     },
+     {
+      "icon": "🏛️",
+      "label": "RBI OFFICE",
+      "at": "office"
+     },
+     {
+      "icon": "📦",
+      "label": "CURRENCY CHEST",
+      "at": "chest"
+     },
+     {
+      "icon": "🏦",
+      "label": "BANK",
+      "at": "bank"
+     },
+     {
+      "icon": "✋",
+      "label": "YOUR HAND",
+      "at": "hand"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 8,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "◆",
+      "label": "MUMBAI",
+      "icon": "🪙",
+      "at": "diamond",
+      "color": "saffron"
+     },
+     {
+      "year": "★",
+      "label": "HYDERABAD",
+      "icon": "🪙",
+      "at": "star",
+      "color": "gold"
+     },
+     {
+      "year": "●",
+      "label": "NOIDA",
+      "icon": "🪙",
+      "at": "dot",
+      "color": "leaf"
+     },
+     {
+      "year": "NO MARK",
+      "label": "KOLKATA",
+      "icon": "🪙",
+      "at": "Kolkata",
+      "color": "teal"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 13,
+   "studio": {
+    "kind": "wipe",
+    "at": "today's",
+    "before": {
+     "kind": "chart",
+     "type": "picto",
+     "items": [
+      {
+       "icon": "🪙",
+       "display": "OLDER COINS",
+       "label": " ",
+       "n": 3,
+       "at": "Older",
+       "color": "gold"
+      }
+     ]
+    },
+    "after": {
+     "kind": "chart",
+     "type": "picto",
+     "items": [
+      {
+       "icon": "🪙",
+       "display": "TODAY'S COINS",
+       "label": " ",
+       "n": 3,
+       "at": "today's",
+       "color": "teal"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 79.5,
+    "lat": 22,
+    "width": 30
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "MUMBAI",
+     "lon": 72.84,
+     "lat": 18.94,
+     "color": "saffron",
+     "side": "l",
+     "at": "next"
+    },
+    {
+     "type": "place",
+     "name": "KOLKATA",
+     "lon": 88.33,
+     "lat": 22.53,
+     "color": "teal",
+     "side": "r",
+     "at": "flip"
+    },
+    {
+     "type": "place",
+     "name": "HYDERABAD",
+     "lon": 78.59,
+     "lat": 17.47,
+     "color": "gold",
+     "side": "r",
+     "at": "check"
+    },
+    {
+     "type": "place",
+     "name": "NOIDA",
+     "lon": 77.36,
+     "lat": 28.57,
+     "color": "leaf",
+     "side": "l",
+     "at": "birthplace."
+    }
+   ],
+   "show": [
+    {
+     "icon": "🪙",
+     "label": "FLIP IT",
+     "at": "flip"
+    }
+   ],
+   "show_y": 420
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 79,
+    "lat": 21,
+    "width": 34
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "A star under the year on an Indian coin means it was made in which city?",
+  "options": [
+   "Noida",
+   "Hyderabad",
+   "Mumbai"
+  ],
+  "answer": 1
+ },
+ "caption": "Flip any Indian coin and look just under the year. A diamond means Mumbai, a star means Hyderabad, a dot means Noida, and no mark means Kolkata. All coins come from four government mints. Go check your pocket: which city made your coins?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#IndianCoins",
+  "#Numismatics",
+  "#RBI",
+  "#Mumbai",
+  "#Hyderabad",
+  "#IndiaFacts"
+ ],
+ "sources": [
+  {
+   "claim": "Coins are minted by the Government of India at four SPMCIL mints (Mumbai, Hyderabad, Kolkata, Noida); RBI issues them; government decides quantity from RBI's yearly indent; distribution via RBI offices, currency chests, bank branches",
+   "title": "RBI FAQ: Issuer of Currency",
+   "url": "https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=136&fn=2753"
+  },
+  {
+   "claim": "Mint marks sit below the year: diamond Mumbai, star Hyderabad, dot Noida, no mark Kolkata",
+   "title": "Inset Mintmarks on Indian Coins (Mintage World)",
+   "url": "https://www.mintageworld.com/media/detail/2222-inset-mintmarks-on-indian-coins/"
+  },
+  {
+   "claim": "Mint marks by mint, with variants on older and proof coins",
+   "title": "India Government Mint (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/India_Government_Mint"
+  },
+  {
+   "claim": "Mint marks and denominations in circulation",
+   "title": "Coins of the Indian rupee (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Coins_of_the_Indian_rupee"
+  },
+  {
+   "claim": "Hyderabad mint is one of four mints making coins for the RBI",
+   "title": "India Government Mint, Hyderabad (SPMCIL)",
+   "url": "https://igmhyderabad.spmcil.com/en/about-us/"
+  }
+ ],
+ "_fact_check_notes": "Scores: uncommon 4, curiosity 3, your life 5, visual 3, verifiable 4 = 19; DECODED OFFBEAT, pillar differs from the last reel (HISTGEO); no overlap with the last 14. Checked: four mints and RBI/government roles and the mint-to-RBI-to-chest-to-bank path from the RBI FAQ; marks (diamond Mumbai, star Hyderabad, dot Noida, none Kolkata, below the year) from Mintage World, Wikipedia x2 and the India.com explainer, all consistent. SOFTENED: some sources add variants (Mumbai B/M letters, Hyderabad split diamond or dot-in-diamond, Noida dot in diamond, Kolkata occasionally C, proof coins and coins struck abroad differ), so the reel says 'works best on today's coins'; Noida described as a plain dot (Mintage World, Numismatic News). Could not find an official SPMCIL page listing the marks, so the marks rest on numismatic sources. Did not use any production numbers or founding years (no reliable consistent figure). The reel says the coin was 'struck in one of those four cities': true for all current coins, though a few past emergency coins were struck abroad. Gap: no coin element exists in the studio; used a disc layers picture and emoji pictograms.",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "coin",
+    "year"
+   ],
+   "shows": "hook card + 🪙 YOUR COIN pictogram on the map"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "tiny mark",
+    "city"
+   ],
+   "shows": "coin disc lifts apart: THE YEAR, MINT MARK, THE CITY layers"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "mints",
+    "four",
+    "government"
+   ],
+   "shows": "counter 4 GOVERNMENT MINTS"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "RBI",
+    "coins",
+    "mints"
+   ],
+   "shows": "cutout: tower (RBI) left, factory (mint) right, a figure ordering, 🪙 HOW MANY COINS and 📜 ORDER pictograms"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "Mumbai",
+    "Kolkata"
+   ],
+   "shows": "satellite map pins Mumbai, Kolkata, 🏭 MINTS pictogram"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "Hyderabad",
+    "Noida"
+   ],
+   "shows": "map pins Hyderabad and Noida"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "coin",
+    "chai seller",
+    "four cities"
+   ],
+   "shows": "diorama: YOU walk up to a CHAI STALL with the CHAI SELLER, 🪙 COIN and ☕ CHAI pictograms"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "mint",
+    "RBI office",
+    "currency chest",
+    "bank",
+    "hand"
+   ],
+   "shows": "flow: 🏭 MINT, 🏛️ RBI OFFICE, 📦 CHEST, 🏦 BANK, ✋ YOUR HAND"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "city"
+   ],
+   "shows": "timeline starts, four legend rows follow"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "diamond",
+    "Mumbai"
+   ],
+   "shows": "timeline row ◆ MUMBAI on the word diamond"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "star",
+    "Hyderabad"
+   ],
+   "shows": "timeline row ★ HYDERABAD"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "dot",
+    "Noida"
+   ],
+   "shows": "timeline row ● NOIDA"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "no mark",
+    "Kolkata"
+   ],
+   "shows": "timeline row NO MARK = KOLKATA"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "older coins",
+    "special coins",
+    "marks"
+   ],
+   "shows": "wipe: older coins (other marks) to today's coins"
+  },
+  {
+   "line": 14,
+   "nouns": [
+    "change",
+    "coin",
+    "year"
+   ],
+   "shows": "map with four city pins and 🪙 FLIP IT pictogram"
+  },
+  {
+   "line": 15,
+   "nouns": [
+    "coin",
+    "pocket",
+    "birthplace"
+   ],
+   "shows": "map with four mint cities pulsing (birthplace)"
+  },
+  {
+   "line": 16,
+   "nouns": [
+    "quiz"
+   ],
+   "shows": "quiz card"
+  }
+ ],
+ "film": {
+  "paintings": {
+   "A": {
+    "seed": 11,
+    "fx": "dust",
+    "prompt": "Close-up of a hand holding up a round silver-coloured Indian coin between thumb and finger, warm window light, soft blurred street in the background, plain blank coin face with no letters or numbers, open space above."
+   },
+   "B": {
+    "seed": 23,
+    "fx": "dust",
+    "prompt": "Inside a busy government coin mint hall in India, big steel presses stamping shiny round coins, bins overflowing with new coins, workers in safety helmets and blue coats seen from behind, warm industrial light, open space above."
+   },
+   "C": {
+    "seed": 35,
+    "fx": "flicker",
+    "prompt": "A roadside chai stall in an Indian city in the morning, a steaming steel kettle on a flame, small glasses of tea, the stall owner's hand reaching out to receive a coin from a customer's hand, warm golden light, open sky above."
+   },
+   "D": {
+    "seed": 47,
+    "fx": "dust",
+    "prompt": "Inside a bank storeroom, canvas bags of coins and sealed wooden boxes stacked on shelves and a trolley, a worker in a shirt wheeling a cart seen from behind, soft overhead light, open space above."
+   },
+   "E": {
+    "seed": 59,
+    "fx": "none",
+    "prompt": "Four silver coins in a row on dark cloth, seen from above, each with one tiny engraved symbol below a blank area: a diamond, a star, a round dot, and nothing at all, no letters and no numbers anywhere, warm spotlight, dark space at the top."
+   },
+   "F": {
+    "seed": 71,
+    "fx": "dust",
+    "prompt": "An open palm full of mixed Indian coins and a few notes of change, an Indian street at evening behind it, warm lights, no letters or numbers on the coins, open space above."
+   }
+  },
+  "segments": [
+   {
+    "at": {
+     "line": 0,
+     "word": "year",
+     "offset": -0.1
+    },
+    "image": "A",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.45,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 2,
+    "image": "B",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.55
+    ]
+   },
+   {
+    "at": 4,
+    "image": "map"
+   },
+   {
+    "at": 6,
+    "image": "C",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.45,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 7,
+    "image": "D",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.55,
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "at": 9,
+    "image": "E",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.5,
+     0.45,
+     0.5
+    ]
+   },
+   {
+    "at": 13,
+    "image": "A",
+    "move": [
+     1.05,
+     1.3,
+     0.45,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 14,
+    "image": "F",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.5,
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "at": 16,
+    "image": "map"
+   }
+  ],
+  "texts": [
+   {
+    "text": "4 MINTS",
+    "at": {
+     "line": 2,
+     "word": "four"
+    },
+    "until": 3,
+    "y": 360,
+    "size": 130,
+    "color": "saffron"
+   },
+   {
+    "text": "DIAMOND = MUMBAI",
+    "at": {
+     "line": 9,
+     "word": "diamond"
+    },
+    "until": 10,
+    "y": 360,
+    "size": 90,
+    "color": "saffron"
+   },
+   {
+    "text": "STAR = HYDERABAD",
+    "at": {
+     "line": 10,
+     "word": "star"
+    },
+    "until": 11,
+    "y": 360,
+    "size": 90,
+    "color": "gold"
+   },
+   {
+    "text": "DOT = NOIDA",
+    "at": {
+     "line": 11,
+     "word": "dot"
+    },
+    "until": 12,
+    "y": 360,
+    "size": 100,
+    "color": "leaf"
+   },
+   {
+    "text": "NO MARK = KOLKATA",
+    "at": {
+     "line": 12,
+     "word": "no"
+    },
+    "until": 13,
+    "y": 360,
+    "size": 90,
+    "color": "teal"
+   }
+  ]
+ }
+}
