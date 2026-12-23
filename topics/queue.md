@@ -13,6 +13,7 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [x] 2026-12-10 [SCIENCE] Boiling point and altitude: why dal won't cook in Leh | "In Leh, your dal refuses to cook. Physics is why."
 - [x] 2026-12-11 [DECODED] Why UPI is free and who pays for it | "UPI costs you nothing. So who is paying?"
 - [x] 2026-12-12 [HOW] [OFFBEAT] Kuttanad, Kerala: rice farmed up to 2 m below sea level on a drained lake bed | "In Kerala, rice grows below the sea."
+- [ ] [HISTGEO] [OFFBEAT] Thirumalapuram, Tenkasi: Tamil Nadu State Archaeology Department's 2025 dig found urn burials in a 35-slab stone chamber, with gold rings and iron weapons, much like Adichanallur (dating preliminary, ~early-mid 3rd millennium BCE per reports; sources mention urn burials, not a skeleton count, so say "burials" not "skeletons") | "In Tenkasi, a 3,000-year-old burial ground just opened."
 - [ ] [KNOW] Right to Information Act | "For ₹10, you can ask the government almost anything."
 - [x] 2026-12-17 [HISTGEO] [OFFBEAT] Roopkund, the "Skeleton Lake" in Uttarakhand, and what DNA revealed about who died there | "A lake in the Himalayas is full of skeletons."
 - [ ] [HOW] Chenab rail bridge: the world's highest railway arch bridge, and what it means for Kashmir | "This bridge is taller than the Eiffel Tower, and a train runs over it."
