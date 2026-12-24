@@ -116,7 +116,10 @@ def map_frame(cfg, t0, t1, t):
         pc = COL.get(pl.get("color", "saffron"), COL["saffron"])
         dr.ellipse((px - 22, py - 22, px + 22, py + 22), fill=(*pc, int(255 * pa)))
         text(dr, (px, py - 62), str(pl["label"]).upper(), 46, COL["white"], BLACK, "mm", pa, 6)
-    for r_ in cfg.get("route", []) or []:  # optional glowing route [[lon,lat],...]
+    routes = cfg.get("route", []) or []
+    if routes and isinstance(routes[0][0], (int, float)):
+        routes = [routes]  # a single route [[lon,lat],...] or a list of routes
+    for r_ in routes:  # optional glowing route
         pts = [pr(p[0], p[1]) for p in r_]
         dr.line(pts, fill=(*col, 255), width=10, joint="curve")
     im.alpha_composite(ov)
