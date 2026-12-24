@@ -74,6 +74,8 @@ def map_windows(spec, L, T):
         if s.get("cam") == "map":
             t0 = 0.0 if i == 0 else at(s) - 0.05
             t1 = (at(shots[i + 1]) - 0.05) if i + 1 < len(shots) else T
+            # the map never sits still: zoom, a short slow push after landing (hold_s), then the dissolve into 3D
+            t1 = min(t1, t0 + float(s["map"].get("zoom_s", 2.4)) + float(s["map"].get("hold_s", 0.7)) + XT)
             for pl in s["map"].get("places", []) or []:
                 if pl.get("at"):
                     pl["_t"] = at({"at": pl["at"]})
@@ -94,6 +96,7 @@ def map_frame(cfg, t0, t1, t):
     tl = t0 + zs                                           # landing time
     w0, w1 = float(cfg.get("from_width", 30)), float(cfg.get("to_width", 0.06))
     width = math.exp(math.log(w0) + (math.log(w1) - math.log(w0)) * f)
+    width *= math.exp(-0.45 * max(0.0, t - tl))            # after landing the camera keeps pushing in slowly
     lon0, lat0 = cfg.get("from_lon", cfg["lon"]), cfg.get("from_lat", cfg["lat"])
     lon = lon0 + (cfg["lon"] - lon0) * f
     lat = lat0 + (cfg["lat"] - lat0) * f
