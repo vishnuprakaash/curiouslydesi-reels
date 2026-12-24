@@ -1,0 +1,129 @@
+{
+ "topic": "Chenab rail bridge",
+ "title": "The bridge taller than the Eiffel Tower",
+ "hook": {
+  "style": "statement",
+  "kicker": "CHENAB BRIDGE",
+  "big": "TALLER THAN EIFFEL",
+  "small": "AND A TRAIN RUNS OVER IT"
+ },
+ "music": "docu-pluck",
+ "lines": [
+  "This bridge is taller than the Eiffel Tower.",
+  "It crosses the Chenab river in Kashmir, and trains run over it.",
+  "Its deck is {359 metres|three hundred and fifty-nine metres} above the river, {35 metres|thirty-five metres} higher than the Eiffel Tower.",
+  "Why so high? Because the Chenab runs through a deep Himalayan gorge, and a train cannot climb down one wall and up the other.",
+  "So engineers built one giant steel arch, {467 metres|four hundred and sixty-seven metres} wide, from one side to the other.",
+  "They built it from both sides at once, until the two halves met in the middle.",
+  "It opened in {June 2025|June twenty twenty-five}, at a cost of about {1,486 crore rupees|one thousand four hundred and eighty-six crore rupees}.",
+  "Now a train can run all the way from Katra to Srinagar.",
+  "So Kashmir has a rail link that does not depend on its mountain roads.",
+  "Quick quiz: how high is the deck above the river? Comment your answer, and take today's quiz on {DailyQuiz.in|Daily Quiz dot in}."
+ ],
+ "say": {},
+ "caption": "This steel arch bridge in Kashmir is taller than the Eiffel Tower. The Chenab rail bridge has its deck 359 metres above the river, with a 467 metre arch, and it opened in June 2025. How high is the deck above the river? Comment your answer!",
+ "hashtags": [
+  "#ChenabBridge",
+  "#Kashmir",
+  "#IndianRailways",
+  "#Engineering",
+  "#CuriouslyDesi"
+ ],
+ "sources": [
+  {
+   "title": "The Tribune: Chenab bridge facts",
+   "url": "https://www.tribuneindia.com/news/j-k/here-are-top-10-beyond-the-track-facts-of-worlds-highest-railway-bridge-on-jks-chenab-river"
+  },
+  {
+   "title": "Business Today: Rs 1,486 crore, higher than the Eiffel Tower",
+   "url": "https://www.businesstoday.in/india/story/higher-than-the-eiffel-tower-built-at-rs-1486-crore-cost-worlds-highest-railway-bridge-over-chenab-inaugurated-479310-2025-06-06"
+  }
+ ],
+ "scenes": [
+  {
+   "from_line": 0
+  }
+ ],
+ "blender": {
+  "cards": [
+   {
+    "line": 0,
+    "text": "TALLER THAN THE EIFFEL TOWER",
+    "color": "saffron",
+    "kind": "title"
+   },
+   {
+    "line": 2,
+    "at": "metres",
+    "text": "359 m",
+    "sub": "DECK ABOVE RIVER",
+    "color": "saffron",
+    "kind": "stat",
+    "side": "r",
+    "y": 560
+   },
+   {
+    "line": 2,
+    "at": "thirty-five",
+    "text": "+35 m",
+    "sub": "ABOVE THE EIFFEL (324 m)",
+    "color": "white",
+    "kind": "stat",
+    "side": "l",
+    "y": 760
+   },
+   {
+    "line": 3,
+    "text": "NO TRAIN CAN CLIMB THE GORGE",
+    "color": "white",
+    "kind": "title"
+   },
+   {
+    "line": 4,
+    "at": "four",
+    "text": "467 m",
+    "sub": "STEEL ARCH SPAN",
+    "color": "saffron",
+    "kind": "stat",
+    "side": "r",
+    "y": 560
+   },
+   {
+    "line": 6,
+    "at": "June",
+    "text": "JUNE 2025",
+    "sub": "OPENED",
+    "color": "saffron",
+    "kind": "stat",
+    "side": "l",
+    "y": 560
+   },
+   {
+    "line": 6,
+    "at": "one",
+    "text": "₹1,486 CRORE",
+    "sub": "COST",
+    "color": "white",
+    "kind": "stat",
+    "side": "r",
+    "y": 760
+   },
+   {
+    "line": 7,
+    "kind": "route",
+    "from": "KATRA",
+    "to": "SRINAGAR"
+   }
+  ]
+ },
+ "quiz": {
+  "question": "How high is the Chenab bridge deck above the river?",
+  "options": [
+   "259 m",
+   "359 m",
+   "459 m"
+  ],
+  "answer": 1
+ },
+ "_fact_check_notes": "Deck 359 m, 35 m above the Eiffel Tower (324 m), arch 467 m: The Tribune (Jun 6 2025). Cost Rs 1,486 crore and June 2025 opening: Business Today headline (Jun 6 2025). Not stated in these two sources and left out: wind speed, design life. 'Katra to Srinagar' through train: stated by the Tribune's related Vande Bharat headline only; check before posting. This is a stylised 3D model, not a photo."
+}

@@ -1,0 +1,295 @@
+"""Blender frames + voice + cards + captions -> reel.mp4 (1080x1920), cover.jpg.
+
+  python compose.py WORK [--n N]        WORK holds spec.json, timing.json, voice.wav and bl/00000.png ...
+Captions follow the voice word by word in the same style as the other reels (white, spoken word in saffron).
+"""
+import json, math, os, re, subprocess, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = os.path.join(ROOT, "assets", "fonts")
+BLACK, XBOLD, BOLD = (os.path.join(FONTS, f"Montserrat-{n}.ttf") for n in ("Black", "ExtraBold", "Bold"))
+W, H, FPS = 1080, 1920, 24
+COL = {"saffron": (255, 153, 51), "white": (255, 255, 255), "teal": (64, 214, 200), "green": (19, 136, 8)}
+_f = {}
+
+
+def font(p, s):
+    return _f.setdefault((p, s), ImageFont.truetype(p, s))
+
+
+def ease(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def pop(t, at, d=0.35):
+    x = (t - at) / d
+    return 0.0 if x <= 0 else min(1.0, x) * (1 + 0.12 * math.sin(min(1, x) * math.pi))
+
+
+def norm(w):
+    return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+def text(dr, xy, s, size, fill, path=BLACK, anchor="mm", a=1.0, stroke=0):
+    dr.text(xy, s, font=font(path, size), fill=(*fill, int(255 * max(0, min(1, a)))), anchor=anchor,
+            stroke_width=stroke, stroke_fill=(0, 0, 0, int(200 * max(0, min(1, a)))))
+
+
+def panel(dr, box, a, fill=(10, 14, 24), alpha=170, edge=(255, 153, 51)):
+    x0, y0, x1, y1 = box
+    dr.rounded_rectangle(box, 30, fill=(*fill, int(alpha * a)))
+    dr.rounded_rectangle(box, 30, outline=(*edge, int(255 * a)), width=4)
+
+
+class Reel:
+    def __init__(self, work):
+        self.work = work
+        self.spec = json.load(open(os.path.join(work, "spec.json"), encoding="utf-8"))
+        self.tm = json.load(open(os.path.join(work, "timing.json"), encoding="utf-8"))
+        self.L = self.tm["lines"]
+        self.T = self.tm["duration"] + 1.0
+        self.N = int(round(self.T * FPS))
+        self.cards = self.spec.get("blender", {}).get("cards", [])
+        for c in self.cards:
+            ln = self.L[c["line"]]
+            c["t0"] = ln["start"]
+            if c.get("at"):
+                hit = [w for w in ln["words"] if norm(c["at"]) in norm(w["w"])]
+                if hit:
+                    c["t0"] = hit[0]["start"]
+            nxt = self.L[c["line"] + 1]["start"] if c["line"] + 1 < len(self.L) else self.T
+            c["t1"] = (nxt - 0.1) if c.get("kind") != "stat" else min(nxt + 1.2, self.T - 1.0)
+        self.chunks = self._chunks()
+
+    def _chunks(self):
+        out = []
+        for ln in self.L:
+            cur = []
+            for w in ln["words"]:
+                cur.append(w)
+                if len(cur) >= 4 or re.search(r"[.,!?:;]$", w["w"]):
+                    out.append(cur)
+                    cur = []
+            if cur:
+                out.append(cur)
+        return out
+
+    def overlay(self, t):
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        text(dr, (60, 168), "@curiouslydesi", 32, COL["white"], XBOLD, "lm", 0.8, 2)
+        for c in self.cards:
+            if not (c["t0"] - 0.05 <= t <= c["t1"]):
+                continue
+            a = min(ease((t - c["t0"]) / 0.3), ease((c["t1"] - t) / 0.3))
+            k = c.get("kind")
+            col = COL.get(c.get("color", "saffron"), COL["saffron"])
+            if k == "title":
+                s = c["text"]
+                lines = [s] if len(s) < 16 else [" ".join(s.split()[: len(s.split()) // 2 + 1]), " ".join(s.split()[len(s.split()) // 2 + 1:])]
+                lines = [l for l in lines if l]
+                y = 330
+                panel(dr, (50, y - 70, W - 50, y + 60 + 100 * (len(lines) - 1)), a)
+                for i, l in enumerate(lines):
+                    sz = 84
+                    while font(BLACK, sz).getlength(l) > W - 160 and sz > 40:
+                        sz -= 4
+                    text(dr, (W / 2, y + 50 * 0 + i * 100), l, sz, col if i == len(lines) - 1 else COL["white"], BLACK, "mm", a)
+            elif k == "stat":
+                p = pop(t, c["t0"])
+                if p <= 0:
+                    continue
+                w_, h_ = 470, 230
+                x0 = 60 if c.get("side") == "l" else W - 60 - w_
+                y0 = c.get("y", 600) - h_ // 2
+                cx, cy = x0 + w_ / 2, y0 + h_ / 2
+                box = (cx - w_ / 2 * p, cy - h_ / 2 * p, cx + w_ / 2 * p, cy + h_ / 2 * p)
+                panel(dr, box, min(1, a * 1.5), edge=col)
+                sz = 96
+                while font(BLACK, sz).getlength(c["text"]) > w_ - 50 and sz > 36:
+                    sz -= 4
+                text(dr, (cx, cy - 22), c["text"], int(sz * min(1, p)), col, BLACK, "mm", a)
+                text(dr, (cx, cy + 62), c.get("sub", ""), int(30 * min(1, p)), COL["white"], XBOLD, "mm", a)
+            elif k == "route":
+                y = 620
+                panel(dr, (80, y - 150, W - 80, y + 170), a, edge=COL["teal"])
+                x0, x1 = 190, W - 190
+                prog = ease((t - c["t0"] - 0.3) / 2.0)
+                for i in range(0, 40):
+                    xa = x0 + (x1 - x0) * i / 40
+                    if (xa - x0) / (x1 - x0) <= prog and i % 2 == 0:
+                        dr.rounded_rectangle((xa, y - 6, xa + 14, y + 6), 5, fill=(*COL["teal"], int(255 * a)))
+                dr.ellipse((x0 - 22, y - 22, x0 + 22, y + 22), fill=(*COL["saffron"], int(255 * a)))
+                xe = x0 + (x1 - x0) * prog
+                dr.rounded_rectangle((xe - 30, y - 22, xe + 30, y + 22), 10, fill=(*COL["white"], int(255 * a)))
+                dr.ellipse((x1 - 22, y - 22, x1 + 22, y + 22), fill=(*COL["green"], int(255 * a)))
+                text(dr, (x0, y + 90), c["from"], 44, COL["white"], BLACK, "mm", a)
+                text(dr, (x1, y + 90), c["to"], 44, COL["white"], BLACK, "mm", a)
+                text(dr, (W / 2, y - 95), "THROUGH TRAIN", 38, COL["saffron"], XBOLD, "mm", a)
+        self.quiz(dr, t)
+        self.captions(dr, t)
+        return im
+
+    def quiz(self, dr, t):
+        q = self.spec.get("quiz")
+        ln = self.L[-1]
+        hit = [w for w in ln["words"] if norm(w["w"]) == "quiz"]
+        if not q or not hit or t < hit[0]["start"]:
+            return
+        a = ease((t - hit[0]["start"]) / 0.4)
+        y = 480
+        panel(dr, (50, y - 170, W - 50, y + 400), a, edge=COL["saffron"])
+        text(dr, (W / 2, y - 105), "QUICK QUIZ", 56, COL["saffron"], BLACK, "mm", a)
+        words, line, rows = q["question"].split(), "", []
+        for w in words:
+            if font(XBOLD, 44).getlength((line + " " + w).strip()) > W - 200:
+                rows.append(line)
+                line = w
+            else:
+                line = (line + " " + w).strip()
+        rows.append(line)
+        for i, r in enumerate(rows):
+            text(dr, (W / 2, y - 30 + i * 56), r, 44, COL["white"], XBOLD, "mm", a)
+        for i, o in enumerate(q["options"]):
+            yy = y + 130 + i * 90
+            ox = ease((t - hit[0]["start"] - 0.5 - 0.15 * i) / 0.3)
+            dr.rounded_rectangle((120, yy - 34, W - 120, yy + 34), 24, fill=(255, 255, 255, int(40 * ox)), outline=(255, 153, 51, int(255 * ox)), width=3)
+            text(dr, (170, yy), "ABC"[i], 40, COL["saffron"], BLACK, "lm", ox)
+            text(dr, (260, yy), o, 40, COL["white"], XBOLD, "lm", ox)
+
+    def captions(self, dr, t):
+        if t > self.T - 0.8:
+            return
+        ch = None
+        for i, c in enumerate(self.chunks):
+            nxt = self.chunks[i + 1][0]["start"] if i + 1 < len(self.chunks) else self.T
+            if c[0]["start"] - 0.02 <= t < min(c[-1]["end"] + 0.35, nxt):
+                ch = c
+                break
+        if not ch:
+            return
+        e = ease((t - ch[0]["start"]) / 0.12)
+        f = font(BLACK, 84)
+        rows, cur = [], []
+        for w in ch:
+            trial = " ".join(v["w"] for v in cur + [w]).upper()
+            if cur and f.getlength(trial) > 920:
+                rows.append(cur)
+                cur = [w]
+            else:
+                cur.append(w)
+        rows.append(cur)
+        y = 1560 + (1 - e) * 16 - (len(rows) - 1) * 50
+        for row in rows:
+            s_row = " ".join(v["w"] for v in row).upper()
+            x0 = W / 2 - f.getlength(s_row) / 2
+            for v in row:
+                wd = v["w"].upper()
+                active = v["start"] - 0.03 <= t < v["end"] + 0.08
+                text(dr, (x0, y), wd, 84, COL["saffron"] if active else COL["white"], BLACK, "lm", 0.3 + 0.7 * e, 6)
+                x0 += f.getlength(wd + " ")
+            y += 100
+
+
+def frames(work):
+    """Yield the Blender frames as RGB images: from chunks/*.mp4 (GitHub run) or bl/*.png (local test)."""
+    import glob
+    chunks = sorted(glob.glob(os.path.join(work, "chunks", "*.mp4")))
+    if chunks:
+        lst = os.path.join(work, "chunks.txt")
+        open(lst, "w").write("".join(f"file '{os.path.abspath(c)}'\n" for c in chunks))
+        probe = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                         "-of", "csv=p=0", chunks[0]]).decode().strip().split(",")
+        w, h = int(probe[0]), int(probe[1])
+        pr = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
+                               "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        while True:
+            buf = pr.stdout.read(w * h * 3)
+            if len(buf) < w * h * 3:
+                break
+            yield Image.frombytes("RGB", (w, h), buf)
+        last = None
+    else:
+        f = 0
+        while True:
+            p = os.path.join(work, "bl", f"{f:05d}.png")
+            if not os.path.exists(p):
+                break
+            yield Image.open(p).convert("RGB")
+            f += 1
+    while True:  # fewer frames than the voice needs: hold the last one
+        print("out of frames: holding the last", flush=True)
+        yield im_last[0]
+
+
+im_last = [None]
+
+
+def cover(im, work):
+    """Click-bait cover from a clean frame of the finished bridge."""
+    c = im.copy().convert("RGBA")
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(ov)
+    dr.rectangle((0, 0, W, 760), fill=(0, 0, 0, 120))
+    text(dr, (W / 2, 210), "THIS BRIDGE IS", 96, COL["white"], BLACK, "mm", 1, 8)
+    text(dr, (W / 2, 350), "TALLER THAN", 120, COL["saffron"], BLACK, "mm", 1, 8)
+    text(dr, (W / 2, 490), "THE EIFFEL", 120, COL["saffron"], BLACK, "mm", 1, 8)
+    text(dr, (W / 2, 630), "TOWER", 120, COL["white"], BLACK, "mm", 1, 8)
+    text(dr, (60, 1850), "@curiouslydesi", 36, COL["white"], XBOLD, "lm", 0.9, 3)
+    c.alpha_composite(ov)
+    c.convert("RGB").save(os.path.join(work, "cover.jpg"), quality=92)
+
+
+def stills(work, ts):
+    r = Reel(work)
+    ims = []
+    for t in ts:
+        f = min(r.N - 1, int(t * FPS))
+        im = Image.open(os.path.join(work, "bl", f"{f:05d}.png")).convert("RGB").resize((W, H), Image.LANCZOS)
+        base = im.convert("RGBA")
+        base.alpha_composite(r.overlay(t))
+        ims.append(base.convert("RGB").resize((360, 640)))
+    sheet = Image.new("RGB", (360 * len(ims), 640))
+    for i, im in enumerate(ims):
+        sheet.paste(im, (i * 360, 0))
+    sheet.save(os.path.join(work, "overlay_sheet.jpg"), quality=88)
+
+
+def main(work, limit=None):
+    r = Reel(work)
+    N = limit or r.N
+    grad = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+    shade = 1 - 0.55 * np.clip((grad - 0.62) / 0.38, 0, 1)  # darker toward the bottom so captions read
+    json.dump([], open(os.path.join(work, "cues.json"), "w"))
+    subprocess.run([sys.executable, os.path.join(ROOT, "pipeline", "mix.py"), work], check=True)
+    out = os.path.join(work, "reel.mp4")
+    enc = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                            "-r", str(FPS), "-i", "-", "-i", os.path.join(work, "mix.wav"), "-c:v", "libx264", "-preset", "medium",
+                            "-crf", "20", "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                            "-movflags", "+faststart", "-shortest", out], stdin=subprocess.PIPE)
+    src = frames(work)
+    hero = int((r.L[6]["start"] + 3.5) * FPS)
+    for f in range(N):
+        raw = next(src)
+        im_last[0] = raw
+        im = raw.resize((W, H), Image.LANCZOS)
+        if f == hero:
+            cover(im, work)
+        arr = (np.asarray(im, dtype=np.float32) * shade).astype(np.uint8)
+        base = Image.fromarray(arr).convert("RGBA")
+        base.alpha_composite(r.overlay(f / FPS))
+        enc.stdin.write(base.convert("RGB").tobytes())
+    enc.stdin.close()
+    if enc.wait():
+        raise SystemExit("ffmpeg failed")
+    print("reel.mp4", os.path.getsize(out) / 1e6, "MB")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 3 and sys.argv[2] == "--stills":
+        stills(os.path.abspath(sys.argv[1]), [float(x) for x in sys.argv[3].split(",")])
+        sys.exit(0)
+    main(os.path.abspath(sys.argv[1]), int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[2] == "--n" else None)
