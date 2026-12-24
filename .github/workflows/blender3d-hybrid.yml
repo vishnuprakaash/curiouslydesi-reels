@@ -26,6 +26,7 @@ jobs:
     timeout-minutes: 40
     outputs:
       run: ${{ steps.r.outputs.run }}
+      idx: ${{ steps.k.outputs.idx }}
     steps:
       - uses: actions/checkout@v4
       - id: r
@@ -45,23 +46,32 @@ jobs:
           retry sudo apt-get update -qq
           retry sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 > /dev/null
           retry pip install -q bpy numpy pillow
-      - name: Render the 8 keyframes and their depth maps
+      - id: k
+        name: Render a keyframe every 1.5 s (colour + depth)
         run: |
-          KEYS=$(python3 - <<'PY'
+          python3 - <<'PY'
           import json, os
           tl = json.load(open(f"out/{os.environ['NAME']}/timing.json"))
-          T = [l["start"] for l in tl["lines"]]
-          print(",".join(str(round(x, 2)) for x in [T[1] + 1.0, T[2] + 3.0, T[3] + 5.2, T[4] + 6.0, T[5] + 5.0, T[6] + 3.5, T[7] + 2.5, T[9] + 2.4]))
+          T = [l["start"] for l in tl["lines"]] + [tl["duration"] + 1.0]
+          B = [0.0, T[2], T[3], T[4], T[5], T[6], T[7], T[9], T[10]]  # the 8 scenes, same as scene.py
+          times, scene = [], []
+          for s in range(8):
+              n = max(1, round((B[s + 1] - B[s]) / 1.5))
+              for j in range(n):
+                  times.append(round(B[s] + (B[s + 1] - B[s]) * (j + 0.5) / n, 2)); scene.append(s)
+          os.makedirs("keys", exist_ok=True)
+          json.dump({"times": times, "scene": scene}, open("keys/keys_times.json", "w"))
+          open("keys.txt", "w").write(",".join(map(str, times)))
+          open(os.environ["GITHUB_OUTPUT"], "a").write("idx=" + json.dumps(list(range(len(times)))) + "\n")
+          print(len(times), "keyframes", times)
           PY
-          )
-          echo "keys at $KEYS"
-          python blender3d/scene.py --work out/$NAME --res 720 --samples 64 --keys "$KEYS" 2>&1 | grep -E "^key|^depth|Error|Traceback"
-          mkdir -p keys && cp out/$NAME/bl/key_*.png out/$NAME/bl/depth_*.png keys/
-          ls keys
+          python blender3d/scene.py --work out/$NAME --res 720 --samples 40 --keys "$(cat keys.txt)" 2>&1 | grep -E "^key|^depth|Error|Traceback"
+          cp out/$NAME/bl/key_*.png out/$NAME/bl/depth_*.png keys/
+          ls keys | wc -l
       - uses: actions/upload-artifact@v4
         with:
           name: keys-${{ github.run_id }}
-          path: keys/*.png
+          path: keys/*
           retention-days: 2
 
   paint:
@@ -72,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7]
+        k: ${{ fromJSON(needs.keys.outputs.idx) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -123,7 +133,8 @@ jobs:
           PROMPT=$(python3 - <<'PY'
           import json
           h = json.load(open("blender3d/chenab.json"))["hybrid"]
-          print(h["prompt"] + h["keys"][${{ matrix.k }}])
+          sc = json.load(open("keys/keys_times.json"))["scene"][${{ matrix.k }}]
+          print(h["prompt"] + h["keys"][sc])
           PY
           )
           mkdir -p painted
