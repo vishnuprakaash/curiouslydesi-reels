@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: r
-        run: echo "run=$(tr -d ' \n' < blender3d/hybrid_run.txt)" >> "$GITHUB_OUTPUT"
+        run: echo "run=$(head -n1 blender3d/hybrid_run.txt | tr -d ' \n')" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           name: voice-${{ steps.r.outputs.run }}
