@@ -646,7 +646,11 @@ def prop_at(t_id, t):
     return a + (b - a) * f
 
 
+LAST = [None]
+
+
 def ck(t, loc, look):
+    LAST[0] = (Vector(loc), Vector(look))
     cam.location = loc
     cam.keyframe_insert("location", frame=F(t))
     tgt.location = look
@@ -658,6 +662,11 @@ for i, sh in enumerate(shots):
     t0 = 0.0 if i == 0 else when(sh.get("at", {"line": sh.get("line", 0)})) - 0.05
     t1 = (when(shots[i + 1].get("at", {"line": shots[i + 1].get("line", 0)})) - 0.08) if i + 1 < len(shots) else END
     kind = sh.get("cam", "orbit")
+    if kind == "map":  # drawn by compose.py (satellite map); the 3D camera just holds still under it
+        if LAST[0]:
+            ck(t0 + 0.8, *LAST[0])
+        continue
+    prev_map = i > 0 and shots[i - 1].get("cam") == "map"
     dist, hgt = float(sh.get("dist", 30)), float(sh.get("height", 8))
     for tt, frac in ((t0, 0.0), ((t0 + t1) / 2, 0.5), (t1, 1.0)):
         look_id = sh.get("target")
@@ -689,6 +698,8 @@ for i, sh in enumerate(shots):
             loc = look + Vector((math.cos(ang) * dist, math.sin(ang) * dist, hgt))
         g0 = ground_z(loc.x, loc.y) + 1.5
         loc.z = max(loc.z, g0)
+        if frac == 0.0 and prev_map:  # the map zooms into this exact first frame
+            ck(max(0.0, tt - 0.8), loc, look)
         ck(tt if frac < 1 else t1, loc, look)
         if frac == 1.0 and i + 1 < len(shots):  # hold the end pose, then the next shot's first key is a cut
             pass

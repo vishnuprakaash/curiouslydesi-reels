@@ -349,7 +349,26 @@
     ]
    },
    {
-    "line": 1,
+    "at": {
+     "line": 1
+    },
+    "cam": "map",
+    "map": {
+     "lon": 73.7833,
+     "lat": 21.1667,
+     "from_lon": 79,
+     "from_lat": 22.5,
+     "from_width": 26,
+     "to_width": 0.05,
+     "label": "Navapur",
+     "color": "saffron"
+    }
+   },
+   {
+    "at": {
+     "line": 1,
+     "word": "sits"
+    },
     "cam": "orbit",
     "target": [
      -12.5,

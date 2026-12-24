@@ -4,6 +4,7 @@
 Captions follow the voice word by word in the same style as the other reels (white, spoken word in saffron).
 """
 import json, math, os, re, subprocess, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -17,6 +18,15 @@ _f = {}
 
 def font(p, s):
     return _f.setdefault((p, s), ImageFont.truetype(p, s))
+
+
+def zoom(im, z):
+    """Centre zoom by factor z (>=1)."""
+    if z <= 1.001:
+        return im
+    w, h = im.size
+    cw, ch = w / z, h / z
+    return im.crop((int((w - cw) / 2), int((h - ch) / 2), int((w + cw) / 2), int((h + ch) / 2))).resize((w, h), Image.BILINEAR)
 
 
 def ease(x):
@@ -44,6 +54,64 @@ def panel(dr, box, a, fill=(10, 14, 24), alpha=170, edge=(255, 153, 51)):
     dr.rounded_rectangle(box, 30, outline=(*edge, int(255 * a)), width=4)
 
 
+def map_windows(spec, L, T):
+    """Satellite-map shots from the spec's blender.shots: [(t0, t1, cfg)]. Drawn by the old pipeline's map renderer."""
+    shots = spec.get("blender", {}).get("shots", [])
+
+    def at(s):
+        a = s.get("at") or {"line": s.get("line", 0)}
+        ln = L[max(0, min(len(L) - 1, int(a.get("line", 0))))]
+        t = ln["start"]
+        if a.get("word"):
+            hit = [w for w in ln["words"] if norm(a["word"]) in norm(w["w"])]
+            if hit:
+                t = hit[0]["start"]
+        return t + float(a.get("offset", 0))
+
+    shots = sorted(shots, key=at)
+    out = []
+    for i, s in enumerate(shots):
+        if s.get("cam") == "map":
+            t0 = 0.0 if i == 0 else at(s) - 0.05
+            t1 = (at(shots[i + 1]) - 0.05) if i + 1 < len(shots) else T
+            out.append((t0, t1, s["map"]))
+    return out
+
+
+XT = 0.8  # seconds of zoom transition between the map and the 3D shot
+
+
+def map_frame(cfg, t0, t1, t):
+    """The old pipeline's satellite map (NASA Blue Marble, Sentinel-2 close-up), zooming from a wide view to the place."""
+    import render as R
+    R.load_levels()
+    f = ease((t - t0) / max(0.5, (t1 - t0) - 0.2))
+    w0, w1 = float(cfg.get("from_width", 30)), float(cfg.get("to_width", 0.06))
+    width = math.exp(math.log(w0) + (math.log(w1) - math.log(w0)) * f)
+    lon0, lat0 = cfg.get("from_lon", cfg["lon"]), cfg.get("from_lat", cfg["lat"])
+    lon = lon0 + (cfg["lon"] - lon0) * f
+    lat = lat0 + (cfg["lat"] - lat0) * f
+    pr = R.Proj((lon, lat, max(R.MIN_WIDTH, width)))
+    img = R.base_map(pr)
+    arr = (np.asarray(img, dtype=np.float32) * R.VIGNETTE).clip(0, 255).astype(np.uint8)
+    im = Image.fromarray(arr).convert("RGBA")
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(ov)
+    x, y = pr(cfg["lon"], cfg["lat"])
+    col = COL.get(cfg.get("color", "saffron"), COL["saffron"])
+    pulse = 1 + 0.25 * math.sin((t - t0) * 6)
+    a = ease((t - t0 - 0.6) / 0.5)
+    for rr, al in ((54, 70), (30, 255)):
+        dr.ellipse((x - rr * pulse, y - rr * pulse, x + rr * pulse, y + rr * pulse), fill=(*col, int(al * a)))
+    if cfg.get("label"):
+        text(dr, (x, y - 110), str(cfg["label"]).upper(), 58, COL["white"], BLACK, "mm", a, 7)
+    for r_ in cfg.get("route", []) or []:  # optional glowing route [[lon,lat],...]
+        pts = [pr(p[0], p[1]) for p in r_]
+        dr.line(pts, fill=(*col, 255), width=10, joint="curve")
+    im.alpha_composite(ov)
+    return im
+
+
 class Reel:
     def __init__(self, work):
         self.work = work
@@ -63,6 +131,27 @@ class Reel:
             nxt = self.L[c["line"] + 1]["start"] if c["line"] + 1 < len(self.L) else self.T
             c["t1"] = (nxt - 0.1) if c.get("kind") != "stat" else min(nxt + 1.2, self.T - 1.0)
         self.chunks = self._chunks()
+        self.maps = map_windows(self.spec, self.L, self.T)
+
+    def zoom_blend(self, bl, t):
+        """Blender frame `bl` (RGB 1080x1920) -> the frame for time t, replacing it with the satellite map inside a map window,
+        zooming the map into the 3D scene (or the 3D scene out into the map) at the edges."""
+        for (t0, t1, cfg) in self.maps:
+            if not (t0 <= t < t1):
+                continue
+            m = map_frame(cfg, t0, t1, t)
+            if t0 > 0 and t - t0 < XT:      # 3D -> map: the 3D frame zooms in and fades out over the map
+                k = ease((t - t0) / XT)
+                z = 1.0 + 0.6 * k
+                a = k
+                return Image.blend(zoom(bl, z).convert("RGBA"), m, a).convert("RGB")
+            if t1 - t < XT:                  # map -> 3D: the map zooms in and fades out, the 3D frame settles in
+                k = ease((t1 - t) / XT)      # 1 -> 0
+                z = 1.0 + 0.6 * (1 - k)
+                a = k
+                return Image.blend(zoom(bl, 1.0 + 0.25 * k).convert("RGBA"), zoom(m, z), a).convert("RGB")
+            return m.convert("RGB")
+        return bl
 
     def _chunks(self):
         out = []
@@ -265,7 +354,7 @@ def stills(work, ts):
     for t in ts:
         f = min(r.N - 1, int(t * FPS))
         im = Image.open(os.path.join(work, "bl", f"{f:05d}.png")).convert("RGB").resize((W, H), Image.LANCZOS)
-        base = im.convert("RGBA")
+        base = r.zoom_blend(im, t).convert("RGBA")
         base.alpha_composite(r.overlay(t))
         ims.append(base.convert("RGB").resize((360, 640)))
     sheet = Image.new("RGB", (360 * len(ims), 640))
@@ -294,6 +383,7 @@ def main(work, limit=None):
         im = raw.resize((W, H), Image.LANCZOS)
         if f == hero:
             cover(im, work, r.spec)
+        im = r.zoom_blend(im, f / FPS)
         arr = (np.asarray(im, dtype=np.float32) * shade).astype(np.uint8)
         base = Image.fromarray(arr).convert("RGBA")
         base.alpha_composite(r.overlay(f / FPS))

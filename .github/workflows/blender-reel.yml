@@ -35,11 +35,26 @@ jobs:
           SPEC=$(head -n1 blender3d/reel_spec.txt | tr -d ' \r')
           echo "SPEC=$SPEC" >> "$GITHUB_ENV"
           echo "NAME=$(basename "$SPEC" .json)" >> "$GITHUB_ENV"
+      - id: vr
+        name: Reuse the voice of an earlier run? (line 2 of reel_spec.txt = run id; saves Gemini quota)
+        run: echo "run=$(sed -n 2p blender3d/reel_spec.txt | tr -dc '0-9')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.vr.outputs.run != ''
+        with:
+          name: voice-${{ steps.vr.outputs.run }}
+          run-id: ${{ steps.vr.outputs.run }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}
+      - name: Use the current spec text with the reused voice
+        if: steps.vr.outputs.run != ''
+        run: cp $SPEC out/$NAME/spec.json
       - uses: actions/setup-python@v5
+        if: steps.vr.outputs.run == ''
         with:
           python-version: "3.12"
           cache: pip
       - name: Install tools
+        if: steps.vr.outputs.run == ''
         run: |
           retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
           retry sudo apt-get update -qq
@@ -51,6 +66,7 @@ jobs:
           AV=$(python -c "import importlib.metadata as m; print(m.version('torchaudio').split('+')[0])" 2>/dev/null || echo "$TV")
           retry pip install -q --force-reinstall --no-deps "torch==$TV" "torchaudio==$AV" --index-url https://download.pytorch.org/whl/cpu
       - name: Cache voice + Whisper models
+        if: steps.vr.outputs.run == ''
         uses: actions/cache@v4
         with:
           path: |
@@ -58,6 +74,7 @@ jobs:
             ~/.cache/huggingface
           key: models-supertonic3-whisper-base-en-v1
       - name: Voice (Gemini Charon, same settings as the daily reels)
+        if: steps.vr.outputs.run == ''
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HF_SECRET }}
           REEL_SPEAKER: Mary
