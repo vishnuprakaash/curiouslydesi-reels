@@ -104,7 +104,7 @@ jobs:
           path: out/${{ env.NAME }}
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Install Blender (bpy wheel, free) and its libraries
         run: |
           retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
