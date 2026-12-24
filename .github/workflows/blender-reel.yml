@@ -139,7 +139,12 @@ jobs:
           nproc
       - name: Render frames ${{ matrix.chunk.s }} to ${{ matrix.chunk.e }}
         run: |
-          python blender3d/engine.py --work out/$NAME --spec $SPEC --res 720 --samples 24 --start ${{ matrix.chunk.s }} --end ${{ matrix.chunk.e }} 2>&1 | grep -E "^frame|Error|Traceback" 
+          if python3 -c "import json,os,sys; sys.exit(0 if json.load(open(os.environ['SPEC']))['blender'].get('legacy_scene') else 1)"; then
+            # the hand-built Chenab scene (same render settings); every new topic uses engine.py
+            python blender3d/scene.py --work out/$NAME --res 720 --samples 24 --start ${{ matrix.chunk.s }} --end ${{ matrix.chunk.e }} 2>&1 | grep -E "^frame|Error|Traceback"
+          else
+            python blender3d/engine.py --work out/$NAME --spec $SPEC --res 720 --samples 24 --start ${{ matrix.chunk.s }} --end ${{ matrix.chunk.e }} 2>&1 | grep -E "^frame|Error|Traceback"
+          fi
           ls out/$NAME/bl | wc -l
       - name: Pack the frames into one video
         run: |

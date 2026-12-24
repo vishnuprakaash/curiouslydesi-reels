@@ -114,6 +114,88 @@
     "from": "KATRA",
     "to": "SRINAGAR"
    }
+  ],
+  "legacy_scene": true,
+  "shots": [
+   {
+    "at": {
+     "line": 1
+    },
+    "cam": "map",
+    "map": {
+     "lon": 74.8987,
+     "lat": 33.1494,
+     "from_lon": 79,
+     "from_lat": 22.0,
+     "from_width": 30,
+     "to_width": 0.08,
+     "label": "Chenab bridge",
+     "color": "saffron"
+    }
+   },
+   {
+    "at": {
+     "line": 2
+    },
+    "cam": "static"
+   },
+   {
+    "at": {
+     "line": 7
+    },
+    "cam": "map",
+    "map": {
+     "lon": 74.87,
+     "lat": 33.5,
+     "from_lon": 79,
+     "from_lat": 22.0,
+     "from_width": 30,
+     "to_width": 2.4,
+     "label": "",
+     "color": "saffron",
+     "route": [
+      [
+       74.9383,
+       32.9916
+      ],
+      [
+       74.87,
+       33.5
+      ],
+      [
+       74.8,
+       34.08
+      ]
+     ],
+     "places": [
+      {
+       "lon": 74.9383,
+       "lat": 32.9916,
+       "label": "Katra",
+       "at": {
+        "line": 7,
+        "word": "Katra"
+       }
+      },
+      {
+       "lon": 74.8,
+       "lat": 34.08,
+       "label": "Srinagar",
+       "color": "white",
+       "at": {
+        "line": 7,
+        "word": "Srinagar"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "at": {
+     "line": 8
+    },
+    "cam": "static"
+   }
   ]
  },
  "quiz": {
