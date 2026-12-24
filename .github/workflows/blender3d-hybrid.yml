@@ -1,0 +1,195 @@
+name: Blender 3D hybrid reel (painted look)
+
+# Hybrid test (Dec 24 2026): Blender keyframes + depth -> FLUX.2 klein repaints each keyframe more realistically
+# (free, CPU, same painter as the daily film style) -> 2.5D camera moves from Blender's exact depth -> same cards,
+# captions, music as the plain Blender reel -> Telegram only. Reuses the voice of an earlier Blender run
+# (run id in blender3d/hybrid_run.txt), so no extra Gemini quota is spent.
+on:
+  push:
+    branches: ["claude/project-thread-nnj14y"]
+    paths: ["blender3d/hybrid_run.txt"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: blender3d-hybrid
+  cancel-in-progress: true
+
+env:
+  NAME: chenab
+
+jobs:
+  keys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      run: ${{ steps.r.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "run=$(tr -d ' \n' < blender3d/hybrid_run.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ steps.r.outputs.run }}
+          run-id: ${{ steps.r.outputs.run }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Blender (bpy wheel) and its libraries
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 > /dev/null
+          retry pip install -q bpy numpy pillow
+      - name: Render the 8 keyframes and their depth maps
+        run: |
+          KEYS=$(python3 - <<'PY'
+          import json, os
+          tl = json.load(open(f"out/{os.environ['NAME']}/timing.json"))
+          T = [l["start"] for l in tl["lines"]]
+          print(",".join(str(round(x, 2)) for x in [T[1] + 1.0, T[2] + 3.0, T[3] + 5.2, T[4] + 6.0, T[5] + 5.0, T[6] + 3.5, T[7] + 2.5, T[9] + 2.4]))
+          PY
+          )
+          echo "keys at $KEYS"
+          python blender3d/scene.py --work out/$NAME --res 720 --samples 64 --keys "$KEYS" 2>&1 | grep -E "^key|^depth|Error|Traceback"
+          mkdir -p keys && cp out/$NAME/bl/key_*.png out/$NAME/bl/depth_*.png keys/
+          ls keys
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keys-${{ github.run_id }}
+          path: keys/*.png
+          retention-days: 2
+
+  paint:
+    needs: keys
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: keys-${{ github.run_id }}
+          path: keys
+      - name: Free disk space and add swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
+          sudo swapoff -a || true
+          sudo fallocate -l 12G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile || true
+          free -g | head -2; nproc
+      - name: Painter build (cached by the daily film style)
+        id: sdc
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/sdcpp
+          key: sdcpp-build-v1
+      - name: Build the painter if there is no cache
+        if: steps.sdc.outputs.cache-hit != 'true'
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq cmake build-essential > /dev/null
+          retry git clone --depth 1 --recursive https://github.com/leejet/stable-diffusion.cpp /tmp/sdcpp-src
+          cd /tmp/sdcpp-src
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DSD_BUILD_EXAMPLES=ON > /dev/null
+          cmake --build build --config Release -j"$(nproc)" > /dev/null
+          mkdir -p ~/sdcpp && cp "$(find build -type f -name sd-cli | head -n 1)" ~/sdcpp/sd-cli
+      - name: Models (cached by the daily film style)
+        id: models
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/film-models
+          key: film-models-v1
+      - name: Download the models if there is no cache
+        if: steps.models.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/film-models && cd ~/film-models
+          get() { out="$1"; shift; for u in "$@"; do for w in 15 60 180; do
+            curl -fL --retry 3 -C - -o "$out" "$u" && return 0; echo "failed $u; again in ${w}s"; sleep $w; done; done; return 1; }
+          get flux-2-klein-4b-Q4_K_M.gguf https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf
+          get Qwen3-4B-Q8_0.gguf https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q8_0.gguf
+          get flux2-vae.safetensors https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/vae/diffusion_pytorch_model.safetensors
+      - name: Repaint keyframe ${{ matrix.k }} from the Blender frame
+        run: |
+          K=$(printf '%02d' ${{ matrix.k }})
+          PROMPT=$(python3 - <<'PY'
+          import json
+          h = json.load(open("blender3d/chenab.json"))["hybrid"]
+          print(h["prompt"] + h["keys"][${{ matrix.k }}])
+          PY
+          )
+          mkdir -p painted
+          M=$HOME/film-models
+          # reference image = the Blender frame (FLUX.2 klein edit mode); 4 steps, same size as the daily paintings
+          $HOME/sdcpp/sd-cli --diffusion-model $M/flux-2-klein-4b-Q4_K_M.gguf --vae $M/flux2-vae.safetensors --llm $M/Qwen3-4B-Q8_0.gguf \
+            --cfg-scale 1.0 --steps 4 --diffusion-fa -t $(nproc) -W 640 -H 1136 -s 11 -r keys/key_$K.png -p "$PROMPT" -o painted/$K.png
+          ls -la painted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: painted-${{ github.run_id }}-${{ matrix.k }}
+          path: painted/*.png
+          retention-days: 2
+
+  assemble:
+    needs: [keys, paint]
+    if: ${{ !cancelled() && needs.keys.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ needs.keys.outputs.run }}
+          run-id: ${{ needs.keys.outputs.run }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: keys-${{ github.run_id }}
+          path: out/${{ env.NAME }}/keys
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: painted-${{ github.run_id }}-*
+          path: out/${{ env.NAME }}/painted
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          pip install -q numpy pillow opencv-python-headless
+      - name: Camera moves from the Blender depth
+        run: python blender3d/hybrid.py out/$NAME
+      - name: Cards, captions, music, mix
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = f"out/{os.environ['NAME']}/spec.json"
+          s = json.load(open(p, encoding="utf-8"))
+          s["title"] += " (Blender + painted look)"
+          json.dump(s, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+          python blender3d/compose.py out/$NAME
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-hybrid-${{ env.NAME }}
+          path: |
+            out/${{ env.NAME }}/reel.mp4
+            out/${{ env.NAME }}/cover.jpg
+          retention-days: 3
+      - name: Send to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_RETRY_WAITS: "15,60,180"
+        run: python pipeline/deliver.py out/$NAME

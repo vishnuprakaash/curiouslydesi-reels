@@ -17,6 +17,7 @@ ap.add_argument("--end", type=int, default=0)
 ap.add_argument("--res", type=int, default=720)  # width in px, height = 16/9 of it
 ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--still", default="")
+ap.add_argument("--keys", default="", help="t1,t2,..: colour + depth keyframes for the hybrid (painted) look")
 ap.add_argument("--blend", default="")
 ap.add_argument("--fps", type=int, default=24)
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
@@ -549,7 +550,52 @@ os.makedirs(out, exist_ok=True)
 if A.blend:
     bpy.ops.wm.save_as_mainfile(filepath=A.blend)
 import time
-if A.still:
+
+
+def render_depth(path):
+    """Depth map for 2.5D camera moves: near = white, far = black (16-bit, linear)."""
+    w = S.world
+    for n in w.node_tree.nodes:
+        if n.type == "BACKGROUND":
+            n.inputs["Color"].default_value = (0, 0, 0, 1)
+            n.inputs["Strength"].default_value = 0.0
+    for l in list(w.node_tree.links):
+        if l.to_node.type == "BACKGROUND":
+            w.node_tree.links.remove(l)
+    m = bpy.data.materials.new("depth")
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    cd, mr = nt.nodes.new("ShaderNodeCameraData"), nt.nodes.new("ShaderNodeMapRange")
+    em, out = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial")
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 4.0, 260.0
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 1.0, 0.0
+    mr.clamp = True
+    nt.links.new(cd.outputs["View Z Depth"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], em.inputs["Color"])
+    nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+    S.view_layers[0].material_override = m
+    S.cycles.samples = 1
+    S.cycles.use_denoising = False
+    S.view_settings.view_transform = "Raw"
+    S.view_settings.exposure = 0.0
+    S.render.image_settings.color_depth = "16"
+    S.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+
+
+if A.keys:
+    for k, t in enumerate(float(x) for x in A.keys.split(",")):
+        S.frame_set(F(t))
+        S.render.filepath = os.path.join(out, f"key_{k:02d}.png")
+        bpy.ops.render.render(write_still=True)
+        print(f"key {k} t={t}", flush=True)
+    for k, t in enumerate(float(x) for x in A.keys.split(",")):  # depth after colour: it changes the world and materials
+        S.frame_set(F(t))
+        render_depth(os.path.join(out, f"depth_{k:02d}.png"))
+        print(f"depth {k}", flush=True)
+elif A.still:
     for t in [float(x) for x in A.still.split(",")]:
         S.frame_set(F(t))
         S.render.filepath = os.path.join(out, f"still_{t:06.2f}.png")

@@ -125,5 +125,18 @@
   ],
   "answer": 1
  },
- "_fact_check_notes": "Deck 359 m, 35 m above the Eiffel Tower (324 m), arch 467 m: The Tribune (Jun 6 2025). Cost Rs 1,486 crore and June 2025 opening: Business Today headline (Jun 6 2025). Not stated in these two sources and left out: wind speed, design life. 'Katra to Srinagar' through train: stated by the Tribune's related Vande Bharat headline only; check before posting. This is a stylised 3D model, not a photo."
+ "_fact_check_notes": "Deck 359 m, 35 m above the Eiffel Tower (324 m), arch 467 m: The Tribune (Jun 6 2025). Cost Rs 1,486 crore and June 2025 opening: Business Today headline (Jun 6 2025). Not stated in these two sources and left out: wind speed, design life. 'Katra to Srinagar' through train: stated by the Tribune's related Vande Bharat headline only; check before posting. This is a stylised 3D model, not a photo.",
+ "hybrid": {
+  "prompt": "Turn this 3D render into a realistic cinematic photograph. Keep exactly the same composition, camera angle and shapes. Natural rock texture, soft haze, warm Himalayan sunlight, real steel and concrete. No text. ",
+  "keys": [
+   "A deep Himalayan gorge in Kashmir with a long steel railway bridge deck high above a river and a glowing blue wireframe model of the Eiffel Tower in the gorge.",
+   "A glowing blue wireframe Eiffel Tower standing in the gorge below the bridge deck, with a glowing yellow measuring line from the river up to the deck.",
+   "A side view of a steep gorge with a glowing red line dipping down one wall and up the other, and a glowing green straight line across the top.",
+   "A half-built steel arch bridge growing from both walls of a gorge, with thin cables from tall pylons.",
+   "A nearly finished steel arch under a railway bridge deck, with vertical columns, over a gorge.",
+   "A finished white steel arch railway bridge crossing a deep Himalayan gorge in golden light.",
+   "A white and blue train crossing a tall steel arch railway bridge over a gorge.",
+   "A railway worker in an orange vest and yellow helmet seen from behind, standing on a railway embankment and looking at a steel arch bridge across a gorge."
+  ]
+ }
 }
