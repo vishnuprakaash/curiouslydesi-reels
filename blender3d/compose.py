@@ -228,16 +228,32 @@ def frames(work):
 im_last = [None]
 
 
-def cover(im, work):
-    """Click-bait cover from a clean frame of the finished bridge."""
+def cover(im, work, spec=None):
+    """Click-bait cover from a clean frame: the spec's hook (kicker / big / small) over the top of the frame."""
+    h = (spec or {}).get("hook") or {}
+    big = str(h.get("big") or (spec or {}).get("title", "")).upper()
+    words, rows = big.split(), []
+    cur = ""
+    for w in words:
+        if cur and font(BLACK, 120).getlength(cur + " " + w) > W - 120:
+            rows.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    rows.append(cur)
     c = im.copy().convert("RGBA")
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dr = ImageDraw.Draw(ov)
-    dr.rectangle((0, 0, W, 760), fill=(0, 0, 0, 120))
-    text(dr, (W / 2, 210), "THIS BRIDGE IS", 96, COL["white"], BLACK, "mm", 1, 8)
-    text(dr, (W / 2, 350), "TALLER THAN", 120, COL["saffron"], BLACK, "mm", 1, 8)
-    text(dr, (W / 2, 490), "THE EIFFEL", 120, COL["saffron"], BLACK, "mm", 1, 8)
-    text(dr, (W / 2, 630), "TOWER", 120, COL["white"], BLACK, "mm", 1, 8)
+    dr.rectangle((0, 0, W, 300 + 140 * len(rows)), fill=(0, 0, 0, 120))
+    if h.get("kicker"):
+        text(dr, (W / 2, 190), str(h["kicker"]).upper(), 64, COL["white"], BLACK, "mm", 1, 8)
+    for i, r in enumerate(rows[:3]):
+        sz = 120
+        while font(BLACK, sz).getlength(r) > W - 100 and sz > 50:
+            sz -= 4
+        text(dr, (W / 2, 330 + i * 140), r, sz, COL["saffron"] if i % 2 == 0 else COL["white"], BLACK, "mm", 1, 8)
+    if h.get("small"):
+        text(dr, (W / 2, 330 + len(rows[:3]) * 140), str(h["small"]).upper(), 48, COL["white"], XBOLD, "mm", 1, 6)
     text(dr, (60, 1850), "@curiouslydesi", 36, COL["white"], XBOLD, "lm", 0.9, 3)
     c.alpha_composite(ov)
     c.convert("RGB").save(os.path.join(work, "cover.jpg"), quality=92)
@@ -271,13 +287,13 @@ def main(work, limit=None):
                             "-crf", "20", "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                             "-movflags", "+faststart", "-shortest", out], stdin=subprocess.PIPE)
     src = frames(work)
-    hero = int((r.L[6]["start"] + 3.5) * FPS)
+    hero = int((r.L[min(len(r.L) - 1, 6)]["start"] + 3.5) * FPS)
     for f in range(N):
         raw = next(src)
         im_last[0] = raw
         im = raw.resize((W, H), Image.LANCZOS)
         if f == hero:
-            cover(im, work)
+            cover(im, work, r.spec)
         arr = (np.asarray(im, dtype=np.float32) * shade).astype(np.uint8)
         base = Image.fromarray(arr).convert("RGBA")
         base.alpha_composite(r.overlay(f / FPS))
