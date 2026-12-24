@@ -1,0 +1,1001 @@
+{
+ "topic": "Why India's waves glow blue at night: Noctiluca sea sparkle, and what its Arabian Sea blooms signal",
+ "title": "Why India's waves glow blue",
+ "hook": {
+  "style": "impossible",
+  "kicker": "SOME NIGHTS",
+  "big": "BLUE WAVES",
+  "small": "LIGHT UP AT NIGHT",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "Why does the sea glow at night?",
+    "cover": "WHY DOES IT GLOW?"
+   },
+   {
+    "style": "number",
+    "line": "Millions of tiny cells light each glowing wave.",
+    "cover": "MILLIONS OF CELLS"
+   }
+  ]
+ },
+ "cover": {
+  "text": "THE SEA IS GLOWING",
+  "highlight": "GLOWING",
+  "kicker": "IT'S ALIVE",
+  "scene_line": 10,
+  "at": 1.0
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Noctiluca": "nok-ti-loo-ka",
+  "diatoms": "die-a-toms",
+  "salps": "salps",
+  "Arabian": "a-ray-bee-an"
+ },
+ "lines": [
+  "Some nights, India's waves glow blue.",
+  "It looks like magic, so what is lighting up the sea?",
+  "Meet Noctiluca, a drifting cell about a millimetre wide.",
+  "It floats in the same seas that put fish on your plate.",
+  "When a wave jostles it, a chemical reaction inside flashes light.",
+  "Millions of cells flashing together make the whole wave glow blue.",
+  "Chennai's beaches lit up this way one night in {August 2019|August twenty nineteen}.",
+  "But Noctiluca is not just pretty.",
+  "Since the {early 2000s|early two thousands}, it has bloomed in the Arabian Sea every winter.",
+  "Scientists link this to falling oxygen, which suits Noctiluca.",
+  "It makes food from sunlight with a partner inside, and also eats other plankton.",
+  "Normally, small animals eat tiny diatoms, and small fish eat those.",
+  "Most of those animals cannot eat Noctiluca. Mostly jellyfish and salps do.",
+  "So scientists worry about the fish that coastal families depend on.",
+  "One glowing night is no alarm, but those winter blooms are what researchers keep watching.",
+  "So next time waves glow, enjoy it, and remember the sea is hinting at something.",
+  "Quick quiz: what makes India's waves glow blue? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "show": [
+    {
+     "icon": "🌊",
+     "label": "BLUE WAVES",
+     "at": "waves"
+    }
+   ],
+   "show_y": 560
+  },
+  {
+   "from_line": 1,
+   "studio": {
+    "kind": "diorama",
+    "sky": "night",
+    "clouds": 0,
+    "ground": [
+     [
+      0,
+      10
+     ],
+     [
+      55,
+      10
+     ],
+     [
+      62,
+      30
+     ],
+     [
+      100,
+      30
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 62,
+      "level": 28,
+      "label": "SEA",
+      "at": "sea"
+     },
+     {
+      "type": "palm",
+      "x": 88
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "✨",
+     "label": "LIGHT",
+     "at": "lighting"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 2,
+   "studio": {
+    "kind": "chart",
+    "type": "count",
+    "value": 1,
+    "display": "1 MM",
+    "label": "WIDTH OF ONE CELL",
+    "count_at": "millimetre"
+   },
+   "show": [
+    {
+     "icon": "🌊",
+     "label": "SEAS",
+     "at": "seas"
+    },
+    {
+     "icon": "🐟",
+     "label": "FISH",
+     "at": "fish"
+    },
+    {
+     "icon": "🍽️",
+     "label": "PLATE",
+     "at": "plate"
+    }
+   ],
+   "show_y": 900
+  },
+  {
+   "from_line": 4,
+   "studio": {
+    "kind": "flow",
+    "from_color": "teal",
+    "to_color": "gold",
+    "stages": [
+     {
+      "icon": "🌊",
+      "label": "WAVE JOSTLES",
+      "at": "jostles"
+     },
+     {
+      "icon": "⚗️",
+      "label": "CHEMICAL REACTION",
+      "at": "chemical"
+     },
+     {
+      "icon": "✨",
+      "label": "FLASH OF LIGHT",
+      "at": "flashes"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "🔵",
+     "label": "MILLIONS OF CELLS",
+     "at": "Millions"
+    }
+   ],
+   "show_y": 250
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 80.45,
+    "lat": 13.0,
+    "width": 8
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "CHENNAI",
+     "lon": 80.27,
+     "lat": 13.08,
+     "color": "saffron",
+     "side": "l",
+     "at": "Chennai's",
+     "pulse": true
+    },
+    {
+     "type": "zone",
+     "lon": 80.5,
+     "lat": 12.9,
+     "radius_km": 22,
+     "color": "sky",
+     "label": "BLUE GLOW",
+     "at": "lit"
+    },
+    {
+     "type": "place",
+     "name": "THIRUVANMIYUR",
+     "lon": 80.26,
+     "lat": 12.98,
+     "color": "teal",
+     "side": "l",
+     "at": "beaches"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🏖️",
+     "label": "BEACHES",
+     "at": "beaches"
+    },
+    {
+     "icon": "🌙",
+     "label": "NIGHT",
+     "at": "night"
+    }
+   ],
+   "show_y": 700
+  },
+  {
+   "from_line": 7,
+   "camera": {
+    "lon": 66,
+    "lat": 17,
+    "width": 26
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "MUMBAI",
+     "lon": 72.84,
+     "lat": 18.94,
+     "color": "saffron",
+     "side": "r",
+     "at": "Noctiluca"
+    },
+    {
+     "type": "place",
+     "name": "KOCHI",
+     "lon": 76.27,
+     "lat": 9.93,
+     "color": "teal",
+     "side": "r",
+     "at": "Since"
+    },
+    {
+     "type": "zone",
+     "lon": 67,
+     "lat": 15,
+     "radius_km": 420,
+     "color": "leaf",
+     "label": "ARABIAN SEA",
+     "at": "Arabian"
+    }
+   ],
+   "show": [
+    {
+     "icon": "✨",
+     "label": "PRETTY",
+     "at": "pretty"
+    },
+    {
+     "icon": "🟢",
+     "label": "GREEN BLOOM",
+     "at": "bloomed"
+    },
+    {
+     "icon": "❄️",
+     "label": "WINTER",
+     "at": "winter"
+    }
+   ],
+   "show_y": 700
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      10
+     ],
+     [
+      55,
+      10
+     ],
+     [
+      62,
+      30
+     ],
+     [
+      100,
+      30
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 62,
+      "level": 28,
+      "label": "SEA"
+     },
+     {
+      "type": "algae",
+      "at": "Noctiluca"
+     },
+     {
+      "type": "bubbles",
+      "label": "OXYGEN",
+      "at": "oxygen"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       20,
+       26
+      ],
+      "to": [
+       20,
+       14
+      ],
+      "label": "FALLING",
+      "at": "falling"
+     }
+    ],
+    "frame": {
+     "x": 30,
+     "y": 24,
+     "zoom": 1.5
+    }
+   }
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "layers",
+    "shape": "disc",
+    "explode_at": "makes",
+    "layers": [
+     {
+      "name": "SUNLIGHT",
+      "note": "MAKES FOOD",
+      "color": "gold",
+      "look": "glow",
+      "at": "sunlight"
+     },
+     {
+      "name": "PARTNER INSIDE",
+      "note": "A TINY LIVING HELPER",
+      "color": "green",
+      "look": "leaf",
+      "at": "partner"
+     },
+     {
+      "name": "EATS PLANKTON",
+      "note": "OTHER TINY LIFE",
+      "color": "water",
+      "look": "water",
+      "at": "plankton"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "☀️",
+     "label": "SUNLIGHT",
+     "at": "sunlight"
+    }
+   ],
+   "show_y": 380
+  },
+  {
+   "from_line": 11,
+   "studio": {
+    "kind": "wipe",
+    "at": "Most",
+    "before_label": "NORMALLY",
+    "after_label": "WITH NOCTILUCA",
+    "before": {
+     "kind": "chart",
+     "type": "picto",
+     "items": [
+      {
+       "icon": "🌱",
+       "display": "DIATOMS",
+       "label": " ",
+       "n": 4,
+       "at": "diatoms",
+       "color": "leaf"
+      },
+      {
+       "icon": "🦐",
+       "display": "SMALL ANIMALS",
+       "label": " ",
+       "n": 3,
+       "at": "animals",
+       "color": "gold"
+      },
+      {
+       "icon": "🐟",
+       "display": "SMALL FISH",
+       "label": " ",
+       "n": 3,
+       "at": "fish",
+       "color": "teal"
+      }
+     ]
+    },
+    "after": {
+     "kind": "chart",
+     "type": "picto",
+     "items": [
+      {
+       "icon": "🔵",
+       "display": "NOCTILUCA",
+       "label": " ",
+       "n": 4,
+       "at": "Noctiluca.",
+       "color": "sky"
+      },
+      {
+       "icon": "🪼",
+       "display": "JELLYFISH, SALPS",
+       "label": " ",
+       "n": 3,
+       "at": "jellyfish",
+       "color": "saffron"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 13,
+   "studio": {
+    "kind": "cutout",
+    "time": "dawn",
+    "backdrop": "sea",
+    "dolly": "in",
+    "props": [
+     {
+      "kind": "boat",
+      "x": 35,
+      "scale": 1.2,
+      "at": "fish"
+     },
+     {
+      "kind": "palm",
+      "x": 88,
+      "scale": 1.0
+     }
+    ],
+    "people": [
+     {
+      "pose": "fish",
+      "x": 58,
+      "scale": 0.9,
+      "at": "fish",
+      "label": "FISHER"
+     },
+     {
+      "pose": "crowd",
+      "x": 78,
+      "scale": 0.8,
+      "at": "families",
+      "label": "FAMILIES"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "🐟",
+     "label": "FISH",
+     "at": "fish"
+    }
+   ],
+   "show_y": 560
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 67,
+    "lat": 18,
+    "width": 22
+   },
+   "map": [
+    {
+     "type": "zone",
+     "lon": 67,
+     "lat": 17,
+     "radius_km": 380,
+     "color": "leaf",
+     "label": "WINTER BLOOMS",
+     "at": "winter"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🔬",
+     "label": "RESEARCHERS",
+     "at": "researchers"
+    }
+   ],
+   "show_y": 700
+  },
+  {
+   "from_line": 15,
+   "studio": {
+    "kind": "diorama",
+    "sky": "night",
+    "clouds": 0,
+    "ground": [
+     [
+      0,
+      10
+     ],
+     [
+      55,
+      10
+     ],
+     [
+      62,
+      30
+     ],
+     [
+      100,
+      30
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 62,
+      "level": 28,
+      "label": "SEA"
+     },
+     {
+      "type": "person",
+      "kind": "traveller",
+      "count": 1,
+      "x": 76,
+      "at": "enjoy",
+      "label": "YOU"
+     },
+     {
+      "type": "palm",
+      "x": 92
+     }
+    ],
+    "frame": {
+     "x": 68,
+     "y": 30,
+     "zoom": 2.0
+    }
+   },
+   "show": [
+    {
+     "icon": "🌊",
+     "label": "GLOWING WAVES",
+     "at": "glow,"
+    }
+   ],
+   "show_y": 250
+  },
+  {
+   "from_line": 16,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What makes India's waves glow blue at night?",
+  "options": [
+   "Phosphorus in the water",
+   "Sunlight stored in sand",
+   "A tiny plankton called Noctiluca"
+  ],
+  "answer": 2
+ },
+ "caption": "Some nights, waves on India's coast glow blue. The light comes from Noctiluca, a drifting cell about a millimetre wide that flashes when waves jostle it. In the Arabian Sea it also blooms every winter, and scientists are watching what that means for the fish. Have you ever seen a glowing wave?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Bioluminescence",
+  "#GlowingSea",
+  "#IndianCoast",
+  "#MarineScience",
+  "#Chennai",
+  "#IndiaFacts"
+ ],
+ "sources": [
+  {
+   "claim": "Chennai sea sparkle on 18 Aug 2019 caused by Noctiluca scintillans; millions of cells needed, calm water, glow lasts hours; cause of that bloom undetermined, one-off not an alarm",
+   "title": "Rare sea sparkles seen on Chennai beaches (The News Minute, 19 Aug 2019)",
+   "url": "https://www.thenewsminute.com/article/rare-sea-sparkles-seen-chennai-beaches-experts-say-may-not-be-good-news-107434"
+  },
+  {
+   "claim": "Cell about 0.4-1.5 mm; glow from luciferin-luciferase reaction, triggered by mechanical stress such as waves; green form has a photosynthetic partner and also eats plankton",
+   "title": "Noctiluca scintillans (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Noctiluca_scintillans"
+  },
+  {
+   "claim": "Arabian Sea Noctiluca blooms every winter since the early 2000s, linked to low-oxygen water; partner organism; NIO Goa among the researchers",
+   "title": "Noctiluca outbreaks in the Arabian Sea (Nature India)",
+   "url": "https://www.nature.com/articles/nindia.2014.134"
+  },
+  {
+   "claim": "Blooms recur January-March; zooplankton cannot eat Noctiluca, only jellyfish, salps and turtles; may disrupt fisheries",
+   "title": "Winter blooms in the Arabian Sea (NASA Earthdata)",
+   "url": "https://www.earthdata.nasa.gov/news/feature-articles/winter-blooms-arabian-sea"
+  },
+  {
+   "claim": "Blooms disrupt the base of the food chain and threaten fisheries that sustain large coastal populations; only jellyfish and salps seem to eat it",
+   "title": "Shrinking snowcaps fuel harmful algal blooms in the Arabian Sea (Lamont-Doherty, Columbia)",
+   "url": "https://lamont.columbia.edu/news/shrinking-snowcaps-fuel-harmful-algal-blooms-arabian-sea"
+  }
+ ],
+ "_fact_check_notes": "Scores: uncommon 4, curiosity 4, your life 3, visual 4, verifiable 4 = 19; SCIENCE OFFBEAT, pillar differs from last reel (DECODED), no overlap with last 14 (no lake/wetland/tide theme). Checked: cell size, light reaction triggered by waves (Wikipedia); Chennai 18 Aug 2019 sparkle and 'millions of cells' (TNM); winter Arabian Sea blooms, low-oxygen link, partner organism, only jellyfish/salps eat it, fisheries worry (Nature India, NASA, Lamont). SOFTENED: sources disagree on when blooms began (late 1990s, early 2000s, first noticed winter 2003), so 'since the early 2000s'; low oxygen as the cause is a strong link, not settled, so 'scientists link this to'; no fishery numbers (120 and 150 million people both quoted); the fish-on-your-plate link is the general fisheries risk, not a measured fish decline; Chennai 2019 cause was undetermined and one sighting is no alarm, as the reel says. Not used: Kochi and Andaman glows (different organisms/ less certain). Gap: no 'glowing water' element in the studio; night sea diorama and painted frames carry the glow, and the oxygen drop is an arrow plus bubbles label.",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "waves",
+    "blue glow"
+   ],
+   "shows": "hook card + 🌊 BLUE WAVES pictogram on the India map"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "sea",
+    "light"
+   ],
+   "shows": "night diorama: sea with palm, label SEA, ✨ LIGHT pictogram"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "cell",
+    "millimetre"
+   ],
+   "shows": "counter 1 MM, WIDTH OF ONE CELL"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "seas",
+    "fish",
+    "plate"
+   ],
+   "shows": "same counter scene with 🐟 FISH and 🍽️ PLATE pictograms"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "wave",
+    "chemical reaction",
+    "light"
+   ],
+   "shows": "flow: 🌊 WAVE JOSTLES, ⚗️ CHEMICAL REACTION, ✨ FLASH OF LIGHT, lit stage by stage on the words"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "cells",
+    "wave",
+    "blue glow"
+   ],
+   "shows": "flow scene continues with 🔵 MILLIONS OF CELLS pictogram"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "Chennai",
+    "beaches",
+    "night"
+   ],
+   "shows": "satellite map zoomed on Chennai coast: pin, sky-blue BLUE GLOW zone at sea, 🏖️ BEACHES and 🌙 NIGHT pictograms"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "Noctiluca"
+   ],
+   "shows": "map of the Arabian Sea with 🟢 GREEN BLOOM and the leaf zone"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "Arabian Sea",
+    "winter",
+    "bloom"
+   ],
+   "shows": "ARABIAN SEA zone on the map, 🟢 GREEN BLOOM"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "oxygen",
+    "Noctiluca",
+    "sea"
+   ],
+   "shows": "dusk diorama close-up: sea, bubbles labelled OXYGEN, a downward FALLING arrow, green algae bloom spreading on the word Noctiluca"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "sunlight",
+    "partner",
+    "plankton"
+   ],
+   "shows": "disc layers lift apart: SUNLIGHT (glow), PARTNER INSIDE (leaf), EATS PLANKTON (water)"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "diatoms",
+    "small animals",
+    "small fish"
+   ],
+   "shows": "wipe, before side: pictograms 🌱 DIATOMS, 🦐 SMALL ANIMALS, 🐟 SMALL FISH on their words"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "animals",
+    "Noctiluca",
+    "jellyfish",
+    "salps"
+   ],
+   "shows": "divider sweeps to the after side: 🔵 NOCTILUCA and 🪼 JELLYFISH, SALPS"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "fish",
+    "coastal families"
+   ],
+   "shows": "dawn cutout: boat, fisher with the fish pose, a crowd labelled FAMILIES, slow push in"
+  },
+  {
+   "line": 14,
+   "nouns": [
+    "glowing night",
+    "winter blooms",
+    "researchers"
+   ],
+   "shows": "Arabian Sea map with WINTER BLOOMS zone and 🔬 RESEARCHERS pictogram"
+  },
+  {
+   "line": 15,
+   "nouns": [
+    "waves",
+    "you",
+    "sea"
+   ],
+   "shows": "night diorama close-up: SEA, a traveller labelled YOU on the shore, 🌊 GLOWING WAVES pictogram"
+  },
+  {
+   "line": 16,
+   "nouns": [
+    "quiz"
+   ],
+   "shows": "quiz card"
+  }
+ ],
+ "film": {
+  "paintings": {
+   "A": {
+    "seed": 11,
+    "fx": "stars",
+    "prompt": "An illustrated painting of a calm tropical beach at night under a starry sky, small waves breaking on the shore and glowing electric blue where they foam, a dark palm silhouette on the right, open dark sky above, no people, no text."
+   },
+   "B": {
+    "seed": 23,
+    "fx": "dust",
+    "prompt": "A scientific-style illustration of one single large translucent round plankton cell, a glass-like sphere with a faint glowing blue spark inside it, drifting in dark teal water with tiny particles around, centred, open dark space above, no text."
+   },
+   "C": {
+    "seed": 35,
+    "fx": "dust",
+    "prompt": "An illustrated painting of a steel plate on a wooden table with rice, a golden fried fish and fish curry, steam rising, a blurred sunny beach and sea behind, warm light, open space above, no text."
+   },
+   "D": {
+    "seed": 47,
+    "fx": "stars",
+    "prompt": "An illustrated close-up painting of a dark ocean wave curling and breaking at night, the foam and water glowing bright electric blue with tiny sparkling lights, dark sky above, no people, no text."
+   },
+   "E": {
+    "seed": 59,
+    "fx": "none",
+    "prompt": "An illustrated painting seen from a wooden fishing boat of the open sea at dawn, a large swirling patch of green-turquoise algae bloom floating on the dark blue water, soft hazy light, open sky above, no text."
+   },
+   "F": {
+    "seed": 71,
+    "fx": "dust",
+    "prompt": "An illustrated painting at dawn of Indian fishermen in lungis pulling a net from a wooden boat near the shore, a few silver fish in the net, women and children waiting on the beach in the distance, warm pink light, open sky above, no text."
+   },
+   "G": {
+    "seed": 83,
+    "fx": "dust",
+    "prompt": "An illustrated painting of pale translucent jellyfish drifting in deep blue water, soft light rays from above, a few tiny fish far away, open space above, no text."
+   }
+  },
+  "segments": [
+   {
+    "at": 1,
+    "image": "A",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.45,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 2,
+    "image": "B",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 3,
+    "image": "C",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.45,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 4,
+    "image": "D",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.55,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 6,
+    "image": "map"
+   },
+   {
+    "at": 9,
+    "image": "E",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.5,
+     0.55,
+     0.5
+    ]
+   },
+   {
+    "at": 10,
+    "image": "B",
+    "move": [
+     1.3,
+     1.05,
+     0.45,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 11,
+    "image": "E",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.45,
+     0.5
+    ]
+   },
+   {
+    "at": 12,
+    "image": "G",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.45,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 13,
+    "image": "F",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "at": 14,
+    "image": "map"
+   },
+   {
+    "at": 15,
+    "image": "A",
+    "move": [
+     1.05,
+     1.3,
+     0.55,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 16,
+    "image": "map"
+   }
+  ],
+  "texts": [
+   {
+    "text": "1 MM",
+    "at": {
+     "line": 2,
+     "word": "millimetre"
+    },
+    "until": 3,
+    "y": 360,
+    "size": 150,
+    "color": "saffron"
+   },
+   {
+    "text": "AUGUST 2019",
+    "at": {
+     "line": 6,
+     "word": "August"
+    },
+    "until": 7,
+    "y": 360,
+    "size": 100,
+    "color": "teal"
+   },
+   {
+    "text": "EVERY WINTER",
+    "at": {
+     "line": 8,
+     "word": "winter"
+    },
+    "until": 9,
+    "y": 360,
+    "size": 110,
+    "color": "leaf"
+   }
+  ]
+ }
+}
