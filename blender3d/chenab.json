@@ -128,9 +128,10 @@
      "from_lon": 79,
      "from_lat": 22.0,
      "from_width": 30,
-     "to_width": 0.08,
+     "to_width": 0.3,
      "label": "Chenab bridge",
-     "color": "saffron"
+     "color": "saffron",
+     "zoom_s": 2.0
     }
    },
    {
@@ -187,7 +188,8 @@
         "word": "Srinagar"
        }
       }
-     ]
+     ],
+     "zoom_s": 2.2
     }
    },
    {
