@@ -44,7 +44,7 @@ def norm(w):
 
 
 def text(dr, xy, s, size, fill, path=BLACK, anchor="mm", a=1.0, stroke=0):
-    dr.text(xy, s, font=font(path, size), fill=(*fill, int(255 * max(0, min(1, a)))), anchor=anchor,
+    dr.text(xy, s, font=font(path, max(1, int(size))), fill=(*fill, int(255 * max(0, min(1, a)))), anchor=anchor,
             stroke_width=stroke, stroke_fill=(0, 0, 0, int(200 * max(0, min(1, a)))))
 
 
