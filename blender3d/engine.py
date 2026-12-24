@@ -375,11 +375,71 @@ def p_tower(P, parent):
         sp = cyl((0, 0, h + 0.8), 0.45, 0.9, glow("red", 6), parent=parent)
 
 
+def star_mesh(r, mat, loc, parent, depth=0.12):
+    me = bpy.data.meshes.new("star")
+    bm = bmesh.new()
+    pts = [(math.sin(i * math.pi / 5) * (r if i % 2 == 0 else r * 0.42), math.cos(i * math.pi / 5) * (r if i % 2 == 0 else r * 0.42)) for i in range(10)]
+    vs = [bm.verts.new((x, 0, z)) for x, z in pts]
+    f = bm.faces.new(vs)
+    ex = bmesh.ops.extrude_face_region(bm, geom=[f])
+    bmesh.ops.translate(bm, vec=(0, -depth, 0), verts=[v for v in ex["geom"] if isinstance(v, bmesh.types.BMVert)])
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("star", me)
+    S.collection.objects.link(o)
+    me.materials.append(MM(mat))
+    o.location = loc
+    o.parent = parent
+    return o
+
+
 def p_coin(P, parent):
+    """A rupee-style coin standing on its edge, facing -y: ring, value, year and the mint mark under the year
+    (diamond = Mumbai, star = Hyderabad, dot = Noida, none = Kolkata). Own design, not official artwork."""
     r = float(P.get("r", 3.0))
-    c = cyl((0, 0, r), r, 0.35, P.get("color", "silver"), rot=(math.pi / 2, 0, 0), parent=parent, verts=48)
-    c.data.materials[0] = M(P.get("color", "silver"), rough=0.25, metal=0.9)
-    text3d(str(P.get("symbol", "₹")), r * 1.1, P.get("color", "silver"), loc=(0, -0.22, r), parent=parent, extrude=0.08)
+    body = M((0.62, 0.64, 0.68) if P.get("color", "silver") == "silver" else P["color"], rough=0.35, metal=0.6)
+    cyl((0, 0, r), r, 0.4, body, rot=(math.pi / 2, 0, 0), parent=parent, verts=64)
+    ring = cyl((0, -0.12, r), r * 0.9, 0.3, M((0.85, 0.65, 0.18), rough=0.4, metal=0.6), rot=(math.pi / 2, 0, 0), parent=parent, verts=64)
+    cyl((0, -0.3, r), r * 0.78, 0.1, body, rot=(math.pi / 2, 0, 0), parent=parent, verts=64)
+    text3d(str(P.get("value", "10")), r * 0.9, "dark", loc=(0, -0.42, r + r * 0.12), parent=parent, extrude=0.06)
+    yr = P.get("year", "2024")
+    text3d(str(yr), r * 0.32, "dark", loc=(0, -0.42, r - r * 0.48), parent=parent, extrude=0.05)
+    mk, my = P.get("mark", "none"), r - r * 0.72
+    if mk == "diamond":
+        d = box((0, -0.42, my), (r * 0.16, 0.08, r * 0.16), "dark", rot=(0, math.radians(45), 0), parent=parent)
+    elif mk == "star":
+        star_mesh(r * 0.12, "dark", (0, -0.36, my), parent)
+    elif mk == "dot":
+        cyl((0, -0.4, my), r * 0.07, 0.1, "dark", rot=(math.pi / 2, 0, 0), parent=parent, verts=20)
+    if P.get("label"):
+        text3d(str(P["label"]), r * 0.55, P.get("label_color", "white"), loc=(0, -0.6, -r * 0.4), parent=parent, extrude=0.05)
+    box((0, 0, 0.05), (r * 0.5, r * 0.2, 0.1), "dark", parent=parent)  # little foot so it reads as standing
+
+
+def p_stall(P, parent):
+    """A roadside chai stall: counter, striped roof, kettle on a flame, glasses."""
+    box((0, 0, 1.0), (6, 2.2, 2.0), "wood", parent=parent)
+    box((0, 0, 2.05), (6.2, 2.4, 0.15), "steel", parent=parent)
+    for i in range(6):
+        box((-2.5 + i * 1.0, -1.5, 5.0), (1.0, 4.0, 0.2), "red" if i % 2 == 0 else "white", parent=parent, rot=(0.25, 0, 0))
+    for x in (-2.9, 2.9):
+        box((x, -1.0, 2.5), (0.2, 0.2, 5), "steel", parent=parent)
+    cyl((-1.5, 0, 2.7), 0.45, 0.8, "steel", parent=parent)
+    cone((-1.5, 0, 2.15), 0.35, 0.0, 0.5, glow("saffron", 6), parent=parent)
+    for i in range(4):
+        cyl((0.2 + i * 0.5, -0.3, 2.35), 0.14, 0.3, "glass", parent=parent, verts=8)
+    text3d("CHAI", 0.9, "yellow", loc=(0, -1.35, 3.8), parent=parent)
+
+
+def p_vault(P, parent):
+    box((0, 0, 1.4), (3.2, 2.4, 2.8), "steel", parent=parent)
+    cyl((0, -1.3, 1.5), 0.7, 0.2, "dark", rot=(math.pi / 2, 0, 0), parent=parent)
+    cyl((0, -1.45, 1.5), 0.18, 0.2, "gold", rot=(math.pi / 2, 0, 0), parent=parent)
+
+
+def p_bags(P, parent):
+    for i in range(int(P.get("n", 6))):
+        box(((i % 3 - 1) * 1.4, (i // 3) * 1.1, 0.5 + 0.0), (1.2, 0.9, 1.0), (0.55, 0.45, 0.30), parent=parent, rot=(0, 0, random.uniform(-0.2, 0.2)))
 
 
 def p_bars(P, parent):
@@ -476,7 +536,7 @@ def p_bridge(P, parent):
 
 KINDS = {"tracks": p_tracks, "station": p_station, "train": p_train, "sign": p_sign, "building": p_building, "house": p_house,
          "tree": p_tree, "tower": p_tower, "coin": p_coin, "bars": p_bars, "arrow": p_arrow, "line": p_line, "bench": p_bench,
-         "road": p_road, "car": p_car, "boat": p_boat, "water": p_water, "bridge": p_bridge}
+         "road": p_road, "car": p_car, "boat": p_boat, "water": p_water, "bridge": p_bridge, "stall": p_stall, "vault": p_vault, "bags": p_bags}
 
 
 # ---- the person: low-poly body on a real armature (vertex groups + keyed pose)

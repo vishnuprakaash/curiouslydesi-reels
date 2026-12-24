@@ -74,6 +74,9 @@ def map_windows(spec, L, T):
         if s.get("cam") == "map":
             t0 = 0.0 if i == 0 else at(s) - 0.05
             t1 = (at(shots[i + 1]) - 0.05) if i + 1 < len(shots) else T
+            for pl in s["map"].get("places", []) or []:
+                if pl.get("at"):
+                    pl["_t"] = at({"at": pl["at"]})
             out.append((t0, t1, s["map"]))
     return out
 
@@ -105,6 +108,14 @@ def map_frame(cfg, t0, t1, t):
         dr.ellipse((x - rr * pulse, y - rr * pulse, x + rr * pulse, y + rr * pulse), fill=(*col, int(al * a)))
     if cfg.get("label"):
         text(dr, (x, y - 110), str(cfg["label"]).upper(), 58, COL["white"], BLACK, "mm", a, 7)
+    for pl in cfg.get("places", []) or []:  # extra markers that pop when their name is spoken
+        pa = ease((t - pl["_t"]) / 0.4) if "_t" in pl else 1.0
+        if pa <= 0:
+            continue
+        px, py = pr(pl["lon"], pl["lat"])
+        pc = COL.get(pl.get("color", "saffron"), COL["saffron"])
+        dr.ellipse((px - 22, py - 22, px + 22, py + 22), fill=(*pc, int(255 * pa)))
+        text(dr, (px, py - 62), str(pl["label"]).upper(), 46, COL["white"], BLACK, "mm", pa, 6)
     for r_ in cfg.get("route", []) or []:  # optional glowing route [[lon,lat],...]
         pts = [pr(p[0], p[1]) for p in r_]
         dr.line(pts, fill=(*col, 255), width=10, joint="curve")

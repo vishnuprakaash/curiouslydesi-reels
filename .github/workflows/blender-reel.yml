@@ -19,8 +19,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: blender3d
-  cancel-in-progress: true
+  group: blender-reel-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   voice:
