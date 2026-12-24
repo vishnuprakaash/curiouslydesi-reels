@@ -18,7 +18,7 @@
   "It opened in {June 2025|June twenty twenty-five}, at a cost of about {1,486 crore rupees|one thousand four hundred and eighty-six crore rupees}.",
   "Now a train can run all the way from Katra to Srinagar.",
   "So Kashmir has a rail link that does not depend on its mountain roads.",
-  "Quick quiz: how high is the deck above the river? Comment your answer, and take today's quiz on {DailyQuiz.in|Daily Quiz dot in}."
+  "Quick quiz: how high is the deck above the river? Comment your answer."
  ],
  "say": {},
  "caption": "This steel arch bridge in Kashmir is taller than the Eiffel Tower. The Chenab rail bridge has its deck 359 metres above the river, with a 467 metre arch, and it opened in June 2025. How high is the deck above the river? Comment your answer!",
@@ -222,5 +222,6 @@
    "A white and blue train crossing a tall steel arch railway bridge over a gorge.",
    "A railway worker in an orange vest and yellow helmet seen from behind, standing on a railway embankment and looking at a steel arch bridge across a gorge."
   ]
- }
+ },
+ "trim_after_word": "answer,"
 }

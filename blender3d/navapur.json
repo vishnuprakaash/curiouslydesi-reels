@@ -17,7 +17,7 @@
   "That is why announcements come in four languages: Hindi, English, Marathi and Gujarati.",
   "When a train pulls in, its engine can be in one state and its last coach in the other.",
   "So you can cross a state border just by walking along the platform.",
-  "Quick quiz: which state is the station master's office in? Comment your answer, and take today's quiz on {DailyQuiz.in|Daily Quiz dot in}."
+  "Quick quiz: which state is the station master's office in? Comment your answer."
  ],
  "say": {
   "Navapur": "नवापूर",
@@ -531,5 +531,6 @@
     "kind": "title"
    }
   ]
- }
+ },
+ "trim_after_word": "answer,"
 }
