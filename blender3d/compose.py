@@ -88,7 +88,10 @@ def map_frame(cfg, t0, t1, t):
     """The old pipeline's satellite map (NASA Blue Marble, Sentinel-2 close-up), zooming from a wide view to the place."""
     import render as R
     R.load_levels()
-    f = ease((t - t0) / max(0.5, (t1 - t0) - 0.2))
+    zs = float(cfg.get("zoom_s", 2.4))                   # the zoom is short and ends on the place (Vishnu, Dec 24)
+    zs = min(zs, max(0.8, (t1 - t0) - XT - 0.3))
+    f = ease((t - t0) / zs)
+    tl = t0 + zs                                           # landing time
     w0, w1 = float(cfg.get("from_width", 30)), float(cfg.get("to_width", 0.06))
     width = math.exp(math.log(w0) + (math.log(w1) - math.log(w0)) * f)
     lon0, lat0 = cfg.get("from_lon", cfg["lon"]), cfg.get("from_lat", cfg["lat"])
@@ -102,12 +105,20 @@ def map_frame(cfg, t0, t1, t):
     dr = ImageDraw.Draw(ov)
     x, y = pr(cfg["lon"], cfg["lat"])
     col = COL.get(cfg.get("color", "saffron"), COL["saffron"])
-    pulse = 1 + 0.25 * math.sin((t - t0) * 6)
-    a = ease((t - t0 - 0.6) / 0.5)
-    for rr, al in ((54, 70), (30, 255)):
-        dr.ellipse((x - rr * pulse, y - rr * pulse, x + rr * pulse, y + rr * pulse), fill=(*col, int(al * a)))
-    if cfg.get("label"):
-        text(dr, (x, y - 110), str(cfg["label"]).upper(), 58, COL["white"], BLACK, "mm", a, 7)
+    pulse = 1 + 0.2 * math.sin((t - t0) * 7)
+    # the target is marked from the first frame (a pin with a ring), so the viewer sees WHAT the zoom is heading to;
+    # as it lands a lock-on ring closes in and the place name pops, then a pulse holds until the cut to 3D
+    pa = ease((t - t0) / 0.5)
+    r_in = 20 * pulse
+    dr.ellipse((x - r_in * 2.2, y - r_in * 2.2, x + r_in * 2.2, y + r_in * 2.2), outline=(*col, int(230 * pa)), width=6)
+    dr.ellipse((x - r_in, y - r_in, x + r_in, y + r_in), fill=(*col, int(255 * pa)), outline=(255, 255, 255, int(255 * pa)), width=4)
+    la = ease((t - (tl - 0.35)) / 0.4)
+    if la > 0:
+        lock = 150 - 90 * ease((t - (tl - 0.35)) / 0.7)
+        dr.ellipse((x - lock, y - lock, x + lock, y + lock), outline=(255, 255, 255, int(220 * la)), width=5)
+    if cfg.get("label") and la > 0:
+        dy = 125 + 12 * (1 - la)
+        text(dr, (x, y - dy), str(cfg["label"]).upper(), 70, COL["white"], BLACK, "mm", la, 8)
     for pl in cfg.get("places", []) or []:  # extra markers that pop when their name is spoken
         pa = ease((t - pl["_t"]) / 0.4) if "_t" in pl else 1.0
         if pa <= 0:

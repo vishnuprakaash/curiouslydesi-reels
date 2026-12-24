@@ -350,7 +350,8 @@
    },
    {
     "at": {
-     "line": 1
+     "line": 1,
+     "offset": -1.4
     },
     "cam": "map",
     "map": {
@@ -359,15 +360,16 @@
      "from_lon": 79,
      "from_lat": 22.5,
      "from_width": 26,
-     "to_width": 0.05,
+     "to_width": 0.25,
      "label": "Navapur",
-     "color": "saffron"
+     "color": "saffron",
+     "zoom_s": 2.0
     }
    },
    {
     "at": {
      "line": 1,
-     "word": "sits"
+     "word": "border"
     },
     "cam": "orbit",
     "target": [
