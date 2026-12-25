@@ -1,0 +1,900 @@
+{
+ "topic": "How a FASTag with no battery pays your toll (passive RFID, NPCI's NETC), what it did to waits, the annual pass and barrier-less tolling",
+ "title": "How a FASTag with no battery pays your toll",
+ "hook": {
+  "style": "you",
+  "kicker": "YOUR FASTAG HAS",
+  "big": "NO BATTERY",
+  "small": "STILL PAYS TOLL",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "How does a FASTag pay without a battery?",
+    "cover": "NO BATTERY?"
+   },
+   {
+    "style": "number",
+    "line": "Toll waits fell from twelve minutes to forty-seven seconds.",
+    "cover": "12 MIN TO 47 SEC"
+   }
+  ]
+ },
+ "cover": {
+  "text": "NO BATTERY. IT PAYS.",
+  "highlight": "IT PAYS",
+  "scene_line": 3,
+  "at": 1.0
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Choryasi": "ચોર્યાસી",
+  "Gujarat": "ગુજરાત",
+  "Kamrej": "કામરેજ"
+ },
+ "lines": [
+  "Your FASTag has no battery.",
+  "So how does it pay your toll?",
+  "Inside is just a tiny chip and an antenna.",
+  "As your car rolls in, the toll lane sends out radio waves.",
+  "Those waves wake the chip, which answers with its ID.",
+  "The reader catches that ID and checks your vehicle class.",
+  "Then the toll goes to NPCI's system, which asks your bank to pay it.",
+  "You get an SMS, and the lane keeps moving.",
+  "Before FASTag, the average wait at a toll plaza was {734 seconds|seven hundred thirty-four seconds}, over twelve minutes.",
+  "NHAI's own study found it fell to {47 seconds|forty-seven seconds}.",
+  "Since {August 2025|August twenty twenty-five}, a {₹3,000|three thousand rupee} annual pass for private cars covers one year or {200|two hundred} toll plaza crossings.",
+  "At Choryasi in Gujarat, India's first barrier-less plaza, cameras read the tag and plate as you drive.",
+  "So your car has been quietly talking to the road, and paying while you drive.",
+  "Quick quiz: what powers a FASTag chip without a battery? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "show": [
+    {
+     "icon": "🏷️",
+     "label": "FASTAG",
+     "at": "FASTag"
+    },
+    {
+     "icon": "🔋",
+     "label": "BATTERY",
+     "at": "battery",
+     "strike": true,
+     "strike_at": "no"
+    }
+   ],
+   "show_y": 560
+  },
+  {
+   "from_line": 1,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      10
+     ],
+     [
+      100,
+      10
+     ]
+    ],
+    "elements": [
+     {
+      "type": "gate",
+      "x": 62,
+      "top": 26,
+      "label": "TOLL BARRIER",
+      "at": "toll"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       8,
+       14
+      ],
+      "to": [
+       50,
+       14
+      ],
+      "label": "YOUR CAR",
+      "at": "your"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "🚗",
+     "label": "YOUR CAR",
+     "at": "your"
+    },
+    {
+     "icon": "🪙",
+     "label": "TOLL",
+     "at": "toll"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 2,
+   "studio": {
+    "kind": "layers",
+    "shape": "slab",
+    "explode_at": "tiny",
+    "layers": [
+     {
+      "name": "CHIP",
+      "note": "STORES THE TAG ID",
+      "color": "teal",
+      "look": "glow",
+      "at": "chip"
+     },
+     {
+      "name": "ANTENNA",
+      "note": "A THIN METAL COIL",
+      "color": "gold",
+      "look": "grid",
+      "at": "antenna"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 3,
+   "studio": {
+    "kind": "flow",
+    "from_color": "teal",
+    "to_color": "gold",
+    "stages": [
+     {
+      "icon": "📡",
+      "label": "RADIO WAVES",
+      "at": "radio"
+     },
+     {
+      "icon": "⚡",
+      "label": "WAKE THE CHIP",
+      "at": "wake"
+     },
+     {
+      "icon": "🆔",
+      "label": "REPLY WITH ID",
+      "at": "ID"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 5,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      10
+     ],
+     [
+      100,
+      10
+     ]
+    ],
+    "elements": [
+     {
+      "type": "gate",
+      "x": 44,
+      "top": 30,
+      "label": "READER",
+      "at": "reader"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       44,
+       24
+      ],
+      "to": [
+       70,
+       14
+      ],
+      "label": "ID",
+      "at": "ID"
+     }
+    ],
+    "frame": {
+     "x": 56,
+     "y": 18,
+     "zoom": 2.2
+    }
+   },
+   "show": [
+    {
+     "icon": "📡",
+     "label": "READER",
+     "at": "reader"
+    },
+    {
+     "icon": "🆔",
+     "label": "TAG ID",
+     "at": "ID"
+    },
+    {
+     "icon": "🚙",
+     "label": "VEHICLE CLASS",
+     "at": "vehicle"
+    }
+   ],
+   "show_y": 300
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "graphic": {
+    "type": "icons",
+    "flow": true,
+    "items": [
+     {
+      "icon": "📡",
+      "label": "TOLL READER",
+      "at": "toll"
+     },
+     {
+      "icon": "🏛️",
+      "label": "NPCI",
+      "at": "NPCI's"
+     },
+     {
+      "icon": "🏦",
+      "label": "YOUR BANK",
+      "at": "bank"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "💰",
+     "label": "TOLL MONEY",
+     "at": "pay"
+    },
+    {
+     "icon": "📩",
+     "label": "SMS",
+     "at": "SMS"
+    }
+   ],
+   "show_y": 300
+  },
+  {
+   "from_line": 8,
+   "studio": {
+    "kind": "cutout",
+    "time": "day",
+    "backdrop": "city",
+    "dolly": "in",
+    "props": [
+     {
+      "kind": "tower",
+      "x": 82,
+      "scale": 1.0
+     }
+    ],
+    "people": [
+     {
+      "pose": "crowd",
+      "x": 38,
+      "scale": 1.0,
+      "at": "wait",
+      "label": "WAITING"
+     },
+     {
+      "pose": "sit",
+      "x": 66,
+      "scale": 0.9,
+      "at": "plaza",
+      "label": "TOLL PLAZA"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "⏱️",
+     "label": "THE WAIT",
+     "at": "wait"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "chart",
+    "type": "bars",
+    "unit": "SEC",
+    "items": [
+     {
+      "label": "BEFORE",
+      "value": 734,
+      "display": "734 SEC",
+      "icon": "⏱️",
+      "color": "chili",
+      "at": "study"
+     },
+     {
+      "label": "AFTER",
+      "value": 47,
+      "display": "47 SEC",
+      "icon": "✅",
+      "color": "leaf",
+      "at": "fell"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "AUG 2025",
+      "label": "₹3,000 ANNUAL PASS",
+      "icon": "🎫",
+      "at": "annual",
+      "color": "saffron"
+     },
+     {
+      "year": "1 YEAR",
+      "label": "OR 200 CROSSINGS",
+      "icon": "🛣️",
+      "at": "200",
+      "color": "teal"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "💰",
+     "label": "₹3,000",
+     "at": "₹3,000"
+    }
+   ],
+   "show_y": 300
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 72.96,
+    "lat": 21.14,
+    "width": 4
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "CHORYASI",
+     "lon": 72.957,
+     "lat": 21.136,
+     "color": "saffron",
+     "side": "r",
+     "at": "Choryasi",
+     "pulse": true
+    }
+   ],
+   "show": [
+    {
+     "icon": "📷",
+     "label": "CAMERAS",
+     "at": "cameras"
+    },
+    {
+     "icon": "🏷️",
+     "label": "TAG",
+     "at": "tag"
+    },
+    {
+     "icon": "🪪",
+     "label": "PLATE",
+     "at": "plate"
+    }
+   ],
+   "show_y": 640
+  },
+  {
+   "from_line": 12,
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      10
+     ],
+     [
+      100,
+      10
+     ]
+    ],
+    "elements": [
+     {
+      "type": "gate",
+      "x": 70,
+      "top": 26,
+      "label": "TOLL",
+      "at": "road"
+     },
+     {
+      "type": "person",
+      "kind": "traveller",
+      "count": 1,
+      "x": 30,
+      "at": "car",
+      "label": "YOU"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       30,
+       16
+      ],
+      "to": [
+       75,
+       14
+      ],
+      "label": "PAYING",
+      "at": "paying"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 16,
+     "zoom": 1.5
+    }
+   },
+   "show": [
+    {
+     "icon": "🛣️",
+     "label": "ROAD",
+     "at": "road"
+    }
+   ],
+   "show_y": 300
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What powers a FASTag chip with no battery?",
+  "options": [
+   "A tiny solar cell",
+   "The toll reader's radio waves",
+   "Your car's engine"
+  ],
+  "answer": 1
+ },
+ "caption": "Your FASTag has no battery at all. It is a chip and an antenna that wake up on the toll reader's radio waves, answer with an ID, and your bank pays the toll in moments. NHAI's study found average waits fell from 734 seconds to 47. What is the longest you ever waited at a toll plaza?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#FASTag",
+  "#HowItWorks",
+  "#RFID",
+  "#NHAI",
+  "#IndiaFacts",
+  "#Highways"
+ ],
+ "sources": [
+  {
+   "claim": "Passive RFID tag on the windscreen; reader reads tag ID and vehicle class; fare debited via NETC from the linked account; any NETC bank's tag works at any plaza",
+   "title": "NETC FASTag product overview (NPCI)",
+   "url": "https://npci.org.in/what-we-do/netc-fastag/product-overview"
+  },
+  {
+   "claim": "Passive tag has no battery and is powered by the reader's signal",
+   "title": "How the FASTag sticker works (Electronics For You)",
+   "url": "https://www.electronicsforu.com/technology-trends/learn-electronics/fastag-sticker-working"
+  },
+  {
+   "claim": "Tag draws power from the reader antenna, replies with its unique ID; drivers slow down but usually do not stop",
+   "title": "FASTag RFID System Serves 97 Percent of Indian Vehicles (RFID Journal)",
+   "url": "https://www.rfidjournal.com/?p=199622"
+  },
+  {
+   "claim": "Average wait at toll plazas fell from 734 seconds to 47 seconds (NHAI impact assessment study, Lok Sabha reply)",
+   "title": "Average waiting time at fee toll plazas reduced from 734 seconds to 47 seconds (Newsonair, 10 Aug 2023)",
+   "url": "https://www.newsonair.gov.in/average-waiting-time-at-fee-toll-plazas-reduced-from-734-seconds-to-47-seconds-union-minister-nitin-gadkari-inform-ls"
+  },
+  {
+   "claim": "Annual pass for non-commercial vehicles launched 15 Aug 2025: Rs 3,000 for one year or 200 crossings",
+   "title": "PIB Backgrounder on FASTag and NETC",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2188705"
+  },
+  {
+   "claim": "Choryasi, near Kamrej on NH-48, is India's first barrier-less (MLFF) toll plaza; AI cameras and ANPR monitor vehicles",
+   "title": "India's first barrier-less Choryasi toll plaza (DeshGujarat, 16 Dec 2026)",
+   "url": "https://deshgujarat.com/2026/12/16/indias-first-barrier-less-choryasi-toll-plaza-sees-3500-daily-e-challans/"
+  }
+ ],
+ "_fact_check_notes": "Scores: uncommon 2, curiosity 4, your life 5, visual 4, verifiable 5, shareable 5 (x2) = 30; HOW, pillar differs from last reel (SCIENCE); not offbeat on purpose (last 6 reels all OFFBEAT); no overlap with last 14 (coins/RBI is the nearest, different idea). Checked: passive no-battery tag powered by the reader (EFY, RFID Journal); reader reads tag ID and vehicle class, debit routed by NPCI NETC to the issuer bank, SMS alert (NPCI); 734 s to 47 s from NHAI's impact study via Lok Sabha reply Aug 2023 (Newsonair); Rs 3,000 pass, one year or 200 crossings, 15 Aug 2025, for non-commercial vehicles (PIB). SOFTENED: no date for Choryasi (sources disagree: PIB says an Aug 2025 launch, DeshGujarat and Newsonair say operational May 2026), only 'India's first barrier-less plaza'; no tag counts (5.9 crore active vs 8 crore users depend on the definition); 'over twelve minutes' is 734 s = 12 min 14 s; says 'adds up in moments', not an exact transaction time; frequency band not stated (sources do not give it). Choryasi pin is approximate (Kamrej coordinates; no source gave the plaza's own). Gap: no car or toll gantry element in the studio (gate used as the barrier/reader), the cutout has no queue of cars; paintings carry them.",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "FASTag",
+    "battery"
+   ],
+   "shows": "map India: 🏷️ FASTAG pictogram and 🔋 BATTERY crossed out on 'no'"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "toll"
+   ],
+   "shows": "day diorama: toll barrier gate labelled, YOUR CAR arrow, 🚗 and 🪙 TOLL pictograms"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "chip",
+    "antenna"
+   ],
+   "shows": "slab layers lift apart: CHIP (glow) and ANTENNA (grid)"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "car",
+    "radio waves",
+    "lane"
+   ],
+   "shows": "flow: 📡 RADIO WAVES lit on 'radio'"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "waves",
+    "chip",
+    "ID"
+   ],
+   "shows": "flow continues: ⚡ WAKE THE CHIP on 'wake', 🆔 REPLY WITH ID on 'ID'"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "reader",
+    "ID",
+    "vehicle class"
+   ],
+   "shows": "close-up diorama: READER gate, ID arrow, 📡 READER, 🆔 TAG ID, 🚙 VEHICLE CLASS pictograms"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "toll",
+    "NPCI",
+    "bank"
+   ],
+   "shows": "icon chain 📡 TOLL READER -> 🏛️ NPCI -> 🏦 YOUR BANK on their words"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "SMS",
+    "lane"
+   ],
+   "shows": "same chain scene, 📩 SMS pictogram on 'SMS'"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "wait",
+    "toll plaza"
+   ],
+   "shows": "cutout: crowd labelled WAITING and TOLL PLAZA figure, tower, ⏱️ THE WAIT, push-in"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "wait time",
+    "seconds"
+   ],
+   "shows": "bars: BEFORE 734 SEC grows, then AFTER 47 SEC"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "annual pass",
+    "crossings",
+    "toll plaza"
+   ],
+   "shows": "timeline: 🎫 AUG 2025 ₹3,000 ANNUAL PASS then 🛣️ 1 YEAR OR 200 CROSSINGS, 💰 ₹3,000 pictogram"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "Choryasi",
+    "plaza",
+    "cameras",
+    "tag",
+    "plate"
+   ],
+   "shows": "satellite map zoomed near Kamrej, CHORYASI pin; 📷 CAMERAS, 🏷️ TAG, 🪪 PLATE pictograms"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "car",
+    "road"
+   ],
+   "shows": "dusk diorama close-up: YOU traveller, toll gate, PAYING arrow, 🛣️ ROAD pictogram"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "quiz"
+   ],
+   "shows": "quiz card"
+  }
+ ],
+ "film": {
+  "paintings": {
+   "A": {
+    "seed": 11,
+    "fx": "dust",
+    "prompt": "An illustrated painting. Close view through the windscreen of an Indian car on a highway in morning light, a small FASTag sticker on the glass at the top centre and the dashboard below, with a toll plaza and its lanes far ahead on the road. Open space for captions, no text, no letters."
+   },
+   "B": {
+    "seed": 22,
+    "fx": "dust",
+    "prompt": "An illustrated painting. A macro scientific-style illustration of a thin FASTag RFID sticker label peeled open showing a tiny chip in the middle and a fine metal antenna coil around it, no battery, dark teal background. Open space for captions, no text, no letters."
+   },
+   "C": {
+    "seed": 33,
+    "fx": "dust",
+    "prompt": "An illustrated painting. An Indian toll plaza lane at dawn, a car rolling in under a steel gantry with a reader antenna box, faint curved radio wave arcs spreading from the reader down to the windscreen sticker of the car. Open space for captions, no text, no letters."
+   },
+   "D": {
+    "seed": 44,
+    "fx": "none",
+    "prompt": "An illustrated painting. A close-up illustration of a windscreen FASTag sticker with glowing radio wave rings arriving from the left, the tiny chip inside lighting up and a small bright spark of an ID signal flying back toward the reader. Open space for captions, no text, no letters."
+   },
+   "E": {
+    "seed": 55,
+    "fx": "none",
+    "prompt": "An illustrated painting. An illustration of a modern bank building and a large data centre building side by side joined by glowing blue lines of data across a night city skyline, a small toll gantry far in the background. Open space for captions, no text, no letters."
+   },
+   "F": {
+    "seed": 66,
+    "fx": "flicker",
+    "prompt": "An illustrated painting. An illustration of a driver's hand holding a smartphone showing a message notification bubble inside a car, while through the windscreen the toll plaza lane keeps moving with cars flowing. Open space for captions, no text, no letters."
+   },
+   "G": {
+    "seed": 77,
+    "fx": "dust",
+    "prompt": "An illustrated painting. An illustration of a hot crowded Indian toll plaza before FASTag, a long line of trucks, buses and cars waiting in rows at the toll booths, an attendant taking cash, tired drivers waiting, harsh midday sun. Open space for captions, no text, no letters."
+   },
+   "H": {
+    "seed": 88,
+    "fx": "dust",
+    "prompt": "An illustrated painting. An illustration of the same toll plaza after FASTag, cars and trucks gliding quickly through the open lanes under the gantry, a small clock on a pole, calm drivers, soft golden light, wait time short. Open space for captions, no text, no letters."
+   },
+   "I": {
+    "seed": 99,
+    "fx": "dust",
+    "prompt": "An illustrated painting. An illustration of a white private car driving on a wide expressway under a row of toll plaza gantries one after another, a printed annual pass card tucked on the dashboard, many toll plaza crossings stretching ahead. Open space for captions, no text, no letters."
+   }
+  },
+  "segments": [
+   {
+    "at": {
+     "line": 0,
+     "word": "no"
+    },
+    "image": "A",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.5,
+     0.55,
+     0.5
+    ]
+   },
+   {
+    "at": 2,
+    "image": "B",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 3,
+    "image": "C",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.45,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 4,
+    "image": "D",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "at": 5,
+    "image": "C",
+    "move": [
+     1.05,
+     1.3,
+     0.45,
+     0.55,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 6,
+    "image": "E",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.5,
+     0.5,
+     0.55
+    ]
+   },
+   {
+    "at": 7,
+    "image": "F",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.55,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 8,
+    "image": "G",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.5,
+     0.55,
+     0.5
+    ]
+   },
+   {
+    "at": 9,
+    "image": "H",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "at": 10,
+    "image": "I",
+    "move": [
+     1.3,
+     1.05,
+     0.55,
+     0.45,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 11,
+    "image": "map"
+   },
+   {
+    "at": 12,
+    "image": "A",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.55
+    ]
+   },
+   {
+    "at": 13,
+    "image": "map"
+   }
+  ],
+  "texts": [
+   {
+    "text": "NO BATTERY",
+    "at": {
+     "line": 0,
+     "word": "battery"
+    },
+    "until": 1,
+    "y": 360,
+    "size": 120,
+    "color": "saffron"
+   },
+   {
+    "text": "734 SEC",
+    "at": {
+     "line": 8,
+     "word": "734"
+    },
+    "until": 9,
+    "y": 360,
+    "size": 140,
+    "color": "chili"
+   },
+   {
+    "text": "47 SEC",
+    "at": {
+     "line": 9,
+     "word": "47"
+    },
+    "until": 10,
+    "y": 360,
+    "size": 150,
+    "color": "leaf"
+   },
+   {
+    "text": "₹3,000 = 200 TRIPS",
+    "at": {
+     "line": 10,
+     "word": "₹3,000"
+    },
+    "until": 11,
+    "y": 360,
+    "size": 100,
+    "color": "saffron"
+   }
+  ]
+ }
+}
