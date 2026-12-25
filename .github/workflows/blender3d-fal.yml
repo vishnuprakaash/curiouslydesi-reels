@@ -3,7 +3,7 @@ name: Blender 3D reel painted on fal.ai (FLUX)
 # fal.ai test (Dec 25 2026): same keyframes + depth, painted by FLUX on fal.ai (pay per image, budget-capped), same compose, Telegram only.
 on:
   push:
-    branches: ["claude/project-thread-nnj14y"]
+    branches: ["claude/project-thread-nghaqj"]
     paths: ["blender3d/fal_run.txt"]
 
 permissions:
