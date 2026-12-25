@@ -26,9 +26,20 @@ again line by line against your spec.
       below, plus today's scouted topics. Score each 1-5 on: **uncommon** (5 = almost nobody has
       heard of it; 1 = every GK page has done it), **curiosity pull** (would the hook stop a thumb?),
       **touches your life** (an honest link to the viewer's day), **visual** (can the map or studio
-      show it, not just say it), **verifiable** (solid sources). Reject anything scoring 1 on
-      verifiable. Pick the highest total; uncommon breaks ties. Aim for at least half of all reels
-      to be `[OFFBEAT]` (check the last 6 in history.md; if fewer than 3 were, pick an offbeat one).
+      show it, not just say it), **verifiable** (solid sources), and **shareable** (Dec 25 reach
+      review: would someone send this to a friend, parent or group chat, or tag someone? 5 = "you
+      have to see this" about something they use, eat, pay or travel daily; 1 = trivia nobody would
+      forward). **Shareable counts double.** Reject anything scoring 1 on verifiable or 1 on shareable.
+      Pick the highest total; touches-your-life then uncommon break ties. Prefer everyday things with
+      a surprising twist (UPI, trains, food, tolls, phones, weather) over remote places. Keep
+      `[OFFBEAT]` to about 40% of reels (check the last 6 in history.md; if more than 3 were, pick a
+      non-offbeat one). Before scouting, read `topics/insights.md` (per-reel reach, shares, saves,
+      watch time, refreshed every Monday) if it exists, and lean towards the topic types, hooks and
+      lengths that earned the most shares and saves; avoid types that earned the least.
+      **Series:** where a topic fits, tag it with a recurring named series (Sounds Fake, Is True /
+      Who Pays For... / Nobody Told Us) and say so in the hook, so viewers learn what to follow for.
+      **Length:** aim for 30-60 seconds (about 90-150 spoken words) unless the topic truly needs more;
+      something must move on screen in the first second.
    **Variety rules (a topic must pass ALL of them):**
    - its pillar tag differs from the pillar of the most recent reel in history.md;
    - it is not the same subject as any reel in history.md, ever;
