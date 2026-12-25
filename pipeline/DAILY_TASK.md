@@ -38,7 +38,7 @@ again line by line against your spec.
       lengths that earned the most shares and saves; avoid types that earned the least.
       **Series:** where a topic fits, tag it with a recurring named series (Sounds Fake, Is True /
       Who Pays For... / Nobody Told Us) and say so in the hook, so viewers learn what to follow for.
-      **Length:** aim for 30-60 seconds (about 90-150 spoken words) unless the topic truly needs more;
+      **Length:** lean to the short end of the word range in step 3 (never squeeze: flow first);
       something must move on screen in the first second.
    **Variety rules (a topic must pass ALL of them):**
    - its pillar tag differs from the pillar of the most recent reel in history.md;
