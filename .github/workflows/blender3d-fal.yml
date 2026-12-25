@@ -1,0 +1,165 @@
+name: Blender 3D reel painted on fal.ai (FLUX)
+
+# fal.ai test (Dec 25 2026): same keyframes + depth, painted by FLUX on fal.ai (pay per image, budget-capped), same compose, Telegram only.
+on:
+  push:
+    branches: ["claude/project-thread-nnj14y"]
+    paths: ["blender3d/fal_run.txt"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: blender3d-fal
+  cancel-in-progress: true
+
+env:
+  NAME: chenab
+
+jobs:
+  keys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      run: ${{ steps.r.outputs.run }}
+      idx: ${{ steps.k.outputs.idx }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "run=$(head -n1 blender3d/fal_run.txt | tr -d ' \n')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ steps.r.outputs.run }}
+          run-id: ${{ steps.r.outputs.run }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Blender (bpy wheel) and its libraries
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 > /dev/null
+          retry pip install -q bpy numpy pillow
+      - id: k
+        name: Render a keyframe every 1.5 s (colour + depth)
+        run: |
+          python3 - <<'PY'
+          import json, os
+          tl = json.load(open(f"out/{os.environ['NAME']}/timing.json"))
+          T = [l["start"] for l in tl["lines"]] + [tl["duration"] + 1.0]
+          B = [0.0, T[2], T[3], T[4], T[5], T[6], T[7], T[9], T[10]]  # the 8 scenes, same as scene.py
+          times, scene = [], []
+          for s in range(8):
+              n = max(1, round((B[s + 1] - B[s]) / 1.5))
+              for j in range(n):
+                  times.append(round(B[s] + (B[s + 1] - B[s]) * (j + 0.5) / n, 2)); scene.append(s)
+          os.makedirs("keys", exist_ok=True)
+          json.dump({"times": times, "scene": scene}, open("keys/keys_times.json", "w"))
+          open("keys.txt", "w").write(",".join(map(str, times)))
+          open(os.environ["GITHUB_OUTPUT"], "a").write("idx=" + json.dumps(list(range(len(times)))) + "\n")
+          print(len(times), "keyframes", times)
+          PY
+          python blender3d/scene.py --work out/$NAME --res 720 --samples 40 --keys "$(cat keys.txt)" 2>&1 | grep -E "^key|^depth|Error|Traceback"
+          cp out/$NAME/bl/key_*.png out/$NAME/bl/depth_*.png keys/
+          ls keys | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keys-${{ github.run_id }}
+          path: keys/*
+          retention-days: 2
+
+  paint:
+    needs: keys
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: keys-${{ github.run_id }}
+          path: keys
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pillow numpy
+      - name: Paint on fal.ai
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+        run: |
+          read -r MODE MAXN BUDGET < <(sed -n 2p blender3d/fal_run.txt)
+          echo "mode=$MODE max=$MAXN budget=$BUDGET"
+          python blender3d/fal_paint.py keys painted --mode "$MODE" --max "$MAXN" --budget "$BUDGET"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: painted-${{ github.run_id }}-fal
+          path: painted/*
+          retention-days: 2
+
+  assemble:
+    needs: [keys, paint]
+    if: ${{ !cancelled() && needs.keys.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ needs.keys.outputs.run }}
+          run-id: ${{ needs.keys.outputs.run }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: keys-${{ github.run_id }}
+          path: out/${{ env.NAME }}/keys
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: painted-${{ github.run_id }}-*
+          path: out/${{ env.NAME }}/painted
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          pip install -q numpy pillow opencv-python-headless
+      - name: Camera moves from the Blender depth
+        run: python blender3d/hybrid.py out/$NAME
+      - name: Cards, captions, music, mix
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = f"out/{os.environ['NAME']}/spec.json"
+          s = json.load(open(p, encoding="utf-8"))
+          s["title"] += " (Blender + fal FLUX)"
+          json.dump(s, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+          python blender3d/compose.py out/$NAME
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-hybrid-${{ env.NAME }}
+          path: |
+            out/${{ env.NAME }}/reel.mp4
+            out/${{ env.NAME }}/cover.jpg
+          retention-days: 3
+      - name: Send to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_RETRY_WAITS: "15,60,180"
+        run: python pipeline/deliver.py out/$NAME
+      - name: Send cost and timing to Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          C=out/$NAME/painted/cost.json
+          [ -f "$C" ] || exit 0
+          T=$(python3 -c "import json;d=json.load(open('$C'));s=d['seconds'] or [0];print(f\"fal test: {d['images']} images ({d['mode']}), about \${d['est_cost_usd']}, {d['wall_seconds']} s wall, {sum(s)/len(s):.0f} s per image\")")
+          curl -s -o /dev/null --data-urlencode "text=$T" -d "chat_id=$TELEGRAM_CHAT_ID" "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage"
