@@ -1,0 +1,18 @@
+# One-off: send the painterly comparison clip to Telegram (test only, nothing is posted anywhere).
+name: painterly-send
+on:
+  push:
+    paths: ["blender3d/painterly/send.txt"]
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -sS --fail -X POST "https://api.telegram.org/bot$TOKEN/sendVideo" -F chat_id="$CHAT" \
+            -F video=@blender3d/painterly/compare.mp4 -F supports_streaming=true \
+            --form-string caption="Painterly test on Chenab frames: left raw Blender, middle Kuwahara paint, right watercolour. Free, CPU only, test clip (not posted)." | head -c 200
