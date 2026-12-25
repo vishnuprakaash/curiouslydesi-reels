@@ -1,0 +1,53 @@
+name: Blender clip to video-to-video on fal.ai (Wan VACE test)
+
+# Dec 25 2026: one raw Blender chunk (run id + chunk number in blender3d/v2v_run.txt) -> fal Wan VACE depth -> Telegram only.
+on:
+  push:
+    branches: ["claude/project-thread-nghaqj"]
+    paths: ["blender3d/v2v_run.txt"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: blender3d-v2v
+  cancel-in-progress: true
+
+jobs:
+  v2v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: |
+          read -r RUN CH < blender3d/v2v_run.txt
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"; echo "ch=$CH" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: chunk-${{ steps.r.outputs.run }}-${{ steps.r.outputs.ch }}
+          run-id: ${{ steps.r.outputs.run }}
+          github-token: ${{ github.token }}
+          path: chunk
+      - name: Convert on fal
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set +e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          F=$(ls chunk/*.mp4 | head -n1)
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,duration -of csv=p=0 "$F"
+          # 81 frames at 16 fps = about 5 s: keep the first 5.06 s, 16 fps, the size fal expects
+          ffmpeg -hide_banner -loglevel error -y -i "$F" -t 5.06 -r 16 -vf scale=720:1280 -c:v libx264 -crf 16 -pix_fmt yuv420p in.mp4
+          P=$(python3 -c "import json;print(json.load(open('blender3d/chenab.json'))['hybrid']['prompt'])")
+          python3 -I blender3d/fal_v2v.py in.mp4 out.mp4 "$P" 2>&1 | tee log.txt
+          send() { curl -s -o /dev/null --data-urlencode "text=$1" -d "chat_id=$TELEGRAM_CHAT_ID" "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage"; }
+          if [ -s out.mp4 ]; then
+            curl -s -o /dev/null -F "chat_id=$TELEGRAM_CHAT_ID" -F "video=@out.mp4" --form-string "caption=fal Wan VACE depth test: Blender chunk, 5 s. $(cat out.mp4.json)" "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo"
+            curl -s -o /dev/null -F "chat_id=$TELEGRAM_CHAT_ID" -F "video=@in.mp4" --form-string "caption=Same clip, raw Blender (before)" "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo"
+          else
+            send "fal v2v test failed: $(tail -c 700 log.txt)"
+          fi
