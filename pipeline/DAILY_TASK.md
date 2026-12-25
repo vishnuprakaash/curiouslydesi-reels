@@ -56,6 +56,7 @@ again line by line against your spec.
    is on screen on which line, and a few big-number texts. The spec must STILL pass the full old-style checks
    (studio scenes, `_visual_audit`...), because that is the fallback: if painting fails or runs late, the reel is
    made in the old style and still ships. Write the old-style scenes first, then the film block.
+   **Match check (Vishnu, Dec 25):** for every line, the painting on screen must show the things that line names (no reusing a nearby painting). Fill `_visual_audit` nouns for every line and fix every message from `film_paint.py check` (it compares the nouns with the painting prompts) before pushing.
 4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
    line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll
    past? If line 0 is a statement, does line 1 raise the "why"? Is there an open loop that the twist
