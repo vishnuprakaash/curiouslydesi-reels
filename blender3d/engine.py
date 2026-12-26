@@ -29,6 +29,7 @@ ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--still", default="")
 ap.add_argument("--keys", default="")
 ap.add_argument("--fps", type=int, default=24)
+ap.add_argument("--look", default="realistic", help="realistic (default, blender3d/realism.py) | plain")
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 FPS = A.fps
 random.seed(7)
@@ -784,6 +785,11 @@ S.view_settings.view_transform = "Standard"
 S.view_settings.exposure = float(BL.get("exposure", -2.4))
 S.render.image_settings.file_format = "PNG"
 S.render.image_settings.compression = 15
+if A.look == "realistic":  # same look preset as the Chenab scene; the spec's own sun direction is kept
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import realism, realism_scene
+    realism.apply(S, bpy, samples=A.samples, look={"terrain": False, "sun_rot": float(BL.get("sun_rot", 200))})
+    realism_scene.camera(globals())
 out = os.path.join(A.work, "bl")
 os.makedirs(out, exist_ok=True)
 if A.still:
