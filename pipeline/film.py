@@ -10,6 +10,10 @@ make_reel.py then falls back to the old studio style so a reel always ships.
 """
 import sys, os, json, math, subprocess
 import numpy as np
+try:
+    import cv2
+except ImportError:  # no OpenCV: the old flat camera is used
+    cv2 = None
 from PIL import Image, ImageFilter, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -46,13 +50,26 @@ def when(a):
     return t + float(a.get("offset", 0))
 
 
-# segments: (start, painting id or "map", move) ; move = (zoom0, zoom1, cx0, cy0, cx1, cy1) in image fractions
-SEG = [(0.0, "map", None)]
+# segments: (start, painting id or "map", move, cut) ; move = (zoom0, zoom1, cx0, cy0, cx1, cy1) in image fractions;
+# cut = True for a sub-shot of the same painting (a quick punch-in cut instead of a slow dissolve)
+RAW = [(0.0, "map", None)]
 for sg in FILM["segments"]:
     st = when(sg["at"])
     if st <= 0.05:
         continue
-    SEG.append((max(st, SEG[-1][0] + 0.5), sg["image"], tuple(sg["move"]) if sg.get("move") else None))
+    RAW.append((max(st, RAW[-1][0] + 0.5), sg["image"], tuple(sg["move"]) if sg.get("move") else None))
+SHOT = float(FILM.get("shot", 3.0))  # longest a painting stays on one camera move; longer ones are cut into several (0 = off)
+# camera set-ups for the sub-shots: (zoom0, zoom1, cx0, cy0, cx1, cy1); alternately push in on a detail and drift wide
+SUB = [(1.18, 1.55, .38, .52, .45, .55), (1.45, 1.12, .64, .48, .56, .50), (1.12, 1.50, .52, .62, .50, .55), (1.40, 1.15, .36, .42, .42, .48)]
+SEG = []
+for i, (st, n, mv) in enumerate(RAW):
+    end = RAW[i + 1][0] if i + 1 < len(RAW) else None
+    if n == "map" or not SHOT or end is None:
+        SEG.append((st, n, mv, False))
+        continue
+    k = max(1, int(round((end - st) / SHOT)))
+    for j in range(k):
+        SEG.append((st + (end - st) * j / k, n, mv if j == 0 else SUB[(i + j) % len(SUB)], j > 0))
 PAINT = FILM.get("paintings", {})
 BIG = {}
 
@@ -70,7 +87,47 @@ def sm(x):
     return x * x * (3 - 2 * x)
 
 
-def camera(n, mv, p):
+ONNX = os.environ.get("FILM_DEPTH_MODEL") or os.path.expanduser("~/film-models/depth.onnx")
+DEPTH = {}
+_sess = []
+
+
+def depth(n):
+    """Depth of painting n, 0 far .. 1 near, at the size of big(n). Depth Anything V2 small (CPU, ~2 s) when the model file is
+    there; otherwise a ground-plane guess (lower in the picture = nearer), which still parallaxes sensibly."""
+    if n in DEPTH:
+        return DEPTH[n]
+    im = big(n)
+    w, h = im.size
+    d = None
+    cache = os.path.join(IMG, f"{n}.depth.npy")
+    if os.path.exists(cache):
+        d = np.load(cache)
+    elif cv2 is not None and os.path.exists(ONNX):
+        try:
+            import onnxruntime as ort
+            if not _sess:
+                _sess.append(ort.InferenceSession(ONNX, providers=["CPUExecutionProvider"]))
+            x = cv2.resize(np.asarray(im), (518, 518)).astype(np.float32) / 255
+            x = ((x - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]).transpose(2, 0, 1)[None].astype(np.float32)
+            d = _sess[0].run(None, {_sess[0].get_inputs()[0].name: x})[0][0]
+            d = cv2.resize(d, (w, h))
+            lo, hi = np.percentile(d, (1, 99))
+            d = np.clip((d - lo) / (hi - lo + 1e-6), 0, 1).astype(np.float32)
+            d = cv2.GaussianBlur(d, (0, 0), 3)
+            np.save(cache, d)
+        except Exception as e:
+            print(f"film: depth model failed ({e}); using the ground-plane guess")
+            d = None
+    if d is None:
+        d = np.tile(np.linspace(0.15, 0.85, h, dtype=np.float32)[:, None], (1, w))
+    DEPTH[n] = d
+    return d
+
+
+def camera(n, mv, p, par=1.0):
+    """Returns (frame, depth under the frame). With depth: near things slide further than far ones as the camera pans, so
+    the painting reads as layers in a room instead of a flat card."""
     im = big(n)
     iw, ih = im.size
     z0, z1, x0, y0, x1, y1 = mv
@@ -79,22 +136,34 @@ def camera(n, mv, p):
     cy = (y0 + (y1 - y0) * p) * ih
     bh = min(ih / z, iw / z * H / W)
     bw = bh * W / H
-    push = 0.035 * (p - 0.5)  # the near ground swells faster than the sky: a little depth
-    nx, ny = 6, 10
-    mesh = []
+    if cv2 is None:
+        push = 0.035 * (p - 0.5)
+        nx, ny = 6, 10
+        mesh = []
 
-    def src(x, y):
-        fy = y / H
-        d = 1 - push * max(0, fy - 0.35) * 1.6
-        px = cx + (x / W - 0.5) * bw * d
-        py = cy + (fy - 0.5) * bh - push * max(0, fy - 0.35) * 40
-        return min(max(px, 0), iw), min(max(py, 0), ih)
+        def src(x, y):
+            fy = y / H
+            d = 1 - push * max(0, fy - 0.35) * 1.6
+            return min(max(cx + (x / W - 0.5) * bw * d, 0), iw), min(max(cy + (fy - 0.5) * bh - push * max(0, fy - 0.35) * 40, 0), ih)
 
-    for j in range(ny):
-        for i in range(nx):
-            a, b, c, d = i * W // nx, j * H // ny, (i + 1) * W // nx, (j + 1) * H // ny
-            mesh.append(((a, b, c, d), (*src(a, b), *src(a, d), *src(c, d), *src(c, b))))
-    return im.transform((W, H), Image.MESH, mesh, Image.BICUBIC)
+        for j in range(ny):
+            for i in range(nx):
+                a, b, c, d = i * W // nx, j * H // ny, (i + 1) * W // nx, (j + 1) * H // ny
+                mesh.append(((a, b, c, d), (*src(a, b), *src(a, d), *src(c, d), *src(c, b))))
+        return im.transform((W, H), Image.MESH, mesh, Image.BICUBIC), None
+    d = depth(n)
+    gx = (cx + (np.arange(W, dtype=np.float32) / W - 0.5) * bw)[None, :].repeat(H, 0)
+    gy = (cy + (np.arange(H, dtype=np.float32) / H - 0.5) * bh)[:, None].repeat(W, 1)
+    dd = cv2.remap(d, gx, gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    sw = (p - 0.5) * 2 * PDIR[0]
+    amp = 0.045 * bw * par  # near/far offset, as a share of the visible width
+    gx2 = gx - (dd - 0.45) * amp * sw
+    gy2 = gy - (dd - 0.45) * amp * 0.25 * sw
+    out = cv2.remap(np.asarray(im), gx2.astype(np.float32), gy2.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    return Image.fromarray(out), dd
+
+
+PDIR = [1]
 
 
 rng = np.random.default_rng(3)
@@ -112,7 +181,7 @@ MIST = noise(480, 1100)
 PART = rng.random((90, 4))
 
 
-def weather(img, n, t):
+def weather(img, n, t, dd=None):
     cfg = PAINT.get(n, {})
     mist, fx = cfg.get("mist"), cfg.get("fx", "dust")
     if mist:  # (centre height, thickness, amount): drifting mist band
@@ -122,6 +191,11 @@ def weather(img, n, t):
         a = np.clip((MIST[:, off:off + 270] - 0.35) * 2.2, 0, 1) * np.exp(-y * y)[:, None] * amt
         m = Image.fromarray((a * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)
         img = Image.composite(Image.new("RGB", (W, H), (248, 232, 214)), img, m)
+    if dd is not None and cfg.get("haze", 1) and fx != "none":  # slow haze that drifts between the layers (far = hazier)
+        f = MIST[:, int(t * 22) % 830:int(t * 22) % 830 + 270]
+        f = cv2.resize(f.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
+        a = (0.34 * np.clip((f - 0.3) * 2.0, 0, 1) * (1 - dd) ** 0.8)[..., None]
+        img = Image.fromarray((np.asarray(img, np.float32) * (1 - a) + np.array([240, 228, 212], np.float32) * a).astype(np.uint8))
     if fx == "flicker":  # lamp or fire light
         k = 1 + 0.045 * math.sin(t * 11) + 0.03 * math.sin(t * 23)
         img = img.point([min(255, int(v * k)) for v in range(256)] * 3)
@@ -161,21 +235,23 @@ def seg_at(t):
 
 
 def bg(i, t, pr):
-    s0, n, mv = SEG[i]
+    s0, n, mv, _ = SEG[i]
     if n == "map":
         return mapbase(pr)
     s1 = SEG[i + 1][0] if i + 1 < len(SEG) else T
     p = (t - s0 + 0.2) / (s1 - s0 + 0.4)
-    mv = mv or (1.05, 1.2, .5, .5, .5, .45)
-    return weather(camera(n, mv, sm(p) * 0.6 + max(0, min(1, p)) * 0.4), n, t)
+    mv = mv or (1.1, 1.3, .5, .5, .5, .45)
+    PDIR[0] = 1 if i % 2 else -1  # alternate the sideways drift shot to shot
+    img, dd = camera(n, mv, sm(p) * 0.6 + max(0, min(1, p)) * 0.4)
+    return weather(img, n, t, dd)
 
 
 def base(pr):
     t = CUR[0]
     i = seg_at(t)
     img = bg(i, t, pr)
-    if i and t - SEG[i][0] < 0.3:
-        img = Image.blend(bg(i - 1, t, pr), img, sm((t - SEG[i][0]) / 0.3))
+    if i and t - SEG[i][0] < (0.12 if SEG[i][3] else 0.3):
+        img = Image.blend(bg(i - 1, t, pr), img, sm((t - SEG[i][0]) / (0.12 if SEG[i][3] else 0.3)))
     return img
 
 

@@ -7,13 +7,14 @@
 Budget (Dec 22: 640x1136, 4 steps = about 14 min a painting on 4 cores; GitHub's private-repo runners have 2):
 at most MAX_PAINTINGS paintings, each painted by its own parallel job, so the whole set takes about one painting's time.
 """
-import json, os, subprocess, sys
+import re, json, os, subprocess, sys
 
 MAX_PAINTINGS = 9  # Dec 25: was 7; paintings run in parallel, so 2 more cost no extra time but stop ideas sharing a shot
 STEPS = 4
 SIZE = (640, 1136)
-STYLE = ("Hand-painted gouache illustration, storybook animated film background, rich brush texture, "
-         "warm cinematic light, no text, no letters.")
+# Dec 26 (Vishnu: "painted does not mean watercolour, it should still look realistic"): realistic cinematic look, no brush/gouache.
+STYLE = ("Realistic cinematic film still, natural lighting, true-to-life materials and proportions, fine detail, "
+         "sharp focus, shallow depth of field, subtle film grain, not a watercolour, not a cartoon, no text, no letters.")
 
 
 def film(spec):
@@ -101,7 +102,11 @@ def relevance(spec):
 
 def paint(spec, pid, out):
     cfg = film(spec)["paintings"][pid]
-    prompt = f"{cfg['prompt'].strip()} {film(spec).get('style') or STYLE}"
+    body = cfg["prompt"].strip()
+    if body.lower().startswith("an illustrated painting."):  # older specs open with this; it drags the look towards watercolour
+        body = "A realistic cinematic photograph." + body[len("an illustrated painting."):]
+    body = re.sub(r"\b[Aa]n illustration of\b", "A realistic photo of", body)
+    prompt = f"{body} {film(spec).get('style') or STYLE}"
     m = os.environ["FILM_MODELS"]
     cmd = [os.environ["SD_CLI"], "--diffusion-model", f"{m}/flux-2-klein-4b-Q4_K_M.gguf",
            "--vae", f"{m}/flux2-vae.safetensors", "--llm", f"{m}/Qwen3-4B-Q8_0.gguf",

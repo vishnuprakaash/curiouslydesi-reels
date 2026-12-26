@@ -232,6 +232,17 @@ jobs:
             ~/.npm/_npx
           key: hyperframes-0.8.34-v1
 
+      # Dec 26: depth map for the film style's parallax camera (Depth Anything V2 small, ONNX, 27 MB, CPU).
+      # Optional: without it film.py falls back to a ground-plane depth guess, so a failed download never stops a reel.
+      - name: Depth model (film parallax)
+        if: needs.plan.outputs.film == 'yes'
+        continue-on-error: true
+        run: |
+          mkdir -p ~/film-models
+          [ -s ~/film-models/depth.onnx ] || curl -fL --retry 4 -o ~/film-models/depth.onnx \
+            https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model_quantized.onnx
+          ls -la ~/film-models
+
       - name: Make the reel
         id: make
         env:
