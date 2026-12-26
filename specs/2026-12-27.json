@@ -1,0 +1,934 @@
+{
+ "topic": "How a matka cools water: evaporation through clay pores, and why humidity decides it",
+ "title": "How a matka cools water without electricity",
+ "hook": {
+  "style": "myth",
+  "kicker": "MATKA WATER",
+  "big": "NOT CLAY",
+  "small": "SO WHAT COOLS IT?",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "Why is matka water so cold?",
+    "cover": "WHY SO COLD?"
+   },
+   {
+    "style": "you",
+    "line": "Your matka is sweating right now.",
+    "cover": "IT'S SWEATING"
+   }
+  ]
+ },
+ "cover": {
+  "text": "A MATKA SWEATS TO COOL",
+  "highlight": "SWEATS",
+  "scene_line": 2,
+  "at": 1.0
+ },
+ "music": "docu-pluck",
+ "say": {
+  "matka": "मटका"
+ },
+ "lines": [
+  "Clay isn't what makes matka water cold.",
+  "So what does? The same trick your body uses when you sweat.",
+  "Fired clay is full of tiny pores, so a little water seeps through to the outer wall.",
+  "There, air turns it into vapour, and turning into vapour takes heat.",
+  "Each gram of water needs {more than 2,000 joules|more than two thousand joules} to do it.",
+  "That heat comes from the water inside, so on paper, one spoonful leaving can chill a whole litre by several degrees.",
+  "But it only works if the air can take that vapour away.",
+  "In a dry summer, the water ends up well below the air's temperature.",
+  "In a humid monsoon, the vapour has nowhere to go, and the water barely cools.",
+  "That's why a glazed or plastic jar is just a jar. No pores, no sweat.",
+  "So keep your matka where a breeze can reach it.",
+  "Indians have cooled water this way for thousands of years, with no electricity.",
+  "So every cold sip from a matka is water that gave its heat to the air.",
+  "Quick quiz: what actually cools matka water? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "show": [
+    {
+     "icon": "🧱",
+     "label": "CLAY",
+     "at": "Clay",
+     "strike": true,
+     "strike_at": "isn't"
+    },
+    {
+     "icon": "🏺",
+     "label": "MATKA",
+     "at": "matka"
+    },
+    {
+     "icon": "💧",
+     "label": "WATER",
+     "at": "water"
+    }
+   ],
+   "show_y": 560
+  },
+  {
+   "from_line": 1,
+   "studio": {
+    "kind": "cutout",
+    "time": "day",
+    "backdrop": "city",
+    "dolly": "in",
+    "people": [
+     {
+      "pose": "stand",
+      "x": 50,
+      "scale": 1.2,
+      "at": "body",
+      "label": "YOUR BODY"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "💦",
+     "label": "SWEAT",
+     "at": "sweat"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 2,
+   "studio": {
+    "kind": "layers",
+    "shape": "slab",
+    "explode_at": "pores",
+    "layers": [
+     {
+      "name": "WATER",
+      "note": "INSIDE THE POT",
+      "color": "water",
+      "look": "water",
+      "at": "water"
+     },
+     {
+      "name": "CLAY WALL",
+      "note": "FULL OF TINY PORES",
+      "color": "soil",
+      "look": "dots",
+      "at": "pores"
+     },
+     {
+      "name": "OUTER WALL",
+      "note": "WATER SEEPS HERE",
+      "color": "rock",
+      "look": "soil",
+      "at": "outer"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "🧱",
+     "label": "CLAY WALL",
+     "at": "wall"
+    }
+   ],
+   "show_y": 300
+  },
+  {
+   "from_line": 3,
+   "studio": {
+    "kind": "flow",
+    "from_color": "gold",
+    "to_color": "teal",
+    "stages": [
+     {
+      "icon": "💨",
+      "label": "AIR",
+      "at": "air"
+     },
+     {
+      "icon": "☁️",
+      "label": "VAPOUR",
+      "at": "vapour"
+     },
+     {
+      "icon": "🔥",
+      "label": "TAKES HEAT",
+      "at": "heat"
+     },
+     {
+      "icon": "⚡",
+      "label": "2,000+ J / GRAM",
+      "at": "2,000"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 5,
+   "studio": {
+    "kind": "chart",
+    "type": "picto",
+    "items": [
+     {
+      "icon": "🥄",
+      "display": "1 SPOONFUL",
+      "label": "EVAPORATES",
+      "n": 1,
+      "at": "spoonful"
+     },
+     {
+      "icon": "🥛",
+      "display": "1 LITRE",
+      "label": "COOLS DOWN",
+      "n": 1,
+      "at": "litre"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "clouds": 0,
+    "ground": [
+     [
+      0,
+      10
+     ],
+     [
+      100,
+      10
+     ]
+    ],
+    "elements": [
+     {
+      "type": "mountain",
+      "x": 85,
+      "height": 16,
+      "width": 30,
+      "snow": false
+     },
+     {
+      "type": "arrow",
+      "from": [
+       25,
+       14
+      ],
+      "to": [
+       75,
+       26
+      ],
+      "label": "VAPOUR",
+      "at": "vapour"
+     },
+     {
+      "type": "arrow",
+      "from": [
+       10,
+       24
+      ],
+      "to": [
+       60,
+       32
+      ],
+      "label": "DRY AIR",
+      "at": "air"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 7,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🏜️",
+     "title": "DRY SUMMER",
+     "value": "WELL BELOW AIR"
+    },
+    "right": {
+     "icon": "🌧️",
+     "title": "HUMID MONSOON",
+     "value": "BARELY COOLS"
+    },
+    "at_right": "humid"
+   }
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "wipe",
+    "at": "glazed",
+    "before_label": "MATTE CLAY",
+    "after_label": "GLAZED OR PLASTIC",
+    "before": {
+     "kind": "layers",
+     "shape": "disc",
+     "layers": [
+      {
+       "name": "CLAY JAR",
+       "note": "OPEN PORES, SWEATS",
+       "color": "soil",
+       "look": "dots",
+       "at": "pores"
+      }
+     ]
+    },
+    "after": {
+     "kind": "layers",
+     "shape": "disc",
+     "layers": [
+      {
+       "name": "GLAZED JAR",
+       "note": "NO PORES, NO SWEAT",
+       "color": "teal",
+       "look": "plain",
+       "at": "glazed"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      10
+     ],
+     [
+      100,
+      10
+     ]
+    ],
+    "elements": [
+     {
+      "type": "arrow",
+      "from": [
+       5,
+       18
+      ],
+      "to": [
+       55,
+       18
+      ],
+      "label": "BREEZE",
+      "at": "breeze"
+     },
+     {
+      "type": "house",
+      "x": 78
+     },
+     {
+      "type": "palm",
+      "x": 90
+     }
+    ],
+    "frame": {
+     "x": 45,
+     "y": 16,
+     "zoom": 1.6
+    }
+   },
+   "show": [
+    {
+     "icon": "🏺",
+     "label": "MATKA",
+     "at": "matka"
+    }
+   ],
+   "show_y": 300
+  },
+  {
+   "from_line": 11,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "ANCIENT",
+      "label": "THOUSANDS OF YEARS, INDIAN HOMES",
+      "icon": "🏺",
+      "at": "thousands",
+      "color": "saffron"
+     },
+     {
+      "year": "TODAY",
+      "label": "NO ELECTRICITY NEEDED",
+      "icon": "💧",
+      "at": "electricity",
+      "color": "teal"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "💧",
+     "label": "WATER",
+     "at": "water"
+    }
+   ],
+   "show_y": 300
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "map": [
+    {
+     "type": "zone",
+     "lon": 78,
+     "lat": 22,
+     "radius_km": 450,
+     "color": "teal",
+     "label": "COLD SIP",
+     "at": "cold"
+    },
+    {
+     "type": "zone",
+     "lon": 78,
+     "lat": 22,
+     "radius_km": 900,
+     "color": "saffron",
+     "label": "HEAT TO AIR",
+     "at": "heat"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🥛",
+     "label": "COLD SIP",
+     "at": "cold"
+    },
+    {
+     "icon": "🔥",
+     "label": "HEAT",
+     "at": "heat"
+    },
+    {
+     "icon": "💨",
+     "label": "AIR",
+     "at": "air"
+    }
+   ],
+   "show_y": 520,
+   "hero": "heat"
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What actually cools the water in a matka?",
+  "options": [
+   "The cold clay itself",
+   "Water evaporating through its pores",
+   "Mud absorbing the sun"
+  ],
+  "answer": 1
+ },
+ "caption": "A matka does not stay cold because clay is cold. Tiny pores let a little water seep to the outside wall, where it evaporates and takes heat from the water inside, the same trick your sweat plays on your skin. It works best in dry air and barely at all in a humid monsoon. When do you reach for the matka at home?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Matka",
+  "#HiddenScience",
+  "#Evaporation",
+  "#IndiaFacts",
+  "#DesiScience",
+  "#SummerHacks"
+ ],
+ "sources": [
+  {
+   "claim": "Matki cool water by capillary action drawing water to the pot's surface, where it evaporates through tiny pores and takes heat from the water inside; used since ancient times",
+   "title": "Matki (earthen pot), Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Matki_(earthen_pot)"
+  },
+  {
+   "claim": "IIT Bombay / Nimbkar Institute study: water seeps through ~30% porous clay and evaporates from the outer surface, drawing latent heat; water temperature approaches air temperature as humidity nears 100%; salts can clog pores",
+   "title": "Analysis of an Earthen Pot Water Cooler (Rajvanshi and Lele, 1983)",
+   "url": "https://nariphaltan.org/matka.pdf"
+  },
+  {
+   "claim": "Porous fired terracotta lets water reach the outer surface and evaporate; efficiency drops in high humidity; matka used in India for thousands of years",
+   "title": "Cooling with clay: terracotta evaporative systems (American Ceramic Society)",
+   "url": "https://ceramics.org/ceramic-tech-today/terracotta-evaporative-cooling-systems/"
+  },
+  {
+   "claim": "Evaporative clay coolers need a flow of relatively dry air, work best below about 40% humidity and perform poorly in high humidity",
+   "title": "Pot-in-pot refrigerator, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pot-in-pot_refrigerator"
+  },
+  {
+   "claim": "Enthalpy of vaporization of water is 2257 kJ/kg (2,257 J per gram) at 100 C, higher at lower temperatures",
+   "title": "Enthalpy of vaporization, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization"
+  },
+  {
+   "claim": "Evaporation cools because the energy to escape comes from the molecules' thermal motion",
+   "title": "Evaporative cooling, Physics Van, University of Illinois",
+   "url": "https://van.physics.illinois.edu/ask/listing/2683"
+  }
+ ],
+ "_fact_check_notes": "Scores: uncommon 3, curiosity 4, your life 5, visual 4, verifiable 4, shareable 5 (x2) = 30; SCIENCE, pillar differs from last reel (HOW FASTag); not offbeat on purpose (last 6 of 7 reels were OFFBEAT); no overlap with last 14 (stepwell cooling is a different idea). Checked: cooling by evaporation through pores (Wikipedia, Rajvanshi and Lele, ceramics.org); humidity limit (Rajvanshi, pot-in-pot page, ceramics.org); latent heat 2,257 J/g at 100 C and higher at lower temperatures, so 'more than 2,000 J per gram' is safe; spoonful (~15 g) x >2,257 J = >33 kJ and 1 kg of water needs ~4.18 kJ per degree, so 'on paper, several degrees' (upper bound: ignores heat leaking in). SOFTENED: no exact temperature drops (the paper's fit is for one pot and place, and its extracted figures were garbled); 'well below the air's temperature' in dry summer and 'barely cools' in humid monsoon follow the paper's trend (water temp approaches air temp near 100% humidity); 'thousands of years' (Wikipedia Harappan-phase pot ~2500-1900 BC is a pot, not proof of cooling use; ceramics.org says 3,000+ years citing BBC, original BBC page not opened); breeze tip from the pot-in-pot page (needs flow of dry air). Gaps: no pot element in the studio kinds, so the matka is drawn only by paintings and 🏺 pictograms; wall cut-away uses layers.",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "clay",
+    "matka",
+    "water"
+   ],
+   "shows": "map: 🧱 CLAY crossed out on \"isn't\", 🏺 MATKA, 💧 WATER pictograms"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "body",
+    "sweat"
+   ],
+   "shows": "cutout: figure labelled YOUR BODY with push-in, 💦 SWEAT pictogram"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "clay",
+    "pores",
+    "water",
+    "wall",
+    "outer wall"
+   ],
+   "shows": "slab layers lift apart: WATER, CLAY WALL (dots = pores), OUTER WALL"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "air",
+    "vapour",
+    "heat"
+   ],
+   "shows": "flow: 💨 AIR, ☁️ VAPOUR, 🔥 TAKES HEAT lit on their words"
+  },
+  {
+   "line": 4,
+   "nouns": [],
+   "shows": "none showable"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "heat",
+    "water",
+    "spoonful",
+    "litre"
+   ],
+   "shows": "picto: 🥄 1 SPOONFUL then 🥛 1 LITRE on their words"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "air",
+    "vapour"
+   ],
+   "shows": "diorama: DRY AIR and VAPOUR arrows drifting across"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "summer",
+    "air",
+    "water"
+   ],
+   "shows": "compare card: 🏜️ DRY SUMMER WELL BELOW AIR"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "monsoon",
+    "vapour",
+    "water"
+   ],
+   "shows": "compare card right half: 🌧️ HUMID MONSOON BARELY COOLS"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "glazed jar",
+    "plastic jar",
+    "pores",
+    "sweat"
+   ],
+   "shows": "wipe: CLAY JAR with open pores (dots) sweeps to GLAZED JAR with no pores on 'glazed'"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "matka",
+    "breeze"
+   ],
+   "shows": "diorama close-up: BREEZE arrow, house, palm, 🏺 MATKA pictogram"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "water"
+   ],
+   "shows": "timeline: 🏺 THOUSANDS OF YEARS then 💧 TODAY, 💧 WATER pictogram"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "sip",
+    "water",
+    "heat",
+    "air",
+    "matka"
+   ],
+   "shows": "map: zones COLD SIP and HEAT TO AIR, 🥛 COLD SIP, 🔥 HEAT, 💨 AIR pictograms"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "quiz"
+   ],
+   "shows": "quiz card"
+  }
+ ],
+ "_visual_brief": [
+  {
+   "line": 0,
+   "question": "Which pot, and what is NOT doing the cooling?",
+   "visual": "map open, then painted matka; CLAY crossed out",
+   "done": true
+  },
+  {
+   "line": 1,
+   "question": "What is the 'trick'? Something the viewer already knows",
+   "visual": "their own body sweating, painted + cutout",
+   "done": true
+  },
+  {
+   "line": 2,
+   "question": "What is inside a clay wall that lets water through?",
+   "visual": "cut-away of the wall showing pores and water seeping through (layers + macro painting)",
+   "done": true
+  },
+  {
+   "line": 3,
+   "question": "What happens to the water once it is outside?",
+   "visual": "flow from air to vapour to heat taken",
+   "done": true
+  },
+  {
+   "line": 4,
+   "question": "How much heat is that?",
+   "visual": "big-number stage: 2,000+ joules per gram",
+   "done": true
+  },
+  {
+   "line": 5,
+   "question": "How big an effect is that, compared with something familiar?",
+   "visual": "spoonful next to a litre, pictograms",
+   "done": true
+  },
+  {
+   "line": 6,
+   "question": "What does the air have to do?",
+   "visual": "vapour drifting away in painting; air and vapour pictograms",
+   "done": true
+  },
+  {
+   "line": 7,
+   "question": "What does the dry case look like?",
+   "visual": "dry courtyard painting and compare card",
+   "done": true
+  },
+  {
+   "line": 8,
+   "question": "What does the humid case look like?",
+   "visual": "thick monsoon mist painting; vapour hanging; compare card",
+   "done": true
+  },
+  {
+   "line": 9,
+   "question": "Why would a glazed or plastic pot not work?",
+   "visual": "disc layers: glaze seals the pores; painting beside a matte matka",
+   "done": true
+  },
+  {
+   "line": 10,
+   "question": "What does 'where a breeze can reach it' look like?",
+   "visual": "breeze arrow diorama; painted windowsill matka",
+   "done": true
+  },
+  {
+   "line": 11,
+   "question": "How old is this idea?",
+   "visual": "painted dawn scene of women carrying matkas; dusk cutout",
+   "done": true
+  },
+  {
+   "line": 12,
+   "question": "What is the payoff?",
+   "visual": "echo of the opening matka painting and map",
+   "done": true
+  },
+  {
+   "line": 13,
+   "question": "Quiz",
+   "visual": "quiz card",
+   "done": true
+  }
+ ],
+ "film": {
+  "paintings": {
+   "A": {
+    "seed": 11,
+    "fx": "dust",
+    "prompt": "An illustrated painting. A red-brown clay matka water pot with a narrow neck on a wooden stand in an Indian courtyard, cool clear water in a steel glass beside it, morning light. Open space for captions, no text, no letters."
+   },
+   "B": {
+    "seed": 22,
+    "fx": "dust",
+    "prompt": "An illustrated painting. Close view of an Indian man in a white cotton shirt wiping the sweat from his forehead on a hot afternoon, beads of sweat shining on his skin, his body in warm sunlight. Open space for captions, no text, no letters."
+   },
+   "C": {
+    "seed": 33,
+    "fx": "none",
+    "prompt": "An illustrated painting. A macro illustration of the wall of a clay matka pot cut open, the matte clay full of tiny pores, water drops seeping through the pores to the damp outer surface where thin vapour rises into the air. Open space for captions, no text, no letters."
+   },
+   "D": {
+    "seed": 44,
+    "fx": "none",
+    "prompt": "An illustrated painting. A steel spoon holding a spoonful of water beside a large clear glass jug of one litre of cold water with condensation on its glass, cool blue light. Open space for captions, no text, no letters."
+   },
+   "E": {
+    "seed": 55,
+    "fx": "dust",
+    "prompt": "An illustrated painting. A clay matka on a windowsill in a gentle breeze, thin wisps of vapour lifting off its damp outer wall and drifting away into open dry air, a curtain blowing softly. Open space for captions, no text, no letters."
+   },
+   "F": {
+    "seed": 66,
+    "fx": "dust",
+    "prompt": "An illustrated painting. A clay matka in a dry hot Indian courtyard in summer, cracked dry ground and bright haze, a glass of water with cold droplets beside it. Open space for captions, no text, no letters."
+   },
+   "G": {
+    "seed": 77,
+    "fx": "dust",
+    "prompt": "An illustrated painting. A clay matka on a veranda in heavy monsoon rain, thick grey misty humid air hanging around it, vapour hanging still around the wet pot with no breeze. Open space for captions, no text, no letters."
+   },
+   "H": {
+    "seed": 88,
+    "fx": "none",
+    "prompt": "An illustrated painting. A glossy glazed ceramic jar and a blue plastic water pot side by side next to a matte clay matka, shiny sealed surfaces, the clay matka with a damp matte wall of tiny pores covered in beads of sweat-like moisture while the glazed jar and the plastic pot stay dry. Open space for captions, no text, no letters."
+   },
+   "I": {
+    "seed": 99,
+    "fx": "dust",
+    "prompt": "An illustrated painting. Village women in colourful saris carrying water in clay matkas on their hips on a dusty path at dawn, a traditional potter's wheel with fresh clay pots in the background. Open space for captions, no text, no letters."
+   }
+  },
+  "segments": [
+   {
+    "at": {
+     "line": 0,
+     "word": "makes"
+    },
+    "image": "A",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 1,
+    "image": "B",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.45,
+     0.5
+    ]
+   },
+   {
+    "at": 2,
+    "image": "C",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.5,
+     0.5,
+     0.55
+    ]
+   },
+   {
+    "at": 5,
+    "image": "D",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 6,
+    "image": "E",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.45,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 7,
+    "image": "F",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "at": 8,
+    "image": "G",
+    "move": [
+     1.3,
+     1.05,
+     0.55,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 9,
+    "image": "H",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 10,
+    "image": "E",
+    "move": [
+     1.05,
+     1.3,
+     0.45,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "at": 11,
+    "image": "I",
+    "move": [
+     1.3,
+     1.05,
+     0.5,
+     0.5,
+     0.55,
+     0.5
+    ]
+   },
+   {
+    "at": 12,
+    "image": "A",
+    "move": [
+     1.05,
+     1.3,
+     0.5,
+     0.5,
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "at": 13,
+    "image": "map"
+   }
+  ],
+  "texts": [
+   {
+    "text": "NOT THE CLAY",
+    "at": {
+     "line": 0,
+     "word": "Clay"
+    },
+    "until": 1,
+    "y": 360,
+    "size": 120,
+    "color": "saffron"
+   },
+   {
+    "text": "2,000+ J PER GRAM",
+    "at": {
+     "line": 4,
+     "word": "2,000"
+    },
+    "until": 5,
+    "y": 360,
+    "size": 100,
+    "color": "saffron"
+   },
+   {
+    "text": "NO PORES, NO SWEAT",
+    "at": {
+     "line": 9,
+     "word": "pores"
+    },
+    "until": 10,
+    "y": 360,
+    "size": 100,
+    "color": "chili"
+   }
+  ]
+ }
+}

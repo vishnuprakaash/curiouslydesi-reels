@@ -35,7 +35,7 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [HISTGEO] The Siliguri Corridor, India's "Chicken's Neck" | "India's narrowest and most important strip of land."
 - [ ] [FAKE] [OFFBEAT] Loktak Lake's floating islands and the world's only floating national park | "India has a national park that floats."
 - [ ] [DECODED] Jal Jeevan Mission: tap water to rural homes, before and after | "For millions of homes, water used to mean a walk. Now it means a tap."
-- [ ] [SCIENCE] How a matka cools water | "A clay pot is a fridge that needs no electricity."
+- [x] 2026-12-27 [SCIENCE] How a matka cools water | "A clay pot is a fridge that needs no electricity."
 - [x] 2026-12-21 [HOW] [OFFBEAT] Chand Baori: how a 1,000-year-old stepwell stored water and stayed cool | "Why build thousands of steps just to reach water?"
 - [ ] [DECODED] Monsoon to food prices to RBI rates | "A late monsoon can raise your home loan EMI."
 - [ ] [KNOW] How the Union Budget is made, including the halwa ceremony | "Before every Budget, the Finance Ministry makes halwa."
