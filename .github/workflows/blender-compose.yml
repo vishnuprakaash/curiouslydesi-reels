@@ -1,0 +1,71 @@
+name: Blender reel compose only (reuse renders of a run)
+
+# Re-runs only the final compose step (cards, captions, music, Telegram) using the voice and rendered chunks of an
+# earlier "Blender 3D reel (any spec)" run. Trigger: push a change to blender3d/compose_run.txt on this branch.
+# Line 1 = spec path, line 2 = run id whose artifacts (voice-<id>, chunk-<id>-*) to use. Artifacts live 2 days.
+on:
+  push:
+    branches: ["claude/project-thread-nnj14y"]
+    paths: ["blender3d/compose_run.txt"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-compose-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which spec and run
+        run: |
+          SPEC=$(sed -n 1p blender3d/compose_run.txt | tr -d ' \r')
+          echo "SPEC=$SPEC" >> "$GITHUB_ENV"
+          echo "NAME=$(basename "$SPEC" .json)" >> "$GITHUB_ENV"
+          echo "SRC=$(sed -n 2p blender3d/compose_run.txt | tr -dc '0-9')" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ env.SRC }}
+          run-id: ${{ env.SRC }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-${{ env.SRC }}-*
+          run-id: ${{ env.SRC }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}/chunks
+          merge-multiple: true
+      - name: Use the current spec text
+        run: cp $SPEC out/$NAME/spec.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Trim the narration if the spec says so
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 blender3d/trim_voice.py out/$NAME
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          pip install -q numpy pillow requests opencv-python-headless
+      - name: Cards, captions, music, mix
+        run: python blender3d/compose.py out/$NAME
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-blender-${{ env.NAME }}-${{ github.run_id }}
+          path: |
+            out/${{ env.NAME }}/reel.mp4
+            out/${{ env.NAME }}/cover.jpg
+          retention-days: 3
+      - name: Send to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_RETRY_WAITS: "15,60,180"
+        run: |
+          python pipeline/deliver.py out/$NAME

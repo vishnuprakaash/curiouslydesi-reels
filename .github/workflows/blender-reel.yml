@@ -1,0 +1,204 @@
+name: Blender 3D reel (any spec)
+
+# One-reel test of a Blender 3D style (Dec 24 2026). NOT part of the daily pipeline and never posts anywhere:
+# voice (Gemini, same as every reel) -> parallel Blender renders on free runners -> captions/cards/music -> Telegram.
+# The spec path is the first line of blender3d/reel_spec.txt (a spec with a `blender` block, see blender3d/README.md).
+# Run from the Actions tab, or push a change to blender3d/reel_spec.txt on this branch.
+on:
+  push:
+    branches: ["claude/project-thread-nnj14y"]
+    paths: ["blender3d/reel_spec.txt"]
+  workflow_dispatch:
+    inputs:
+      deliver:
+        description: "Send to Telegram"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-reel-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which spec
+        run: |
+          SPEC=$(head -n1 blender3d/reel_spec.txt | tr -d ' \r')
+          echo "SPEC=$SPEC" >> "$GITHUB_ENV"
+          echo "NAME=$(basename "$SPEC" .json)" >> "$GITHUB_ENV"
+      - id: vr
+        name: Reuse the voice of an earlier run? (line 2 of reel_spec.txt = run id; saves Gemini quota)
+        run: echo "run=$(sed -n 2p blender3d/reel_spec.txt | tr -dc '0-9')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.vr.outputs.run != ''
+        with:
+          name: voice-${{ steps.vr.outputs.run }}
+          run-id: ${{ steps.vr.outputs.run }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}
+      - name: Use the current spec text with the reused voice
+        if: steps.vr.outputs.run != ''
+        run: cp $SPEC out/$NAME/spec.json
+      - uses: actions/setup-python@v5
+        if: steps.vr.outputs.run == ''
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install tools
+        if: steps.vr.outputs.run == ''
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          retry pip install -q -r requirements.txt
+          retry pip install -q git+https://github.com/huggingface/parler-tts.git
+          retry pip install -q -U "protobuf>=5.28" sentencepiece
+          TV=$(python -c "import importlib.metadata as m; print(m.version('torch').split('+')[0])")
+          AV=$(python -c "import importlib.metadata as m; print(m.version('torchaudio').split('+')[0])" 2>/dev/null || echo "$TV")
+          retry pip install -q --force-reinstall --no-deps "torch==$TV" "torchaudio==$AV" --index-url https://download.pytorch.org/whl/cpu
+      - name: Cache voice + Whisper models
+        if: steps.vr.outputs.run == ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/supertonic3
+            ~/.cache/huggingface
+          key: models-supertonic3-whisper-base-en-v1
+      - name: Voice (Gemini Charon, same settings as the daily reels)
+        if: steps.vr.outputs.run == ''
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HF_SECRET }}
+          REEL_SPEAKER: Mary
+          REEL_ENGINE: gemini
+          GEMINI_VOICE: Charon
+          GEMINI_STYLE: "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p out/$NAME
+          cp $SPEC out/$NAME/spec.json
+          python pipeline/voice.py out/$NAME --voice M1 --speed 1.05 --max 90
+          ls -la out/$NAME
+      - id: plan
+        name: Plan the render chunks
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          d = json.load(open(f"out/{os.environ['NAME']}/timing.json"))["duration"] + 1.0
+          n = round(d * 24)
+          size = 96
+          ch = [{"i": k, "s": s, "e": min(n, s + size)} for k, s in enumerate(range(0, n, size))]
+          print("chunks=" + json.dumps(ch))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ github.run_id }}
+          path: |
+            out/${{ env.NAME }}/spec.json
+            out/${{ env.NAME }}/timing.json
+            out/${{ env.NAME }}/voice.wav
+          retention-days: 2
+
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJSON(needs.voice.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which spec
+        run: |
+          SPEC=$(head -n1 blender3d/reel_spec.txt | tr -d ' \r')
+          echo "SPEC=$SPEC" >> "$GITHUB_ENV"
+          echo "NAME=$(basename "$SPEC" .json)" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ github.run_id }}
+          path: out/${{ env.NAME }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Blender (bpy wheel, free) and its libraries
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 > /dev/null
+          retry pip install -q bpy numpy pillow
+          nproc
+      - name: Render frames ${{ matrix.chunk.s }} to ${{ matrix.chunk.e }}
+        run: |
+          if python3 -c "import json,os,sys; sys.exit(0 if json.load(open(os.environ['SPEC']))['blender'].get('legacy_scene') else 1)"; then
+            # the hand-built Chenab scene (same render settings); every new topic uses engine.py
+            python blender3d/scene.py --work out/$NAME --res 720 --samples 24 --start ${{ matrix.chunk.s }} --end ${{ matrix.chunk.e }} 2>&1 | grep -E "^frame|Error|Traceback"
+          else
+            python blender3d/engine.py --work out/$NAME --spec $SPEC --res 720 --samples 24 --start ${{ matrix.chunk.s }} --end ${{ matrix.chunk.e }} 2>&1 | grep -E "^frame|Error|Traceback"
+          fi
+          ls out/$NAME/bl | wc -l
+      - name: Pack the frames into one video
+        run: |
+          mkdir -p chunks
+          ffmpeg -hide_banner -loglevel error -y -framerate 24 -start_number ${{ matrix.chunk.s }} -i out/$NAME/bl/%05d.png \
+            -c:v libx264 -preset veryfast -crf 12 -pix_fmt yuv420p chunks/$(printf '%03d' ${{ matrix.chunk.i }}).mp4
+          ls -la chunks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ github.run_id }}-${{ matrix.chunk.i }}
+          path: chunks/*.mp4
+          retention-days: 2
+
+  compose:
+    needs: [voice, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which spec
+        run: |
+          SPEC=$(head -n1 blender3d/reel_spec.txt | tr -d ' \r')
+          echo "SPEC=$SPEC" >> "$GITHUB_ENV"
+          echo "NAME=$(basename "$SPEC" .json)" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ github.run_id }}
+          path: out/${{ env.NAME }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-${{ github.run_id }}-*
+          path: out/${{ env.NAME }}/chunks
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          pip install -q numpy pillow requests
+      - name: Cards, captions, music, mix
+        run: python blender3d/compose.py out/$NAME
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-blender-${{ env.NAME }}
+          path: |
+            out/${{ env.NAME }}/reel.mp4
+            out/${{ env.NAME }}/cover.jpg
+          retention-days: 3
+      - name: Send to Telegram
+        if: github.event.inputs.deliver != 'false'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_RETRY_WAITS: "15,60,180"
+        run: |
+          python pipeline/deliver.py out/$NAME

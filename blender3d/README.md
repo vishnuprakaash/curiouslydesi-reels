@@ -1,0 +1,35 @@
+# Blender reels from a spec (free, procedural, no downloaded assets)
+
+`blender3d/engine.py` builds the whole 3D reel from the spec's `blender` block, so no scene is hand-built per topic.
+`compose.py` adds the cards, captions, music and cover; `.github/workflows/blender-reel.yml` runs everything on free
+runners (voice, about 15 parallel render jobs, compose, Telegram). To run a spec: put its path on line 1 of
+`blender3d/reel_spec.txt` and push (this branch only for now). `blender3d/navapur.json` is the worked example.
+
+## The `blender` block
+- `sky`: day | dusk | night. `sun_rot`: sun direction in degrees (200 = sun behind the camera). `exposure`: default -2.4.
+- `ground`: `{"kind": "plain|hills|gorge|coast|city", "size": 400}`.
+- `props`: list of `{"id", "kind", "pos": [x, y], "rot": degrees, "scale", "lift": z offset, "show": T, "hide": T, "move": {...}}`.
+  Units are metres. Time `T` = `{"line": n, "word": "spoken word", "offset": seconds}`; the prop pops in when it is spoken.
+  `move`: `{"to": [x, y], "from": T, "until": T}` moves a prop (train, person, car, boat) linearly; a `person` also walks.
+- `shots`: one per line (or `{"at": T}`), `cam`: orbit (angle [from, to]) | dolly (angle, in) | fly (points) | follow (prop id) | static;
+  `target` = prop id or [x, y, z]; `dist`, `height`.
+- `cards`: drawn over the video by compose.py: `title`, `stat` (big number), `route`.
+
+## Prop kinds (v1)
+station, tracks, train (cars, color), sign (text, board, ink), building (w, d, h, color), house, tree (n), tower (h), coin
+(symbol, r), bars (values, labels), arrow (from, to), line (points: glowing line that draws itself), bench, road, car, boat,
+water, bridge (span, rise), person (vest, pants, helmet, point).
+
+## What a new topic still needs
+Anything not in the list above (a specific machine, a food, an animal, a temple) is missing: add a `p_<kind>` function in
+engine.py (15 to 60 minutes each, built from boxes and cylinders), or show the idea with a sign, coin, bars or arrow.
+
+## Realistic look preset (Dec 26 2026 test, not in the daily pipeline)
+The realistic look is the default for `scene.py` (since Dec 26; `--look plain` gives the old flat look). It applies `blender3d/realism.py` after the scene is built. All numbers sit in its `LOOK` dict
+(override once with `REALISM_LOOK='{"exposure":-1.2}'`). Applied in the guide's order: procedural noise dirt/rust/grit, bump from the
+same noise, per-material roughness, low sun (17 deg) in a physical sky, soft shadows (sun disc 2.2 deg), 5 bounces, subsurface on skin,
+puddles on low ground, haze, bloom (compositor Glare "Bloom", threshold 4), motion blur 180 deg, AgX tone mapping with exposure -1.0.
+Film finish is the ffmpeg filter `realism.FINISH_VF` (vignette + grain), to add at the pack/compose step.
+Cost: about 1.65x per frame on 4 cores (19 s -> 32 s at 720x1280, 24 samples).
+Gotchas (bpy 5.3 headless CPU): any volume with the camera inside, or a world volume, renders the whole frame black, so fog is Mist-pass
+haze in the compositor, not thicker near the ground. The compositor needs libegl1. Glare node type is an input (`Type` = "Bloom"), default is Streaks.
