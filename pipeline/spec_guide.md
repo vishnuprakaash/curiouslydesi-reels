@@ -501,3 +501,11 @@ Added to every spec as `"film"`, on top of the normal scenes (which stay as the 
 Rules (Dec 25, Vishnu: the food-chain line showed an unrelated algae boat): EVERY script line that names things (its `_visual_audit` nouns) needs a painting whose prompt shows those things, so give each idea its own painting, not the nearest one. Reuse a painting only for the same idea or a deliberate echo of the opening/closing. `python pipeline/film_paint.py check` fails when fewer than half of a line's audit nouns appear in the prompt of the painting on screen. Old-style pictograms (`show`) are NOT drawn in film style, so a label-only idea must be painted. The reel opens on the map (first painting starts after the opening words); every showable noun is painted while spoken;
 one painting per idea, shown 3-8 s (film.py cuts any painting longer than `film.shot`, default 3 s, into punch-in/wide sub-shots with depth parallax, so long ideas do not sit still); the quiz card still comes from the old scenes. Check each painting (named thing present, dress fits
 the year, no lettering, no broken hands/faces, no real person's likeness). Old-style headline cards are not drawn in film style, so put key numbers in `texts`.
+
+
+## Visual brief (Dec 26, every reel)
+`_visual_brief`: one entry per line, `{"line": n, "question": "what can the viewer not picture yet?", "visual": "the shot that answers it", "done": true}`.
+Lenses: where, how big or long, when, compared with what, how it works, who or what is involved, what changes. Tools: satellite map
+(`map.locator` pulls back after the landing to show neighbouring states with their borders highlighted, for any border-area topic),
+`split` card (a whole divided into parts, to scale), bars/pictograms, studio scenes, 3D props. Same colour for the same thing across
+every shot. Details in DAILY_TASK "Visual opportunity analysis". Blender specs: see `blender3d/README.md` (`locator`, `split`).
