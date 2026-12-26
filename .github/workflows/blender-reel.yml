@@ -94,7 +94,7 @@ jobs:
           import json, os
           d = json.load(open(f"out/{os.environ['NAME']}/timing.json"))["duration"] + 1.0
           n = round(d * 24)
-          size = 96
+          size = 48
           ch = [{"i": k, "s": s, "e": min(n, s + size)} for k, s in enumerate(range(0, n, size))]
           print("chunks=" + json.dumps(ch))
           PY
@@ -110,7 +110,7 @@ jobs:
   render:
     needs: voice
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       max-parallel: 20
