@@ -549,6 +549,8 @@ if A.look == "realistic":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import realism
     realism.apply(S, bpy, samples=A.samples)
+    import realism_scene
+    realism_scene.enhance(globals())
 
 out = os.path.join(A.work, "bl")
 os.makedirs(out, exist_ok=True)
