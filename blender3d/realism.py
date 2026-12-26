@@ -108,7 +108,7 @@ def upgrade_material(m, L):
     dstr.inputs[1].default_value = L["dirt"] * (0.6 if metal > 0.1 else 1.0)
     dirty = _n(nt, "ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY")
     nt.links.new(dstr.outputs[0], dirty.inputs["Factor"])
-    dirty.inputs["B"].default_value = (0.36, 0.30, 0.24, 1)  # dust/soot brown
+    dirty.inputs["B"].default_value = (0.36, 0.30, 0.24, 1) if name != "rock" else (0.30, 0.25, 0.19, 1)  # dust/soot brown
     if src is not None:
         nt.links.new(src, dirty.inputs["A"])
     else:
@@ -146,6 +146,12 @@ def upgrade_material(m, L):
     else:
         rm_out = None
 
+    if name == "rock":  # terrain colours were authored for flat lighting: bring albedo down for a sun-lit render
+        dkr = _n(nt, "ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY")
+        dkr.inputs["Factor"].default_value = 1.0
+        nt.links.new(colour, dkr.inputs["A"])
+        dkr.inputs["B"].default_value = (0.82, 0.80, 0.76, 1)
+        colour = dkr.outputs["Result"]
     nt.links.new(colour, base_in)
 
     # --- step 3: roughness varied per material and by the noise (dust on top ~0.9, paint ~0.4, water < 0.1)
@@ -283,6 +289,87 @@ def setup_bloom(S, L):
     return True
 
 
+def upgrade_terrain(S, bpy, L):
+    """Terrain: smooth shading, colours blended across the vertices, a subdivision pass, and scattered trees on the green patches."""
+    import random
+    rnd = random.Random(11)
+    t = bpy.data.objects.get("terrain")
+    if t is None:
+        return
+    me = t.data
+    for p in me.polygons:
+        p.use_smooth = True
+    # blend the per-face colours across the vertices (no tiled look): average of the faces around each vertex
+    old = me.attributes["Col"].data
+    acc = [[0.0, 0.0, 0.0, 0.0] for _ in me.vertices]
+    cnt = [0] * len(me.vertices)
+    for p in me.polygons:
+        c = old[p.index].color
+        for v in p.vertices:
+            for k in range(3):
+                acc[v][k] += c[k]
+            cnt[v] += 1
+    ca = me.color_attributes.new("Col2", "FLOAT_COLOR", "POINT")
+    for i, a in enumerate(acc):
+        n = max(cnt[i], 1)
+        ca.data[i].color = (a[0] / n, a[1] / n, a[2] / n, 1)
+    for mat_ in me.materials:
+        for nd in mat_.node_tree.nodes:
+            if nd.type == "VERTEX_COLOR":
+                nd.layer_name = "Col2"
+    sub = t.modifiers.new("fine", "SUBSURF")
+    sub.levels = sub.render_levels = 2
+    tex = bpy.data.textures.new("crag", "CLOUDS")
+    tex.noise_scale, tex.noise_depth = 0.9, 4
+    dis = t.modifiers.new("crags", "DISPLACE")  # real small crags and gullies, on top of the smoothed mesh
+    dis.texture, dis.strength, dis.mid_level = tex, 0.55, 0.5
+    # trees: one shared mesh (trunk + two cones), instanced by linked duplicates
+    tm = bpy.data.meshes.new("tree")
+    bm = __import__("bmesh").new()
+    from mathutils import Matrix
+    r = __import__("bmesh").ops.create_cone(bm, cap_ends=True, segments=5, radius1=0.05, radius2=0.04, depth=0.25)
+    __import__("bmesh").ops.translate(bm, verts=r["verts"], vec=(0, 0, 0.12))
+    for rad, h, z in ((0.28, 0.55, 0.45), (0.2, 0.45, 0.8)):
+        r = __import__("bmesh").ops.create_cone(bm, cap_ends=True, segments=6, radius1=rad, radius2=0.0, depth=h)
+        __import__("bmesh").ops.translate(bm, verts=r["verts"], vec=(0, 0, z))
+    bm.to_mesh(tm)
+    bm.free()
+    for p in tm.polygons:
+        p.use_smooth = True
+    m = bpy.data.materials.new("leaf")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    oi = nt.nodes.new("ShaderNodeObjectInfo")
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = (0.05, 0.14, 0.04, 1)
+    ramp.color_ramp.elements[1].color = (0.16, 0.30, 0.07, 1)
+    nt.links.new(oi.outputs["Random"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.85
+    tm.materials.append(m)
+    verts = me.vertices
+    col = old
+    n = 0
+    for p in me.polygons:
+        c = p.center
+        if not (1.2 <= c.z < 34) or abs(c.x) < 4 or p.normal.z < 0.8:
+            continue
+        v = col[p.index].color
+        if not (v[1] > v[0] + 0.02) or rnd.random() > 0.55:   # green patches only
+            continue
+        o = bpy.data.objects.new("tree", tm)
+        o.location = (c.x + rnd.uniform(-0.5, 0.5), c.y + rnd.uniform(-0.5, 0.5), c.z - 0.03)
+        k = rnd.uniform(1.6, 3.0)
+        o.scale = (k, k, k * rnd.uniform(0.9, 1.4))
+        o.rotation_euler[2] = rnd.uniform(0, 6.28)
+        S.collection.objects.link(o)
+        n += 1
+        if n >= 2500:
+            break
+    print("terrain upgraded; trees:", n, flush=True)
+
+
 def apply(S, bpy, samples=24, look=None):
     L = dict(LOOK)
     L.update(look or {})
@@ -291,6 +378,8 @@ def apply(S, bpy, samples=24, look=None):
     for m in list(bpy.data.materials):
         upgrade_material(m, L)
     setup_world(S, bpy, L)
+    if L.get('terrain', True):
+        upgrade_terrain(S, bpy, L)
     if L.get('denoise') is False:
         S.cycles.use_denoising = False
     if L.get('vb') is not None:
