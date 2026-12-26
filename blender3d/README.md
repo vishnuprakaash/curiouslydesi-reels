@@ -25,7 +25,7 @@ Anything not in the list above (a specific machine, a food, an animal, a temple)
 engine.py (15 to 60 minutes each, built from boxes and cylinders), or show the idea with a sign, coin, bars or arrow.
 
 ## Realistic look preset (Dec 26 2026 test, not in the daily pipeline)
-`python scene.py ... --look realistic` applies `blender3d/realism.py` after the scene is built. All numbers sit in its `LOOK` dict
+The realistic look is the default for `scene.py` (since Dec 26; `--look plain` gives the old flat look). It applies `blender3d/realism.py` after the scene is built. All numbers sit in its `LOOK` dict
 (override once with `REALISM_LOOK='{"exposure":-1.2}'`). Applied in the guide's order: procedural noise dirt/rust/grit, bump from the
 same noise, per-material roughness, low sun (17 deg) in a physical sky, soft shadows (sun disc 2.2 deg), 5 bounces, subsurface on skin,
 puddles on low ground, haze, bloom (compositor Glare "Bloom", threshold 4), motion blur 180 deg, AgX tone mapping with exposure -1.0.

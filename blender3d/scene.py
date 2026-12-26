@@ -20,7 +20,7 @@ ap.add_argument("--still", default="")
 ap.add_argument("--keys", default="", help="t1,t2,..: colour + depth keyframes for the hybrid (painted) look")
 ap.add_argument("--blend", default="")
 ap.add_argument("--fps", type=int, default=24)
-ap.add_argument("--look", default="plain", help="plain | realistic (blender3d/realism.py preset)")
+ap.add_argument("--look", default="realistic", help="realistic (default, blender3d/realism.py preset) | plain")
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 FPS = A.fps
 random.seed(7)
