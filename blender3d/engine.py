@@ -788,8 +788,10 @@ S.render.image_settings.compression = 15
 if A.look == "realistic":  # same look preset as the Chenab scene; the spec's own sun direction is kept
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import realism, realism_scene
-    realism.apply(S, bpy, samples=A.samples, look={"terrain": False, "sun_rot": float(BL.get("sun_rot", 200))})
+    import realism_engine
+    realism.apply(S, bpy, samples=A.samples, look={"terrain": False, "sun_rot": float(BL.get("real_sun_rot", 305)), "fog_haze": 0.1})
     realism_scene.camera(globals())
+    realism_engine.enhance(globals())
 out = os.path.join(A.work, "bl")
 os.makedirs(out, exist_ok=True)
 if A.still:
