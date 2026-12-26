@@ -483,7 +483,7 @@ newspapers, peer-reviewed or university pages). Every number in `lines` must be 
 
 
 ## Film style (permanent from Dec 23 2026; Vishnu approved the Everest sample)
-Added to every spec as `"film"`, on top of the normal scenes (which stay as the fallback). Painted, never photo-real.
+Added to every spec as `"film"`, on top of the normal scenes (which stay as the fallback). Realistic cinematic look (Vishnu Dec 26: painted must not read as watercolour or storybook); never a real person's likeness. Prompts may still start "An illustrated painting.": film_paint.py rewrites that to a realistic opener.
 ```
 "film": {
  "paintings": {                       // 5-9 (max 9); each is painted by FLUX.2 klein on its own free runner, 640x1136
@@ -499,5 +499,5 @@ Added to every spec as `"film"`, on top of the normal scenes (which stay as the 
 }
 ```
 Rules (Dec 25, Vishnu: the food-chain line showed an unrelated algae boat): EVERY script line that names things (its `_visual_audit` nouns) needs a painting whose prompt shows those things, so give each idea its own painting, not the nearest one. Reuse a painting only for the same idea or a deliberate echo of the opening/closing. `python pipeline/film_paint.py check` fails when fewer than half of a line's audit nouns appear in the prompt of the painting on screen. Old-style pictograms (`show`) are NOT drawn in film style, so a label-only idea must be painted. The reel opens on the map (first painting starts after the opening words); every showable noun is painted while spoken;
-one painting per idea, shown 3-8 s; the quiz card still comes from the old scenes. Check each painting (named thing present, dress fits
+one painting per idea, shown 3-8 s (film.py cuts any painting longer than `film.shot`, default 3 s, into punch-in/wide sub-shots with depth parallax, so long ideas do not sit still); the quiz card still comes from the old scenes. Check each painting (named thing present, dress fits
 the year, no lettering, no broken hands/faces, no real person's likeness). Old-style headline cards are not drawn in film style, so put key numbers in `texts`.
