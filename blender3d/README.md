@@ -33,3 +33,10 @@ Film finish is the ffmpeg filter `realism.FINISH_VF` (vignette + grain), to add 
 Cost: about 1.65x per frame on 4 cores (19 s -> 32 s at 720x1280, 24 samples).
 Gotchas (bpy 5.3 headless CPU): any volume with the camera inside, or a world volume, renders the whole frame black, so fog is Mist-pass
 haze in the compositor, not thicker near the ground. The compositor needs libegl1. Glare node type is an input (`Type` = "Bloom"), default is Streaks.
+
+### Scene realism (realism_scene.py, Dec 26)
+Also part of the realistic look: rock strata and cracks on cliffs, flowing river with foam, shrubs and grass tufts on green ground,
+a flock of birds, drifting clouds, handheld camera sway (noise on the camera and its target), gentle depth of field (f/9, focus on the
+look-at point), side chords, posts, track and sleepers on the bridge, and a warm colour grade in the compositor. Cost at 720x1280, 24 samples,
+4 cores: about 41 s per frame (the flat look is 19 s). Not done: CC0 Poly Haven/ambientCG materials (hosts blocked in the sandbox), tree wind sway,
+truss diagonals (looked like stars at reel size).

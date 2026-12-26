@@ -285,6 +285,20 @@ def setup_bloom(S, L):
         nt.links.new(last, mix.inputs["A"])
         mix.inputs["B"].default_value = (0.78, 0.84, 0.95, 1)
         last = mix.outputs["Result"]
+    try:  # one warm golden-hour grade for the whole reel (gain: warmer highlights, lift: slightly cool shadows)
+        cb = nt.nodes.new("CompositorNodeColorBalance")
+        for k, v in (("Type", "Lift/Gamma/Gain"),):
+            try:
+                cb.inputs[k].default_value = v
+            except Exception:
+                pass
+        col = lambda nm: next(i for i in cb.inputs if i.name == nm and i.type == "RGBA")  # names repeat (float and colour)
+        col("Gain").default_value = (1.04, 1.0, 0.93, 1)
+        col("Lift").default_value = (0.98, 0.99, 1.02, 1)
+        nt.links.new(last, cb.inputs["Image"])
+        last = cb.outputs["Image"]
+    except Exception as e:
+        print("grade skipped:", e, flush=True)
     nt.links.new(last, out.inputs[0])
     return True
 
@@ -356,7 +370,7 @@ def upgrade_terrain(S, bpy, L):
         if not (1.2 <= c.z < 34) or abs(c.x) < 4 or p.normal.z < 0.8:
             continue
         v = col[p.index].color
-        if not (v[1] > v[0] + 0.02) or rnd.random() > 0.55:   # green patches only
+        if not (v[1] > v[0] + 0.02) or rnd.random() > 0.8:   # green patches only
             continue
         o = bpy.data.objects.new("tree", tm)
         o.location = (c.x + rnd.uniform(-0.5, 0.5), c.y + rnd.uniform(-0.5, 0.5), c.z - 0.03)
