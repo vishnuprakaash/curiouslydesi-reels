@@ -75,7 +75,9 @@ def map_windows(spec, L, T):
             t0 = 0.0 if i == 0 else at(s) - 0.05
             t1 = (at(shots[i + 1]) - 0.05) if i + 1 < len(shots) else T
             # the map never sits still: zoom, a short slow push after landing (hold_s), then the dissolve into 3D
-            t1 = min(t1, t0 + float(s["map"].get("zoom_s", 2.4)) + float(s["map"].get("hold_s", 0.7)) + XT)
+            loc = s["map"].get("locator") or {}
+            loc_s = (float(loc.get("delay_s", 0.5)) + float(loc.get("out_s", 1.1)) + float(loc.get("hold_s", 1.7))) if loc else 0.0
+            t1 = min(t1, t0 + float(s["map"].get("zoom_s", 2.4)) + float(s["map"].get("hold_s", 0.7)) + loc_s + XT)
             for pl in s["map"].get("places", []) or []:
                 if pl.get("at"):
                     pl["_t"] = at({"at": pl["at"]})
@@ -100,12 +102,47 @@ def map_frame(cfg, t0, t1, t):
     lon0, lat0 = cfg.get("from_lon", cfg["lon"]), cfg.get("from_lat", cfg["lat"])
     lon = lon0 + (cfg["lon"] - lon0) * f
     lat = lat0 + (cfg["lat"] - lat0) * f
+    # LOCATOR (Vishnu, Dec 26): once the place has landed, pull back until the neighbouring states are in view and
+    # highlight their borders, so a border-area topic shows WHERE it sits. spec: map.locator = {"states": [...],
+    # "colors": [...], "width": 7.5, "lon": .., "lat": .., "delay_s": .5, "out_s": 1.1, "hold_s": 1.7}
+    loc = cfg.get("locator")
+    a_loc = 0.0
+    if loc:
+        tL0 = tl + float(loc.get("delay_s", 0.5))
+        out_s = float(loc.get("out_s", 1.1))
+        a_loc = ease((t - tL0) / out_s) if t > tL0 else 0.0
+        wA = w1 * math.exp(-0.45 * max(0.0, tL0 - tl))
+        wL = float(loc.get("width", 7.5))
+        if t > tL0:
+            width = math.exp(math.log(wA) + (math.log(wL) - math.log(wA)) * a_loc) * math.exp(-0.03 * max(0.0, t - tL0 - out_s))
+            lon = cfg["lon"] + (float(loc.get("lon", cfg["lon"])) - cfg["lon"]) * a_loc
+            lat = cfg["lat"] + (float(loc.get("lat", cfg["lat"])) - cfg["lat"]) * a_loc
     pr = R.Proj((lon, lat, max(R.MIN_WIDTH, width)))
     img = R.base_map(pr)
     arr = (np.asarray(img, dtype=np.float32) * R.VIGNETTE).clip(0, 255).astype(np.uint8)
     im = Image.fromarray(arr).convert("RGBA")
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dr = ImageDraw.Draw(ov)
+    if loc and a_loc > 0:  # translucent state fills, bright borders (the shared border reads as the double line), state names
+        for k, nm in enumerate(loc.get("states", [])):
+            polys = R.region_polys(nm)
+            if not polys:
+                continue
+            sc = COL.get((loc.get("colors") or ["teal", "saffron"])[k % len(loc.get("colors") or ["teal", "saffron"])], COL["teal"])
+            best, ba = None, -1
+            for poly in polys:
+                pts = [pr(lo, la) for lo, la in poly]
+                xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+                if max(xs) < -50 or min(xs) > W + 50 or max(ys) < -50 or min(ys) > H + 50:
+                    continue
+                dr.polygon(pts, fill=(*sc, int(70 * a_loc)))
+                dr.line(pts + [pts[0]], fill=(*sc, int(255 * a_loc)), width=9, joint="curve")
+                dr.line(pts + [pts[0]], fill=(255, 255, 255, int(200 * a_loc)), width=2, joint="curve")
+                area = (max(xs) - min(xs)) * (max(ys) - min(ys))
+                if area > ba:
+                    ba, best = area, (sum(xs) / len(xs), sum(ys) / len(ys))
+            if best:
+                text(dr, (min(max(best[0], 330), W - 330), min(max(best[1], 330), H - 200)), str(nm).upper(), 64, COL["white"], BLACK, "mm", a_loc, 8)
     x, y = pr(cfg["lon"], cfg["lat"])
     col = COL.get(cfg.get("color", "saffron"), COL["saffron"])
     pulse = 1 + 0.2 * math.sin((t - t0) * 7)
@@ -230,6 +267,30 @@ class Reel:
                     sz -= 4
                 text(dr, (cx, cy - 22), c["text"], int(sz * min(1, p)), col, BLACK, "mm", a)
                 text(dr, (cx, cy + 62), c.get("sub", ""), int(30 * min(1, p)), COL["white"], XBOLD, "mm", a)
+            elif k == "split":
+                # a whole split into parts, to scale (Dec 26): e.g. an 800 m platform = 300 m | 500 m, filled in left to right
+                y = c.get("y", 700)
+                parts = c["parts"]
+                tot = float(sum(p_["value"] for p_ in parts))
+                panel(dr, (50, y - 190, W - 50, y + 200), a, edge=COL["white"])
+                tsz = 64
+                while font(BLACK, tsz).getlength(c.get("text", "")) > W - 200 and tsz > 30:
+                    tsz -= 4
+                text(dr, (W / 2, y - 130), c.get("text", ""), tsz, COL["white"], BLACK, "mm", a)
+                bx0, bx1, bh = 100, W - 100, 90
+                prog = ease((t - c["t0"] - 0.3) / 1.4)
+                xa = bx0
+                for p_ in parts:
+                    wseg = (bx1 - bx0) * p_["value"] / tot
+                    pc = COL.get(p_.get("color", "saffron"), COL["saffron"])
+                    full = min(1.0, max(0.0, (prog * (bx1 - bx0) - (xa - bx0)) / wseg))
+                    dr.rounded_rectangle((xa + 2, y - bh / 2, xa + wseg - 2, y + bh / 2), 14, outline=(*pc, int(255 * a)), width=4)
+                    if full > 0:
+                        dr.rounded_rectangle((xa + 2, y - bh / 2, xa + 2 + (wseg - 4) * full, y + bh / 2), 14, fill=(*pc, int(235 * a)))
+                    if full >= 0.99:
+                        text(dr, (xa + wseg / 2, y), f"{p_['value']:g} {p_.get('unit', '')}".strip(), 56, COL["white"], BLACK, "mm", a, 6)
+                        text(dr, (xa + wseg / 2, y + 100), str(p_["label"]).upper(), 38, pc, XBOLD, "mm", a, 5)
+                    xa += wseg
             elif k == "route":
                 y = 620
                 panel(dr, (80, y - 150, W - 80, y + 170), a, edge=COL["teal"])

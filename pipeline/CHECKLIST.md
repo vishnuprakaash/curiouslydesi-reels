@@ -33,6 +33,7 @@ A newer correction replaces an older one: edit the line, do not add a second one
 - Zoom until movement is obvious. Nothing mismatched (no boat for "fish move in", no kidney beans for dal).
 - A graphic for a scientific or physical idea must literally DEPICT the mechanism (Vishnu, Dec 22: stacked labelled slabs for "air bends light, Earth curves" showed nothing): a light ray visibly bending through the layers, a curved horizon hiding the base. Never a generic stand-in with labels.
 - Amounts of things are pictograms of those things, not bare graphs.
+- Per-reel visual analysis (Vishnu, Dec 26): for every story ask what the viewer cannot picture yet (where, how big/long, when, compared with what, how it works, what changes) and add that visual, e.g. a zoomed-out locator with both states and the border highlighted for a border-area topic. Feedback is specific to each reel, so the analysis is too (`_visual_brief`, DAILY_TASK).
 - No overlapping text. Look at the stills yourself before sending anything.
 
 ## Painted or AI-made scenes

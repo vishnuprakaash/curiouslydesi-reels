@@ -96,6 +96,15 @@ again line by line against your spec.
    (add a `show` pictogram, a diorama element, a picto chart, zoom the map) before writing it into
    `_visual_audit` (spec_guide "Show what you say"). `make_reel --check` fails without a full audit
    or with a route the camera is too far out to show moving.
+   **Visual opportunity analysis (Vishnu, Dec 26, every reel, topic-specific):** before the audit, read the script line by line and
+   ask, for THIS story, what a viewer would struggle to picture, then pick the visual that answers it. Lenses: **where** (place on the
+   map; if the story sits on a border or between places, a zoomed-out locator with both neighbours and the border highlighted, `map.locator`),
+   **how big or how long** (a to-scale bar or pictogram, `split` card for a whole divided into parts, never a bare number),
+   **when** (timeline), **compared with what** (a familiar object next to it), **how does it work** (the mechanism drawn, see below),
+   **who or what is involved** (the people, places and objects named), **what changes** (before and after). Keep the same colours
+   for the same thing in every shot (a state keeps its colour from the map to the 3D scene to the cards). Write one entry per line
+   into `_visual_brief` in the spec: `{"line", "question", "visual", "done"}`, and build every `done: true` one. A reel whose brief
+   only repeats the audit's nouns, or whose lines all answer "where" with a map, has not been analysed. See `pipeline/visual_brief_example.json` for a worked example.
    **Mechanism check (Vishnu, Dec 22):** for every scene explaining a scientific or physical idea (refraction, curvature, pressure, heat, forces...), say in `_visual_audit` what visibly happens on screen (e.g. a ray bends through the layers, the horizon curves up and hides the base). Labelled slabs, icons or text standing in for the mechanism fail; redraw it, in a painting prompt for film style too.
    **Text check (Vishnu, Dec 12):** in the preview sheet, no label, headline, caption or card may
    overlap another. Fix by moving `side`, dropping a label or splitting the scene.

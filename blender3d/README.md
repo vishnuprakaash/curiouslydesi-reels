@@ -40,3 +40,7 @@ a flock of birds, drifting clouds, handheld camera sway (noise on the camera and
 look-at point), side chords, posts, track and sleepers on the bridge, and a warm colour grade in the compositor. Cost at 720x1280, 24 samples,
 4 cores: about 41 s per frame (the flat look is 19 s). Not done: CC0 Poly Haven/ambientCG materials (hosts blocked in the sandbox), tree wind sway,
 truss diagonals (looked like stars at reel size).
+
+### Locator map and split card (Dec 26)
+- Map shot `map.locator`: `{"states": ["Maharashtra", "Gujarat"], "colors": ["teal", "saffron"], "width": 7.5, "lon", "lat", "delay_s", "out_s", "hold_s"}` pulls the satellite map back after the landing to show the neighbouring states with borders highlighted and named. Use it for any border-area topic (state or country: any name in assets/geo/geo.json). Keep each state's colour in later shots.
+- Card kind `split`: `{"kind": "split", "text": "PLATFORM: 800 m (TO SCALE)", "at": "eight", "parts": [{"label", "value", "unit", "color"}, ...]}` a to-scale bar filled left to right.

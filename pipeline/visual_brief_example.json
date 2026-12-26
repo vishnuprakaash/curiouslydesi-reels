@@ -1,0 +1,96 @@
+{
+ "_about": "Worked example of a per-reel visual analysis (Dec 26), written for the Navapur border-station story. It was NOT applied to the finished Navapur reel; use it as the pattern for future reels.",
+ "_visual_brief": [
+  {
+   "line": 0,
+   "question": "Where is this?",
+   "visual": "locator map: zoom to Navapur, pull back to both states with the state border highlighted (map.locator)",
+   "done": true
+  },
+  {
+   "line": 1,
+   "question": "Where exactly on the border, and which side is which?",
+   "visual": "locator map (teal Maharashtra, saffron Gujarat, same colours in every later shot); border line drawn on the ground in 3D, in the same two colours",
+   "done": true
+  },
+  {
+   "line": 2,
+   "question": "Which room sits in which state?",
+   "visual": "3D ticket office and station-master office, each sign in its state colour; border line between them",
+   "done": true
+  },
+  {
+   "line": 3,
+   "question": "How long is each part? (scale / proportion)",
+   "visual": "to-scale split bar 800 m = 300 | 500, filled as the numbers are spoken (card kind split)",
+   "done": true
+  },
+  {
+   "line": 4,
+   "question": "What does a split bench look like?",
+   "visual": "close 3D dolly on the bench with the border line across it",
+   "done": true
+  },
+  {
+   "line": 5,
+   "question": "Which four languages?",
+   "visual": "title card now; candidate: four language chips (Hindi, English, Marathi, Gujarati in their own scripts) popping on each spoken name (needs Devanagari/Gujarati font in assets/fonts)",
+   "done": false
+  },
+  {
+   "line": 6,
+   "question": "How can one train be in two states?",
+   "visual": "3D train crossing the border line, engine in one colour zone and last coach in the other",
+   "done": true
+  },
+  {
+   "line": 7,
+   "question": "What does crossing feel like?",
+   "visual": "3D walker crossing the line along the platform",
+   "done": true
+  },
+  {
+   "line": 8,
+   "question": "Quiz",
+   "visual": "quiz card",
+   "done": true
+  }
+ ],
+ "map_locator": {
+  "states": [
+   "Maharashtra",
+   "Gujarat"
+  ],
+  "colors": [
+   "teal",
+   "saffron"
+  ],
+  "width": 7.5,
+  "lon": 74.0,
+  "lat": 20.9,
+  "delay_s": 0.5,
+  "out_s": 1.1,
+  "hold_s": 1.7
+ },
+ "split_card": {
+  "line": 3,
+  "at": "eight",
+  "kind": "split",
+  "text": "PLATFORM: 800 m (TO SCALE)",
+  "y": 720,
+  "parts": [
+   {
+    "label": "Maharashtra",
+    "value": 300,
+    "unit": "m",
+    "color": "teal"
+   },
+   {
+    "label": "Gujarat",
+    "value": 500,
+    "unit": "m",
+    "color": "saffron"
+   }
+  ]
+ }
+}
