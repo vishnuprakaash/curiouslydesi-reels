@@ -20,6 +20,7 @@ ap.add_argument("--still", default="")
 ap.add_argument("--keys", default="", help="t1,t2,..: colour + depth keyframes for the hybrid (painted) look")
 ap.add_argument("--blend", default="")
 ap.add_argument("--fps", type=int, default=24)
+ap.add_argument("--look", default="plain", help="plain | realistic (blender3d/realism.py preset)")
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 FPS = A.fps
 random.seed(7)
@@ -544,6 +545,10 @@ S.view_settings.gamma = 1.0
 S.render.image_settings.file_format = "PNG"
 S.render.image_settings.compression = 15
 S.render.threads_mode = "AUTO"
+if A.look == "realistic":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import realism
+    realism.apply(S, bpy, samples=A.samples)
 
 out = os.path.join(A.work, "bl")
 os.makedirs(out, exist_ok=True)
