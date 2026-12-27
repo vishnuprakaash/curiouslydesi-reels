@@ -394,6 +394,11 @@ def apply(S, bpy, samples=24, look=None):
     setup_world(S, bpy, L)
     if L.get('terrain', True):
         upgrade_terrain(S, bpy, L)
+    try:  # optional CC0 Poly Haven sky + textures; any failure leaves the procedural look untouched
+        import realism_assets
+        realism_assets.apply(S, bpy, L, L.get("mood", "day"), L.get("sun_rot"))
+    except Exception as e:
+        print("realism assets skipped:", e, flush=True)
     if L.get('denoise') is False:
         S.cycles.use_denoising = False
     if L.get('vb') is not None:

@@ -1,0 +1,69 @@
+name: HDRI sky and CC0 textures test (Blender)
+
+# Dec 27 2026 test, NOT part of the daily pipeline. Renders the same Navapur frames with the procedural look and with Poly Haven
+# HDRI sky + CC0 textures (blender3d/realism_assets.py), and sends a before/after sheet to Telegram.
+# Run from the Actions tab (workflow_dispatch) or push a change to blender3d/assets_run.txt on the test branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-gi1eol"]
+    paths: ["blender3d/assets_run.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Blender (bpy wheel) and libraries
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 > /dev/null
+          retry pip install -q bpy numpy pillow
+      - name: Render before (REALISM_ASSETS=0) and after
+        run: |
+          mkdir -p out/w
+          python - <<'PY'
+          import json
+          n = len(json.load(open("blender3d/navapur.json"))["lines"])
+          json.dump({"duration": 5 * n, "lines": [{"start": 5 * i, "end": 5 * i + 5, "words": [{"w": "x", "s": 5 * i, "e": 5 * i + 1}]} for i in range(n)], "words": []}, open("out/w/timing.json", "w"))
+          PY
+          for MODE in before after; do
+            if [ $MODE = before ]; then export REALISM_ASSETS=0; else unset REALISM_ASSETS; fi
+            python blender3d/engine.py --work out/w --spec blender3d/navapur.json --res 720 --samples 24 --still 2.0,12.0,30.0 2>&1 | grep -E "^still|hdri|assets|Error|Traceback"
+            mv out/w/bl out/w/bl_$MODE
+          done
+          python - <<'PY'
+          from PIL import Image, ImageDraw
+          ts = ["002.00", "012.00", "030.00"]
+          ims = [[Image.open(f"out/w/bl_{m}/still_{t}.png").convert("RGB") for t in ts] for m in ("before", "after")]
+          w, h = ims[0][0].size
+          s = Image.new("RGB", (w * 3 + 20, h * 2 + 10), "white")
+          for r in range(2):
+              for c in range(3):
+                  s.paste(ims[r][c], (c * (w + 10), r * (h + 10)))
+          s = s.resize((s.width * 2 // 3, s.height * 2 // 3))
+          s.save("out/sheet.jpg", quality=88)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assets-look
+          path: |
+            out/sheet.jpg
+            out/w/bl_before
+            out/w/bl_after
+      - name: Send the sheet to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s -m 120 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendPhoto" -F chat_id="$TELEGRAM_CHAT_ID" \
+            -F caption="Same three Navapur frames. Top: current procedural look. Bottom: Poly Haven CC0 HDRI sky lighting plus CC0 grass and concrete textures (falls back to the top look if the downloads fail)." \
+            -F photo=@out/sheet.jpg | head -c 200
