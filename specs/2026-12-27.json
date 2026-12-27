@@ -53,26 +53,6 @@
     "lat": 22,
     "width": 34
    },
-   "show": [
-    {
-     "icon": "🧱",
-     "label": "CLAY",
-     "at": "Clay",
-     "strike": true,
-     "strike_at": "isn't"
-    },
-    {
-     "icon": "🏺",
-     "label": "MATKA",
-     "at": "matka"
-    },
-    {
-     "icon": "💧",
-     "label": "WATER",
-     "at": "water"
-    }
-   ],
-   "show_y": 560,
    "bg": "blender"
   },
   {
@@ -238,15 +218,7 @@
       "color": "teal"
      }
     ]
-   },
-   "show": [
-    {
-     "icon": "💧",
-     "label": "WATER",
-     "at": "water"
-    }
-   ],
-   "show_y": 300
+   }
   },
   {
    "from_line": 12,
@@ -324,7 +296,7 @@
     "matka",
     "water"
    ],
-   "shows": "3D: a clay matka on its stand in sunlight (orbit) under the NOT THE CLAY title card",
+   "shows": "3D matka in daylight (the hook text sits on top; no pictograms, they covered it)",
    "why": "3D pot in daylight: the claim is about a physical object, so show it"
   },
   {
@@ -432,7 +404,7 @@
    "nouns": [
     "water"
    ],
-   "shows": "timeline: 🏺 THOUSANDS OF YEARS then 💧 TODAY, 💧 WATER pictogram",
+   "shows": "timeline: THOUSANDS OF YEARS then TODAY (no extra pictogram)",
    "why": "timeline: the claim is about time (thousands of years against today)"
   },
   {

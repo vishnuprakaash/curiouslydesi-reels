@@ -92,6 +92,7 @@ def common_problems(spec, treatments):
             m = str((audit.get(b.get("line")) or {}).get("mechanism", "")).strip()
             if len(m) < 20:
                 errors.append(f"mechanism check: line {b.get('line')} asks \"{b.get('question')}\" but `_visual_audit` has no `mechanism` (what visibly happens, 20+ characters)")
+    errors += overlap_problems(spec)   # animation vs hook / headline / caption zones, for every renderer
     # fit, not a quota: every line says WHY its treatment explains it (a chart where there is a number to compare, a map where the point
     # is a place, 3D where it is a physical thing happening). A line best told in pure Blender is fine; nothing forces a style.
     for i, a in sorted(audit.items(), key=lambda x: str(x[0])):
@@ -100,6 +101,73 @@ def common_problems(spec, treatments):
     if len(audit) < len(spec.get("lines") or spec.get("script") or []):
         errors.append("fit check: `_visual_audit` must have one entry per line")
     return errors
+
+
+
+# ---------------------------------------------------------------- overlap: animation must not sit on text (renderer independent)
+# Text zones per layout, in the renderer's pixel space (portrait 1080x1920). A layout with no entry here fails closed: whoever adds a new
+# layout (e.g. the 16:9 long-form) must say where its text lives before anything renders in it.
+LAYOUTS = {
+    "portrait": {
+        "size": (1080, 1920),
+        "handle": (0, 120, 1080, 230),            # @curiouslydesi
+        "hook": (0, 280, 1080, 740),               # kicker 330, big line 480, small line 660: on screen from 0 to the end of line 0
+        "headline": (60, 270, 1020, 450),          # a scene `headline` (390 without a sub line)
+        "captions": (60, 1180, 1020, 1450),        # render.py zone 1180-1420, Remotion Captions top 1250 (2 rows of 100 px)
+        "show_default_y": 640,
+    },
+}
+
+
+def show_box(n, it, y0):
+    """Pixel box of one `show` pictogram (mirrors studio/src/Show.tsx: circle R, icon rows, label 58 px under the circle)."""
+    cnt = max(1, min(12, int(it.get("count") or 1)))
+    big = 70 if cnt > 1 else (120 if n > 2 else 150)
+    R = big * 1.9 if cnt > 1 else big * 0.72
+    rows = -(-cnt // (min(cnt, 3 if n > 1 else 4)))
+    top = y0 - max(R, big * rows / 2) - 12
+    bottom = y0 + ((R * 0.75 if cnt > 1 else R) + 58 + 24 if it.get("label") else max(R, big * rows / 2)) + 12
+    return top, bottom
+
+
+def hit(a_top, a_bot, zone):
+    return a_top < zone[3] and a_bot > zone[1]
+
+
+def overlap_problems(spec, timing=None):
+    import visual_check
+    lay = LAYOUTS.get(spec.get("layout", "portrait"))
+    if lay is None:
+        return [f"overlap check: no text-zone map for layout {spec.get('layout')!r}; add it to gate.LAYOUTS before rendering in it"]
+    timing = timing or visual_check.estimate_timing(spec)
+    L = timing["lines"]
+    hook_end = (L[1]["start"] if len(L) > 1 else 3.0) + 0.4   # estimated timing is approximate: pad it
+    errs = []
+    for sc in sorted(spec.get("scenes", []), key=lambda x: x.get("from_line", 0)):
+        li = int(sc.get("from_line", 0))
+        items = (sc.get("show") or [])[:4]
+        y0 = sc.get("show_y", lay["show_default_y"])
+        for k, it in enumerate(items):
+            top, bot = show_box(len(items), it, y0)
+            when = None
+            for w in L[min(li, len(L) - 1)]["words"]:
+                if it.get("at") and str(w["w"]).lower().strip(".,?!") .startswith(str(it["at"]).lower().split()[0]):
+                    when = w["start"]; break
+            when = L[min(li, len(L) - 1)]["start"] + 0.3 + k * 0.5 if when is None else when
+            if li == 0 and when < hook_end and hit(top, bot, lay["hook"]):
+                errs.append(f"overlap: line {li} `show` item {it.get('label') or it.get('icon')} (y {top:.0f}-{bot:.0f}) appears at {when:.1f}s on top of the hook text (y {lay['hook'][1]}-{lay['hook'][3]}, shown until {hook_end:.1f}s); move it with `show_y` or drop it")
+            if sc.get("headline") and hit(top, bot, lay["headline"]):
+                errs.append(f"overlap: line {li} `show` item sits on the scene headline (y {lay['headline'][1]}-{lay['headline'][3]})")
+            if hit(top, bot, lay["captions"]):
+                errs.append(f"overlap: line {li} `show` item (y {top:.0f}-{bot:.0f}) reaches the caption zone (y {lay['captions'][1]}+)")
+        g = sc.get("graphic") or {}
+        if g.get("type") in ("compare", "stat", "icon", "quiz", "list", "bars", "card") and g.get("type") != "quiz":
+            gz = (0, 520, 1080, 1100)                 # draw_graphic: centred on GY=800
+            if li == 0 and hit(gz[1], gz[3], lay["hook"]):
+                errs.append(f"overlap: line 0 graphic {g['type']} sits on the hook text")
+            if sc.get("headline") and hit(gz[1], gz[3], lay["headline"]):
+                errs.append(f"overlap: line {li} graphic sits on the scene headline")
+    return errs
 
 
 # ---------------------------------------------------------------- adapters: one per route (what it shows + its own checks)
