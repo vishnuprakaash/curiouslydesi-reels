@@ -185,7 +185,7 @@ def main():
     dur = json.load(open(os.path.join(work, "timing.json")))["duration"] + 1.0
     kbps = int(min(5000, 40 * 8000 / dur))  # keep the file under Telegram's 50 MB bot limit
     run(PY, "pipeline/render.py", work, "cues")
-    film_done = film_video(spec, work)
+    film_done = False if os.environ.get("REEL_NO_FILM") == "1" else film_video(spec, work)  # REEL_NO_FILM: mixed 3D reels use the studio/map style
     if not film_done:  # the old studio style: the fallback that always works
         run(PY, "pipeline/render.py", work, "sheet")
         run(PY, "pipeline/render.py", work, "video")
