@@ -118,6 +118,39 @@ class Supertonic:
         return np.asarray(wav, np.float32).reshape(-1)
 
 
+class Edge:
+    """Microsoft Edge neural voices (edge-tts, free, needs internet): Vishnu picked this for long-form (Dec 27 2026).
+    Voice from EDGE_VOICE (default en-IN-PrabhatNeural, Indian English male), rate from EDGE_RATE (default +0%)."""
+    sr = 24000
+
+    def __init__(self, voice=None):
+        self.voice = voice or os.environ.get("EDGE_VOICE") or "en-IN-PrabhatNeural"
+        self.rate = os.environ.get("EDGE_RATE") or "+0%"
+
+    def say(self, text, i):
+        import asyncio, subprocess, tempfile, time
+        import edge_tts
+
+        async def go(path):
+            await edge_tts.Communicate(text, self.voice, rate=self.rate).save(path)
+
+        with tempfile.TemporaryDirectory() as d:
+            mp3 = os.path.join(d, "a.mp3")
+            for k in range(5):
+                try:
+                    asyncio.run(go(mp3))
+                    if os.path.getsize(mp3) > 1000:
+                        break
+                except Exception as e:  # noqa: BLE001  the service is unofficial: retry, then give up
+                    print(f"edge line {i} try {k}: {e}", flush=True)
+                    time.sleep(2 + 3 * k)
+            else:
+                raise RuntimeError(f"edge-tts failed for line {i}")
+            wav = os.path.join(d, "a.wav")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", str(self.sr), "-ac", "1", wav], check=True)
+            return sf.read(wav, dtype="float32")[0].astype(np.float32)
+
+
 class Indic:
     """Indic Parler-TTS (ai4bharat, Apache-2.0): natural Indian English. Speaker comes from REEL_SPEAKER (Thoma picked Dec 10; Mary on trial Dec 12)."""
     def __init__(self, speaker):
@@ -387,7 +420,19 @@ def main():
         a.engine = "indic"
     vdir = os.path.join(a.work, "voice")
     os.makedirs(vdir, exist_ok=True)
-    tts = Indic(a.speaker) if a.engine == "indic" else Supertonic(a.voice, a.speed, a.steps)
+    if a.engine == "edge":
+        try:
+            tts = Edge()
+            tts.say("Test.", 0)  # fail early (service blocked or changed) and fall back to the free local voice
+        except Exception as e:  # noqa: BLE001
+            print(f"Edge voice unavailable, falling back to Supertonic: {e}", flush=True)
+            a.engine = "supertonic"
+    if a.engine == "edge":
+        pass
+    elif a.engine == "indic":
+        tts = Indic(a.speaker)
+    else:
+        tts = Supertonic(a.voice, a.speed, a.steps)
     wm = WhisperModel(a.whisper, device="cpu", compute_type="int8")
     clips = []
     for i, raw in enumerate(lines):  # synthesise once (the Indic model is slow); timing passes reuse it

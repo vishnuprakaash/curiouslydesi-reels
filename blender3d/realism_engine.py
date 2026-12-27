@@ -116,6 +116,7 @@ def hills(g):
     """Soft blue-green ridges on the horizon (the haze pass does the rest)."""
     bpy, S = g["bpy"], g["S"]
     rnd = random.Random(8)
+    cx, cy = (g.get("BL") or {}).get("hills_center") or (0.0, 0.0)  # long-form worlds are far from the origin
     m = bpy.data.materials.new("far_hills")
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
@@ -123,8 +124,8 @@ def hills(g):
     b.inputs["Roughness"].default_value = 1.0
     for i in range(26):
         a = rnd.uniform(0, 6.28)
-        d = rnd.uniform(520, 800)
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0, location=(d * math.cos(a), d * math.sin(a), -10))
+        d = rnd.uniform(520, 800) + float((g.get("BL") or {}).get("hills_pad", 0))
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0, location=(cx + d * math.cos(a), cy + d * math.sin(a), -10))
         o = bpy.context.object
         o.scale = (rnd.uniform(140, 260), rnd.uniform(90, 160), rnd.uniform(14, 34))
         for p in o.data.polygons:
@@ -148,11 +149,14 @@ def station(g):
 
 
 def enhance(g):
+    custom = bool((g.get("BL") or {}).get("hills_center"))  # spec-placed world: no Navapur scatter or station
     ground(g)
-    scatter(g)
+    if not custom:
+        scatter(g)
     hills(g)
     g2 = dict(g)
     g2["TL"] = [g["END"]]  # realism_scene.life only needs the reel's end time
     realism_scene.life(g2)
-    station(g)
+    if not custom:
+        station(g)
     print("engine realism applied", flush=True)

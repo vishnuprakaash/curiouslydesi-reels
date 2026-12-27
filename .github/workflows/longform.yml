@@ -1,0 +1,201 @@
+name: Long-form episode (16:9)
+
+# Weekly YouTube long-form episode (Dec 27 2026): Edge voice -> parallel Blender renders at 12 fps (interpolated to 24 fps in each job)
+# -> 1080p compose (subtitles, cards, satellite maps, quiz card, music) -> review copy. NOT part of the daily pipeline; never posts anywhere.
+# The spec path is line 1 of blender3d/longform_run.txt; line 2 (optional) is an earlier run id whose voice to reuse.
+on:
+  push:
+    branches: ["claude/project-thread-9tj1df"]
+    paths: ["blender3d/longform_run.txt"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: longform-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which spec
+        run: |
+          SPEC=$(head -n1 blender3d/longform_run.txt | tr -d ' \r')
+          echo "SPEC=$SPEC" >> "$GITHUB_ENV"
+          echo "NAME=$(basename "$SPEC" .json)" >> "$GITHUB_ENV"
+      - id: vr
+        run: echo "run=$(sed -n 2p blender3d/longform_run.txt | tr -dc '0-9')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.vr.outputs.run != ''
+        with:
+          name: voice-${{ steps.vr.outputs.run }}
+          run-id: ${{ steps.vr.outputs.run }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}
+      - name: Use the current spec text with the reused voice
+        if: steps.vr.outputs.run != ''
+        run: cp $SPEC out/$NAME/spec.json
+      - uses: actions/setup-python@v5
+        if: steps.vr.outputs.run == ''
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install tools
+        if: steps.vr.outputs.run == ''
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          retry pip install -q -r requirements.txt edge-tts
+      - name: Cache Whisper and Supertonic models
+        if: steps.vr.outputs.run == ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/supertonic3
+            ~/.cache/huggingface
+          key: models-supertonic3-whisper-base-en-v1
+      - name: Voice (Edge neural voice, Indian English; falls back to Supertonic if Edge is unreachable)
+        if: steps.vr.outputs.run == ''
+        env:
+          EDGE_VOICE: en-IN-PrabhatNeural
+          EDGE_RATE: "+4%"
+        run: |
+          mkdir -p out/$NAME
+          cp $SPEC out/$NAME/spec.json
+          python pipeline/voice.py out/$NAME --engine edge --voice M1 --speed 1.05 --max 3000
+          ls -la out/$NAME
+          python3 -c "import json; t=json.load(open('out/$NAME/timing.json')); print('voice', t['duration'], 's', t.get('engine'), t.get('voice'))"
+      - id: plan
+        name: Plan the render chunks (48 frames at 12 fps = 4 s each)
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          d = json.load(open(f"out/{os.environ['NAME']}/timing.json"))["duration"] + 1.0
+          n = round(d * 12)
+          ch = [{"i": k, "s": s, "e": min(n, s + 48)} for k, s in enumerate(range(0, n, 48))]
+          assert len(ch) <= 250, len(ch)
+          print("chunks=" + json.dumps(ch))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ github.run_id }}
+          path: |
+            out/${{ env.NAME }}/spec.json
+            out/${{ env.NAME }}/timing.json
+            out/${{ env.NAME }}/voice.wav
+          retention-days: 7
+
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJSON(needs.voice.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which spec
+        run: |
+          SPEC=$(head -n1 blender3d/longform_run.txt | tr -d ' \r')
+          echo "SPEC=$SPEC" >> "$GITHUB_ENV"
+          echo "NAME=$(basename "$SPEC" .json)" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ github.run_id }}
+          path: out/${{ env.NAME }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Blender (bpy wheel, free) and its libraries
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 > /dev/null
+          retry pip install -q bpy numpy pillow
+      - name: Render frames ${{ matrix.chunk.s }} to ${{ matrix.chunk.e }} (12 fps, 16:9), then re-render any bad frame once
+        run: |
+          S=${{ matrix.chunk.s }}; E=${{ matrix.chunk.e }}
+          for attempt in 1 2 3; do
+            python blender3d/engine.py --work out/$NAME --spec $SPEC --res 720 --aspect landscape --fps 12 --samples 24 --start $S --end $E 2>&1 | grep -E "^frame|Error|Traceback" | tail -n 60
+            python blender3d/framecheck.py out/$NAME/bl $S $E landscape 720 && break
+            echo "bad frames removed, attempt $attempt"
+          done
+          python blender3d/framecheck.py out/$NAME/bl $S $E landscape 720
+          ls out/$NAME/bl | wc -l
+      - name: Interpolate to 24 fps and pack (exactly 2 output frames per rendered frame)
+        run: |
+          mkdir -p chunks
+          N=$(( (${{ matrix.chunk.e }} - ${{ matrix.chunk.s }}) * 2 ))
+          OUT=chunks/$(printf '%03d' ${{ matrix.chunk.i }}).mp4
+          ffmpeg -hide_banner -loglevel error -y -framerate 12 -start_number ${{ matrix.chunk.s }} -i out/$NAME/bl/%05d.png \
+            -vf "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,tpad=stop_mode=clone:stop=4,format=yuv420p" -frames:v $N \
+            -c:v libx264 -preset veryfast -crf 12 $OUT \
+          || ffmpeg -hide_banner -loglevel error -y -framerate 12 -start_number ${{ matrix.chunk.s }} -i out/$NAME/bl/%05d.png \
+            -vf "framerate=fps=24,tpad=stop_mode=clone:stop=4,format=yuv420p" -frames:v $N -c:v libx264 -preset veryfast -crf 12 $OUT
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 $OUT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ github.run_id }}-${{ matrix.chunk.i }}
+          path: chunks/*.mp4
+          retention-days: 3
+
+  compose:
+    needs: [voice, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which spec
+        run: |
+          SPEC=$(head -n1 blender3d/longform_run.txt | tr -d ' \r')
+          echo "SPEC=$SPEC" >> "$GITHUB_ENV"
+          echo "NAME=$(basename "$SPEC" .json)" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ github.run_id }}
+          path: out/${{ env.NAME }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-${{ github.run_id }}-*
+          path: out/${{ env.NAME }}/chunks
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          pip install -q numpy pillow requests
+      - name: Compose (subtitles, cards, maps, music, quiz card) at 1920x1080
+        run: |
+          python blender3d/compose_long.py out/$NAME --workers 4
+          ls -la out/$NAME/*.mp4 out/$NAME/*.txt out/$NAME/*.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode-${{ env.NAME }}
+          path: |
+            out/${{ env.NAME }}/episode.mp4
+            out/${{ env.NAME }}/preview.mp4
+            out/${{ env.NAME }}/chapters.txt
+            out/${{ env.NAME }}/contact.jpg
+            out/${{ env.NAME }}/qa.txt
+            out/${{ env.NAME }}/voice.wav
+            out/${{ env.NAME }}/timing.json
+          retention-days: 7
+      - name: Send the review package to Telegram (480p preview; the full file is the artifact)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MSG="Long-form episode ready for review: $NAME. Full 1080p file: GitHub Actions run ${{ github.run_id }}, artifact episode-$NAME (7 days). QA scan (frozen/black stretches) is in qa.txt. Chapters:
+          $(cat out/$NAME/chapters.txt)"
+          python blender3d/longform_deliver.py out/$NAME "$MSG"

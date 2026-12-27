@@ -209,7 +209,7 @@ def height(x, y):
     k = GK
     if k == "plain":
         return 0.8 * noise(x, y) * smooth(math.hypot(x, y), 60, 120)
-    if k == "city":
+    if k in ("city", "flat"):
         return 0.0
     if k == "hills":
         return (4 + 10 * smooth(math.hypot(x, y), 40, 200)) * (0.5 + 0.5 * noise(x * 0.5, y * 0.5)) + 14 * smooth(abs(y), 120, 280)
@@ -546,9 +546,121 @@ def p_bridge(P, parent):
     box((0, 0, rise + 1.5), (span + 20, 6, 0.8), "concrete", parent=parent)
 
 
+def p_hedge(P, parent):
+    """A thorn hedge along `points` [[x, y], ...] (local, metres): style live (dense green, thorny crown), dry (cut brown
+    brushwood piled up) or stone (a low rubble wall). `height` default 3.0 m, `width` 1.8 m. Built as ONE mesh (thousands of
+    separate objects made scene build take many minutes)."""
+    pts = [tuple(float(v) for v in q[:2]) for q in P.get("points", [[0, 0], [40, 0]])]
+    hh, ww = float(P.get("height", 3.0)), float(P.get("width", 1.8))
+    style = P.get("style", "live")
+    rnd = random.Random(int(P.get("seed", 3)))
+    pal = {"live": [(0.10, 0.30, 0.10), (0.13, 0.36, 0.12), (0.16, 0.34, 0.09), (0.09, 0.26, 0.11)],
+           "dry": [(0.30, 0.20, 0.10), (0.38, 0.27, 0.14), (0.25, 0.17, 0.09), (0.33, 0.24, 0.12)],
+           "stone": [(0.55, 0.50, 0.42), (0.48, 0.44, 0.38), (0.60, 0.55, 0.46), (0.52, 0.47, 0.40)]}[style]
+    thorn_col = (0.80, 0.76, 0.58)
+    me = bpy.data.meshes.new("hedge")
+    o = bpy.data.objects.new("hedge", me)
+    S.collection.objects.link(o)
+    for c in pal + [thorn_col]:
+        me.materials.append(M(c, rough=0.95))
+    bm = bmesh.new()
+
+    def add(kind, loc, size, rot_z, mat, tilt=(0, 0)):
+        if kind == "box":
+            r = bmesh.ops.create_cube(bm, size=1.0)
+        else:
+            r = bmesh.ops.create_cone(bm, cap_ends=True, segments=5, radius1=0.5, radius2=0.0, depth=1.0)
+        vs = r["verts"]
+        bmesh.ops.scale(bm, vec=size, verts=vs)
+        if tilt != (0, 0):
+            bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(tilt[0], 3, "X") @ Matrix.Rotation(tilt[1], 3, "Y"), verts=vs)
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(rot_z, 3, "Z"), verts=vs)
+        bmesh.ops.translate(bm, vec=loc, verts=vs)
+        for f in {f for v in vs for f in v.link_faces}:
+            f.material_index = mat
+
+    step = 1.7
+    for a, b in zip(pts, pts[1:]):
+        d = Vector((b[0] - a[0], b[1] - a[1], 0))
+        L = d.length
+        if L < 0.1:
+            continue
+        ux, uy = d.x / L, d.y / L
+        ang = math.atan2(uy, ux)
+        for i in range(max(1, int(L / step))):
+            x, y = a[0] + ux * (i + 0.5) * step, a[1] + uy * (i + 0.5) * step
+            j = rnd.uniform(0.85, 1.2)
+            m = rnd.randrange(4)
+            if style == "stone":
+                add("box", (x, y, hh * 0.3 * j), (step * 1.05, ww * 0.9, hh * 0.6 * j), ang + rnd.uniform(-0.1, 0.1), m)
+                continue
+            add("box", (x, y, hh * 0.32 * j), (step * 1.25, ww * j, hh * 0.64 * j), ang, m)
+            for _ in range(3):
+                ox, oy = rnd.uniform(-0.6, 0.6), rnd.uniform(-0.4, 0.4) * ww
+                add("cone", (x + ux * ox - uy * oy, y + uy * ox + ux * oy, hh * (0.62 + rnd.uniform(0.0, 0.22)) * j),
+                    (ww * rnd.uniform(0.7, 1.1), ww * rnd.uniform(0.7, 1.1), hh * rnd.uniform(0.45, 0.7)), rnd.uniform(0, 6.28), rnd.randrange(4),
+                    tilt=(rnd.uniform(-0.25, 0.25), rnd.uniform(-0.25, 0.25)))
+            if style == "live":  # pale thorns sticking out of the face
+                for _ in range(2):
+                    side = rnd.choice((-1, 1))
+                    add("cone", (x - uy * side * ww * 0.6, y + ux * side * ww * 0.6, hh * rnd.uniform(0.2, 0.6)), (0.14, 0.14, 0.7), 0, 4,
+                        tilt=(rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4)))
+    bm.to_mesh(me)
+    bm.free()
+    o.parent = parent
+
+
+def p_chowki(P, parent):
+    """A customs post: sandstone hut, tiled roof, a flagpole and a small board over the door."""
+    box((0, 0, 1.7), (6.5, 5.0, 3.4), "sand", parent=parent)
+    r = cone((0, 0, 4.6), 5.6, 0.0, 2.4, "red", parent=parent, verts=4)
+    r.rotation_euler = (0, 0, math.radians(45))
+    box((0, -2.55, 1.2), (1.3, 0.12, 2.4), "wood", parent=parent)
+    box((2.0, -2.55, 1.9), (1.2, 0.12, 1.0), "glass", parent=parent)
+    box((0, -2.6, 3.1), (3.2, 0.12, 0.7), "dark", parent=parent)
+    text3d(P.get("text", "CUSTOMS"), 0.5, "white", loc=(0, -2.7, 3.1), parent=parent, extrude=0.03)
+    bar((3.6, 1.8, 0), (3.6, 1.8, 8.0), 0.07, "steel", parent)
+    box((4.3, 1.8, 7.4), (1.4, 0.05, 0.9), P.get("flag", "white"), parent=parent)
+    for k in range(3):  # a few sacks stacked by the wall
+        box((-3.9, -1.0 + k * 1.1, 0.5), (0.9, 0.7, 1.0), (0.78, 0.74, 0.62), parent=parent)
+
+
+def p_cart(P, parent):
+    """A wooden bullock cart with big spoked wheels; `n` salt sacks on the bed (0 = empty)."""
+    box((0, 0, 1.35), (4.6, 2.0, 0.22), "wood", parent=parent)
+    for y in (-0.95, 0.95):
+        box((0, y, 1.8), (4.6, 0.12, 0.7), "wood", parent=parent)
+        w = cyl((0.2, y * 1.15, 1.1), 1.1, 0.14, "wood", rot=(math.pi / 2, 0, 0), parent=parent, verts=14)
+        for k in range(4):
+            bar((0.2, y * 1.15, 1.1), (0.2 + 1.05 * math.cos(k * math.pi / 4), y * 1.15, 1.1 + 1.05 * math.sin(k * math.pi / 4)), 0.05, "dark", parent)
+            bar((0.2, y * 1.15, 1.1), (0.2 - 1.05 * math.cos(k * math.pi / 4), y * 1.15, 1.1 - 1.05 * math.sin(k * math.pi / 4)), 0.05, "dark", parent)
+    bar((-4.6, -0.5, 1.5), (-1.8, -0.5, 1.5), 0.08, "wood", parent)
+    bar((-4.6, 0.5, 1.5), (-1.8, 0.5, 1.5), 0.08, "wood", parent)
+    for i in range(int(P.get("n", 6))):
+        box((-1.4 + (i % 3) * 1.4, -0.5 + (i // 3 % 2) * 1.0, 1.9 + (i // 6) * 0.7), (1.2, 0.9, 0.7), (0.80, 0.77, 0.66), parent=parent, rot=(0, 0, random.uniform(-0.15, 0.15)))
+
+
+def p_salt(P, parent):
+    """A heap of white salt with a few sacks round it."""
+    r = float(P.get("r", 3.0))
+    cone((0, 0, r * 0.35), r, 0.0, r * 0.7, (0.93, 0.94, 0.96), parent=parent, verts=9)
+    for k in range(5):
+        a = k * 1.25
+        cone((r * 0.55 * math.cos(a), r * 0.55 * math.sin(a), r * 0.15), r * 0.45, 0.0, r * 0.35, (0.90, 0.92, 0.95), parent=parent, verts=7)
+    for k in range(int(P.get("sacks", 4))):
+        a = 0.6 + k * 1.5
+        box(((r + 0.8) * math.cos(a), (r + 0.8) * math.sin(a), 0.4), (1.1, 0.8, 0.8), (0.80, 0.77, 0.66), parent=parent, rot=(0, 0, a))
+
+
+def p_rupee(P, parent):
+    """A tall stack of old silver rupee coins; `n` coins."""
+    for i in range(int(P.get("n", 12))):
+        cyl((0, 0, 0.12 + i * 0.24), float(P.get("r", 1.0)), 0.2, "silver", parent=parent, verts=24)
+
+
 KINDS = {"tracks": p_tracks, "station": p_station, "train": p_train, "sign": p_sign, "building": p_building, "house": p_house,
          "tree": p_tree, "tower": p_tower, "coin": p_coin, "bars": p_bars, "arrow": p_arrow, "line": p_line, "bench": p_bench,
-         "road": p_road, "car": p_car, "boat": p_boat, "water": p_water, "bridge": p_bridge, "stall": p_stall, "vault": p_vault, "bags": p_bags}
+         "road": p_road, "car": p_car, "boat": p_boat, "water": p_water, "bridge": p_bridge, "stall": p_stall, "vault": p_vault, "bags": p_bags, "hedge": p_hedge, "chowki": p_chowki, "cart": p_cart, "salt": p_salt, "rupee": p_rupee}
 
 
 # ---- the person: low-poly body on a real armature (vertex groups + keyed pose)
@@ -643,7 +755,10 @@ for P in BL.get("props", []):
     g = empty((x, y, z + float(P.get("lift", 0))), float(P.get("rot", 0)))
     s = float(P.get("scale", 1.0)) if k != "person" else 1.0
     g.scale = (s, s, s)
+    _t0 = time.time()
     KINDS[k](P, g)
+    if os.environ.get("PROP_TIMING"):
+        print(f"prop {P.get('id')} {k}: {time.time() - _t0:.1f}s", flush=True)
     PROPS[P.get("id", f"{k}{len(PROPS)}")] = (P, g)
     if P.get("show") and k != "line":
         pop(g, when(P["show"]), when(P["hide"]) if P.get("hide") else None, dur=float(P.get("pop", 0.5)))
@@ -822,6 +937,16 @@ os.makedirs(out, exist_ok=True)
 if A.still:
     for t in [float(x) for x in A.still.split(",")]:
         S.frame_set(F(t))
+        if os.environ.get("DEBUG_CAM"):
+            bpy.context.view_layer.update()
+            print("scenecam", S.camera.name, tuple(round(v,1) for v in S.camera.matrix_world.translation), "lens", cam.data.lens, "clip", cam.data.clip_start, cam.data.clip_end, "parent", cam.parent, flush=True)
+            cl = cam.matrix_world.translation
+            print("cam", tuple(round(v, 1) for v in cl), "look", tuple(round(v, 1) for v in tgt.matrix_world.translation), flush=True)
+            for ob in S.objects:
+                if ob.type == "MESH" and (ob.matrix_world.translation - cl).length < 5000:
+                    dm = ob.dimensions
+                    if (ob.matrix_world.translation - cl).length < 40:
+                        print("  big near:", ob.name, tuple(round(v, 1) for v in ob.matrix_world.translation), tuple(round(v, 1) for v in dm), flush=True)
         S.render.filepath = os.path.join(out, f"still_{t:06.2f}.png")
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
