@@ -207,7 +207,9 @@ def alert(path, why):
 
 
 if __name__ == "__main__":
-    route, why = decide(sys.argv[1])
+    import contextlib
+    with contextlib.redirect_stdout(sys.stderr):  # the checks print summaries; stdout must carry ONLY the route word
+        route, why = decide(sys.argv[1])
     for w in why:
         print(f"gate {route}: {w}", file=sys.stderr)
     if route == "blocked" and "--alert" in sys.argv:

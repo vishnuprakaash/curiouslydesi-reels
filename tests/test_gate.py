@@ -160,6 +160,14 @@ def test_rules_catch_the_known_failures():
         fail("a bare-map reel must be blocked")
 
 
+def test_cli_prints_only_the_route_word():
+    import subprocess
+    out = subprocess.run([sys.executable, os.path.join(ROOT, "pipeline", "gate.py"), os.path.join(ROOT, "specs", "2026-12-27.json")],
+                         capture_output=True, text=True).stdout.strip()
+    if out not in gate.ADAPTERS:
+        fail(f"gate.py stdout must be exactly the route word (reel.yml captures it), got {out!r}")
+
+
 def test_docs_state_the_rules_route_agnostically():
     for f in ("pipeline/DAILY_TASK.md", "pipeline/spec_guide.md"):
         if "<!-- standing-rules -->" not in open(os.path.join(ROOT, f), encoding="utf-8").read():
