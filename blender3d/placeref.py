@@ -19,7 +19,7 @@ from PIL import Image, ImageOps
 Image.MAX_IMAGE_PIXELS = None
 UA = {"User-Agent": "CuriouslyDesiReelBot/1.0 (educational reels; open data)"}
 OK_LICENCE = [("cc0", 3), ("public domain", 3), ("pd", 3), ("cc by-sa", 1), ("cc by", 2)]  # (prefix, preference); ShareAlike needs the credit and the same licence
-BAD_TITLE = re.compile(r"map|logo|flag|svg|diagram|chart|stamp|coat|poster|screenshot|plan|drawing|interior|portrait|train no|ticket|view of earth|iss\\d|sts\\d|satellite|nasa|astronaut|landsat", re.I)
+BAD_TITLE = re.compile(r"map|logo|flag|svg|diagram|chart|stamp|coat|poster|screenshot|plan|drawing|interior|portrait|train no|ticket|view of earth|iss\d|sts\d|satellite|nasa|astronaut|landsat", re.I)
 
 
 def get(url, timeout=40, tries=3):
