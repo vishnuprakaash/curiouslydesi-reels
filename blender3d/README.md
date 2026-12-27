@@ -55,3 +55,9 @@ Rules: put the `credits.txt` author line in the caption when a photo is visible 
 ### Real place in engine.py specs (Dec 27)
 Add `"place": {"name": "Navapur railway station", "lat": 21.1667, "lon": 73.7833}` to the spec's `blender` block (optional: `radius` metres, default 3500; `datum`: "centre" (default, heights relative to the spot) or "river"; `near_m`/`far_m`: hand ground kept within near_m, real elevation beyond far_m, default 60/250; `queries`: extra Commons searches). No key = nothing changes.
 Call order for a pipeline: `python blender3d/placeref.py --spec SPEC --out DIR` (needs internet, ~30 s, safe to fail), then set `PLACE_DIR=DIR` for every `engine.py` chunk. blender-reel.yml does this already. Credit lines are in DIR/credits.txt. Make the ground `size` large (e.g. 1200) so the real hills show.
+## Daily pipeline (Dec 27 2026)
+`reel.yml` now makes Blender 3D the default treatment. `blender3d/route.py` decides per spec: a `blender` block that passes `check.py`
+and only uses prop kinds in `engine.py` goes to jobs `voice3d` (same Gemini voice) -> `render3d` (48-frame chunks, realistic look,
+120 min limit, fail-fast) -> `compose3d` (cards, captions, music, artifact `reel-<date>`, Telegram caption says "(3D)"). If any of
+those fail, or the spec has no usable block, the painted film path (`paint` -> `render`) runs as before and Telegram says so. Set
+`REEL_FORCE_FILM=1` or untick `film` when dispatching by hand to force the painted path.
