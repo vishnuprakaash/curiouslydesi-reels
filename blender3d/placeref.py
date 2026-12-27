@@ -153,14 +153,25 @@ def palette_of(arrs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", required=True)
-    ap.add_argument("--lat", type=float, required=True)
-    ap.add_argument("--lon", type=float, required=True)
+    ap.add_argument("--spec", help="reel spec json: reads blender.place = {name, lat, lon, radius, queries}; does nothing when there is none")
+    ap.add_argument("--name")
+    ap.add_argument("--lat", type=float)
+    ap.add_argument("--lon", type=float)
     ap.add_argument("--out", required=True)
     ap.add_argument("--radius", type=float, default=3500, help="half side of the square, metres")
     ap.add_argument("--query", action="append")
     ap.add_argument("--max-photos", type=int, default=8)
     A = ap.parse_args()
+    if A.spec:
+        pl = (json.load(open(A.spec, encoding="utf-8")).get("blender") or {}).get("place")
+        if not pl or "lat" not in pl:
+            print("no blender.place in the spec: no place pack", flush=True)
+            return
+        A.name, A.lat, A.lon = pl.get("name") or json.load(open(A.spec, encoding="utf-8")).get("topic", "place"), float(pl["lat"]), float(pl["lon"])
+        A.radius = float(pl.get("radius", A.radius))
+        A.query = pl.get("queries") or A.query
+    if not (A.name and A.lat is not None and A.lon is not None):
+        ap.error("give --spec, or --name --lat --lon")
     os.makedirs(os.path.join(A.out, "photos"), exist_ok=True)
     info = {"name": A.name, "lat": A.lat, "lon": A.lon, "half_m": A.radius}
     try:

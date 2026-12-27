@@ -221,6 +221,14 @@ def height(x, y):
     return 0.0
 
 
+# real-place pack (placeref.py): real elevation away from the hero spot, satellite colours, photo haze and horizon. Off without PLACE_DIR.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import realism_place
+PLACE = realism_place.load(os.environ.get("PLACE_DIR"), unit_m=1, datum=BL.get("place", {}).get("datum", "centre"))
+if PLACE:
+    height = PLACE.wrap_ground(height, near=float(BL["place"].get("near_m", 60)) / 10, far=float(BL["place"].get("far_m", 250)) / 10)
+
+
 def build_ground():
     n = 110
     half = GS / 2
@@ -269,6 +277,8 @@ def build_ground():
 
 
 GROUND = build_ground()
+if PLACE:
+    PLACE.recolor(GROUND, hero_r=float(BL["place"].get("near_m", 60)) / 10)
 bpy.ops.mesh.primitive_circle_add(vertices=48, radius=6000, fill_type="NGON", location=(0, 0, -0.6))  # far land to the horizon
 _far = bpy.context.object
 _far.data.materials.append(M((0.17, 0.28, 0.10) if GK != "city" else (0.30, 0.30, 0.30), rough=1.0))
@@ -789,7 +799,9 @@ if A.look == "realistic":  # same look preset as the Chenab scene; the spec's ow
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import realism, realism_scene
     import realism_engine
-    realism.apply(S, bpy, samples=A.samples, look={"terrain": False, "sun_rot": float(BL.get("real_sun_rot", 305)), "fog_haze": 0.1})
+    realism.apply(S, bpy, samples=A.samples, look={"terrain": False, "sun_rot": float(BL.get("real_sun_rot", 305)), "fog_haze": 0.1, **(PLACE.look() if PLACE else {})})
+    if PLACE:
+        PLACE.backdrop(S, bpy, y_u=1500.0, width_u=3900.0, z0=-150.0)
     realism_scene.camera(globals())
     realism_engine.enhance(globals())
 out = os.path.join(A.work, "bl")

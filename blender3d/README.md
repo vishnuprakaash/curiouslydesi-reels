@@ -51,3 +51,7 @@ real elevation (AWS Terrain Tiles), Sentinel-2 cloudless colour (EOX, CC BY 4.0)
 a measured colour palette and a backdrop photo. `realism_place.py` uses it: real terrain away from the hero object (hand-fitted ground stays near it), per-face satellite colours (so trees land on green patches),
 photo haze colour, and the photo as a soft far horizon. scene.py reads it when `PLACE_DIR` is set; unset = unchanged render. The test workflow is `.github/workflows/place-ref-test.yml` (push `blender3d/place_run.txt`: `name|lat|lon`).
 Rules: put the `credits.txt` author line in the caption when a photo is visible (CC BY / BY-SA). Limits: Commons search can return other bridges, so check `photos/` once; elevation is 16 m/px so cliffs stay soft; engine.py (generic specs) is not wired yet.
+
+### Real place in engine.py specs (Dec 27)
+Add `"place": {"name": "Navapur railway station", "lat": 21.1667, "lon": 73.7833}` to the spec's `blender` block (optional: `radius` metres, default 3500; `datum`: "centre" (default, heights relative to the spot) or "river"; `near_m`/`far_m`: hand ground kept within near_m, real elevation beyond far_m, default 60/250; `queries`: extra Commons searches). No key = nothing changes.
+Call order for a pipeline: `python blender3d/placeref.py --spec SPEC --out DIR` (needs internet, ~30 s, safe to fail), then set `PLACE_DIR=DIR` for every `engine.py` chunk. blender-reel.yml does this already. Credit lines are in DIR/credits.txt. Make the ground `size` large (e.g. 1200) so the real hills show.

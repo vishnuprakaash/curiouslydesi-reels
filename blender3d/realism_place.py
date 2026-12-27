@@ -32,8 +32,8 @@ def _lin(c):
 
 
 class Place:
-    def __init__(self, d, unit_m):
-        self.dir, self.u = d, float(unit_m)
+    def __init__(self, d, unit_m, datum="river"):
+        self.dir, self.u, self.datum = d, float(unit_m), datum
         self.meta = json.load(open(os.path.join(d, "place.json")))
         self.pal = self.meta.get("palette")
         self.dem = np.load(os.path.join(d, "dem.npy")) if os.path.exists(os.path.join(d, "dem.npy")) else None
@@ -46,6 +46,11 @@ class Place:
         n = self.dem.shape[0]
         self.mpp = self.meta["half_m"] * 2 / n
         c = n // 2
+        if self.datum == "centre":    # a station, a town, a temple: heights relative to the spot itself, no river axis
+            self.cx = self.cy = c
+            self.river = float(self.dem[c, c])
+            self.theta = math.pi / 2
+            return
         r = int(600 / self.mpp)
         win = self.dem[c - r:c + r, c - r:c + r]
         iy, ix = np.unravel_index(np.argmin(win), win.shape)
@@ -192,11 +197,11 @@ class Place:
         return o
 
 
-def load(d, unit_m=10):
+def load(d, unit_m=10, datum="river"):
     if not d or not os.path.exists(os.path.join(d, "place.json")):
         return None
     try:
-        return Place(d, unit_m)
+        return Place(d, unit_m, datum)
     except Exception as e:
         print("place pack unusable:", e, flush=True)
         return None
