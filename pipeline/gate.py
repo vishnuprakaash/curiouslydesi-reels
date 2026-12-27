@@ -92,7 +92,7 @@ def common_problems(spec, treatments):
             m = str((audit.get(b.get("line")) or {}).get("mechanism", "")).strip()
             if len(m) < 20:
                 errors.append(f"mechanism check: line {b.get('line')} asks \"{b.get('question')}\" but `_visual_audit` has no `mechanism` (what visibly happens, 20+ characters)")
-    errors += overlap_problems(spec) + reveal_problems(spec)   # animation vs hook / headline / caption zones, for every renderer
+    errors += overlap_problems(spec) + reveal_problems(spec) + count_problems(spec)   # animation vs hook / headline / caption zones, for every renderer
     # fit, not a quota: every line says WHY its treatment explains it (a chart where there is a number to compare, a map where the point
     # is a place, 3D where it is a physical thing happening). A line best told in pure Blender is fine; nothing forces a style.
     for i, a in sorted(audit.items(), key=lambda x: str(x[0])):
@@ -149,6 +149,53 @@ def reveal_problems(spec):
     return errs
 
 
+
+# ---------------------------------------------------------------- counts: a drawn number must match the narrated number
+NUMWORDS = {"a": 1, "an": 1, "one": 1, "single": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+
+
+def count_problems(spec):
+    """Picture counts must not contradict the narration: "one spoonful" is drawn as 1 spoon, not the renderer default of 8.
+    Applies to chart `picto` items (`n`) and `show` items (`count`). The number is read from the word before the item's `at` word."""
+    import re, visual_check
+    errs = []
+    spoken = [visual_check._spoken(x).lower() for x in spec["lines"]]
+    sc = sorted(spec.get("scenes", []), key=lambda x: x.get("from_line", 0))
+    for i, s in enumerate(sc):
+        a = int(s.get("from_line", 0))
+        b = int(sc[i + 1].get("from_line", len(spoken))) if i + 1 < len(sc) else len(spoken)
+        text = " ".join(spoken[a:b])
+        toks = re.findall(r"[a-z0-9,.']+", text)
+        items = []
+        st = s.get("studio") or {}
+        if st.get("kind") == "chart" and st.get("type") == "picto":
+            items += [(it, "n") for it in st.get("items", [])]
+        items += [(it, "count") for it in (s.get("show") or [])]
+        for it, key in items:
+            disp = re.match(r"\s*(\d+)\b", str(it.get("display") or ""))
+            if key == "n" and disp and int(disp.group(1)) <= 10 and it.get("n") != int(disp.group(1)):
+                errs.append(f"count check: line {a} picto item {str(it.get('display'))!r} shows the number {disp.group(1)} but draws n={it.get('n')}; set n: {disp.group(1)}")
+            at = str(it.get("at") or "").lower().split()[:1]
+            if not at:
+                continue
+            k = at[0].strip(".,?!")
+            idx = next((j for j, t in enumerate(toks) if t.strip(".,?!").startswith(k)), None)
+            if idx is None or idx == 0:
+                continue
+            prev = toks[idx - 1].strip(".,")
+            num = int(prev) if prev.isdigit() else NUMWORDS.get(prev)
+            if num is None:
+                continue
+            drawn = it.get(key)
+            if key == "n" and drawn is None:
+                errs.append(f"count check: line {a} picto item {str(it.get('display') or it.get('label'))!r} is narrated as {num} ('{prev} {k}') but has no `n`, so the renderer draws its default; set n: {num}")
+            elif drawn is not None and int(drawn) != num:
+                errs.append(f"count check: line {a} item {str(it.get('display') or it.get('label') or it.get('icon'))!r} draws {drawn} but the narration says {num} ('{prev} {k}')")
+            elif key == "count" and drawn is None and num > 1:
+                errs.append(f"count check: line {a} `show` item narrated as {num} ('{prev} {k}') has no `count`")
+    return errs
+
+
 # ---------------------------------------------------------------- overlap: animation must not sit on text (renderer independent)
 # Text zones per layout, in the renderer's pixel space (portrait 1080x1920). A layout with no entry here fails closed: whoever adds a new
 # layout (e.g. the 16:9 long-form) must say where its text lives before anything renders in it.
@@ -160,6 +207,7 @@ LAYOUTS = {
         "headline": (60, 270, 1020, 450),          # a scene `headline` (390 without a sub line)
         "captions": (60, 1180, 1020, 1450),        # render.py zone 1180-1420, Remotion Captions top 1250 (2 rows of 100 px)
         "show_default_y": 640,
+        "content_band": (230, 1180),               # where explainer content lives: below the handle/hook, above the captions
     },
 }
 
@@ -212,6 +260,67 @@ def overlap_problems(spec, timing=None):
                 errs.append(f"overlap: line 0 graphic {g['type']} sits on the hook text")
             if sc.get("headline") and hit(gz[1], gz[3], lay["headline"]):
                 errs.append(f"overlap: line {li} graphic sits on the scene headline")
+    return errs
+
+
+
+# ---------------------------------------------------------------- QA on the FINISHED video: balance (renderer independent: it only looks at pixels)
+def frame_issues(rgb, band, size):
+    """rgb: HxWx3 uint8 of one frame. Looks at the content band only. Returns the problems with the explainer picture in it."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    im = Image.fromarray(rgb)
+    w, h = 270, int(270 * size[1] / size[0])
+    im = im.resize((w, h))
+    a = np.asarray(im).astype(np.float32)
+    bg = np.asarray(im.filter(ImageFilter.GaussianBlur(40)).convert("L")).astype(np.float32)
+    ink = (np.abs(a.mean(2) - bg) > 40) | ((a.max(2) - a.min(2)) > 90)
+    y0, y1 = int(h * band[0] / size[1]), int(h * band[1] / size[1])
+    m = ink[y0:y1]
+    pct = 100 * m.mean()
+    ys, xs = np.nonzero(m)
+    out = []
+    if pct < 1.0 or len(xs) < 30:
+        return [f"empty (only {pct:.1f}% of the content area has any picture)"]
+    cx = (xs.min() + xs.max()) / 2 / w
+    if abs(cx - 0.5) > 0.15:
+        out.append(f"lopsided (the picture hugs the {'left' if cx < 0.5 else 'right'}, centre at {cx:.0%} of the width)")
+    if (xs.max() - xs.min()) / w < 0.30 and pct < 4:
+        out.append(f"tiny (the picture is {(xs.max() - xs.min()) / w:.0%} of the width with large empty areas)")
+    return out
+
+
+def qa_video(work, spec):
+    """Samples each explainer scene (studio, pictograms, cards; not 3D, not map) twice in the finished reel and returns the scenes whose
+    frames are empty, lopsided or tiny in BOTH samples. Used by make_reel before the reel can be delivered or posted. Skip lines with `qa_skip`."""
+    import subprocess, numpy as np
+    lay = LAYOUTS.get(spec.get("layout", "portrait"))
+    if lay is None:
+        return [f"qa: no layout {spec.get('layout')!r}"]
+    tm = json.load(open(os.path.join(work, "timing.json"), encoding="utf-8"))
+    L = tm["lines"]
+    sc = sorted(spec.get("scenes", []), key=lambda x: x.get("from_line", 0))
+    W, H = lay["size"]
+    skip = set(spec.get("qa_skip") or [])
+    errs = []
+    for i, s in enumerate(sc):
+        a = int(s.get("from_line", 0))
+        if a in skip or s.get("bg") == "blender" or not (s.get("studio") or s.get("graphic") or s.get("show")):
+            continue
+        t0 = L[min(a, len(L) - 1)]["start"]
+        t1 = L[min(int(sc[i + 1]["from_line"]), len(L) - 1)]["start"] if i + 1 < len(sc) else tm["duration"]
+        if t1 - t0 < 1.8 or (s.get("graphic") or {}).get("type") in ("quiz", "cta"):
+            continue
+        bad = []
+        for f in (0.5, 0.85):
+            t = t0 + f * (t1 - t0)
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", os.path.join(work, "reel.mp4"), "-frames:v", "1",
+                                  "-vf", f"scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+            if len(raw) != W * H * 3:
+                continue
+            bad.append((t, frame_issues(np.frombuffer(raw, np.uint8).reshape(H, W, 3), lay["content_band"], lay["size"])))
+        if len(bad) == 2 and all(b[1] for b in bad):
+            errs.append(f"qa: scene at line {a} ({(s.get('studio') or {}).get('kind') or 'card'}), at {bad[0][0]:.1f}s and {bad[1][0]:.1f}s: " + "; ".join(bad[1][1]))
     return errs
 
 
