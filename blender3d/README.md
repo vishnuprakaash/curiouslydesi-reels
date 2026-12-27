@@ -44,3 +44,10 @@ truss diagonals (looked like stars at reel size).
 ### Locator map and split card (Dec 26)
 - Map shot `map.locator`: `{"states": ["Maharashtra", "Gujarat"], "colors": ["teal", "saffron"], "width": 7.5, "lon", "lat", "delay_s", "out_s", "hold_s"}` pulls the satellite map back after the landing to show the neighbouring states with borders highlighted and named. Use it for any border-area topic (state or country: any name in assets/geo/geo.json). Keep each state's colour in later shots.
 - Card kind `split`: `{"kind": "split", "text": "PLATFORM: 800 m (TO SCALE)", "at": "eight", "parts": [{"label", "value", "unit", "color"}, ...]}` a to-scale bar filled left to right.
+
+## Daily pipeline (Dec 27 2026)
+`reel.yml` now makes Blender 3D the default treatment. `blender3d/route.py` decides per spec: a `blender` block that passes `check.py`
+and only uses prop kinds in `engine.py` goes to jobs `voice3d` (same Gemini voice) -> `render3d` (48-frame chunks, realistic look,
+120 min limit, fail-fast) -> `compose3d` (cards, captions, music, artifact `reel-<date>`, Telegram caption says "(3D)"). If any of
+those fail, or the spec has no usable block, the painted film path (`paint` -> `render`) runs as before and Telegram says so. Set
+`REEL_FORCE_FILM=1` or untick `film` when dispatching by hand to force the painted path.

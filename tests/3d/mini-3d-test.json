@@ -1,0 +1,283 @@
+{
+ "topic": "Navapur station split between Maharashtra and Gujarat",
+ "title": "The station in two states at once",
+ "hook": {
+  "style": "statement",
+  "kicker": "NAVAPUR STATION",
+  "big": "ONE STATION, TWO STATES",
+  "small": "THE TRAIN STOPS IN BOTH"
+ },
+ "music": "docu-pluck",
+ "lines": [
+  "At this station, the train stops in two states at once.",
+  "Navapur station sits right on the border of Maharashtra and Gujarat."
+ ],
+ "say": {
+  "Navapur": "नवापूर",
+  "Maharashtra": "महाराष्ट्र",
+  "Gujarat": "ગુજરાત",
+  "Marathi": "मराठी",
+  "Gujarati": "ગુજરાતી"
+ },
+ "caption": "Navapur railway station sits on the Maharashtra and Gujarat border. The ticket window is in Maharashtra, the station master's office is in Gujarat, and even one bench is split between the two states. Which state is the station master's office in? Comment your answer!",
+ "hashtags": [
+  "#Navapur",
+  "#IndianRailways",
+  "#Maharashtra",
+  "#Gujarat",
+  "#CuriouslyDesi"
+ ],
+ "sources": [
+  {
+   "title": "Zee News: ticket window in Maharashtra, station master in Gujarat",
+   "url": "https://zeenews.india.com/railways/unique-railway-station-of-india-ticket-window-in-maharashtra-station-master-in-gujarat-2685500.html"
+  },
+  {
+   "title": "ThePrint: separated by states, united by Indian Railways",
+   "url": "https://theprint.in/india/this-unique-station-is-separated-by-states-united-by-indian-railways/1507160"
+  }
+ ],
+ "quiz": {
+  "question": "Which state is Navapur station master's office in?",
+  "options": [
+   "Maharashtra",
+   "Gujarat",
+   "Madhya Pradesh"
+  ],
+  "answer": 1
+ },
+ "_fact_check_notes": "Both sources agree: 800 m platform (300 m Maharashtra, 500 m Gujarat), ticket window in Maharashtra, station master's office in Gujarat, a bench split between the states, announcements in Hindi, English, Marathi and Gujarati. The 3D station is stylised and NOT to scale (the real platform is 800 m). A painted border line is not confirmed by these two sources, so the reel shows a graphic border only.",
+ "scenes": [
+  {
+   "from_line": 0
+  }
+ ],
+ "blender": {
+  "sky": "day",
+  "sun_rot": 200,
+  "ground": {
+   "kind": "plain",
+   "size": 500
+  },
+  "props": [
+   {
+    "id": "tracks",
+    "kind": "tracks",
+    "pos": [
+     0,
+     0
+    ],
+    "length": 200,
+    "tracks": 2
+   },
+   {
+    "id": "station",
+    "kind": "station",
+    "pos": [
+     0,
+     1.5
+    ],
+    "length": 100
+   },
+   {
+    "id": "border",
+    "kind": "line",
+    "points": [
+     [
+      -12.5,
+      -12,
+      0.4
+     ],
+     [
+      -12.5,
+      40,
+      0.4
+     ]
+    ],
+    "width": 0.35,
+    "color": "yellow",
+    "show": {
+     "line": 1,
+     "word": "border"
+    },
+    "grow": 1.4
+   },
+   {
+    "id": "borderwall",
+    "kind": "line",
+    "points": [
+     [
+      -12.5,
+      4,
+      1.4
+     ],
+     [
+      -12.5,
+      4,
+      14
+     ]
+    ],
+    "width": 0.25,
+    "color": "yellow",
+    "show": {
+     "line": 1,
+     "word": "border"
+    },
+    "grow": 1.4
+   },
+   {
+    "id": "signM",
+    "kind": "sign",
+    "text": "MAHARASHTRA",
+    "pos": [
+     -34,
+     14
+    ],
+    "board": "blue",
+    "size": 1.3,
+    "height": 6,
+    "show": {
+     "line": 1,
+     "word": "Maharashtra"
+    }
+   },
+   {
+    "id": "signG",
+    "kind": "sign",
+    "text": "GUJARAT",
+    "pos": [
+     16,
+     14
+    ],
+    "board": "green",
+    "size": 1.3,
+    "height": 6,
+    "show": {
+     "line": 1,
+     "word": "Gujarat"
+    }
+   },
+   {
+    "id": "train",
+    "kind": "train",
+    "pos": [
+     -190,
+     2.5
+    ],
+    "cars": 5,
+    "color": "blue",
+    "move": {
+     "to": [
+      38,
+      2.5
+     ],
+     "from": {
+      "line": 6
+     },
+     "until": {
+      "line": 6,
+      "offset": 0.5
+     }
+    },
+    "look_h": 3
+   },
+   {
+    "id": "tree1",
+    "kind": "tree",
+    "pos": [
+     -70,
+     30
+    ],
+    "n": 6
+   },
+   {
+    "id": "tree2",
+    "kind": "tree",
+    "pos": [
+     60,
+     34
+    ],
+    "n": 6
+   },
+   {
+    "id": "house1",
+    "kind": "house",
+    "pos": [
+     -55,
+     45
+    ]
+   },
+   {
+    "id": "house2",
+    "kind": "house",
+    "pos": [
+     45,
+     50
+    ],
+    "rot": 40
+   }
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "cam": "orbit",
+    "target": [
+     0,
+     6,
+     3
+    ],
+    "dist": 110,
+    "height": 38,
+    "angle": [
+     240,
+     265
+    ]
+   },
+   {
+    "at": {
+     "line": 1,
+     "offset": -1.4
+    },
+    "cam": "map",
+    "map": {
+     "lon": 73.7833,
+     "lat": 21.1667,
+     "from_lon": 79,
+     "from_lat": 22.5,
+     "from_width": 26,
+     "to_width": 0.25,
+     "label": "Navapur",
+     "color": "saffron",
+     "zoom_s": 2.0
+    }
+   },
+   {
+    "at": {
+     "line": 1,
+     "word": "border"
+    },
+    "cam": "orbit",
+    "target": [
+     -12.5,
+     6,
+     4
+    ],
+    "dist": 48,
+    "height": 12,
+    "angle": [
+     235,
+     262
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "line": 0,
+    "text": "ONE STATION, TWO STATES",
+    "color": "saffron",
+    "kind": "title"
+   }
+  ]
+ },
+ "trim_after_word": "answer,"
+}
