@@ -171,6 +171,8 @@ def do_chunk(args):
         return seg
     r = reel(work)
     probe = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", path]).decode().strip().split(",")
+    if not probe[0]:
+        raise RuntimeError(f"chunk {path} has no video stream (size {os.path.getsize(path)})")
     w, h = int(probe[0]), int(probe[1])
     grad = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
     shade = 1 - 0.5 * np.clip((grad - 0.70) / 0.30, 0, 1)  # darker toward the bottom so subtitles read

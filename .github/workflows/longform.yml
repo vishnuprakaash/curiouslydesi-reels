@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
+      chunk_run: ${{ steps.cr.outputs.run }}
       chunks: ${{ steps.plan.outputs.chunks }}
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +37,8 @@ jobs:
           echo "gate route: $ROUTE"
           [ "$ROUTE" = "mixed" ] || [ "$ROUTE" = "pure" ] || { echo "gate refused the spec"; exit 1; }
           python blender3d/check.py "$SPEC"
+      - id: cr
+        run: echo "run=$(sed -n 3p blender3d/longform_run.txt | tr -dc '0-9')" >> "$GITHUB_OUTPUT"
       - id: vr
         run: echo "run=$(sed -n 2p blender3d/longform_run.txt | tr -dc '0-9')" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
@@ -101,6 +104,7 @@ jobs:
 
   render:
     needs: voice
+    if: needs.voice.outputs.chunk_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -157,6 +161,7 @@ jobs:
 
   compose:
     needs: [voice, render]
+    if: ${{ !cancelled() && needs.voice.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -172,7 +177,9 @@ jobs:
           path: out/${{ env.NAME }}
       - uses: actions/download-artifact@v4
         with:
-          pattern: chunk-${{ github.run_id }}-*
+          pattern: chunk-${{ needs.voice.outputs.chunk_run || github.run_id }}-*
+          run-id: ${{ needs.voice.outputs.chunk_run || github.run_id }}
+          github-token: ${{ github.token }}
           path: out/${{ env.NAME }}/chunks
           merge-multiple: true
       - uses: actions/setup-python@v5
@@ -184,6 +191,8 @@ jobs:
           pip install -q numpy pillow requests
       - name: Compose (subtitles, cards, maps, music, quiz card) at 1920x1080
         run: |
+          ls out/$NAME/chunks | wc -l; ls out/$NAME/chunks | head -3
+          for f in out/$NAME/chunks/*.mp4; do n=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$f" 2>&1 | head -1); [ -z "$n" ] && echo "NO VIDEO STREAM: $f $(stat -c %s "$f")"; done; true
           python blender3d/compose_long.py out/$NAME --workers 4
           ls -la out/$NAME/*.mp4 out/$NAME/*.txt out/$NAME/*.jpg
       - uses: actions/upload-artifact@v4
