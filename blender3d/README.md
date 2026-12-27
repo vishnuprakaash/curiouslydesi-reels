@@ -44,3 +44,10 @@ truss diagonals (looked like stars at reel size).
 ### Locator map and split card (Dec 26)
 - Map shot `map.locator`: `{"states": ["Maharashtra", "Gujarat"], "colors": ["teal", "saffron"], "width": 7.5, "lon", "lat", "delay_s", "out_s", "hold_s"}` pulls the satellite map back after the landing to show the neighbouring states with borders highlighted and named. Use it for any border-area topic (state or country: any name in assets/geo/geo.json). Keep each state's colour in later shots.
 - Card kind `split`: `{"kind": "split", "text": "PLATFORM: 800 m (TO SCALE)", "at": "eight", "parts": [{"label", "value", "unit", "color"}, ...]}` a to-scale bar filled left to right.
+
+## Real-place reference pack (Dec 27 2026, test only, not in the daily pipeline)
+For a reel about an actual place, `blender3d/placeref.py --name N --lat LAT --lon LON --out DIR` (needs internet, so it runs on the runner) builds a free pack:
+real elevation (AWS Terrain Tiles), Sentinel-2 cloudless colour (EOX, CC BY 4.0), up to 8 Wikimedia Commons photos (only CC0, public domain, CC BY, CC BY-SA, filtered to titles that name the place) with `credits.txt`,
+a measured colour palette and a backdrop photo. `realism_place.py` uses it: real terrain away from the hero object (hand-fitted ground stays near it), per-face satellite colours (so trees land on green patches),
+photo haze colour, and the photo as a soft far horizon. scene.py reads it when `PLACE_DIR` is set; unset = unchanged render. The test workflow is `.github/workflows/place-ref-test.yml` (push `blender3d/place_run.txt`: `name|lat|lon`).
+Rules: put the `credits.txt` author line in the caption when a photo is visible (CC BY / BY-SA). Limits: Commons search can return other bridges, so check `photos/` once; elevation is 16 m/px so cliffs stay soft; engine.py (generic specs) is not wired yet.
