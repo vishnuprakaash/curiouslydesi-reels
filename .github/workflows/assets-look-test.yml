@@ -64,6 +64,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          curl -s -m 120 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendPhoto" -F chat_id="$TELEGRAM_CHAT_ID" \
+          CID=$(python -c "import sys; sys.path.insert(0, 'pipeline'); import os, deliver; print(deliver.chat_id(os.environ['TELEGRAM_BOT_TOKEN'].strip()))")
+          curl -s -m 120 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendPhoto" -F chat_id="$CID" \
             -F caption="Same three Navapur frames. Top: current procedural look. Bottom: Poly Haven CC0 HDRI sky lighting plus CC0 grass and concrete textures (falls back to the top look if the downloads fail)." \
             -F photo=@out/sheet.jpg | head -c 200
