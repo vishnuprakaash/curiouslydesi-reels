@@ -1174,5 +1174,19 @@
    }
   ],
   "station": false
+ },
+ "relevance": {
+  "kind": "seasonal",
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "why": "People search for and share matka cooling in the hot months, when they reach for a cold pot",
+  "off_season_reason": "Published Dec 27 at Vishnu's request; carried by the evergreen science (evaporative cooling, the sweat analogy) rather than the summer search peak"
  }
 }
