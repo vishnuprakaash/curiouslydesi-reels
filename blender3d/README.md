@@ -61,3 +61,11 @@ and only uses prop kinds in `engine.py` goes to jobs `voice3d` (same Gemini voic
 120 min limit, fail-fast) -> `compose3d` (cards, captions, music, artifact `reel-<date>`, Telegram caption says "(3D)"). If any of
 those fail, or the spec has no usable block, the painted film path (`paint` -> `render`) runs as before and Telegram says so. Set
 `REEL_FORCE_FILM=1` or untick `film` when dispatching by hand to force the painted path.
+
+## CC0 sky and textures (Dec 27 2026)
+`realism_assets.py` is called from `realism.apply()` in the realistic look. It downloads (only dl.polyhaven.org, CC0, cached in `~/.cache/ph_assets` or `ASSET_DIR`)
+a Poly Haven HDRI sky chosen by mood and rotates it so its sun sits where the look's sun was, and mixes Poly Haven PBR textures (colour, roughness, normal; box-projected, no UVs) into
+the materials `groundmat`, `concrete`, `steel`, `wood`, `rock`. Mood = the `blender` block's `mood` (or `hdri` = any Poly Haven slug), else `sky`: day | golden | dusk | dawn | overcast | night.
+Any download failure leaves the render pixel-identical to before (tested: unreachable host and `REALISM_ASSETS=0` both match the old render). Cost about +1 s per frame at 540 px.
+Tuning: `REALISM_LOOK='{"hdri_strength":1.2,"hdri_exposure":0.3,"hdri":false,"textures":false}'`. ambientCG is not used (its download redirects to a host the sandbox blocks).
+Optional eased camera: `"ease": true` in the `blender` block (or env `CAM_EASE=1`) uses 6 keys with smoothstep progress on orbit/dolly/fly shots. Default off.

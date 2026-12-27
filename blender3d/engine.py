@@ -718,6 +718,7 @@ def prop_at(t_id, t):
 
 
 LAST = [None]
+EASE = bool(BL.get("ease")) or os.environ.get("CAM_EASE") == "1"
 
 
 def ck(t, loc, look):
@@ -739,7 +740,14 @@ for i, sh in enumerate(shots):
         continue
     prev_map = i > 0 and shots[i - 1].get("cam") == "map"
     dist, hgt = float(sh.get("dist", 30)), float(sh.get("height", 8))
-    for tt, frac in ((t0, 0.0), ((t0 + t1) / 2, 0.5), (t1, 1.0)):
+    # optional eased camera (spec "ease": true on the blender block or env CAM_EASE=1): 6 keys with smoothstep progress, so
+    # orbit/dolly/fly moves start and stop softly (default off: the daily path keeps its 3 keys)
+    if EASE and kind in ("orbit", "dolly", "fly", "follow"):
+        steps = [(t0 + (t1 - t0) * k / 5.0, k / 5.0) for k in range(6)]
+    else:
+        steps = [(t0, 0.0), ((t0 + t1) / 2, 0.5), (t1, 1.0)]
+    for tt, frac in steps:
+        tshape = frac * frac * (3 - 2 * frac) if EASE and kind in ("orbit", "dolly", "fly") else frac  # shape of the move; time stays linear
         look_id = sh.get("target")
         if kind == "follow" and isinstance(look_id, str):
             c = prop_at(look_id, tt)
@@ -748,15 +756,15 @@ for i, sh in enumerate(shots):
             look = tpos(look_id if look_id is not None else [0, 0, 3])
         if kind == "orbit":
             a0, a1 = sh.get("angle", [200, 250])
-            ang = math.radians(a0 + (a1 - a0) * frac)
+            ang = math.radians(a0 + (a1 - a0) * tshape)
             loc = look + Vector((math.cos(ang) * dist, math.sin(ang) * dist, hgt))
         elif kind == "dolly":
             ang = math.radians(float(sh.get("angle", [250])[0] if isinstance(sh.get("angle"), list) else sh.get("angle", 250)))
-            d = dist * (1.0 - 0.45 * frac) if sh.get("in", True) else dist * (0.55 + 0.45 * frac)
+            d = dist * (1.0 - 0.45 * tshape) if sh.get("in", True) else dist * (0.55 + 0.45 * tshape)
             loc = look + Vector((math.cos(ang) * d, math.sin(ang) * d, hgt))
         elif kind == "fly":
             pts = [Vector(p) for p in sh["points"]]
-            f = frac * (len(pts) - 1)
+            f = tshape * (len(pts) - 1)
             k = min(len(pts) - 2, int(f))
             loc = pts[k].lerp(pts[k + 1], f - k)
         elif kind == "follow":
@@ -799,7 +807,7 @@ if A.look == "realistic":  # same look preset as the Chenab scene; the spec's ow
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import realism, realism_scene
     import realism_engine
-    realism.apply(S, bpy, samples=A.samples, look={"terrain": False, "sun_rot": float(BL.get("real_sun_rot", 305)), "fog_haze": 0.1, **(PLACE.look() if PLACE else {})})
+    realism.apply(S, bpy, samples=A.samples, look={"terrain": False, "mood": BL.get("mood") or BL.get("hdri") or SKY, "sun_rot": float(BL.get("real_sun_rot", 305)), "fog_haze": 0.1, **(PLACE.look() if PLACE else {})})
     if PLACE:
         PLACE.backdrop(S, bpy, y_u=1500.0, width_u=3900.0, z0=-150.0)
     realism_scene.camera(globals())
