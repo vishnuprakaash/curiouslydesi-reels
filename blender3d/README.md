@@ -45,6 +45,16 @@ truss diagonals (looked like stars at reel size).
 - Map shot `map.locator`: `{"states": ["Maharashtra", "Gujarat"], "colors": ["teal", "saffron"], "width": 7.5, "lon", "lat", "delay_s", "out_s", "hold_s"}` pulls the satellite map back after the landing to show the neighbouring states with borders highlighted and named. Use it for any border-area topic (state or country: any name in assets/geo/geo.json). Keep each state's colour in later shots.
 - Card kind `split`: `{"kind": "split", "text": "PLATFORM: 800 m (TO SCALE)", "at": "eight", "parts": [{"label", "value", "unit", "color"}, ...]}` a to-scale bar filled left to right.
 
+## Real-place reference pack (Dec 27 2026, test only, not in the daily pipeline)
+For a reel about an actual place, `blender3d/placeref.py --name N --lat LAT --lon LON --out DIR` (needs internet, so it runs on the runner) builds a free pack:
+real elevation (AWS Terrain Tiles), Sentinel-2 cloudless colour (EOX, CC BY 4.0), up to 8 Wikimedia Commons photos (only CC0, public domain, CC BY, CC BY-SA, filtered to titles that name the place) with `credits.txt`,
+a measured colour palette and a backdrop photo. `realism_place.py` uses it: real terrain away from the hero object (hand-fitted ground stays near it), per-face satellite colours (so trees land on green patches),
+photo haze colour, and the photo as a soft far horizon. scene.py reads it when `PLACE_DIR` is set; unset = unchanged render. The test workflow is `.github/workflows/place-ref-test.yml` (push `blender3d/place_run.txt`: `name|lat|lon`).
+Rules: put the `credits.txt` author line in the caption when a photo is visible (CC BY / BY-SA). Limits: Commons search can return other bridges, so check `photos/` once; elevation is 16 m/px so cliffs stay soft; engine.py (generic specs) is not wired yet.
+
+### Real place in engine.py specs (Dec 27)
+Add `"place": {"name": "Navapur railway station", "lat": 21.1667, "lon": 73.7833}` to the spec's `blender` block (optional: `radius` metres, default 3500; `datum`: "centre" (default, heights relative to the spot) or "river"; `near_m`/`far_m`: hand ground kept within near_m, real elevation beyond far_m, default 60/250; `queries`: extra Commons searches). No key = nothing changes.
+Call order for a pipeline: `python blender3d/placeref.py --spec SPEC --out DIR` (needs internet, ~30 s, safe to fail), then set `PLACE_DIR=DIR` for every `engine.py` chunk. blender-reel.yml does this already. Credit lines are in DIR/credits.txt. Make the ground `size` large (e.g. 1200) so the real hills show.
 ## Daily pipeline (Dec 27 2026)
 `reel.yml` now makes Blender 3D the default treatment. `blender3d/route.py` decides per spec: a `blender` block that passes `check.py`
 and only uses prop kinds in `engine.py` goes to jobs `voice3d` (same Gemini voice) -> `render3d` (48-frame chunks, realistic look,

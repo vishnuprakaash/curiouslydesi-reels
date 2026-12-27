@@ -159,7 +159,16 @@ def build_terrain():
     return o
 
 
+# real-place pack (blender3d/placeref.py): real elevation away from the bridge, satellite colours, photo palette and horizon.
+# Off unless PLACE_DIR points at a pack, so every existing render is unchanged.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import realism_place
+PLACE = realism_place.load(os.environ.get("PLACE_DIR"), unit_m=10)
+if PLACE:
+    ground = PLACE.wrap_ground(ground)
 terrain = build_terrain()
+if PLACE:
+    PLACE.recolor(terrain)
 
 # river
 rv = bpy.data.meshes.new("river")
@@ -548,7 +557,9 @@ S.render.threads_mode = "AUTO"
 if A.look == "realistic":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import realism
-    realism.apply(S, bpy, samples=A.samples)
+    realism.apply(S, bpy, samples=A.samples, look=PLACE.look() if PLACE else None)
+    if PLACE:
+        PLACE.backdrop(S, bpy, flip=os.environ.get("PLACE_FLIP") == "1")
     import realism_scene
     realism_scene.enhance(globals())
 

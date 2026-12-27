@@ -283,7 +283,7 @@ def setup_bloom(S, L):
         fac.inputs[1].default_value = L["fog_haze"]
         nt.links.new(fac.outputs[0], mix.inputs["Factor"])
         nt.links.new(last, mix.inputs["A"])
-        mix.inputs["B"].default_value = (0.78, 0.84, 0.95, 1)
+        mix.inputs["B"].default_value = (*L.get("haze_rgb", (0.78, 0.84, 0.95)), 1)
         last = mix.outputs["Result"]
     try:  # one warm golden-hour grade for the whole reel (gain: warmer highlights, lift: slightly cool shadows)
         cb = nt.nodes.new("CompositorNodeColorBalance")
