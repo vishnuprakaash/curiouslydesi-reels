@@ -53,3 +53,11 @@ A newer correction replaces an older one: edit the line, do not add a second one
 - Never start a render or sample Vishnu did not ask for. Do not re-render a delivered reel unless he asks.
 - Merge routine fixes to this repo without asking, and report afterwards.
 - Do not make him wait or repeat himself: check the work before sending it, and save new corrections here.
+
+## Enforcement map (Dec 27 audit): "[gate]" blocks every route before render (`pipeline/gate.py`), "[qa]" blocks after render before delivery, "[CI]" is pinned by tests/test_gate.py, "[judgement]" cannot be measured
+- [gate] hook <= 8 words and style fits; card keyword and numbers; line 1 opens the loop; line length; punctuation pauses; word count; quiz; caption/title/hashtags/sources; cover length; native-script `say`; relevance/season.
+- [gate] every line shows what it says; named noun drawn; map for place lines; mechanism drawn; subject in frame; fit `why`; no animation over text; first reveal <= 2 s; spoken trigger words; picture counts.
+- [qa] empty / lopsided / tiny explainer frames; caption contrast; dead air or run-together sentences.
+- [CI] every renderer workflow gated; voice Charon + tempo; free-only secrets allow-list.
+- [judgement] emotional strength of the hook, curiosity gap, humour, best picture per line, cover appeal, topic interest, palette and style harmony, emoji meaning, prop mismatch (boat for fish), illustrated not photo-real, explanations that depict the mechanism.
+- [process, not code] no unrequested renders, no post.yml dispatch without OK, merge fixes without asking, save new corrections here.

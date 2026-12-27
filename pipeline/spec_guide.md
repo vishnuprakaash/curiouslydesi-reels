@@ -526,3 +526,24 @@ a route other than `blocked` (`old` = map + studio, `film` = painted, `mixed` = 
 - "How does X work" questions need `_visual_audit[line].mechanism` (>=20 characters) naming what is drawn that shows the mechanism.
 - Changing the renderer (Blender to something else) changes nothing here: add an adapter to `gate.ADAPTERS`; CI (`tests/test_gate.py`) is red until every
   workflow that renders calls the gate or is listed with a reason in `tests/gate_exempt.json`.
+
+<!-- retention-reach -->
+## Retention and reach (Vishnu, Dec 27: judge what is IN the reel and how it is made, not just that a file came out)
+Write as a retention editor and a reach expert. The gate (`pipeline/gate.py`) blocks the measurable parts; the rest is your judgement.
+- **Hook, first 3 seconds:** line 0 is at most 8 spoken words, in the declared `hook.style` (question ends in ?, you addresses the viewer, myth
+  contradicts a belief). The opening card shares a keyword with the title (so a searcher knows what this is), shows no unspoken number, and
+  something moves on screen from frame 1. Line 1 opens the loop (the why / "so what does?").
+- **Pacing:** no line over 22 spoken words; every line ends with punctuation so the voice pauses; 120-260 words in all. Re-hook about every
+  10-15 s with a new question, number or reversal (the strongest twist is not saved for the last 20 s).
+- **Visuals earn their time:** a picture is on screen because it explains that line; its first item appears within 2 s; counts match the
+  narration; nothing sits on text; nothing hugs one side. If a line is best as a plain 3D shot, use it.
+- **Captions:** big, white on a dark enough picture (the gate samples the caption zone's brightness after rendering).
+- **Title and caption (Instagram search reads text, not video):** title 25-70 characters in the words people search; caption's first 125
+  characters carry the topic keywords and the caption ends with a question; 3-8 distinct hashtags: #CuriouslyDesi, the topic itself, 1-2 wide ones.
+- **Timing:** every spec has `"relevance": {"kind": "evergreen|seasonal|news", "why": "...", "months": [...], "off_season_reason": "..."}`. Prefer
+  topics people want NOW (monsoon in June, matka in summer). A seasonal topic out of season needs a stated reason, and is a reach risk.
+- **Cover:** at most 6 words, true click-bait, a frame of the actual subject (for a 3D scene the cover is a frame of that footage).
+- **Ending:** last line prompts a comment/quiz; `quiz` has 3+ options and a valid answer; the final line should echo the hook to invite a replay.
+- **Not measurable, so judged by you and Vishnu:** whether the hook is emotionally strong, whether the curiosity gap is worth the wait, humour,
+  whether a visual is the best picture, whether the cover is irresistible, whether the topic is interesting. Say in `_fact_check_notes` what
+  you judged and why.

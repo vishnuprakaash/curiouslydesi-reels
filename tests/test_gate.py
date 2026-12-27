@@ -162,6 +162,21 @@ def test_rules_catch_the_known_failures():
     r, why = verdict(s)
     if r != "blocked" or not any("count check" in w for w in why):
         fail("a picture count that contradicts the narration must be blocked")
+    s = copy.deepcopy(spec)   # reach rules: long hook, no relevance, weak tags/caption
+    s["lines"][0] = "Clay is not what really makes the water in a matka so cold today."
+    s.pop("relevance"); s["hashtags"] = ["#a", "#b"]; s["caption"] = "Nice pot."
+    r, why = verdict(s)
+    j = " ".join(why)
+    for needle in ("hook: line 0 has", "`relevance`", "hashtags:", "caption:"):
+        if needle not in j:
+            fail(f"reach rule not enforced: {needle}")
+    s = copy.deepcopy(spec)   # seasonal topic out of season needs a stated reason
+    s["relevance"].pop("off_season_reason")
+    json.dump(dict(s, _x=1), open(tmp, "w", encoding="utf-8"))
+    tmp2 = os.path.join(ROOT, "out", "2026-12-27.json"); json.dump(s, open(tmp2, "w", encoding="utf-8"))
+    r, why = gate.decide(tmp2)
+    if r != "blocked" or not any("out of season" in w for w in why):
+        fail("a seasonal topic out of season without a reason must be blocked")
     s = copy.deepcopy(spec)   # a layout with no text-zone map fails closed
     s["layout"] = "landscape_16x9"
     r, why = verdict(s)
@@ -208,6 +223,21 @@ def test_video_qa_catches_empty_and_lopsided_frames():
     mid = base.copy(); mid[450:950, 160:920] = (250, 200, 40)
     if gate.frame_issues(mid, band, size):
         fail("a centred, large picture must pass the video QA")
+
+
+def test_voice_and_cost_settings_are_pinned():
+    text = open(os.path.join(ROOT, ".github", "workflows", "reel.yml"), encoding="utf-8").read()
+    for need in ("REEL_ENGINE: gemini", "GEMINI_VOICE: Charon"):
+        if need not in text:
+            fail(f"reel.yml lost the picked voice setting {need!r} (Vishnu picked Charon, brisk)")
+    if "GEMINI_TEMPO" in text and not re.search(r"GEMINI_TEMPO: *['\"]?0\.9", text):
+        fail("GEMINI_TEMPO must stay at about 0.95 (Vishnu: brisk, not slow)")
+    allowed = {"GITHUB_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY", "HF_SECRET", "HF_TOKEN", "IG_ACCESS_TOKEN",
+               "IG_USER_ID", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "IG_PAGE_ID"}
+    for name, body in workflows():
+        for sec in re.findall(r"secrets\.([A-Z0-9_]+)", body):
+            if sec not in allowed:
+                fail(f"{name} uses secret {sec}: free tools only, so a new paid-service key needs Vishnu's OK (add it to the allow-list in tests/test_gate.py)")
 
 
 def test_docs_state_the_rules_route_agnostically():
