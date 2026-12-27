@@ -104,7 +104,7 @@
      {
       "icon": "⚡",
       "label": "2,000+ J / GRAM",
-      "at": "2,000"
+      "at": "joules"
      }
     ]
    }
@@ -120,7 +120,7 @@
       "display": "1 SPOONFUL",
       "label": "EVAPORATES",
       "n": 1,
-      "at": "spoonful"
+      "at": "water"
      },
      {
       "icon": "🥛",
@@ -207,7 +207,7 @@
       "year": "ANCIENT",
       "label": "THOUSANDS OF YEARS, INDIAN HOMES",
       "icon": "🏺",
-      "at": "thousands",
+      "at": "cooled",
       "color": "saffron"
      },
      {

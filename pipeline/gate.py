@@ -92,7 +92,7 @@ def common_problems(spec, treatments):
             m = str((audit.get(b.get("line")) or {}).get("mechanism", "")).strip()
             if len(m) < 20:
                 errors.append(f"mechanism check: line {b.get('line')} asks \"{b.get('question')}\" but `_visual_audit` has no `mechanism` (what visibly happens, 20+ characters)")
-    errors += overlap_problems(spec)   # animation vs hook / headline / caption zones, for every renderer
+    errors += overlap_problems(spec) + reveal_problems(spec)   # animation vs hook / headline / caption zones, for every renderer
     # fit, not a quota: every line says WHY its treatment explains it (a chart where there is a number to compare, a map where the point
     # is a place, 3D where it is a physical thing happening). A line best told in pure Blender is fine; nothing forces a style.
     for i, a in sorted(audit.items(), key=lambda x: str(x[0])):
@@ -102,6 +102,51 @@ def common_problems(spec, treatments):
         errors.append("fit check: `_visual_audit` must have one entry per line")
     return errors
 
+
+
+
+REVEAL_MAX_S = 2.0   # a studio scene must show something this soon after it starts (Vishnu, Dec 27: empty blue gaps before the picture appears)
+
+
+def reveal_problems(spec):
+    """Studio scenes: every `at` word must be one the narrator actually says in that scene (written numbers like 2,000 are spoken as
+    "two thousand", so they never match), and the first reveal may not come later than REVEAL_MAX_S after the scene starts."""
+    import copy, visual_check
+    sp = copy.deepcopy(spec)
+    sp["lines"] = [visual_check._spoken(x) if hasattr(visual_check, "_spoken") else x for x in spec["lines"]]
+    L = visual_check.estimate_timing(sp)["lines"]
+    sc = sorted(spec.get("scenes", []), key=lambda x: x.get("from_line", 0))
+    errs = []
+    for i, s in enumerate(sc):
+        st = s.get("studio")
+        if not st:
+            continue
+        a = int(s.get("from_line", 0))
+        b = int(sc[i + 1].get("from_line", len(L))) if i + 1 < len(sc) else len(L)
+        ats = []
+
+        def walk(o):
+            if isinstance(o, dict):
+                if isinstance(o.get("at"), str):
+                    ats.append(o["at"])
+                for v in o.values():
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        walk(st)
+        t0 = L[a]["start"]
+        times = []
+        for at in ats:
+            k = at.lower().split()[0].strip(".,?!")
+            hit = next((w["start"] for j in range(a, b) for w in L[j]["words"] if w["w"].lower().strip(".,?!").startswith(k)), None)
+            if hit is None:
+                errs.append(f"reveal check: studio scene at line {a} waits for the word {at!r}, which is not spoken in its lines (numbers are spoken in words, e.g. 2,000 is 'thousand')")
+            else:
+                times.append(hit - t0)
+        if times and min(times) > REVEAL_MAX_S:
+            errs.append(f"reveal check: studio scene at line {a} ({st.get('kind')}) shows nothing for {min(times):.1f}s after it starts (max {REVEAL_MAX_S}s); trigger its first item on an earlier word")
+    return errs
 
 
 # ---------------------------------------------------------------- overlap: animation must not sit on text (renderer independent)
