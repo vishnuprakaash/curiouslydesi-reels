@@ -35,6 +35,8 @@ jobs:
           SPEC=$(head -n1 blender3d/reel_spec.txt | tr -d ' \r')
           echo "SPEC=$SPEC" >> "$GITHUB_ENV"
           echo "NAME=$(basename "$SPEC" .json)" >> "$GITHUB_ENV"
+      - name: "Standing-rules gate (pipeline/gate.py), a spec that breaks them does not render"
+        run: python3 pipeline/gate.py $SPEC
       - id: vr
         name: Reuse the voice of an earlier run? (line 2 of reel_spec.txt = run id; saves Gemini quota)
         run: echo "run=$(sed -n 2p blender3d/reel_spec.txt | tr -dc '0-9')" >> "$GITHUB_OUTPUT"

@@ -18,6 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  REEL_GATE_EXEMPT: "manual painted-hybrid look test, hand-dispatched, Telegram only"
   NAME: chenab
 
 jobs:

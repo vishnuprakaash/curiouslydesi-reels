@@ -20,6 +20,9 @@ concurrency:
 permissions:
   contents: write
 
+env:
+  REEL_GATE_EXEMPT: "style SAMPLE (make_mixed.py), sent to Telegram as a sample, never saved as reel-<date>, never posted"
+
 jobs:
   sample:
     runs-on: ubuntu-latest

@@ -1,4 +1,4 @@
-"""Pre-render check for a Blender reel spec. BLOCKS the render (route.py -> reel.yml plan job) like the old visual gate.
+"""Pre-render check for a Blender reel spec. BLOCKS the render (pipeline/gate.py -> reel.yml plan job) like the old visual gate.
   python blender3d/check.py specs/2026-12-27.json
 
 Two kinds of 3D reel (Vishnu, Dec 27: explainer modes are mixed, pure Blender only where it is the right fit):
