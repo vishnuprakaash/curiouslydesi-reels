@@ -73,6 +73,10 @@ again line by line against your spec.
    least 60%, no non-3D treatment over 40%, only prop kinds that `engine.py` can build) is rendered in Blender with the realistic
    look; anything else falls back to the painted film style. So: build the topic's own scene (the thing it is about: the station, the
    pot, the bridge, the road), not a generic one, with one shot per line, the camera moving, and `show` times on the spoken words.
+   **Real places:** when the story happens at a real, locatable place (station, bridge, dam, town, temple), add
+   `"place": {"name": "...", "lat": ..., "lon": ...}` to the `blender` block (blender3d/README.md "Real place in engine.py specs") and set
+   `ground.size` to about 1200, so the render uses real elevation, satellite colours and Wikimedia photo colours. Use the same
+   coordinates as the map. Leave `place` out for abstract or indoor topics.
    Use the real place's character (ground kind, sky, sun, colours) and keep the same colours for the same thing in every shot. If the
    topic truly cannot be shown with the prop kinds (nothing physical to show: money flows, abstract rules), say so in `_fact_check_notes`
    and leave the block out: then the painted film path is used. Never leave a `blender` block that only draws a station and a sign

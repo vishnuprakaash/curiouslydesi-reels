@@ -23,10 +23,10 @@ def decide(path):
         return "film", "REEL_FORCE_FILM=1"
     d = json.load(open(path, encoding="utf-8"))
     B = d.get("blender")
-    if not B or not B.get("props") or not B.get("shots"):
+    if not B or not B.get("shots") or not (B.get("props") or B.get("legacy_scene")):
         return "film", "no usable `blender` block in the spec"
     known = engine_kinds()
-    bad = sorted({p.get("kind") for p in B["props"] if p.get("kind") not in known})
+    bad = [] if B.get("legacy_scene") else sorted({p.get("kind") for p in B["props"] if p.get("kind") not in known})
     if bad:
         return "film", f"engine.py cannot build: {bad}"
     r = subprocess.run([sys.executable, os.path.join(HERE, "check.py"), path], capture_output=True, text=True)
