@@ -21,6 +21,10 @@ on:
         description: "Send to Telegram"
         type: boolean
         default: true
+      reuse_run:
+        description: "Re-compose only: id of an earlier run whose voice and Blender chunks (still kept 3 days) are reused, so only the overlays/captions are redone (minutes, not hours). Use only when the spec's blender block and voice lines did not change."
+        required: false
+        default: ""
       attempt:
         description: "Try number (set by the automatic retry; leave as 1)"
         required: false
@@ -44,6 +48,7 @@ jobs:
       name: ${{ steps.pick.outputs.name }}
       film: ${{ steps.pick.outputs.film }}
       route: ${{ steps.pick.outputs.route }}
+      reuse: ${{ github.event.inputs.reuse_run }}
       ids: ${{ steps.pick.outputs.ids }}
     steps:
       - uses: actions/checkout@v4
@@ -81,7 +86,7 @@ jobs:
   # Any failure here only means the painted film style below runs instead (it needs the spec's `film` block too).
   voice3d:
     needs: plan
-    if: ${{ needs.plan.outputs.route == 'mixed' || needs.plan.outputs.route == 'pure' }}
+    if: ${{ (needs.plan.outputs.route == 'mixed' || needs.plan.outputs.route == 'pure') && needs.plan.outputs.reuse == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     outputs:
@@ -433,12 +438,33 @@ jobs:
             https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model_quantized.onnx
           ls -la ~/film-models
 
+      - name: Reuse an earlier run's voice (re-compose only)
+        if: needs.plan.outputs.route == 'mixed' && needs.plan.outputs.reuse != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: voice3d-${{ needs.plan.outputs.reuse }}
+          run-id: ${{ needs.plan.outputs.reuse }}
+          github-token: ${{ github.token }}
+          path: out/${{ needs.plan.outputs.name }}
+      - name: Reuse that run's Blender chunks (re-compose only)
+        if: needs.plan.outputs.route == 'mixed' && needs.plan.outputs.reuse != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk3d-${{ needs.plan.outputs.reuse }}-*
+          run-id: ${{ needs.plan.outputs.reuse }}
+          github-token: ${{ github.token }}
+          path: out/${{ needs.plan.outputs.name }}/chunks
+          merge-multiple: true
+      - name: Use the CURRENT spec with the reused voice
+        if: needs.plan.outputs.route == 'mixed' && needs.plan.outputs.reuse != ''
+        run: cp "${{ needs.plan.outputs.spec }}" "out/${{ needs.plan.outputs.name }}/spec.json"
+
       - name: Blender footage under the scenes (mixed route), or a note that the 3D part fell back
         if: needs.plan.outputs.route == 'mixed' || needs.plan.outputs.route == 'pure'
         run: |
           D=out/${{ steps.pick.outputs.name }}
           mkdir -p $D
-          if [ "${{ needs.plan.outputs.route }}" = "mixed" ] && [ "${{ needs.render3d.result }}" = "success" ]; then
+          if [ "${{ needs.plan.outputs.route }}" = "mixed" ] && { [ "${{ needs.render3d.result }}" = "success" ] || [ -n "${{ needs.plan.outputs.reuse }}" ]; }; then
             python3 -m pip install -q numpy
             python3 blender3d/assemble.py $D && echo "3d-mixed" > $D/blender_used
           else
