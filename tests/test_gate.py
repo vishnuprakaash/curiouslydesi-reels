@@ -146,6 +146,15 @@ def test_rules_catch_the_known_failures():
     r, why = verdict(s)
     if r != "blocked" or not any("hook text" in w for w in why):
         fail("a pictogram over the hook text must be blocked")
+    s = copy.deepcopy(spec)   # empty gap: a studio scene whose first item comes late, or waits for a word that is never spoken
+    for sc in s["scenes"]:
+        if (sc.get("studio") or {}).get("kind") == "chart":
+            sc["studio"]["items"][0]["at"] = "spoonful"
+        if (sc.get("studio") or {}).get("kind") == "flow":
+            sc["studio"]["stages"][-1]["at"] = "2,000"
+    r, why = verdict(s)
+    if r != "blocked" or not any("shows nothing for" in w for w in why) or not any("not spoken" in w for w in why):
+        fail("late reveals and never-spoken trigger words must be blocked")
     s = copy.deepcopy(spec)   # a layout with no text-zone map fails closed
     s["layout"] = "landscape_16x9"
     r, why = verdict(s)
