@@ -173,6 +173,9 @@ def main():
     os.makedirs(work, exist_ok=True)
     spec = validate(json.load(open(spec_path, encoding="utf-8")))
     visual_gate(spec, name, notify="--check" not in sys.argv)
+    if "--check" not in sys.argv:  # the standing-rules gate, again at the renderer itself (see pipeline/gate.py)
+        import gate
+        gate.require(spec_path)
     if "--check" in sys.argv:
         print("spec ok (visual check passed)")
         return
@@ -185,7 +188,7 @@ def main():
     dur = json.load(open(os.path.join(work, "timing.json")))["duration"] + 1.0
     kbps = int(min(5000, 40 * 8000 / dur))  # keep the file under Telegram's 50 MB bot limit
     run(PY, "pipeline/render.py", work, "cues")
-    film_done = film_video(spec, work)
+    film_done = False if os.environ.get("REEL_NO_FILM") == "1" else film_video(spec, work)  # REEL_NO_FILM: mixed 3D reels use the studio/map style
     if not film_done:  # the old studio style: the fallback that always works
         run(PY, "pipeline/render.py", work, "sheet")
         run(PY, "pipeline/render.py", work, "video")
@@ -203,6 +206,19 @@ def main():
     shutil.rmtree(os.path.join(work, "voice"), ignore_errors=True)
     mb = os.path.getsize(os.path.join(work, "reel.mp4")) / 1e6
     print(f"reel.mp4 {mb:.1f} MB")
+    try:  # standing-rules QA on the finished video (empty / lopsided / tiny explainer frames): refuses to deliver or post it
+        import gate
+        qa = gate.qa_video(work, spec)
+    except Exception as e:
+        qa = []
+        print("video QA could not run:", e)
+    if qa:
+        print("VIDEO QA FAILED:", *["  - " + x for x in qa], sep="\n", file=sys.stderr)
+        try:
+            gate.alert(spec_path, qa)
+        except Exception as e:
+            print("telegram alert failed:", e)
+        raise SystemExit(3)
     try:  # click-bait Instagram cover (RULE, Vishnu Dec 13); never blocks the reel itself
         import cover
         cover.make(work)

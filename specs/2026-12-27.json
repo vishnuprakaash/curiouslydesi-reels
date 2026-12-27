@@ -53,44 +53,10 @@
     "lat": 22,
     "width": 34
    },
-   "show": [
-    {
-     "icon": "🧱",
-     "label": "CLAY",
-     "at": "Clay",
-     "strike": true,
-     "strike_at": "isn't"
-    },
-    {
-     "icon": "🏺",
-     "label": "MATKA",
-     "at": "matka"
-    },
-    {
-     "icon": "💧",
-     "label": "WATER",
-     "at": "water"
-    }
-   ],
-   "show_y": 560
+   "bg": "blender"
   },
   {
    "from_line": 1,
-   "studio": {
-    "kind": "cutout",
-    "time": "day",
-    "backdrop": "city",
-    "dolly": "in",
-    "people": [
-     {
-      "pose": "stand",
-      "x": 50,
-      "scale": 1.2,
-      "at": "body",
-      "label": "YOUR BODY"
-     }
-    ]
-   },
    "show": [
     {
      "icon": "💦",
@@ -98,38 +64,11 @@
      "at": "sweat"
     }
    ],
-   "show_y": 520
+   "show_y": 520,
+   "bg": "blender"
   },
   {
    "from_line": 2,
-   "studio": {
-    "kind": "layers",
-    "shape": "slab",
-    "explode_at": "pores",
-    "layers": [
-     {
-      "name": "WATER",
-      "note": "INSIDE THE POT",
-      "color": "water",
-      "look": "water",
-      "at": "water"
-     },
-     {
-      "name": "CLAY WALL",
-      "note": "FULL OF TINY PORES",
-      "color": "soil",
-      "look": "dots",
-      "at": "pores"
-     },
-     {
-      "name": "OUTER WALL",
-      "note": "WATER SEEPS HERE",
-      "color": "rock",
-      "look": "soil",
-      "at": "outer"
-     }
-    ]
-   },
    "show": [
     {
      "icon": "🧱",
@@ -137,7 +76,8 @@
      "at": "wall"
     }
    ],
-   "show_y": 300
+   "show_y": 300,
+   "bg": "blender"
   },
   {
    "from_line": 3,
@@ -164,7 +104,7 @@
      {
       "icon": "⚡",
       "label": "2,000+ J / GRAM",
-      "at": "2,000"
+      "at": "joules"
      }
     ]
    }
@@ -180,7 +120,7 @@
       "display": "1 SPOONFUL",
       "label": "EVAPORATES",
       "n": 1,
-      "at": "spoonful"
+      "at": "water"
      },
      {
       "icon": "🥛",
@@ -194,56 +134,7 @@
   },
   {
    "from_line": 6,
-   "studio": {
-    "kind": "diorama",
-    "sky": "dusk",
-    "clouds": 0,
-    "ground": [
-     [
-      0,
-      10
-     ],
-     [
-      100,
-      10
-     ]
-    ],
-    "elements": [
-     {
-      "type": "mountain",
-      "x": 85,
-      "height": 16,
-      "width": 30,
-      "snow": false
-     },
-     {
-      "type": "arrow",
-      "from": [
-       25,
-       14
-      ],
-      "to": [
-       75,
-       26
-      ],
-      "label": "VAPOUR",
-      "at": "vapour"
-     },
-     {
-      "type": "arrow",
-      "from": [
-       10,
-       24
-      ],
-      "to": [
-       60,
-       32
-      ],
-      "label": "DRY AIR",
-      "at": "air"
-     }
-    ]
-   }
+   "bg": "blender"
   },
   {
    "from_line": 7,
@@ -265,7 +156,8 @@
      "value": "BARELY COOLS"
     },
     "at_right": "humid"
-   }
+   },
+   "bg": "blender"
   },
   {
    "from_line": 9,
@@ -304,57 +196,7 @@
   },
   {
    "from_line": 10,
-   "studio": {
-    "kind": "diorama",
-    "sky": "day",
-    "clouds": 2,
-    "ground": [
-     [
-      0,
-      10
-     ],
-     [
-      100,
-      10
-     ]
-    ],
-    "elements": [
-     {
-      "type": "arrow",
-      "from": [
-       5,
-       18
-      ],
-      "to": [
-       55,
-       18
-      ],
-      "label": "BREEZE",
-      "at": "breeze"
-     },
-     {
-      "type": "house",
-      "x": 78
-     },
-     {
-      "type": "palm",
-      "x": 90
-     }
-    ],
-    "frame": {
-     "x": 45,
-     "y": 16,
-     "zoom": 1.6
-    }
-   },
-   "show": [
-    {
-     "icon": "🏺",
-     "label": "MATKA",
-     "at": "matka"
-    }
-   ],
-   "show_y": 300
+   "bg": "blender"
   },
   {
    "from_line": 11,
@@ -365,7 +207,7 @@
       "year": "ANCIENT",
       "label": "THOUSANDS OF YEARS, INDIAN HOMES",
       "icon": "🏺",
-      "at": "thousands",
+      "at": "cooled",
       "color": "saffron"
      },
      {
@@ -376,62 +218,11 @@
       "color": "teal"
      }
     ]
-   },
-   "show": [
-    {
-     "icon": "💧",
-     "label": "WATER",
-     "at": "water"
-    }
-   ],
-   "show_y": 300
+   }
   },
   {
    "from_line": 12,
-   "camera": {
-    "lon": 80,
-    "lat": 22,
-    "width": 34
-   },
-   "map": [
-    {
-     "type": "zone",
-     "lon": 78,
-     "lat": 22,
-     "radius_km": 450,
-     "color": "teal",
-     "label": "COLD SIP",
-     "at": "cold"
-    },
-    {
-     "type": "zone",
-     "lon": 78,
-     "lat": 22,
-     "radius_km": 900,
-     "color": "saffron",
-     "label": "HEAT TO AIR",
-     "at": "heat"
-    }
-   ],
-   "show": [
-    {
-     "icon": "🥛",
-     "label": "COLD SIP",
-     "at": "cold"
-    },
-    {
-     "icon": "🔥",
-     "label": "HEAT",
-     "at": "heat"
-    },
-    {
-     "icon": "💨",
-     "label": "AIR",
-     "at": "air"
-    }
-   ],
-   "show_y": 520,
-   "hero": "heat"
+   "bg": "blender"
   },
   {
    "from_line": 13,
@@ -496,7 +287,7 @@
    "url": "https://van.physics.illinois.edu/ask/listing/2683"
   }
  ],
- "_fact_check_notes": "Scores: uncommon 3, curiosity 4, your life 5, visual 4, verifiable 4, shareable 5 (x2) = 30; SCIENCE, pillar differs from last reel (HOW FASTag); not offbeat on purpose (last 6 of 7 reels were OFFBEAT); no overlap with last 14 (stepwell cooling is a different idea). Checked: cooling by evaporation through pores (Wikipedia, Rajvanshi and Lele, ceramics.org); humidity limit (Rajvanshi, pot-in-pot page, ceramics.org); latent heat 2,257 J/g at 100 C and higher at lower temperatures, so 'more than 2,000 J per gram' is safe; spoonful (~15 g) x >2,257 J = >33 kJ and 1 kg of water needs ~4.18 kJ per degree, so 'on paper, several degrees' (upper bound: ignores heat leaking in). SOFTENED: no exact temperature drops (the paper's fit is for one pot and place, and its extracted figures were garbled); 'well below the air's temperature' in dry summer and 'barely cools' in humid monsoon follow the paper's trend (water temp approaches air temp near 100% humidity); 'thousands of years' (Wikipedia Harappan-phase pot ~2500-1900 BC is a pot, not proof of cooling use; ceramics.org says 3,000+ years citing BBC, original BBC page not opened); breeze tip from the pot-in-pot page (needs flow of dry air). Gaps: no pot element in the studio kinds, so the matka is drawn only by paintings and 🏺 pictograms; wall cut-away uses layers.",
+ "_fact_check_notes": "Scores: uncommon 3, curiosity 4, your life 5, visual 4, verifiable 4, shareable 5 (x2) = 30; SCIENCE, pillar differs from last reel (HOW FASTag); not offbeat on purpose (last 6 of 7 reels were OFFBEAT); no overlap with last 14 (stepwell cooling is a different idea). Checked: cooling by evaporation through pores (Wikipedia, Rajvanshi and Lele, ceramics.org); humidity limit (Rajvanshi, pot-in-pot page, ceramics.org); latent heat 2,257 J/g at 100 C and higher at lower temperatures, so 'more than 2,000 J per gram' is safe; spoonful (~15 g) x >2,257 J = >33 kJ and 1 kg of water needs ~4.18 kJ per degree, so 'on paper, several degrees' (upper bound: ignores heat leaking in). SOFTENED: no exact temperature drops (the paper's fit is for one pot and place, and its extracted figures were garbled); 'well below the air's temperature' in dry summer and 'barely cools' in humid monsoon follow the paper's trend (water temp approaches air temp near 100% humidity); 'thousands of years' (Wikipedia Harappan-phase pot ~2500-1900 BC is a pot, not proof of cooling use; ceramics.org says 3,000+ years citing BBC, original BBC page not opened); breeze tip from the pot-in-pot page (needs flow of dry air). Gaps: no pot element in the studio kinds, so the matka is drawn only by paintings and 🏺 pictograms; wall cut-away uses layers. | 3D (Dec 27, redo): scene is a stylised 3D model (pot, vapour, droplets are illustrative, not to scale).",
  "_visual_audit": [
   {
    "line": 0,
@@ -505,7 +296,8 @@
     "matka",
     "water"
    ],
-   "shows": "map: 🧱 CLAY crossed out on \"isn't\", 🏺 MATKA, 💧 WATER pictograms"
+   "shows": "3D matka in daylight (the hook text sits on top; no pictograms, they covered it)",
+   "why": "3D pot in daylight: the claim is about a physical object, so show it"
   },
   {
    "line": 1,
@@ -513,7 +305,8 @@
     "body",
     "sweat"
    ],
-   "shows": "cutout: figure labelled YOUR BODY with push-in, 💦 SWEAT pictogram"
+   "shows": "3D: the matka's outer wall beads with water droplets (sweat) on the word 'sweat', camera pushes in",
+   "why": "3D pot starts to sweat: the body-sweat comparison is a physical happening"
   },
   {
    "line": 2,
@@ -524,7 +317,9 @@
     "wall",
     "outer wall"
    ],
-   "shows": "slab layers lift apart: WATER, CLAY WALL (dots = pores), OUTER WALL"
+   "shows": "3D: a cut-away matka; blue droplets travel from the water through the pore-dotted clay wall to the outer surface",
+   "mechanism": "3D: a cut-away matka; blue droplets travel from the water through the pore-dotted clay wall to the outer surface",
+   "why": "3D cut-away: pores and seepage cannot be seen from outside, only in section"
   },
   {
    "line": 3,
@@ -533,12 +328,14 @@
     "vapour",
     "heat"
    ],
-   "shows": "flow: 💨 AIR, ☁️ VAPOUR, 🔥 TAKES HEAT lit on their words"
+   "shows": "flow: 💨 AIR, ☁️ VAPOUR, 🔥 TAKES HEAT lit on their words",
+   "why": "flow diagram: air to vapour to heat is a sequence of steps with a number (2,000 J/g) to attach"
   },
   {
    "line": 4,
    "nouns": [],
-   "shows": "none showable"
+   "shows": "none showable",
+   "why": "same flow: the number rides on the step it belongs to"
   },
   {
    "line": 5,
@@ -548,7 +345,8 @@
     "spoonful",
     "litre"
    ],
-   "shows": "picto: 🥄 1 SPOONFUL then 🥛 1 LITRE on their words"
+   "shows": "picto: 🥄 1 SPOONFUL then 🥛 1 LITRE on their words",
+   "why": "pictogram comparison: one spoonful against one litre is a size comparison, which a drawn pair shows at once"
   },
   {
    "line": 6,
@@ -556,7 +354,9 @@
     "air",
     "vapour"
    ],
-   "shows": "diorama: DRY AIR and VAPOUR arrows drifting across"
+   "shows": "3D: a matka with vapour wisps carried sideways by the breeze, a white breeze arrow",
+   "mechanism": "3D: a matka with vapour wisps carried sideways by the breeze, a white breeze arrow",
+   "why": "3D vapour drifting off a pot: whether air can carry vapour away is about movement in space"
   },
   {
    "line": 7,
@@ -565,7 +365,8 @@
     "air",
     "water"
    ],
-   "shows": "compare card: 🏜️ DRY SUMMER WELL BELOW AIR"
+   "shows": "3D: dry summer, the same pot in strong sun, vapour streams away; title card DRY SUMMER: MUCH COLDER",
+   "why": "3D dry air: vapour leaves freely, so the water cools well below air temperature"
   },
   {
    "line": 8,
@@ -574,7 +375,9 @@
     "vapour",
     "water"
    ],
-   "shows": "compare card right half: 🌧️ HUMID MONSOON BARELY COOLS"
+   "shows": "3D: monsoon rain falling, a dense vapour cloud stuck around the pot; title card HUMID MONSOON: BARELY COOLS",
+   "mechanism": "3D: monsoon rain falling, a dense vapour cloud stuck around the pot; title card HUMID MONSOON: BARELY COOLS",
+   "why": "3D humid monsoon rain: vapour piles up and has nowhere to go"
   },
   {
    "line": 9,
@@ -584,7 +387,8 @@
     "pores",
     "sweat"
    ],
-   "shows": "wipe: CLAY JAR with open pores (dots) sweeps to GLAZED JAR with no pores on 'glazed'"
+   "shows": "wipe: CLAY JAR with open pores (dots) sweeps to GLAZED JAR with no pores on 'glazed'",
+   "why": "before/after wipe: clay with pores against glazed without is a direct side-by-side comparison"
   },
   {
    "line": 10,
@@ -592,14 +396,16 @@
     "matka",
     "breeze"
    ],
-   "shows": "diorama close-up: BREEZE arrow, house, palm, 🏺 MATKA pictogram"
+   "shows": "3D: matka by a house, BREEZE arrow, vapour carried away",
+   "why": "3D pot with a breeze arrow carrying vapour away: the advice is where to place it, shown on the pot itself"
   },
   {
    "line": 11,
    "nouns": [
     "water"
    ],
-   "shows": "timeline: 🏺 THOUSANDS OF YEARS then 💧 TODAY, 💧 WATER pictogram"
+   "shows": "timeline: THOUSANDS OF YEARS then TODAY (no extra pictogram)",
+   "why": "timeline: the claim is about time (thousands of years against today)"
   },
   {
    "line": 12,
@@ -610,14 +416,16 @@
     "air",
     "matka"
    ],
-   "shows": "map: zones COLD SIP and HEAT TO AIR, 🥛 COLD SIP, 🔥 HEAT, 💨 AIR pictograms"
+   "shows": "3D: the first pot again, heat and vapour leaving it",
+   "why": "3D closing shot of the same pot with heat leaving: the final line is the same process again, so no new place or number is invented"
   },
   {
    "line": 13,
    "nouns": [
     "quiz"
    ],
-   "shows": "quiz card"
+   "shows": "quiz card",
+   "why": "quiz card: the question is a text prompt, no picture would explain it"
   }
  ],
  "_visual_brief": [
@@ -930,5 +738,441 @@
     "color": "chili"
    }
   ]
+ },
+ "blender": {
+  "sky": "day",
+  "sun_rot": 200,
+  "mood": "golden",
+  "ground": {
+   "kind": "plain",
+   "size": 500
+  },
+  "props": [
+   {
+    "id": "house",
+    "kind": "house",
+    "pos": [
+     -10,
+     60
+    ],
+    "scale": 5
+   },
+   {
+    "id": "pot",
+    "kind": "matka",
+    "pos": [
+     0,
+     0
+    ],
+    "rot": 0,
+    "sweat": {
+     "line": 1,
+     "word": "sweat"
+    }
+   },
+   {
+    "id": "sun",
+    "kind": "sun",
+    "pos": [
+     -60,
+     120,
+     55
+    ],
+    "r": 7,
+    "show": {
+     "line": 0
+    }
+   },
+   {
+    "id": "cutpot",
+    "kind": "matka",
+    "pos": [
+     40,
+     0
+    ],
+    "cut": true,
+    "show": {
+     "line": 2,
+     "offset": -0.5
+    }
+   },
+   {
+    "id": "pot2",
+    "kind": "matka",
+    "pos": [
+     120,
+     0
+    ],
+    "show": {
+     "line": 6,
+     "offset": -0.3
+    },
+    "hide": {
+     "line": 9
+    }
+   },
+   {
+    "id": "dryvap",
+    "kind": "vapour",
+    "pos": [
+     120,
+     0,
+     0.9
+    ],
+    "rad": 3.2,
+    "band": 1.0,
+    "drift": [
+     14,
+     0
+    ],
+    "rise": 4.0,
+    "n": 22,
+    "show": {
+     "line": 6,
+     "word": "vapour"
+    },
+    "hide": {
+     "line": 9
+    },
+    "alpha": 0.45,
+    "size": 0.42
+   },
+   {
+    "id": "breeze",
+    "kind": "arrow",
+    "from": [
+     100,
+     -9,
+     6
+    ],
+    "to": [
+     112,
+     -9,
+     6
+    ],
+    "color": "white",
+    "show": {
+     "line": 6,
+     "word": "take"
+    },
+    "hide": {
+     "line": 9
+    }
+   },
+   {
+    "id": "pot3",
+    "kind": "matka",
+    "pos": [
+     160,
+     0
+    ],
+    "show": {
+     "line": 8,
+     "offset": -0.3
+    },
+    "hide": {
+     "line": 9
+    }
+   },
+   {
+    "id": "humvap",
+    "kind": "vapour",
+    "pos": [
+     160,
+     0,
+     0.9
+    ],
+    "rad": 3.4,
+    "band": 1.0,
+    "drift": [
+     0,
+     0
+    ],
+    "rise": 2.2,
+    "n": 30,
+    "alpha": 0.5,
+    "size": 0.45,
+    "show": {
+     "line": 8,
+     "word": "nowhere"
+    },
+    "hide": {
+     "line": 9
+    }
+   },
+   {
+    "id": "rain",
+    "kind": "rain",
+    "pos": [
+     160,
+     0
+    ],
+    "area": 34,
+    "n": 140,
+    "show": {
+     "line": 8,
+     "word": "monsoon"
+    },
+    "hide": {
+     "line": 9
+    }
+   },
+   {
+    "id": "pot4",
+    "kind": "matka",
+    "pos": [
+     120,
+     0
+    ],
+    "show": {
+     "line": 10,
+     "offset": -0.3
+    },
+    "hide": {
+     "line": 11
+    }
+   },
+   {
+    "id": "house4",
+    "kind": "house",
+    "pos": [
+     104,
+     60
+    ],
+    "scale": 5,
+    "show": {
+     "line": 10,
+     "offset": -0.3
+    },
+    "hide": {
+     "line": 11
+    }
+   },
+   {
+    "id": "breeze4",
+    "kind": "arrow",
+    "from": [
+     100,
+     -9,
+     6
+    ],
+    "to": [
+     112,
+     -9,
+     6
+    ],
+    "color": "white",
+    "show": {
+     "line": 10,
+     "word": "breeze"
+    },
+    "hide": {
+     "line": 11
+    }
+   },
+   {
+    "id": "vap4",
+    "kind": "vapour",
+    "pos": [
+     120,
+     0,
+     0.9
+    ],
+    "rad": 3.2,
+    "band": 1.0,
+    "drift": [
+     14,
+     0
+    ],
+    "rise": 4.0,
+    "n": 22,
+    "alpha": 0.45,
+    "size": 0.42,
+    "show": {
+     "line": 10,
+     "word": "breeze"
+    },
+    "hide": {
+     "line": 11
+    }
+   },
+   {
+    "id": "vap5",
+    "kind": "vapour",
+    "pos": [
+     0,
+     0,
+     0.9
+    ],
+    "rad": 3.2,
+    "band": 1.0,
+    "drift": [
+     6,
+     0
+    ],
+    "rise": 5.0,
+    "n": 22,
+    "alpha": 0.45,
+    "size": 0.42,
+    "show": {
+     "line": 12,
+     "word": "heat"
+    }
+   }
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "cam": "orbit",
+    "target": [
+     0,
+     0,
+     3
+    ],
+    "dist": 15,
+    "height": 3.5,
+    "angle": [
+     250,
+     290
+    ],
+    "subject": "pot"
+   },
+   {
+    "line": 1,
+    "cam": "dolly",
+    "target": [
+     0,
+     0,
+     3.2
+    ],
+    "dist": 14,
+    "height": 3,
+    "angle": 265,
+    "subject": "pot"
+   },
+   {
+    "line": 2,
+    "cam": "dolly",
+    "target": [
+     40,
+     0,
+     3
+    ],
+    "dist": 14,
+    "height": 3,
+    "angle": 270,
+    "subject": "cutpot"
+   },
+   {
+    "line": 6,
+    "cam": "orbit",
+    "target": [
+     120,
+     0,
+     3.5
+    ],
+    "dist": 15,
+    "height": 4,
+    "angle": [
+     250,
+     290
+    ],
+    "subject": [
+     "pot2",
+     "dryvap"
+    ]
+   },
+   {
+    "line": 7,
+    "cam": "dolly",
+    "target": [
+     120,
+     0,
+     4
+    ],
+    "dist": 17,
+    "height": 5,
+    "angle": 275,
+    "subject": [
+     "pot2",
+     "dryvap"
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "orbit",
+    "target": [
+     160,
+     0,
+     3.5
+    ],
+    "dist": 16,
+    "height": 4,
+    "angle": [
+     250,
+     285
+    ],
+    "subject": [
+     "pot3",
+     "humvap"
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "dolly",
+    "target": [
+     120,
+     0,
+     3.5
+    ],
+    "dist": 16,
+    "height": 4,
+    "angle": 270,
+    "subject": [
+     "pot4",
+     "vap4"
+    ]
+   },
+   {
+    "line": 12,
+    "cam": "orbit",
+    "target": [
+     0,
+     0,
+     3.2
+    ],
+    "dist": 15,
+    "height": 3.5,
+    "angle": [
+     250,
+     290
+    ],
+    "subject": [
+     "pot",
+     "vap5"
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "line": 0,
+    "text": "NOT THE CLAY",
+    "color": "saffron",
+    "kind": "title"
+   },
+   {
+    "line": 7,
+    "text": "DRY SUMMER: MUCH COLDER",
+    "color": "white",
+    "kind": "title"
+   },
+   {
+    "line": 8,
+    "text": "HUMID MONSOON: BARELY COOLS",
+    "color": "white",
+    "kind": "title"
+   }
+  ],
+  "station": false
  }
 }

@@ -12,6 +12,9 @@ on:
 permissions:
   contents: read
 
+env:
+  REEL_GATE_EXEMPT: "manual HDRI/texture look test on a sample spec, no delivery"
+
 jobs:
   test:
     runs-on: ubuntu-latest

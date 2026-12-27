@@ -15,6 +15,9 @@ concurrency:
   group: blender-compose-${{ github.run_id }}
   cancel-in-progress: false
 
+env:
+  REEL_GATE_EXEMPT: "manual re-compose of an earlier test render, delivered to Telegram only, never an artifact reel-<date>"
+
 jobs:
   compose:
     runs-on: ubuntu-latest

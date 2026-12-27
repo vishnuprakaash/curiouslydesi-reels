@@ -122,11 +122,17 @@ def check(spec, timing=None):
 
     hook_end = L[1]["start"] if n > 1 else 0
     studio = [x for x in spans if x[0].get("studio")]
+    # Dec 27: a scene with `"bg": "blender"` has real 3D footage moving behind it. A reel whose spec says `blender.pure` (with a reason)
+    # is 3D from start to end: the studio count/kind/share rules are replaced by the 3D rules in blender3d/check.py.
+    pure = bool((spec.get("blender") or {}).get("pure"))
+    # Dec 27 (Vishnu): explainer styles are never forced. The count/kind/share quotas below only apply to reels that opt into the
+    # old studio style (no `blender` block and no `"fit_only": true`). Fit and relevance (below) always apply.
+    pure = pure or bool(spec.get("blender")) or bool(spec.get("fit_only"))
     # 1. how many studio scenes, how many kinds, repeats
-    if not STUDIO_MIN <= len(studio) <= STUDIO_MAX:
+    if not pure and not STUDIO_MIN <= len(studio) <= STUDIO_MAX:
         errors.append(f"{len(studio)} studio scenes; the rule is {STUDIO_MIN}-{STUDIO_MAX}")
     kinds = set().union(*[_kinds(x[0]["studio"]) for x in studio]) if studio else set()
-    if len(kinds) < KINDS_MIN:
+    if not pure and len(kinds) < KINDS_MIN:
         errors.append(f"studio kinds used: {sorted(kinds) or 'none'}; the rule is at least {KINDS_MIN}")
     seen = {}
     for s, li, lj, *_ in studio:
@@ -153,7 +159,7 @@ def check(spec, timing=None):
     covered = []  # intervals with a real visual
     for s, li, lj, t0, t1, words in spans:
         g = (s.get("graphic") or {}).get("type")
-        if s.get("studio") or (g and g not in TEXT_ONLY_GRAPHICS):
+        if s.get("studio") or s.get("bg") == "blender" or pure or (g and g not in TEXT_ONLY_GRAPHICS):
             covered.append((t0, t1))
             continue
         for it in s.get("map") or []:
@@ -182,7 +188,7 @@ def check(spec, timing=None):
                           f"\"{_spoken(L[ls[0]]['text'])[:60]}\"); max {BARE_MAX_S}s. Show what the line says.")
     if bare_total / body > BARE_SHARE_MAX:
         errors.append(f"{100 * bare_total / body:.0f}% of the reel shows nothing new (map/text only); max {100 * BARE_SHARE_MAX:.0f}%")
-    if studio_total / body < STUDIO_SHARE_MIN:
+    if not pure and studio_total / body < STUDIO_SHARE_MIN:
         errors.append(f"studio scenes fill {100 * studio_total / body:.0f}% of the reel; min {100 * STUDIO_SHARE_MIN:.0f}% "
                       f"(the crux must be shown animated, not told over the map)")
 
@@ -190,6 +196,7 @@ def check(spec, timing=None):
     for s, li, lj, t0, t1, words in spans:
         g = (s.get("graphic") or {}).get("type")
         what = ("STUDIO " + "+".join(sorted(_kinds(s["studio"])))) if s.get("studio") else \
+               ("3D (Blender)" if s.get("bg") == "blender" or pure else None) or \
                (f"graphic {g}" if g and g not in TEXT_ONLY_GRAPHICS else
                 (f"map, {len(s.get('map') or [])} item(s)" + (f" + {g} (text)" if g else "")))
         b = sum(max(0, min(t1, y) - max(t0, x)) for x, y in bare)

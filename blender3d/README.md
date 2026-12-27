@@ -56,7 +56,7 @@ Rules: put the `credits.txt` author line in the caption when a photo is visible 
 Add `"place": {"name": "Navapur railway station", "lat": 21.1667, "lon": 73.7833}` to the spec's `blender` block (optional: `radius` metres, default 3500; `datum`: "centre" (default, heights relative to the spot) or "river"; `near_m`/`far_m`: hand ground kept within near_m, real elevation beyond far_m, default 60/250; `queries`: extra Commons searches). No key = nothing changes.
 Call order for a pipeline: `python blender3d/placeref.py --spec SPEC --out DIR` (needs internet, ~30 s, safe to fail), then set `PLACE_DIR=DIR` for every `engine.py` chunk. blender-reel.yml does this already. Credit lines are in DIR/credits.txt. Make the ground `size` large (e.g. 1200) so the real hills show.
 ## Daily pipeline (Dec 27 2026)
-`reel.yml` now makes Blender 3D the default treatment. `blender3d/route.py` decides per spec: a `blender` block that passes `check.py`
+`reel.yml` now makes Blender 3D the default treatment. `pipeline/gate.py` decides per spec: a `blender` block that passes `check.py`
 and only uses prop kinds in `engine.py` goes to jobs `voice3d` (same Gemini voice) -> `render3d` (48-frame chunks, realistic look,
 120 min limit, fail-fast) -> `compose3d` (cards, captions, music, artifact `reel-<date>`, Telegram caption says "(3D)"). If any of
 those fail, or the spec has no usable block, the painted film path (`paint` -> `render`) runs as before and Telegram says so. Set
@@ -69,3 +69,7 @@ the materials `groundmat`, `concrete`, `steel`, `wood`, `rock`. Mood = the `blen
 Any download failure leaves the render pixel-identical to before (tested: unreachable host and `REALISM_ASSETS=0` both match the old render). Cost about +1 s per frame at 540 px.
 Tuning: `REALISM_LOOK='{"hdri_strength":1.2,"hdri_exposure":0.3,"hdri":false,"textures":false}'`. ambientCG is not used (its download redirects to a host the sandbox blocks).
 Optional eased camera: `"ease": true` in the `blender` block (or env `CAM_EASE=1`) uses 6 keys with smoothstep progress on orbit/dolly/fly shots. Default off.
+
+## Matka props and scene options (Dec 27 2026, `props_extra.py`)
+Kinds: `matka` (clay pot; `glazed`, `cut` cut-away with seeping droplets and pores, `sweat` {line, word} droplets pop on the wall, `stand`), `vapour` (rising wisps: `rad`, `rise`, `n`, `drift` [dx, dy] per cycle for wind, `alpha`, `size`),
+`rain`, `jug`, `spoon`, `sun`. Blender block option `"station": false` leaves out the Navapur lamp posts and masts. Camera fix: a shot's last key is now 3 frames before the next shot (it used to be overwritten, so close shots drifted to the next target), and camera keys are linear.

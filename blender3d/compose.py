@@ -180,6 +180,9 @@ def map_frame(cfg, t0, t1, t):
 class Reel:
     def __init__(self, work):
         self.work = work
+        sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+        import gate  # standing rules (pipeline/gate.py): a blocked spec is not composed
+        gate.require(os.path.join(work, "spec.json"))
         self.spec = json.load(open(os.path.join(work, "spec.json"), encoding="utf-8"))
         self.tm = json.load(open(os.path.join(work, "timing.json"), encoding="utf-8"))
         self.L = self.tm["lines"]

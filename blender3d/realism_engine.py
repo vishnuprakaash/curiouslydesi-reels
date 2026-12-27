@@ -157,6 +157,6 @@ def enhance(g):
     g2 = dict(g)
     g2["TL"] = [g["END"]]  # realism_scene.life only needs the reel's end time
     realism_scene.life(g2)
-    if not custom:
+    if not custom and g["BL"].get("station", True):  # platform lamp posts and masts: only for station scenes
         station(g)
     print("engine realism applied", flush=True)

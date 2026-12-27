@@ -21,6 +21,10 @@ on:
         description: "Send to Telegram"
         type: boolean
         default: true
+      reuse_run:
+        description: "Re-compose only: id of an earlier run whose voice and Blender chunks (still kept 3 days) are reused, so only the overlays/captions are redone (minutes, not hours). Use only when the spec's blender block and voice lines did not change."
+        required: false
+        default: ""
       attempt:
         description: "Try number (set by the automatic retry; leave as 1)"
         required: false
@@ -44,6 +48,7 @@ jobs:
       name: ${{ steps.pick.outputs.name }}
       film: ${{ steps.pick.outputs.film }}
       route: ${{ steps.pick.outputs.route }}
+      reuse: ${{ github.event.inputs.reuse_run }}
       ids: ${{ steps.pick.outputs.ids }}
     steps:
       - uses: actions/checkout@v4
@@ -51,6 +56,9 @@ jobs:
           fetch-depth: 2
       - name: Pick spec
         id: pick
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           SPEC="${{ github.event.inputs.spec }}"
           if [ -z "$SPEC" ] && [ "${{ github.event_name }}" = "push" ]; then
@@ -59,12 +67,15 @@ jobs:
           if [ -z "$SPEC" ]; then SPEC=$(ls specs/*.json | sort | tail -n 1); fi
           echo "spec=$SPEC" >> "$GITHUB_OUTPUT"
           echo "name=$(basename "$SPEC" .json)" >> "$GITHUB_OUTPUT"
-          # Dec 27: 3D (Blender) is the default treatment; the painted film style below is the fallback.
-          ROUTE=$(python3 blender3d/route.py "$SPEC")
-          if [ "${{ github.event.inputs.film }}" = "false" ]; then ROUTE=film; fi
+          # Dec 27: ONE gate decides the route before anything renders (pipeline/gate.py: the standing rules, for every renderer).
+          # mixed = Blender behind some scenes, studio/maps elsewhere; pure = Blender throughout (needs a stated reason);
+          # film = painted style, old = map + studio style; blocked = a rule is broken or the route has no adapter: nothing renders, Telegram says why.
+          ROUTE=$(python3 pipeline/gate.py "$SPEC" --alert | tail -n 1) || ROUTE=blocked
+          case "$ROUTE" in old|film|mixed|pure) ;; *) ROUTE=blocked ;; esac   # fail closed: unknown output or a crash = blocked
+          if [ "$ROUTE" != "blocked" ] && [ "${{ github.event.inputs.film }}" = "false" ]; then ROUTE=old; fi
           echo "route=$ROUTE" >> "$GITHUB_OUTPUT"
           IDS=$(python3 pipeline/film_paint.py ids "$SPEC" 2>/dev/null || echo "[]")
-          if [ "$IDS" = "[]" ] || [ "${{ github.event.inputs.film }}" = "false" ]; then
+          if [ "$IDS" = "[]" ] || [ "$ROUTE" = "old" ] || [ "$ROUTE" = "mixed" ] || [ "$ROUTE" = "blocked" ]; then
             echo "film=" >> "$GITHUB_OUTPUT"; echo 'ids=["-"]' >> "$GITHUB_OUTPUT"
           else
             echo "film=yes" >> "$GITHUB_OUTPUT"; echo "ids=$IDS" >> "$GITHUB_OUTPUT"
@@ -75,7 +86,7 @@ jobs:
   # Any failure here only means the painted film style below runs instead (it needs the spec's `film` block too).
   voice3d:
     needs: plan
-    if: needs.plan.outputs.route == 'blender'
+    if: ${{ (needs.plan.outputs.route == 'mixed' || needs.plan.outputs.route == 'pure') && needs.plan.outputs.reuse == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     outputs:
@@ -121,15 +132,9 @@ jobs:
           python pipeline/voice.py out/$NAME --voice M1 --speed 1.05 --max 90
           ls -la out/$NAME
       - id: chunks
-        name: Plan the render chunks, 48 frames each (96 hit the 90 min limit on Dec 26)
+        name: Plan the render chunks (only the frames that need Blender; 48 frames each, 96 hit the 90 min limit on Dec 26)
         run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
-          d = json.load(open(f"out/{os.environ['NAME']}/timing.json"))["duration"] + 1.0
-          n = round(d * 24)
-          ch = [{"i": k, "s": s, "e": min(n, s + 48)} for k, s in enumerate(range(0, n, 48))]
-          print("chunks=" + json.dumps(ch))
-          PY
+          echo "chunks=$(python3 blender3d/plan_chunks.py out/$NAME)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: voice3d-${{ github.run_id }}
@@ -137,6 +142,8 @@ jobs:
             out/${{ env.NAME }}/spec.json
             out/${{ env.NAME }}/timing.json
             out/${{ env.NAME }}/voice.wav
+            out/${{ env.NAME }}/chunks.json
+            out/${{ env.NAME }}/place
           retention-days: 3
 
   render3d:
@@ -168,7 +175,13 @@ jobs:
           retry pip install -q bpy numpy pillow
       - name: Render frames ${{ matrix.chunk.s }} to ${{ matrix.chunk.e }} (realistic look, the engine default)
         run: |
-          python blender3d/engine.py --work out/$NAME --spec $SPEC --res 720 --samples 24 --start ${{ matrix.chunk.s }} --end ${{ matrix.chunk.e }} 2>&1 | grep -E "^frame|Error|Traceback"
+          if [ -f out/$NAME/place/place.json ]; then export PLACE_DIR=$PWD/out/$NAME/place; fi
+          if python3 -c "import json,os,sys; sys.exit(0 if json.load(open(os.environ['SPEC']))['blender'].get('legacy_scene') else 1)"; then
+            # the hand-built Chenab scene (same render settings); every other topic uses engine.py
+            python blender3d/scene.py --work out/$NAME --res 720 --samples 24 --start ${{ matrix.chunk.s }} --end ${{ matrix.chunk.e }} 2>&1 | grep -E "^frame|Error|Traceback"
+          else
+            python blender3d/engine.py --work out/$NAME --spec $SPEC --res 720 --samples 24 --start ${{ matrix.chunk.s }} --end ${{ matrix.chunk.e }} 2>&1 | grep -E "^frame|Error|Traceback"
+          fi
           test "$(ls out/$NAME/bl | wc -l)" -ge "$(( ${{ matrix.chunk.e }} - ${{ matrix.chunk.s }} ))"
       - name: Pack the frames into one video
         run: |
@@ -183,6 +196,7 @@ jobs:
 
   compose3d:
     needs: [plan, voice3d, render3d]
+    if: ${{ needs.plan.outputs.route == 'pure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -323,8 +337,8 @@ jobs:
 
   # 3. The reel itself: film style when every painting arrived, otherwise the old studio style.
   render:
-    needs: [plan, paint, compose3d]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.compose3d.result != 'success' }}
+    needs: [plan, paint, voice3d, render3d, compose3d]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.route != 'blocked' && needs.compose3d.result != 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 100
     outputs:
@@ -351,6 +365,24 @@ jobs:
         with:
           pattern: film-${{ github.run_id }}-*
           path: out/${{ needs.plan.outputs.name }}/film_img
+          merge-multiple: true
+
+      # Mixed 3D route: reuse the voice (same timings the Blender shots were planned on) and lay the Blender chunks under the scenes marked bg: blender.
+      # If the 3D jobs failed, nothing is downloaded and those scenes fall back to the satellite map (the old style), so a reel still ships.
+      - name: Voice from the 3D jobs (mixed route)
+        if: needs.plan.outputs.route == 'mixed' && needs.voice3d.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: voice3d-${{ github.run_id }}
+          path: out/${{ needs.plan.outputs.name }}
+      - name: Blender chunks (mixed route)
+        if: needs.plan.outputs.route == 'mixed' && needs.render3d.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk3d-${{ github.run_id }}-*
+          path: out/${{ needs.plan.outputs.name }}/chunks
           merge-multiple: true
 
       - name: Free disk space (Dec 19 render died with "No space left on device")
@@ -406,11 +438,38 @@ jobs:
             https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model_quantized.onnx
           ls -la ~/film-models
 
-      - name: Note that the 3D route fell back to the painted style
-        if: needs.plan.outputs.route == 'blender'
+      - name: Reuse an earlier run's voice (re-compose only)
+        if: needs.plan.outputs.route == 'mixed' && needs.plan.outputs.reuse != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: voice3d-${{ needs.plan.outputs.reuse }}
+          run-id: ${{ needs.plan.outputs.reuse }}
+          github-token: ${{ github.token }}
+          path: out/${{ needs.plan.outputs.name }}
+      - name: Reuse that run's Blender chunks (re-compose only)
+        if: needs.plan.outputs.route == 'mixed' && needs.plan.outputs.reuse != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk3d-${{ needs.plan.outputs.reuse }}-*
+          run-id: ${{ needs.plan.outputs.reuse }}
+          github-token: ${{ github.token }}
+          path: out/${{ needs.plan.outputs.name }}/chunks
+          merge-multiple: true
+      - name: Use the CURRENT spec with the reused voice
+        if: needs.plan.outputs.route == 'mixed' && needs.plan.outputs.reuse != ''
+        run: cp "${{ needs.plan.outputs.spec }}" "out/${{ needs.plan.outputs.name }}/spec.json"
+
+      - name: Blender footage under the scenes (mixed route), or a note that the 3D part fell back
+        if: needs.plan.outputs.route == 'mixed' || needs.plan.outputs.route == 'pure'
         run: |
-          mkdir -p out/${{ steps.pick.outputs.name }}
-          echo "3D result: ${{ needs.compose3d.result }} (run ${{ github.run_id }})." > out/${{ steps.pick.outputs.name }}/blender_failed
+          D=out/${{ steps.pick.outputs.name }}
+          mkdir -p $D
+          if [ "${{ needs.plan.outputs.route }}" = "mixed" ] && { [ "${{ needs.render3d.result }}" = "success" ] || [ -n "${{ needs.plan.outputs.reuse }}" ]; }; then
+            python3 -m pip install -q numpy
+            python3 blender3d/assemble.py $D && echo "3d-mixed" > $D/blender_used
+          else
+            echo "3D result: voice ${{ needs.voice3d.result }}, render ${{ needs.render3d.result }}, compose ${{ needs.compose3d.result }}; the scenes marked for Blender show the map instead (run ${{ github.run_id }})." > $D/blender_failed
+          fi
 
       - name: Make the reel
         id: make
@@ -426,6 +485,7 @@ jobs:
           GEMINI_VOICE: Charon
           GEMINI_STYLE: "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REEL_NO_FILM: ${{ needs.plan.outputs.route == 'mixed' && '1' || '' }}
         run: |
           rc=0
           python pipeline/make_reel.py "${{ steps.pick.outputs.spec }}" --no-deliver || rc=$?
