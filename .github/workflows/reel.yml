@@ -130,6 +130,11 @@ jobs:
           ch = [{"i": k, "s": s, "e": min(n, s + 48)} for k, s in enumerate(range(0, n, 48))]
           print("chunks=" + json.dumps(ch))
           PY
+      # Once for all chunks, so every chunk sees the same terrain and photos. Only does anything when the spec has blender.place.
+      - name: Real-place pack (elevation, satellite colour, Commons photos; safe to fail)
+        run: |
+          pip install -q numpy pillow
+          python blender3d/placeref.py --spec $SPEC --out out/$NAME/place || echo "place pack failed: the render continues without it"
       - uses: actions/upload-artifact@v4
         with:
           name: voice3d-${{ github.run_id }}
@@ -137,6 +142,7 @@ jobs:
             out/${{ env.NAME }}/spec.json
             out/${{ env.NAME }}/timing.json
             out/${{ env.NAME }}/voice.wav
+            out/${{ env.NAME }}/place
           retention-days: 3
 
   render3d:
@@ -168,6 +174,7 @@ jobs:
           retry pip install -q bpy numpy pillow
       - name: Render frames ${{ matrix.chunk.s }} to ${{ matrix.chunk.e }} (realistic look, the engine default)
         run: |
+          if [ -f out/$NAME/place/place.json ]; then export PLACE_DIR=$PWD/out/$NAME/place; fi
           if python3 -c "import json,os,sys; sys.exit(0 if json.load(open(os.environ['SPEC']))['blender'].get('legacy_scene') else 1)"; then
             # the hand-built Chenab scene (same render settings); every other topic uses engine.py
             python blender3d/scene.py --work out/$NAME --res 720 --samples 24 --start ${{ matrix.chunk.s }} --end ${{ matrix.chunk.e }} 2>&1 | grep -E "^frame|Error|Traceback"
