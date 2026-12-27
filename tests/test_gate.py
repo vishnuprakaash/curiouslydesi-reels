@@ -140,6 +140,17 @@ def test_rules_catch_the_known_failures():
     r, why = verdict(s)
     if r != "blocked" or not any("not in frame" in w for w in why):
         fail("a shot that does not show its subject must be blocked")
+    s = copy.deepcopy(spec)   # animation on top of the hook text (what the Dec 27 Matka render did)
+    s["scenes"][0]["show"] = [{"icon": "x", "label": "CLAY", "at": "clay"}, {"icon": "y", "label": "MATKA", "at": "matka"}, {"icon": "z", "label": "WATER", "at": "water"}]
+    s["scenes"][0]["show_y"] = 560
+    r, why = verdict(s)
+    if r != "blocked" or not any("hook text" in w for w in why):
+        fail("a pictogram over the hook text must be blocked")
+    s = copy.deepcopy(spec)   # a layout with no text-zone map fails closed
+    s["layout"] = "landscape_16x9"
+    r, why = verdict(s)
+    if r != "blocked" or not any("text-zone map" in w for w in why):
+        fail("a layout without text zones must be blocked")
     s = copy.deepcopy(spec)   # pure Blender without a reason
     s["blender"]["pure"] = True
     for sc in s["scenes"]:
