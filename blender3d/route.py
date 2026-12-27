@@ -15,6 +15,10 @@ def engine_kinds():
     src = open(os.path.join(HERE, "engine.py"), encoding="utf-8").read()
     kinds = set(re.findall(r'"(\w+)":\s*p_\w+', src))
     kinds |= set(re.findall(r'KINDS\["(\w+)"\]\s*=', src))
+    extra = os.path.join(HERE, "props_extra.py")
+    if os.path.exists(extra):
+        m = re.search(r"KINDS\.update\(\{(.*?)\}\)", open(extra, encoding="utf-8").read(), re.S)
+        kinds |= set(re.findall(r'"(\w+)":', m.group(1))) if m else set()
     return kinds
 
 

@@ -69,3 +69,7 @@ the materials `groundmat`, `concrete`, `steel`, `wood`, `rock`. Mood = the `blen
 Any download failure leaves the render pixel-identical to before (tested: unreachable host and `REALISM_ASSETS=0` both match the old render). Cost about +1 s per frame at 540 px.
 Tuning: `REALISM_LOOK='{"hdri_strength":1.2,"hdri_exposure":0.3,"hdri":false,"textures":false}'`. ambientCG is not used (its download redirects to a host the sandbox blocks).
 Optional eased camera: `"ease": true` in the `blender` block (or env `CAM_EASE=1`) uses 6 keys with smoothstep progress on orbit/dolly/fly shots. Default off.
+
+## Matka props and scene options (Dec 27 2026, `props_extra.py`)
+Kinds: `matka` (clay pot; `glazed`, `cut` cut-away with seeping droplets and pores, `sweat` {line, word} droplets pop on the wall, `stand`), `vapour` (rising wisps: `rad`, `rise`, `n`, `drift` [dx, dy] per cycle for wind, `alpha`, `size`),
+`rain`, `jug`, `spoon`, `sun`. Blender block option `"station": false` leaves out the Navapur lamp posts and masts. Camera fix: a shot's last key is now 3 frames before the next shot (it used to be overwritten, so close shots drifted to the next target), and camera keys are linear.
