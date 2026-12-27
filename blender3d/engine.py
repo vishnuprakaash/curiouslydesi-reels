@@ -24,7 +24,8 @@ ap.add_argument("--work", required=True)
 ap.add_argument("--spec", required=True)
 ap.add_argument("--start", type=int, default=0)
 ap.add_argument("--end", type=int, default=0)
-ap.add_argument("--res", type=int, default=720)
+ap.add_argument("--res", type=int, default=720, help="portrait: width in px (height = 16/9 of it); landscape: HEIGHT in px (width = 16/9 of it)")
+ap.add_argument("--aspect", default="portrait", help="portrait (reels, 9:16) | landscape (YouTube long-form, 16:9)")
 ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--still", default="")
 ap.add_argument("--keys", default="")
@@ -795,8 +796,12 @@ except Exception:
 S.cycles.max_bounces = 3
 S.cycles.use_adaptive_sampling = True
 S.cycles.adaptive_threshold = 0.05
-S.render.resolution_x = A.res
-S.render.resolution_y = int(round(A.res * 16 / 9 / 2)) * 2
+if A.aspect == "landscape":  # 16:9 long-form: 720 -> 1280x720, the same pixel count (and render cost) as 720x1280
+    S.render.resolution_x = int(round(A.res * 16 / 9 / 2)) * 2
+    S.render.resolution_y = A.res
+else:
+    S.render.resolution_x = A.res
+    S.render.resolution_y = int(round(A.res * 16 / 9 / 2)) * 2
 S.render.fps = FPS
 S.frame_start, S.frame_end = 1, F(END)
 S.view_settings.view_transform = "Standard"
