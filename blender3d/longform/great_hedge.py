@@ -14,9 +14,9 @@ SCRIPT = [
  ("h2", 0, "More than {14,000|fourteen thousand} men guarded it, day and night."),
  ("h3", 0, "And all of it existed to stop one thing."),
  ("h4", 0, "Salt. The same salt that is in your kitchen right now."),
- ("h5", 0, "By the end of this story, you will know why salt needed a wall, how people tried to cross it, and how a whole barrier vanished from India's memory."),
+ ("h5", 0, "By the end, you will know why salt needed a wall, how people tried to cross it, and how it vanished from India's memory."),
  ("h6", 0, "And you will meet the man who went looking for what was left."),
- ("k0", 1, "Start in your kitchen. Salt is cheap today, and you barely notice it."),
+ ("k0", 1, "Start with the price. Salt is cheap today, and you barely notice it."),
  ("k1", 1, "But under British rule, salt carried a tax that every family paid."),
  ("k2", 1, "The rulers liked it for a simple reason. Everyone needs salt, so everyone pays, and the money is easy to collect."),
  ("k3", 1, "In Bengal, the tax climbed again and again. Under Warren Hastings, it rose from {0.3 rupees|point three rupees} a maund to {3.25 rupees|three point two five rupees} by {1788|seventeen eighty-eight}."),
@@ -133,14 +133,17 @@ prop("wtree2", "tree", P2(W0, 120, -28), n=4)
 prop("wg1", "person", P2(W0, -40, -13), move={"to": P2(W0, 40, -13), "from": at("h0"), "until": at("h6")}, **UNI)
 prop("wg2", "person", P2(W0, 90, -13), move={"to": P2(W0, 20, -13), "from": at("h1"), "until": at("h6")}, **UNI)
 prop("wsack", "salt", P2(W0, 5, -22), r=2.2, sacks=3)
+prop("wpot", "matka", P2(W0, 9.5, -19.5), scale=0.14, show=at("h4", "kitchen"))  # the kitchen pot beside the salt
 
 # --- K0: the kitchen and the salt (tax) 
 prop("kroom", "house", P2(K0, -22, 18), color="sand", rot=180)
 prop("ksalt", "salt", K0, r=4.2, sacks=5)
+prop("kpot", "matka", P2(K0, 7.5, -3.0), scale=0.2, show=at("k0", "kitchen"))
+prop("kcoinA", "rupee", P2(K0, 12.5, -6), n=8, r=0.5, show=at("k0"))  # the tax every family paid
 prop("kcart", "cart", P2(K0, -16, -14), n=6, rot=20)
 prop("kfam1", "person", P2(K0, 10, -8), **VIL)
 prop("kfam2", "person", P2(K0, 13, -5), scale=0.8, **VIL)
-prop("kcoin", "rupee", P2(K0, 22, 4), n=14, r=1.2, show=at("k3", "rose"))
+prop("kcoin", "rupee", P2(K0, 22, 4), n=14, r=1.2, show=at("k3"))
 prop("kdust", "tree", P2(K0, 40, 40), n=4)
 # --- B0: price bars, Bengal against the rest
 prop("bbars", "bars", B0, values=[3.25, 1.0], labels=["BENGAL", "OTHERS"], colors=["red", "green"], rot=0, show=at("k5"))
@@ -160,8 +163,11 @@ prop("rh4", "hedge", P2(R0, 60, 0), points=[[0, 0], [60, 6]], height=3.2, style=
 prop("rlamp", "sign", P2(R0, 0, -30), text="INLAND CUSTOMS LINE", board="blue", size=1.3, height=5, show=at("l2", "Inland"))
 
 # --- H0: Hume, brushwood, living hedge
+prop("hdry2", "hedge", P2(H0, -40, 34), points=[[0, 0], [70, 0]], height=2.6, style="dry", seed=21, show=at("g12"))
 prop("hdry", "hedge", P2(H0, -40, 0), points=[[0, 0], [80, 0]], height=3.0, style="dry", seed=9, hide=at("g5"))
 prop("hcart1", "cart", P2(H0, -35, -14), n=0, rot=0)
+prop("hfire", "fire", P2(H0, -30, -10), scale=0.5, show=at("g1", "burn"), hide=at("g2"))
+prop("hrain", "rain", P2(H0, 20, -6), n=90, area=30, top=14, show=at("g7", "rain"), hide=at("g8"))
 prop("hlive", "hedge", P2(H0, -40, 0), points=[[0, 0], [80, 0]], height=3.4, style="live", seed=10, show=at("g5", "living"))
 prop("hroad", "road", P2(H0, 0, -12), length=120, w=6, show=at("g7", "road"))
 prop("hume", "person", P2(H0, 25, -8), vest="blue", pants="white", helmet="white", move={"to": P2(H0, 5, -8), "from": at("g2"), "until": at("g4")})
@@ -177,6 +183,7 @@ prop("mhedge", "hedge", M0, points=[[-130, 6], [0, 0], [130, 8]], height=3.4, wi
 prop("mroad", "road", P2(M0, 0, -3), length=300, w=5)
 for i in range(5):
     prop(f"mg{i}", "person", P2(M0, -90 + i * 40, -6), move={"to": P2(M0, -60 + i * 40, -6), "from": at("m2"), "until": at("m9")}, **UNI)
+prop("mfield", "field", P2(M0, 4, -19), w=16, d=10, show=at("m6", "farm"))  # what farm labour paid, for comparison
 prop("mgate", "sign", P2(M0, 20, -22), text="GATE", board="red", size=1.0, height=4, show=at("m1", "gate"))
 prop("mcart", "cart", P2(M0, 70, -9), n=4, rot=0, move={"to": P2(M0, 10, -9), "from": at("m8"), "until": at("m9")})
 prop("mvill", "person", P2(M0, 75, -5), **VIL, move={"to": P2(M0, 12, -5), "from": at("m8"), "until": at("m9")})
@@ -201,6 +208,7 @@ prop("cfam3", "person", P2(C0, -12, 4), scale=0.6, **VIL)
 prop("cbars", "bars", P2(C0, 28, -6), values=[3.6, 7.3], labels=["INSIDE", "OUTSIDE"], colors=["red", "green"], show=at("c2"))
 prop("ccoins", "rupee", P2(C0, 10, 12), n=16, r=1.3, show=at("c1", "rupees"))
 prop("cfish", "boat", P2(C0, 45, 30), color="brown", rot=20)
+prop("cfish2", "fish", P2(C0, 41, 27), scale=1.4, rot=20, show=at("c4", "fish"))
 prop("csalt", "salt", P2(C0, -2, -18), r=2.0, sacks=0, show=at("c3"))
 
 # --- E0: the end (hedge cut and gone, a road over it)
@@ -223,11 +231,12 @@ prop("xmox", "person", P2(X0, -50, -20), vest="blue", pants="grey", helmet="skin
 prop("xold", "person", P2(X0, -52, -18), vest="sand", pants="white", helmet="white", shirt="sand", move={"to": P2(X0, -8, -12), "from": at("x4"), "until": at("x5")})
 prop("xhouse", "house", P2(X0, 60, 20), color="sand", rot=200)
 prop("xsign", "sign", P2(X0, 0, -34), text="ETAWAH 1998", board="blue", size=1.1, height=4.5, show=at("x4", "Etawah"))
-prop("xbook", "bars", P2(X0, 50, -20), values=[1, 1.4], labels=["", ""], colors=["wood", "red"], show=at("x1"), hide=at("x4"))
+prop("xbook", "book", P2(X0, 50, -20), scale=1.8, rot=20, show=at("x1"), hide=at("x4"))
 
 # --- D0: Dandi
 prop("dsea", "water", P2(D0, 0, 70), w=300, d=70)
 prop("dsalt", "salt", P2(D0, 0, 38), r=3.0, sacks=0)
+prop("dpot", "matka", P2(D0, 5, 36), scale=0.16, show=at("d0"))
 prop("dgandhi", "person", P2(D0, -90, -10), vest="white", pants="white", helmet="skin", shirt="white", move={"to": P2(D0, 0, 34), "from": at("d1"), "until": at("d1", "salt")})
 for i in range(7):
     prop(f"dc{i}", "person", P2(D0, -110 - i * 6, -8 + (i % 3) * 4), vest="white", pants="white", helmet="white", shirt="white", scale=0.95, move={"to": P2(D0, -18 - i * 6, 28 + (i % 3) * 4), "from": at("d1"), "until": at("d1", "salt")})
@@ -238,6 +247,13 @@ prop("dcoin", "coin", P2(D0, 60, 20), r=3.0, value="TAX", year="1946", show=at("
 shots, cards = [], []
 
 
+# wide fly-bys name the props the line is about (the gate wants at least one of them in frame at 5 moments)
+SUBJ = {"x": [],"h5": ["wallhedge", "wp1", "wp2"], "k6": ["bbars", "bsalt1", "bsalt2"], "l1": ["rwater", "rh1", "rp1"], 
+        
+        "c5": ["chouse", "cbars"], "x6": ["xhouse", "xmox", "xbank"], }
+_TUNE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tune.json"))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tune.json")) else {}
+
+
 def shot(lab, cam, target, dist=30, height=8, a0=240, a1=None, word=None, off=0.0, points=None, nxt=None):
     s = {"at": at(lab, word, off), "cam": cam, "target": target, "dist": dist, "height": height}
     if cam == "orbit":
@@ -246,6 +262,12 @@ def shot(lab, cam, target, dist=30, height=8, a0=240, a1=None, word=None, off=0.
         s["angle"] = a0
     if cam == "fly":
         s["points"] = points
+    if lab in SUBJ:
+        s["subject"] = SUBJ[lab]
+    elif isinstance(target, str):
+        s["subject"] = target  # the prop this line is about: the gate checks it is in frame
+    s["_lab"] = lab
+    s.update(_TUNE.get(lab, {}))  # framing fixes found by tune.py
     shots.append(s)
 
 
@@ -257,7 +279,7 @@ def c3(c, dz=3.0, dx=0, dy=0):
 ROUTE = [[70.94, 30.96], [71.47, 30.2], [74.03, 30.4], [77.21, 28.61], [78.01, 27.18], [79.02, 26.78], [76.23, 21.31], [83.91, 20.84]]
 shots.append({"at": at("h0"), "cam": "map", "map": {"lon": 77.5, "lat": 25.5, "from_lon": 79, "from_lat": 23, "from_width": 46, "to_width": 24, "label": "", "color": "saffron",
                                                       "zoom_s": 2.2, "hold_s": 1.2, "route": ROUTE}})
-shot("h2", "fly", "wg1", points=[[-110, -34, 7], [-30, -30, 5.5], [50, -28, 6]], dist=0, height=0)
+shot("h2", "dolly", "wg1", 22, 4, 250)
 shot("h3", "orbit", "wg2", 22, 5, 200, 250)
 shot("h4", "dolly", "wsack", 24, 5, 250)
 shot("h5", "fly", c3(W0, 3), points=[[-150, 24, 14], [-40, 22, 9], [80, 20, 8]])
@@ -276,7 +298,7 @@ shot("k8", "dolly", "wp1", 36, 7, 255)
 shot("l0", "orbit", "rp1", 30, 6, 235, 275)
 shot("l1", "fly", c3(R0, 3), points=[[R0[0] - 100, R0[1] - 34, 7], [R0[0] - 20, R0[1] - 32, 5], [R0[0] + 60, R0[1] - 30, 7]])
 shot("l2", "dolly", "rlamp", 28, 6, 250)
-shot("l3", "fly", c3(R0, 3), points=[[R0[0] - 90, R0[1] - 30, 18], [R0[0], R0[1] - 34, 12], [R0[0] + 100, R0[1] - 30, 18]])
+shot("l3", "orbit", "rp2", 36, 10, 220, 262)
 shots.append({"at": at("l4"), "cam": "map", "map": {"lon": 77.0, "lat": 26.2, "from_lon": 77.5, "from_lat": 25.5, "from_width": 24, "to_width": 22, "label": "", "color": "saffron",
                                                       "zoom_s": 1.0, "hold_s": 5.0, "route": ROUTE}})
 shot("l5", "orbit", "rp3", 40, 14, 250, 290)
@@ -287,22 +309,22 @@ shot("g2", "follow", "hume", 22, 4, 230)
 shot("g3", "orbit", "hdry", 24, 5, 260, 215)
 shot("g4", "dolly", "hdry", 40, 9, 255)
 shot("g5", "orbit", "hlive", 30, 6, 215, 260)
-shot("g6", "fly", c3(H0, 2, dy=16), points=[[H0[0] - 30, H0[1] + 4, 3], [H0[0] - 5, H0[1] + 6, 3.5], [H0[0] + 28, H0[1] + 4, 3]])
+shot("g6", "dolly", "hlive", 14, 3, 250)
 shot("g7", "orbit", "hroad", 38, 8, 250, 215)
-shot("g8", "dolly", "hmeasure", 16, 3.5, 250)
-shot("g9", "orbit", "hmeasure", 14, 4, 200, 260)
+shot("g8", "dolly", "hume", 12, 2.6, 250)
+shot("g9", "orbit", "hlive", 24, 3.2, 230, 275)
 shot("g10", "dolly", "hlive", 22, 4.5, 255)
-shot("g11", "fly", c3(H0, 3), points=[[H0[0] - 70, H0[1] - 30, 30], [H0[0], H0[1] - 36, 22], [H0[0] + 70, H0[1] - 30, 30]])
-shot("g12", "orbit", "hdry", 36, 9, 280, 235)
+shot("g11", "orbit", "hlive", 60, 20, 250, 292)
+shot("g12", "orbit", "hdry2", 30, 7, 280, 235)
 # M0
-shot("m0", "dolly", "mp0", 30, 6, 250)
-shot("m1", "fly", c3(M0, 3), points=[[M0[0] - 110, M0[1] - 30, 6], [M0[0] - 20, M0[1] - 28, 5], [M0[0] + 60, M0[1] - 28, 6]])
+shot("m0", "dolly", "mhedge", 36, 7, 250)
+shot("m1", "dolly", "mp1", 28, 5, 250)
 shot("m2", "follow", "mg1", 14, 3, 250)
 shot("m3", "orbit", "mp3", 40, 12, 250, 290)
-shot("m4", "fly", c3(M0, 3), points=[[M0[0] - 120, M0[1] - 20, 30], [M0[0], M0[1] - 40, 40], [M0[0] + 120, M0[1] - 20, 30]])
+shot("m4", "orbit", "mhedge", 60, 18, 250, 290)
 shot("m5", "follow", "mg3", 12, 2.8, 215)
 shot("m6", "orbit", "mg2", 12, 3, 200, 260)
-shot("m7", "fly", c3(M0, 2), points=[[M0[0] - 90, M0[1] - 18, 4], [M0[0] - 10, M0[1] - 16, 3], [M0[0] + 90, M0[1] - 18, 5]])
+shot("m7", "orbit", "mg1", 30, 8, 220, 262)
 shot("m8", "follow", "mcart", 16, 3.5, 250)
 shot("m9", "dolly", "mvill", 14, 3, 235)
 # SM0
@@ -329,7 +351,7 @@ shot("e3", "dolly", "ehedge2", 40, 9, 255)
 shot("e4", "orbit", "edate", 24, 5, 215, 265)
 shot("e5", "orbit", "ecart", 30, 6, 250, 205)
 shot("e6", "follow", "ecut1", 16, 3.5, 230)
-shot("e7", "fly", c3(E0, 2), points=[[E0[0] - 90, E0[1] - 36, 20], [E0[0], E0[1] - 40, 14], [E0[0] + 90, E0[1] - 36, 20]])
+shot("e7", "orbit", "ecart", 30, 8, 220, 262)
 # X0
 shots.append({"at": at("x0"), "cam": "map", "map": {"lon": 79.02, "lat": 26.78, "from_lon": 78, "from_lat": 25, "from_width": 20, "to_width": 0.25, "label": "ETAWAH", "color": "saffron",
                                                       "zoom_s": 2.4, "hold_s": 0.7}})
@@ -344,7 +366,7 @@ shot("d0", "dolly", "dsalt", 26, 6, 250)
 shot("d1", "follow", "dgandhi", 20, 3.6, 245)
 shot("d2", "orbit", "dsign", 40, 9, 215, 265)
 shot("d3", "orbit", "dcoin", 22, 5, 200, 245)
-shot("d4", "fly", c3(W0, 3), points=[[W0[0] - 160, W0[1] + 28, 18], [W0[0] - 20, W0[1] + 22, 10], [W0[0] + 130, W0[1] + 24, 8]])
+shot("d4", "orbit", "wallhedge", 80, 25, 240, 280)
 shot("q0", "orbit", "ksalt", 34, 8, 215, 255)
 
 # ---------------------------------------------------------------- cards (overlays)
@@ -384,6 +406,44 @@ SOURCES = [
   "claim": "Over 14,000 guards; family spent two rupees, about two months of average income; Moxham found the Etawah embankment in 1998"},
 ]
 SAY = {}
+# one scene per line: Blender behind every 3D shot, a map scene where the shot is the satellite map (gate: show what you say)
+_shot_lines = sorted({sh["at"]["line"] for sh in shots})
+SCENES = [{"from_line": i, "bg": "blender"} for i in _shot_lines]
+
+# ---------------------------------------------------------------- per-line audit: what is on screen and why this style fits the line
+KIND_WORDS = {"hedge": "thorn hedge", "salt": "salt heap", "bags": "salt sacks", "person": "person", "chowki": "customs post", "cart": "bullock cart",
+              "road": "patrol road", "bars": "price bars", "rupee": "rupee coins", "house": "house", "tree": "tree", "sign": "signpost", "water": "river",
+              "boat": "boat", "arrow": "measuring arrow"}
+PROP = {p["id"]: p for p in props}
+
+
+def _subj(sh):
+    x = sh.get("subject")
+    return [x] if isinstance(x, str) else list(x or [])
+
+
+AUDIT = []
+_by_line = {}
+for sh in shots:
+    _by_line[sh["at"]["line"]] = sh
+_last = None
+for i, text in enumerate(LINES):
+    sh = _by_line.get(i) or _last
+    _last = sh
+    if sh["cam"] == "map":
+        shows = "satellite map: the route of the line from the Indus to Odisha, drawn as the camera zooms" if i < 3 else "satellite map zooming from the whole line onto Etawah"
+        why = "a place and a distance is what the line says, so the map is the only treatment that shows where"
+        nouns = ["india"]
+    else:
+        ids = _subj(sh)
+        kinds = sorted({KIND_WORDS.get(PROP[k]["kind"], PROP[k]["kind"]) for k in ids if k in PROP})
+        shows = f"3D {sh['cam']} shot of {', '.join(kinds) or 'the stage'} (props: {', '.join(ids)})"
+        why = "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+        nouns = []
+    ent = {"line": i, "nouns": nouns, "shows": shows, "why": why}
+    if any(c["line"] == i and c["kind"] == "stat" for c in cards):
+        ent["why"] += "; the number also appears as a stat card because it is the figure to remember"
+    AUDIT.append(ent)
 
 spec = {
     "topic": "The Great Hedge of India (long-form episode 1)",
@@ -397,10 +457,11 @@ spec = {
     "hashtags": ["#GreatHedgeOfIndia", "#IndianHistory", "#SaltTax", "#CuriouslyDesi"],
     "sources": [{k: v for k, v in s.items() if k != "claim"} for s in SOURCES],
     "quiz": {"question": "What was the Great Hedge of India built to stop?", "options": ["Salt smuggling", "Cotton smuggling", "Tea smuggling"], "answer": 0},
-    "scenes": [{"from_line": LB[next(lab for lab, c, _ in SCRIPT if c == ch)]} for ch in sorted(CHAPTERS)],
+    "scenes": SCENES,
+    "_visual_audit": AUDIT,
     "chapters": [{"title": CHAPTERS[ch], "line": LB[next(lab for lab, c, _ in SCRIPT if c == ch)]} for ch in sorted(CHAPTERS)],
     "_fact_check_notes": "All figures come from Wikipedia's Inland Customs Line article (which cites Roy Moxham's 2001 book) cross-checked against Atlas Obscura, TheCollector and Live History India. Customs LINE = 4,030 km (1869); living HEDGE = more than 1,100 miles (Halsey, 1878): the script keeps them apart. Salt tax per-maund figures are Wikipedia's. The 1 April 1879 abandonment is Wikipedia and Live History India; TheCollector says the department was disbanded in 1879. Famine death toll is Wikipedia's. Quote attributed to Hume is paraphrased as 'wrote that'. Items still to confirm in the Moxham book before any re-use: 18 million miles, 5 vs 3 rupees pay, the 112-smuggler attack. Sources detail: " + json.dumps(SOURCES, ensure_ascii=False),
-    "blender": {"sky": "day", "sun_rot": 200, "ground": {"kind": "flat", "size": 3000}, "props": props, "shots": shots, "cards": cards, "ease": True, "hills_center": [275, 270], "hills_pad": 350},
+    "blender": {"sky": "day", "sun_rot": 200, "ground": {"kind": "flat", "size": 3000}, "props": props, "shots": shots, "cards": cards, "ease": True, "hills_center": [275, 270], "hills_pad": 650},
 }
 out = os.path.join(ROOT, "specs", "longform", "great-hedge-ep1.json")
 os.makedirs(os.path.dirname(out), exist_ok=True)

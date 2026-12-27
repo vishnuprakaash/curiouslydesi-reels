@@ -15,9 +15,9 @@
   "More than {14,000|fourteen thousand} men guarded it, day and night.",
   "And all of it existed to stop one thing.",
   "Salt. The same salt that is in your kitchen right now.",
-  "By the end of this story, you will know why salt needed a wall, how people tried to cross it, and how a whole barrier vanished from India's memory.",
+  "By the end, you will know why salt needed a wall, how people tried to cross it, and how it vanished from India's memory.",
   "And you will meet the man who went looking for what was left.",
-  "Start in your kitchen. Salt is cheap today, and you barely notice it.",
+  "Start with the price. Salt is cheap today, and you barely notice it.",
   "But under British rule, salt carried a tax that every family paid.",
   "The rulers liked it for a simple reason. Everyone needs salt, so everyone pays, and the money is easy to collect.",
   "In Bengal, the tax climbed again and again. Under Warren Hastings, it rose from {0.3 rupees|point three rupees} a maund to {3.25 rupees|three point two five rupees} by {1788|seventeen eighty-eight}.",
@@ -128,34 +128,810 @@
  },
  "scenes": [
   {
-   "from_line": 0
+   "from_line": 0,
+   "bg": "blender"
   },
   {
-   "from_line": 7
+   "from_line": 2,
+   "bg": "blender"
   },
   {
-   "from_line": 16
+   "from_line": 3,
+   "bg": "blender"
   },
   {
-   "from_line": 22
+   "from_line": 4,
+   "bg": "blender"
   },
   {
-   "from_line": 35
+   "from_line": 5,
+   "bg": "blender"
   },
   {
-   "from_line": 45
+   "from_line": 6,
+   "bg": "blender"
   },
   {
-   "from_line": 52
+   "from_line": 7,
+   "bg": "blender"
   },
   {
-   "from_line": 59
+   "from_line": 8,
+   "bg": "blender"
   },
   {
-   "from_line": 67
+   "from_line": 9,
+   "bg": "blender"
   },
   {
-   "from_line": 74
+   "from_line": 10,
+   "bg": "blender"
+  },
+  {
+   "from_line": 11,
+   "bg": "blender"
+  },
+  {
+   "from_line": 12,
+   "bg": "blender"
+  },
+  {
+   "from_line": 13,
+   "bg": "blender"
+  },
+  {
+   "from_line": 14,
+   "bg": "blender"
+  },
+  {
+   "from_line": 15,
+   "bg": "blender"
+  },
+  {
+   "from_line": 16,
+   "bg": "blender"
+  },
+  {
+   "from_line": 17,
+   "bg": "blender"
+  },
+  {
+   "from_line": 18,
+   "bg": "blender"
+  },
+  {
+   "from_line": 19,
+   "bg": "blender"
+  },
+  {
+   "from_line": 20,
+   "bg": "blender"
+  },
+  {
+   "from_line": 21,
+   "bg": "blender"
+  },
+  {
+   "from_line": 22,
+   "bg": "blender"
+  },
+  {
+   "from_line": 23,
+   "bg": "blender"
+  },
+  {
+   "from_line": 24,
+   "bg": "blender"
+  },
+  {
+   "from_line": 25,
+   "bg": "blender"
+  },
+  {
+   "from_line": 26,
+   "bg": "blender"
+  },
+  {
+   "from_line": 27,
+   "bg": "blender"
+  },
+  {
+   "from_line": 28,
+   "bg": "blender"
+  },
+  {
+   "from_line": 29,
+   "bg": "blender"
+  },
+  {
+   "from_line": 30,
+   "bg": "blender"
+  },
+  {
+   "from_line": 31,
+   "bg": "blender"
+  },
+  {
+   "from_line": 32,
+   "bg": "blender"
+  },
+  {
+   "from_line": 33,
+   "bg": "blender"
+  },
+  {
+   "from_line": 34,
+   "bg": "blender"
+  },
+  {
+   "from_line": 35,
+   "bg": "blender"
+  },
+  {
+   "from_line": 36,
+   "bg": "blender"
+  },
+  {
+   "from_line": 37,
+   "bg": "blender"
+  },
+  {
+   "from_line": 38,
+   "bg": "blender"
+  },
+  {
+   "from_line": 39,
+   "bg": "blender"
+  },
+  {
+   "from_line": 40,
+   "bg": "blender"
+  },
+  {
+   "from_line": 41,
+   "bg": "blender"
+  },
+  {
+   "from_line": 42,
+   "bg": "blender"
+  },
+  {
+   "from_line": 43,
+   "bg": "blender"
+  },
+  {
+   "from_line": 44,
+   "bg": "blender"
+  },
+  {
+   "from_line": 45,
+   "bg": "blender"
+  },
+  {
+   "from_line": 46,
+   "bg": "blender"
+  },
+  {
+   "from_line": 47,
+   "bg": "blender"
+  },
+  {
+   "from_line": 48,
+   "bg": "blender"
+  },
+  {
+   "from_line": 49,
+   "bg": "blender"
+  },
+  {
+   "from_line": 50,
+   "bg": "blender"
+  },
+  {
+   "from_line": 51,
+   "bg": "blender"
+  },
+  {
+   "from_line": 52,
+   "bg": "blender"
+  },
+  {
+   "from_line": 53,
+   "bg": "blender"
+  },
+  {
+   "from_line": 54,
+   "bg": "blender"
+  },
+  {
+   "from_line": 55,
+   "bg": "blender"
+  },
+  {
+   "from_line": 56,
+   "bg": "blender"
+  },
+  {
+   "from_line": 57,
+   "bg": "blender"
+  },
+  {
+   "from_line": 58,
+   "bg": "blender"
+  },
+  {
+   "from_line": 59,
+   "bg": "blender"
+  },
+  {
+   "from_line": 60,
+   "bg": "blender"
+  },
+  {
+   "from_line": 61,
+   "bg": "blender"
+  },
+  {
+   "from_line": 62,
+   "bg": "blender"
+  },
+  {
+   "from_line": 63,
+   "bg": "blender"
+  },
+  {
+   "from_line": 64,
+   "bg": "blender"
+  },
+  {
+   "from_line": 65,
+   "bg": "blender"
+  },
+  {
+   "from_line": 66,
+   "bg": "blender"
+  },
+  {
+   "from_line": 67,
+   "bg": "blender"
+  },
+  {
+   "from_line": 68,
+   "bg": "blender"
+  },
+  {
+   "from_line": 69,
+   "bg": "blender"
+  },
+  {
+   "from_line": 70,
+   "bg": "blender"
+  },
+  {
+   "from_line": 71,
+   "bg": "blender"
+  },
+  {
+   "from_line": 72,
+   "bg": "blender"
+  },
+  {
+   "from_line": 73,
+   "bg": "blender"
+  },
+  {
+   "from_line": 74,
+   "bg": "blender"
+  },
+  {
+   "from_line": 75,
+   "bg": "blender"
+  },
+  {
+   "from_line": 76,
+   "bg": "blender"
+  },
+  {
+   "from_line": 77,
+   "bg": "blender"
+  },
+  {
+   "from_line": 78,
+   "bg": "blender"
+  },
+  {
+   "from_line": 79,
+   "bg": "blender"
+  }
+ ],
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "india"
+   ],
+   "shows": "satellite map: the route of the line from the Indus to Odisha, drawn as the camera zooms",
+   "why": "a place and a distance is what the line says, so the map is the only treatment that shows where"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "india"
+   ],
+   "shows": "satellite map: the route of the line from the Indus to Odisha, drawn as the camera zooms",
+   "why": "a place and a distance is what the line says, so the map is the only treatment that shows where; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 2,
+   "nouns": [],
+   "shows": "3D dolly shot of person (props: wg1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 3,
+   "nouns": [],
+   "shows": "3D orbit shot of person (props: wg2)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 4,
+   "nouns": [],
+   "shows": "3D dolly shot of salt heap (props: wsack)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 5,
+   "nouns": [],
+   "shows": "3D fly shot of customs post, thorn hedge (props: wallhedge, wp1, wp2)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 6,
+   "nouns": [],
+   "shows": "3D orbit shot of customs post (props: wp1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 7,
+   "nouns": [],
+   "shows": "3D orbit shot of salt heap (props: ksalt)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 8,
+   "nouns": [],
+   "shows": "3D dolly shot of person (props: kfam1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 9,
+   "nouns": [],
+   "shows": "3D orbit shot of bullock cart (props: kcart)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 10,
+   "nouns": [],
+   "shows": "3D orbit shot of rupee coins (props: kcoin)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 11,
+   "nouns": [],
+   "shows": "3D dolly shot of salt sacks (props: bmaund)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 12,
+   "nouns": [],
+   "shows": "3D orbit shot of price bars (props: bbars)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 13,
+   "nouns": [],
+   "shows": "3D fly shot of price bars, salt heap (props: bbars, bsalt1, bsalt2)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 14,
+   "nouns": [],
+   "shows": "3D orbit shot of bullock cart (props: kcart)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 15,
+   "nouns": [],
+   "shows": "3D dolly shot of customs post (props: wp1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 16,
+   "nouns": [],
+   "shows": "3D orbit shot of customs post (props: rp1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 17,
+   "nouns": [],
+   "shows": "3D fly shot of customs post, river, thorn hedge (props: rwater, rh1, rp1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 18,
+   "nouns": [],
+   "shows": "3D dolly shot of signpost (props: rlamp)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 19,
+   "nouns": [],
+   "shows": "3D orbit shot of customs post (props: rp2)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 20,
+   "nouns": [
+    "india"
+   ],
+   "shows": "satellite map zooming from the whole line onto Etawah",
+   "why": "a place and a distance is what the line says, so the map is the only treatment that shows where"
+  },
+  {
+   "line": 21,
+   "nouns": [],
+   "shows": "3D orbit shot of customs post (props: rp3)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 22,
+   "nouns": [],
+   "shows": "3D orbit shot of thorn hedge (props: hdry)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 23,
+   "nouns": [],
+   "shows": "3D dolly shot of bullock cart (props: hcart1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 24,
+   "nouns": [],
+   "shows": "3D follow shot of person (props: hume)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 25,
+   "nouns": [],
+   "shows": "3D orbit shot of thorn hedge (props: hdry)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 26,
+   "nouns": [],
+   "shows": "3D dolly shot of thorn hedge (props: hdry)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 27,
+   "nouns": [],
+   "shows": "3D orbit shot of thorn hedge (props: hlive)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 28,
+   "nouns": [],
+   "shows": "3D dolly shot of thorn hedge (props: hlive)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 29,
+   "nouns": [],
+   "shows": "3D orbit shot of patrol road (props: hroad)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 30,
+   "nouns": [],
+   "shows": "3D dolly shot of person (props: hume)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 31,
+   "nouns": [],
+   "shows": "3D orbit shot of thorn hedge (props: hlive)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 32,
+   "nouns": [],
+   "shows": "3D dolly shot of thorn hedge (props: hlive)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 33,
+   "nouns": [],
+   "shows": "3D orbit shot of thorn hedge (props: hlive)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 34,
+   "nouns": [],
+   "shows": "3D orbit shot of thorn hedge (props: hdry2)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 35,
+   "nouns": [],
+   "shows": "3D dolly shot of thorn hedge (props: mhedge)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 36,
+   "nouns": [],
+   "shows": "3D dolly shot of customs post (props: mp1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 37,
+   "nouns": [],
+   "shows": "3D follow shot of person (props: mg1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 38,
+   "nouns": [],
+   "shows": "3D orbit shot of customs post (props: mp3)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 39,
+   "nouns": [],
+   "shows": "3D orbit shot of thorn hedge (props: mhedge)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 40,
+   "nouns": [],
+   "shows": "3D follow shot of person (props: mg3)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 41,
+   "nouns": [],
+   "shows": "3D orbit shot of person (props: mg2)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 42,
+   "nouns": [],
+   "shows": "3D orbit shot of person (props: mg1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 43,
+   "nouns": [],
+   "shows": "3D follow shot of bullock cart (props: mcart)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 44,
+   "nouns": [],
+   "shows": "3D dolly shot of person (props: mvill)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 45,
+   "nouns": [],
+   "shows": "3D orbit shot of thorn hedge (props: shedge)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 46,
+   "nouns": [],
+   "shows": "3D follow shot of person (props: ssm1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 47,
+   "nouns": [],
+   "shows": "3D orbit shot of salt sacks (props: ssack1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 48,
+   "nouns": [],
+   "shows": "3D dolly shot of tree (props: sladder)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 49,
+   "nouns": [],
+   "shows": "3D orbit shot of person (props: sgd)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 50,
+   "nouns": [],
+   "shows": "3D dolly shot of rupee coins (props: scoin)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 51,
+   "nouns": [],
+   "shows": "3D orbit shot of person (props: sgd)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 52,
+   "nouns": [],
+   "shows": "3D dolly shot of person (props: cfam1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 53,
+   "nouns": [],
+   "shows": "3D orbit shot of rupee coins (props: ccoins)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 54,
+   "nouns": [],
+   "shows": "3D orbit shot of price bars (props: cbars)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 55,
+   "nouns": [],
+   "shows": "3D dolly shot of salt heap (props: csalt)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 56,
+   "nouns": [],
+   "shows": "3D orbit shot of boat (props: cfish)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 57,
+   "nouns": [],
+   "shows": "3D fly shot of house, price bars (props: chouse, cbars)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 58,
+   "nouns": [],
+   "shows": "3D dolly shot of person (props: cfam3)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 59,
+   "nouns": [],
+   "shows": "3D orbit shot of thorn hedge (props: ehedge1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 60,
+   "nouns": [],
+   "shows": "3D follow shot of bullock cart (props: ecart)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 61,
+   "nouns": [],
+   "shows": "3D orbit shot of person (props: emayo)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 62,
+   "nouns": [],
+   "shows": "3D dolly shot of thorn hedge (props: ehedge2)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 63,
+   "nouns": [],
+   "shows": "3D orbit shot of signpost (props: edate)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 64,
+   "nouns": [],
+   "shows": "3D orbit shot of bullock cart (props: ecart)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 65,
+   "nouns": [],
+   "shows": "3D follow shot of person (props: ecut1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 66,
+   "nouns": [],
+   "shows": "3D orbit shot of bullock cart (props: ecart)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 67,
+   "nouns": [
+    "india"
+   ],
+   "shows": "satellite map zooming from the whole line onto Etawah",
+   "why": "a place and a distance is what the line says, so the map is the only treatment that shows where"
+  },
+  {
+   "line": 68,
+   "nouns": [],
+   "shows": "3D dolly shot of book (props: xbook)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 69,
+   "nouns": [],
+   "shows": "3D orbit shot of house (props: xhouse)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 70,
+   "nouns": [],
+   "shows": "3D follow shot of person (props: xmox)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 71,
+   "nouns": [],
+   "shows": "3D follow shot of person (props: xold)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 72,
+   "nouns": [],
+   "shows": "3D orbit shot of tree (props: xacacia1)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 73,
+   "nouns": [],
+   "shows": "3D fly shot of house, person, thorn hedge (props: xhouse, xmox, xbank)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 74,
+   "nouns": [],
+   "shows": "3D dolly shot of salt heap (props: dsalt)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 75,
+   "nouns": [],
+   "shows": "3D follow shot of person (props: dgandhi)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 76,
+   "nouns": [],
+   "shows": "3D orbit shot of signpost (props: dsign)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 77,
+   "nouns": [],
+   "shows": "3D orbit shot of coin (props: dcoin)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map; the number also appears as a stat card because it is the figure to remember"
+  },
+  {
+   "line": 78,
+   "nouns": [],
+   "shows": "3D orbit shot of thorn hedge (props: wallhedge)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
+  },
+  {
+   "line": 79,
+   "nouns": [],
+   "shows": "3D orbit shot of salt heap (props: ksalt)",
+   "why": "3D: the line is about a physical thing and what people do with it, so it is shown as the real object moving through space, not drawn on a map"
   }
  ],
  "chapters": [
@@ -346,6 +1122,19 @@
     "sacks": 3
    },
    {
+    "id": "wpot",
+    "kind": "matka",
+    "pos": [
+     9.5,
+     -19.5
+    ],
+    "scale": 0.14,
+    "show": {
+     "line": 4,
+     "word": "kitchen"
+    }
+   },
+   {
     "id": "kroom",
     "kind": "house",
     "pos": [
@@ -364,6 +1153,32 @@
     ],
     "r": 4.2,
     "sacks": 5
+   },
+   {
+    "id": "kpot",
+    "kind": "matka",
+    "pos": [
+     607.5,
+     -3.0
+    ],
+    "scale": 0.2,
+    "show": {
+     "line": 7,
+     "word": "kitchen"
+    }
+   },
+   {
+    "id": "kcoinA",
+    "kind": "rupee",
+    "pos": [
+     612.5,
+     -6
+    ],
+    "n": 8,
+    "r": 0.5,
+    "show": {
+     "line": 7
+    }
    },
    {
     "id": "kcart",
@@ -410,8 +1225,7 @@
     "n": 14,
     "r": 1.2,
     "show": {
-     "line": 10,
-     "word": "rose"
+     "line": 10
     }
    },
    {
@@ -639,6 +1453,30 @@
     }
    },
    {
+    "id": "hdry2",
+    "kind": "hedge",
+    "pos": [
+     560,
+     434
+    ],
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      70,
+      0
+     ]
+    ],
+    "height": 2.6,
+    "style": "dry",
+    "seed": 21,
+    "show": {
+     "line": 34
+    }
+   },
+   {
     "id": "hdry",
     "kind": "hedge",
     "pos": [
@@ -671,6 +1509,40 @@
     ],
     "n": 0,
     "rot": 0
+   },
+   {
+    "id": "hfire",
+    "kind": "fire",
+    "pos": [
+     570,
+     390
+    ],
+    "scale": 0.5,
+    "show": {
+     "line": 23,
+     "word": "burn"
+    },
+    "hide": {
+     "line": 24
+    }
+   },
+   {
+    "id": "hrain",
+    "kind": "rain",
+    "pos": [
+     620,
+     394
+    ],
+    "n": 90,
+    "area": 30,
+    "top": 14,
+    "show": {
+     "line": 29,
+     "word": "rain"
+    },
+    "hide": {
+     "line": 30
+    }
    },
    {
     "id": "hlive",
@@ -1063,6 +1935,20 @@
     "helmet": "white"
    },
    {
+    "id": "mfield",
+    "kind": "field",
+    "pos": [
+     4,
+     -319
+    ],
+    "w": 16,
+    "d": 10,
+    "show": {
+     "line": 41,
+     "word": "farm"
+    }
+   },
+   {
     "id": "mgate",
     "kind": "sign",
     "pos": [
@@ -1451,6 +2337,20 @@
     "rot": 20
    },
    {
+    "id": "cfish2",
+    "kind": "fish",
+    "pos": [
+     41,
+     577
+    ],
+    "scale": 1.4,
+    "rot": 20,
+    "show": {
+     "line": 56,
+     "word": "fish"
+    }
+   },
+   {
     "id": "csalt",
     "kind": "salt",
     "pos": [
@@ -1803,23 +2703,13 @@
    },
    {
     "id": "xbook",
-    "kind": "bars",
+    "kind": "book",
     "pos": [
      50,
      780
     ],
-    "values": [
-     1,
-     1.4
-    ],
-    "labels": [
-     "",
-     ""
-    ],
-    "colors": [
-     "wood",
-     "red"
-    ],
+    "scale": 1.8,
+    "rot": 20,
     "show": {
      "line": 68
     },
@@ -1846,6 +2736,18 @@
     ],
     "r": 3.0,
     "sacks": 0
+   },
+   {
+    "id": "dpot",
+    "kind": "matka",
+    "pos": [
+     605,
+     836
+    ],
+    "scale": 0.16,
+    "show": {
+     "line": 74
+    }
    },
    {
     "id": "dgandhi",
@@ -2142,27 +3044,13 @@
     "at": {
      "line": 2
     },
-    "cam": "fly",
+    "cam": "dolly",
     "target": "wg1",
-    "dist": 0,
-    "height": 0,
-    "points": [
-     [
-      -110,
-      -34,
-      7
-     ],
-     [
-      -30,
-      -30,
-      5.5
-     ],
-     [
-      50,
-      -28,
-      6
-     ]
-    ]
+    "dist": 22,
+    "height": 4,
+    "angle": 250,
+    "subject": "wg1",
+    "_lab": "h2"
    },
    {
     "at": {
@@ -2175,7 +3063,9 @@
     "angle": [
      200,
      250
-    ]
+    ],
+    "subject": "wg2",
+    "_lab": "h3"
    },
    {
     "at": {
@@ -2185,7 +3075,9 @@
     "target": "wsack",
     "dist": 24,
     "height": 5,
-    "angle": 250
+    "angle": 250,
+    "subject": "wsack",
+    "_lab": "h4"
    },
    {
     "at": {
@@ -2215,7 +3107,13 @@
       20,
       8
      ]
-    ]
+    ],
+    "subject": [
+     "wallhedge",
+     "wp1",
+     "wp2"
+    ],
+    "_lab": "h5"
    },
    {
     "at": {
@@ -2228,7 +3126,9 @@
     "angle": [
      260,
      215
-    ]
+    ],
+    "subject": "wp1",
+    "_lab": "h6"
    },
    {
     "at": {
@@ -2241,7 +3141,9 @@
     "angle": [
      215,
      255
-    ]
+    ],
+    "subject": "ksalt",
+    "_lab": "k0"
    },
    {
     "at": {
@@ -2251,7 +3153,9 @@
     "target": "kfam1",
     "dist": 18,
     "height": 3.5,
-    "angle": 230
+    "angle": 230,
+    "subject": "kfam1",
+    "_lab": "k1"
    },
    {
     "at": {
@@ -2264,7 +3168,9 @@
     "angle": [
      250,
      205
-    ]
+    ],
+    "subject": "kcart",
+    "_lab": "k2"
    },
    {
     "at": {
@@ -2277,7 +3183,9 @@
     "angle": [
      200,
      245
-    ]
+    ],
+    "subject": "kcoin",
+    "_lab": "k3"
    },
    {
     "at": {
@@ -2287,7 +3195,9 @@
     "target": "bmaund",
     "dist": 16,
     "height": 4,
-    "angle": 250
+    "angle": 250,
+    "subject": "bmaund",
+    "_lab": "k4"
    },
    {
     "at": {
@@ -2300,7 +3210,9 @@
     "angle": [
      250,
      210
-    ]
+    ],
+    "subject": "bbars",
+    "_lab": "k5"
    },
    {
     "at": {
@@ -2330,7 +3242,13 @@
       170,
       5
      ]
-    ]
+    ],
+    "subject": [
+     "bbars",
+     "bsalt1",
+     "bsalt2"
+    ],
+    "_lab": "k6"
    },
    {
     "at": {
@@ -2343,7 +3261,9 @@
     "angle": [
      160,
      205
-    ]
+    ],
+    "subject": "kcart",
+    "_lab": "k7"
    },
    {
     "at": {
@@ -2353,7 +3273,9 @@
     "target": "wp1",
     "dist": 36,
     "height": 7,
-    "angle": 255
+    "angle": 255,
+    "subject": "wp1",
+    "_lab": "k8"
    },
    {
     "at": {
@@ -2366,7 +3288,9 @@
     "angle": [
      235,
      275
-    ]
+    ],
+    "subject": "rp1",
+    "_lab": "l0"
    },
    {
     "at": {
@@ -2396,7 +3320,13 @@
       220,
       7
      ]
-    ]
+    ],
+    "subject": [
+     "rwater",
+     "rh1",
+     "rp1"
+    ],
+    "_lab": "l1"
    },
    {
     "at": {
@@ -2406,37 +3336,24 @@
     "target": "rlamp",
     "dist": 28,
     "height": 6,
-    "angle": 250
+    "angle": 250,
+    "subject": "rlamp",
+    "_lab": "l2"
    },
    {
     "at": {
      "line": 19
     },
-    "cam": "fly",
-    "target": [
-     0,
-     250,
-     3
+    "cam": "orbit",
+    "target": "rp2",
+    "dist": 36,
+    "height": 10,
+    "angle": [
+     220,
+     262
     ],
-    "dist": 30,
-    "height": 8,
-    "points": [
-     [
-      -90,
-      220,
-      18
-     ],
-     [
-      0,
-      216,
-      12
-     ],
-     [
-      100,
-      220,
-      18
-     ]
-    ]
+    "subject": "rp2",
+    "_lab": "l3"
    },
    {
     "at": {
@@ -2501,7 +3418,9 @@
     "angle": [
      250,
      290
-    ]
+    ],
+    "subject": "rp3",
+    "_lab": "l5"
    },
    {
     "at": {
@@ -2514,7 +3433,9 @@
     "angle": [
      230,
      270
-    ]
+    ],
+    "subject": "hdry",
+    "_lab": "g0"
    },
    {
     "at": {
@@ -2524,7 +3445,9 @@
     "target": "hcart1",
     "dist": 20,
     "height": 4,
-    "angle": 245
+    "angle": 245,
+    "subject": "hcart1",
+    "_lab": "g1"
    },
    {
     "at": {
@@ -2534,7 +3457,9 @@
     "target": "hume",
     "dist": 22,
     "height": 4,
-    "angle": 230
+    "angle": 230,
+    "subject": "hume",
+    "_lab": "g2"
    },
    {
     "at": {
@@ -2547,7 +3472,9 @@
     "angle": [
      260,
      215
-    ]
+    ],
+    "subject": "hdry",
+    "_lab": "g3"
    },
    {
     "at": {
@@ -2557,7 +3484,9 @@
     "target": "hdry",
     "dist": 40,
     "height": 9,
-    "angle": 255
+    "angle": 255,
+    "subject": "hdry",
+    "_lab": "g4"
    },
    {
     "at": {
@@ -2570,37 +3499,21 @@
     "angle": [
      215,
      260
-    ]
+    ],
+    "subject": "hlive",
+    "_lab": "g5"
    },
    {
     "at": {
      "line": 28
     },
-    "cam": "fly",
-    "target": [
-     600,
-     416,
-     2
-    ],
-    "dist": 30,
-    "height": 8,
-    "points": [
-     [
-      570,
-      404,
-      3
-     ],
-     [
-      595,
-      406,
-      3.5
-     ],
-     [
-      628,
-      404,
-      3
-     ]
-    ]
+    "cam": "dolly",
+    "target": "hlive",
+    "dist": 14,
+    "height": 3,
+    "angle": 250,
+    "subject": "hlive",
+    "_lab": "g6"
    },
    {
     "at": {
@@ -2613,30 +3526,36 @@
     "angle": [
      250,
      215
-    ]
+    ],
+    "subject": "hroad",
+    "_lab": "g7"
    },
    {
     "at": {
      "line": 30
     },
     "cam": "dolly",
-    "target": "hmeasure",
-    "dist": 16,
-    "height": 3.5,
-    "angle": 250
+    "target": "hume",
+    "dist": 12,
+    "height": 2.6,
+    "angle": 250,
+    "subject": "hume",
+    "_lab": "g8"
    },
    {
     "at": {
      "line": 31
     },
     "cam": "orbit",
-    "target": "hmeasure",
-    "dist": 14,
-    "height": 4,
+    "target": "hlive",
+    "dist": 24,
+    "height": 3.2,
     "angle": [
-     200,
-     260
-    ]
+     230,
+     275
+    ],
+    "subject": "hlive",
+    "_lab": "g9"
    },
    {
     "at": {
@@ -2646,90 +3565,63 @@
     "target": "hlive",
     "dist": 22,
     "height": 4.5,
-    "angle": 255
+    "angle": 255,
+    "subject": "hlive",
+    "_lab": "g10"
    },
    {
     "at": {
      "line": 33
     },
-    "cam": "fly",
-    "target": [
-     600,
-     400,
-     3
+    "cam": "orbit",
+    "target": "hlive",
+    "dist": 60,
+    "height": 20,
+    "angle": [
+     250,
+     292
     ],
-    "dist": 30,
-    "height": 8,
-    "points": [
-     [
-      530,
-      370,
-      30
-     ],
-     [
-      600,
-      364,
-      22
-     ],
-     [
-      670,
-      370,
-      30
-     ]
-    ]
+    "subject": "hlive",
+    "_lab": "g11"
    },
    {
     "at": {
      "line": 34
     },
     "cam": "orbit",
-    "target": "hdry",
-    "dist": 36,
-    "height": 9,
+    "target": "hdry2",
+    "dist": 30,
+    "height": 7,
     "angle": [
      280,
      235
-    ]
+    ],
+    "subject": "hdry2",
+    "_lab": "g12"
    },
    {
     "at": {
      "line": 35
     },
     "cam": "dolly",
-    "target": "mp0",
-    "dist": 30,
-    "height": 6,
-    "angle": 250
+    "target": "mhedge",
+    "dist": 36,
+    "height": 7,
+    "angle": 250,
+    "subject": "mhedge",
+    "_lab": "m0"
    },
    {
     "at": {
      "line": 36
     },
-    "cam": "fly",
-    "target": [
-     0,
-     -300,
-     3
-    ],
-    "dist": 30,
-    "height": 8,
-    "points": [
-     [
-      -110,
-      -330,
-      6
-     ],
-     [
-      -20,
-      -328,
-      5
-     ],
-     [
-      60,
-      -328,
-      6
-     ]
-    ]
+    "cam": "dolly",
+    "target": "mp1",
+    "dist": 28,
+    "height": 5,
+    "angle": 250,
+    "subject": "mp1",
+    "_lab": "m1"
    },
    {
     "at": {
@@ -2739,7 +3631,9 @@
     "target": "mg1",
     "dist": 14,
     "height": 3,
-    "angle": 250
+    "angle": 250,
+    "subject": "mg1",
+    "_lab": "m2"
    },
    {
     "at": {
@@ -2752,37 +3646,24 @@
     "angle": [
      250,
      290
-    ]
+    ],
+    "subject": "mp3",
+    "_lab": "m3"
    },
    {
     "at": {
      "line": 39
     },
-    "cam": "fly",
-    "target": [
-     0,
-     -300,
-     3
+    "cam": "orbit",
+    "target": "mhedge",
+    "dist": 60,
+    "height": 18,
+    "angle": [
+     250,
+     290
     ],
-    "dist": 30,
-    "height": 8,
-    "points": [
-     [
-      -120,
-      -320,
-      30
-     ],
-     [
-      0,
-      -340,
-      40
-     ],
-     [
-      120,
-      -320,
-      30
-     ]
-    ]
+    "subject": "mhedge",
+    "_lab": "m4"
    },
    {
     "at": {
@@ -2792,7 +3673,9 @@
     "target": "mg3",
     "dist": 12,
     "height": 2.8,
-    "angle": 215
+    "angle": 215,
+    "subject": "mg3",
+    "_lab": "m5"
    },
    {
     "at": {
@@ -2805,37 +3688,24 @@
     "angle": [
      200,
      260
-    ]
+    ],
+    "subject": "mg2",
+    "_lab": "m6"
    },
    {
     "at": {
      "line": 42
     },
-    "cam": "fly",
-    "target": [
-     0,
-     -300,
-     2
-    ],
+    "cam": "orbit",
+    "target": "mg1",
     "dist": 30,
     "height": 8,
-    "points": [
-     [
-      -90,
-      -318,
-      4
-     ],
-     [
-      -10,
-      -316,
-      3
-     ],
-     [
-      90,
-      -318,
-      5
-     ]
-    ]
+    "angle": [
+     220,
+     262
+    ],
+    "subject": "mg1",
+    "_lab": "m7"
    },
    {
     "at": {
@@ -2845,7 +3715,9 @@
     "target": "mcart",
     "dist": 16,
     "height": 3.5,
-    "angle": 250
+    "angle": 250,
+    "subject": "mcart",
+    "_lab": "m8"
    },
    {
     "at": {
@@ -2855,7 +3727,9 @@
     "target": "mvill",
     "dist": 14,
     "height": 3,
-    "angle": 235
+    "angle": 235,
+    "subject": "mvill",
+    "_lab": "m9"
    },
    {
     "at": {
@@ -2868,7 +3742,9 @@
     "angle": [
      250,
      285
-    ]
+    ],
+    "subject": "shedge",
+    "_lab": "s0"
    },
    {
     "at": {
@@ -2878,7 +3754,9 @@
     "target": "ssm1",
     "dist": 18,
     "height": 4,
-    "angle": 215
+    "angle": 215,
+    "subject": "ssm1",
+    "_lab": "s1"
    },
    {
     "at": {
@@ -2891,7 +3769,9 @@
     "angle": [
      200,
      255
-    ]
+    ],
+    "subject": "ssack1",
+    "_lab": "s2"
    },
    {
     "at": {
@@ -2901,7 +3781,9 @@
     "target": "sladder",
     "dist": 16,
     "height": 5,
-    "angle": 240
+    "angle": 240,
+    "subject": "sladder",
+    "_lab": "s3"
    },
    {
     "at": {
@@ -2914,7 +3796,9 @@
     "angle": [
      255,
      215
-    ]
+    ],
+    "subject": "sgd",
+    "_lab": "s4"
    },
    {
     "at": {
@@ -2924,7 +3808,9 @@
     "target": "scoin",
     "dist": 18,
     "height": 4,
-    "angle": 245
+    "angle": 245,
+    "subject": "scoin",
+    "_lab": "s5"
    },
    {
     "at": {
@@ -2937,7 +3823,9 @@
     "angle": [
      190,
      245
-    ]
+    ],
+    "subject": "sgd",
+    "_lab": "s6"
    },
    {
     "at": {
@@ -2947,7 +3835,9 @@
     "target": "cfam1",
     "dist": 22,
     "height": 4,
-    "angle": 230
+    "angle": 230,
+    "subject": "cfam1",
+    "_lab": "c0"
    },
    {
     "at": {
@@ -2960,7 +3850,9 @@
     "angle": [
      215,
      255
-    ]
+    ],
+    "subject": "ccoins",
+    "_lab": "c1"
    },
    {
     "at": {
@@ -2973,7 +3865,9 @@
     "angle": [
      250,
      210
-    ]
+    ],
+    "subject": "cbars",
+    "_lab": "c2"
    },
    {
     "at": {
@@ -2983,7 +3877,9 @@
     "target": "csalt",
     "dist": 16,
     "height": 3.5,
-    "angle": 245
+    "angle": 245,
+    "subject": "csalt",
+    "_lab": "c3"
    },
    {
     "at": {
@@ -2996,7 +3892,9 @@
     "angle": [
      235,
      280
-    ]
+    ],
+    "subject": "cfish",
+    "_lab": "c4"
    },
    {
     "at": {
@@ -3026,7 +3924,12 @@
       524,
       14
      ]
-    ]
+    ],
+    "subject": [
+     "chouse",
+     "cbars"
+    ],
+    "_lab": "c5"
    },
    {
     "at": {
@@ -3036,7 +3939,9 @@
     "target": "cfam3",
     "dist": 14,
     "height": 3,
-    "angle": 235
+    "angle": 235,
+    "subject": "cfam3",
+    "_lab": "c6"
    },
    {
     "at": {
@@ -3049,7 +3954,9 @@
     "angle": [
      235,
      275
-    ]
+    ],
+    "subject": "ehedge1",
+    "_lab": "e0"
    },
    {
     "at": {
@@ -3059,7 +3966,9 @@
     "target": "ecart",
     "dist": 22,
     "height": 4,
-    "angle": 250
+    "angle": 250,
+    "subject": "ecart",
+    "_lab": "e1"
    },
    {
     "at": {
@@ -3072,7 +3981,9 @@
     "angle": [
      200,
      240
-    ]
+    ],
+    "subject": "emayo",
+    "_lab": "e2"
    },
    {
     "at": {
@@ -3082,7 +3993,9 @@
     "target": "ehedge2",
     "dist": 40,
     "height": 9,
-    "angle": 255
+    "angle": 255,
+    "subject": "ehedge2",
+    "_lab": "e3"
    },
    {
     "at": {
@@ -3095,7 +4008,9 @@
     "angle": [
      215,
      265
-    ]
+    ],
+    "subject": "edate",
+    "_lab": "e4"
    },
    {
     "at": {
@@ -3108,7 +4023,9 @@
     "angle": [
      250,
      205
-    ]
+    ],
+    "subject": "ecart",
+    "_lab": "e5"
    },
    {
     "at": {
@@ -3118,37 +4035,24 @@
     "target": "ecut1",
     "dist": 16,
     "height": 3.5,
-    "angle": 230
+    "angle": 230,
+    "subject": "ecut1",
+    "_lab": "e6"
    },
    {
     "at": {
      "line": 66
     },
-    "cam": "fly",
-    "target": [
-     600,
-     550,
-     2
-    ],
+    "cam": "orbit",
+    "target": "ecart",
     "dist": 30,
     "height": 8,
-    "points": [
-     [
-      510,
-      514,
-      20
-     ],
-     [
-      600,
-      510,
-      14
-     ],
-     [
-      690,
-      514,
-      20
-     ]
-    ]
+    "angle": [
+     220,
+     262
+    ],
+    "subject": "ecart",
+    "_lab": "e7"
    },
    {
     "at": {
@@ -3174,9 +4078,11 @@
     },
     "cam": "dolly",
     "target": "xbook",
-    "dist": 18,
-    "height": 4,
-    "angle": 245
+    "dist": 27.0,
+    "height": 5.2,
+    "angle": 245,
+    "subject": "xbook",
+    "_lab": "x1"
    },
    {
     "at": {
@@ -3189,7 +4095,9 @@
     "angle": [
      230,
      275
-    ]
+    ],
+    "subject": "xhouse",
+    "_lab": "x2"
    },
    {
     "at": {
@@ -3199,7 +4107,9 @@
     "target": "xmox",
     "dist": 16,
     "height": 3.2,
-    "angle": 235
+    "angle": 235,
+    "subject": "xmox",
+    "_lab": "x3"
    },
    {
     "at": {
@@ -3209,7 +4119,9 @@
     "target": "xold",
     "dist": 14,
     "height": 3,
-    "angle": 215
+    "angle": 215,
+    "subject": "xold",
+    "_lab": "x4"
    },
    {
     "at": {
@@ -3222,7 +4134,9 @@
     "angle": [
      230,
      275
-    ]
+    ],
+    "subject": "xacacia1",
+    "_lab": "x5"
    },
    {
     "at": {
@@ -3252,7 +4166,13 @@
       778,
       12
      ]
-    ]
+    ],
+    "subject": [
+     "xhouse",
+     "xmox",
+     "xbank"
+    ],
+    "_lab": "x6"
    },
    {
     "at": {
@@ -3262,7 +4182,9 @@
     "target": "dsalt",
     "dist": 26,
     "height": 6,
-    "angle": 250
+    "angle": 250,
+    "subject": "dsalt",
+    "_lab": "d0"
    },
    {
     "at": {
@@ -3272,7 +4194,9 @@
     "target": "dgandhi",
     "dist": 20,
     "height": 3.6,
-    "angle": 245
+    "angle": 245,
+    "subject": "dgandhi",
+    "_lab": "d1"
    },
    {
     "at": {
@@ -3285,7 +4209,9 @@
     "angle": [
      215,
      265
-    ]
+    ],
+    "subject": "dsign",
+    "_lab": "d2"
    },
    {
     "at": {
@@ -3298,37 +4224,24 @@
     "angle": [
      200,
      245
-    ]
+    ],
+    "subject": "dcoin",
+    "_lab": "d3"
    },
    {
     "at": {
      "line": 78
     },
-    "cam": "fly",
-    "target": [
-     0,
-     0,
-     3
+    "cam": "orbit",
+    "target": "wallhedge",
+    "dist": 80,
+    "height": 25,
+    "angle": [
+     240,
+     280
     ],
-    "dist": 30,
-    "height": 8,
-    "points": [
-     [
-      -160,
-      28,
-      18
-     ],
-     [
-      -20,
-      22,
-      10
-     ],
-     [
-      130,
-      24,
-      8
-     ]
-    ]
+    "subject": "wallhedge",
+    "_lab": "d4"
    },
    {
     "at": {
@@ -3341,7 +4254,9 @@
     "angle": [
      215,
      255
-    ]
+    ],
+    "subject": "ksalt",
+    "_lab": "q0"
    }
   ],
   "cards": [
@@ -3574,6 +4489,6 @@
    275,
    270
   ],
-  "hills_pad": 350
+  "hills_pad": 650
  }
 }

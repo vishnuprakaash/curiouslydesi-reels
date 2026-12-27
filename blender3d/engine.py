@@ -661,9 +661,47 @@ def p_rupee(P, parent):
         cyl((0, 0, 0.12 + i * 0.24), float(P.get("r", 1.0)), 0.2, "silver", parent=parent, verts=24)
 
 
+def p_fire(P, parent):
+    """A small campfire: crossed logs under a few glowing orange flames."""
+    for k in range(4):
+        a = k * 0.8
+        box((0, 0, 0.35), (3.0, 0.4, 0.4), "wood", rot=(0, 0, a), parent=parent)
+    for k, (dx, dy, h) in enumerate(((0, 0, 3.0), (0.7, 0.3, 2.2), (-0.6, 0.4, 2.4), (0.1, -0.7, 1.9))):
+        cone((dx, dy, 0.6 + h / 2), 0.7, 0.0, h, "ember" if "ember" in PAL else (1.0, 0.45, 0.08), parent=parent, verts=6)
+
+
+def p_book(P, parent):
+    """An old hardback lying open-ish: cover, page block and a spine, about 2 units wide."""
+    s = 1.0  # the engine already applies the prop's `scale`
+    box((0, 0, 0.25 * s), (1.6 * s, 2.2 * s, 0.5 * s), (0.55, 0.12, 0.10), parent=parent)
+    box((0.04 * s, 0, 0.32 * s), (1.45 * s, 2.05 * s, 0.38 * s), (0.93, 0.90, 0.80), parent=parent)
+    box((0, 0, 0.58 * s), (1.6 * s, 2.2 * s, 0.1 * s), (0.55, 0.12, 0.10), parent=parent)
+
+
+def p_fish(P, parent):
+    """A fish: a flattened body with a tail and an eye."""
+    s = 1.0  # the engine already applies the prop's `scale`
+    bpy.ops.mesh.primitive_uv_sphere_add(location=(0, 0, 0.9 * s), segments=14, ring_count=8)
+    o = bpy.context.object
+    o.scale = (1.5 * s, 0.4 * s, 0.6 * s)
+    o.data.materials.append(MM((0.55, 0.62, 0.70)))
+    o.parent = parent
+    cone((-1.6 * s, 0, 0.9 * s), 0.7 * s, 0.0, 1.0 * s, (0.45, 0.52, 0.62), parent=parent, verts=3).rotation_euler = (0, math.radians(90), 0)
+    box((1.0 * s, 0.32 * s, 1.1 * s), (0.18 * s, 0.1 * s, 0.18 * s), "black", parent=parent)
+
+
+def p_field(P, parent):
+    """A patch of crop rows: dark furrows with green rows on top, `w` x `d` units."""
+    w, d = float(P.get("w", 20)), float(P.get("d", 14))
+    box((0, 0, 0.05), (w, d, 0.1), (0.30, 0.20, 0.10), parent=parent)
+    n = int(d // 1.6)
+    for k in range(n):
+        box((0, -d / 2 + 0.8 + k * 1.6, 0.35), (w - 1, 0.7, 0.6), (0.30, 0.55, 0.18), parent=parent)
+
+
 KINDS = {"tracks": p_tracks, "station": p_station, "train": p_train, "sign": p_sign, "building": p_building, "house": p_house,
          "tree": p_tree, "tower": p_tower, "coin": p_coin, "bars": p_bars, "arrow": p_arrow, "line": p_line, "bench": p_bench,
-         "road": p_road, "car": p_car, "boat": p_boat, "water": p_water, "bridge": p_bridge, "stall": p_stall, "vault": p_vault, "bags": p_bags, "hedge": p_hedge, "chowki": p_chowki, "cart": p_cart, "salt": p_salt, "rupee": p_rupee}
+         "road": p_road, "car": p_car, "boat": p_boat, "water": p_water, "bridge": p_bridge, "stall": p_stall, "vault": p_vault, "bags": p_bags, "hedge": p_hedge, "chowki": p_chowki, "cart": p_cart, "salt": p_salt, "rupee": p_rupee, "fire": p_fire, "book": p_book, "fish": p_fish, "field": p_field}
 
 
 # ---- the person: low-poly body on a real armature (vertex groups + keyed pose)

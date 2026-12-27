@@ -151,6 +151,7 @@ BLENDER_TOKENS = {
     "spoon": {"water"}, "train": {"🚂", "🚆", "🚃", "🚞"}, "tracks": {"🚂", "road"}, "station": {"house", "🚂"}, "house": {"house"},
     "building": {"house"}, "tree": {"tree"}, "tower": {"tower"}, "bridge": {"wall", "road", "water"}, "water": {"water", "river", "lake", "sea"},
     "road": {"road"}, "car": {"road"}, "boat": {"boat", "ship", "water"}, "person": {"person", "people"}, "coin": {"money", "💰"},
+    "hedge": {"hedge", "wall", "tree"}, "salt": {"salt"}, "chowki": {"house", "wall"}, "cart": {"cart"}, "rupee": {"money", "💰"}, "fire": {"fire", "flame"}, "book": {"book", "📖"}, "fish": {"fish"}, "field": {"field", "farm"}, "matka": {"pot", "kitchen", "water"},
     "bars": set(), "stall": {"person", "house"}, "bags": {"salt"}, "bench": set(), "sign": set(), "line": set(), "arrow": set(),
 }
 

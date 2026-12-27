@@ -29,6 +29,13 @@ jobs:
           SPEC=$(head -n1 blender3d/longform_run.txt | tr -d ' \r')
           echo "SPEC=$SPEC" >> "$GITHUB_ENV"
           echo "NAME=$(basename "$SPEC" .json)" >> "$GITHUB_ENV"
+      - name: Standing-rules gate (blocks the render if the shot list breaks a rule)
+        run: |
+          pip install -q numpy pillow >/dev/null 2>&1 || true
+          ROUTE=$(python pipeline/gate.py "$SPEC" | tail -n1)
+          echo "gate route: $ROUTE"
+          [ "$ROUTE" = "mixed" ] || [ "$ROUTE" = "pure" ] || { echo "gate refused the spec"; exit 1; }
+          python blender3d/check.py "$SPEC"
       - id: vr
         run: echo "run=$(sed -n 2p blender3d/longform_run.txt | tr -dc '0-9')" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4

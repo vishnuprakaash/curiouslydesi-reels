@@ -85,6 +85,9 @@ def cam_pose(sh, f, props):
     return loc, look
 
 
+LANDSCAPE = [False]  # set by framing() from the spec's format: 16:9 long-form frames are wide, not tall
+
+
 def project(loc, look, p, lens):
     fwd = _unit(_v(look, loc))
     right = _unit(_cross(fwd, [0, 0, 1]))
@@ -93,8 +96,12 @@ def project(loc, look, p, lens):
     z = _dot(v, fwd)
     if z <= 0.05:
         return None
-    tv = 18.0 / lens  # portrait frame: the 36 mm sensor width spans the longer side
-    th = tv * 9 / 16
+    if LANDSCAPE[0]:  # 16:9: the 36 mm sensor width spans the horizontal side
+        th = 18.0 / lens
+        tv = th * 9 / 16
+    else:
+        tv = 18.0 / lens  # portrait frame: the 36 mm sensor width spans the longer side
+        th = tv * 9 / 16
     return _dot(v, right) / z / th, _dot(v, up) / z / tv, z, tv
 
 
@@ -107,6 +114,7 @@ def subject_ids(sh, props, line):
 
 def framing(spec, errs):
     B = spec["blender"]
+    LANDSCAPE[0] = spec.get("format") == "landscape"
     props = prop_map(B)
     lens = float(B.get("lens", 30))
     shots = sorted(B.get("shots", []), key=line_of)
@@ -136,6 +144,8 @@ def framing(spec, errs):
                 hh, rad = SIZE.get(P["kind"], (3.0, 4.0))
                 sc = float(P.get("scale", 1.0))
                 pos = P.get("pos", [0, 0])
+                if sh.get("cam") == "follow" and sh.get("target") == i and P.get("move"):
+                    pos = [look[0], look[1]]  # a follow shot keeps its moving target centred (cam_pose already tracks it)
                 z = pos[2] if len(pos) > 2 else 0.0
                 if P["kind"] == "vapour":
                     z += float(P.get("rise", 5.0)) / 2
