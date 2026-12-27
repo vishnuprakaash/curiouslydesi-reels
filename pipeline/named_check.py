@@ -145,6 +145,30 @@ def _studio_tokens(st, out):
     _icons(st, out)
 
 
+# Blender prop kind -> tokens it draws (engine.py + props_extra.py). Only props visible on that line count (show/hide lines).
+BLENDER_TOKENS = {
+    "matka": {"pot", "kitchen", "water"}, "vapour": {"water"}, "rain": {"rain", "water"}, "sun": {"sun"}, "jug": {"water", "pot"},
+    "spoon": {"water"}, "train": {"🚂", "🚆", "🚃", "🚞"}, "tracks": {"🚂", "road"}, "station": {"house", "🚂"}, "house": {"house"},
+    "building": {"house"}, "tree": {"tree"}, "tower": {"tower"}, "bridge": {"wall", "road", "water"}, "water": {"water", "river", "lake", "sea"},
+    "road": {"road"}, "car": {"road"}, "boat": {"boat", "ship", "water"}, "person": {"person", "people"}, "coin": {"money", "💰"},
+    "bars": set(), "stall": {"person", "house"}, "bags": {"salt"}, "bench": set(), "sign": set(), "line": set(), "arrow": set(),
+}
+
+
+def blender_tokens(spec, i):
+    """Tokens drawn by the Blender props visible during line i (and a 'ground'/'hills' backdrop)."""
+    B = spec.get("blender") or {}
+    out = set()
+    for P in B.get("props") or []:
+        on = (P.get("show") or {}).get("line", 0) if isinstance(P.get("show"), dict) else 0
+        off = (P.get("hide") or {}).get("line", 10 ** 6) if isinstance(P.get("hide"), dict) else 10 ** 6
+        if on <= i < off:
+            out |= BLENDER_TOKENS.get(P.get("kind"), set())
+    if (B.get("ground") or {}).get("kind") in ("hills", "gorge"):
+        out.add("mountain")
+    return out
+
+
 def scene_tokens(sc):
     out = set()
     if sc.get("studio"):
@@ -180,6 +204,8 @@ def check(spec, quiet=True):
             continue  # the quiz card asks about the reel; it does not need to re-draw it
         said = _spoken(raw).lower()
         have = scene_tokens(sc)
+        if sc.get("bg") == "blender" or (spec.get("blender") or {}).get("pure"):
+            have |= blender_tokens(spec, i)
         fig = {str(w).lower() for w in (audit.get(i) or {}).get("figurative") or []}
         for subj, (words, ok) in SUBJECTS.items():
             m = re.search(r"\b(" + words + r")\b", said)

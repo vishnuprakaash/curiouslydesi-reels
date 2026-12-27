@@ -72,25 +72,11 @@
      "at": "water"
     }
    ],
-   "show_y": 560
+   "show_y": 560,
+   "bg": "blender"
   },
   {
    "from_line": 1,
-   "studio": {
-    "kind": "cutout",
-    "time": "day",
-    "backdrop": "city",
-    "dolly": "in",
-    "people": [
-     {
-      "pose": "stand",
-      "x": 50,
-      "scale": 1.2,
-      "at": "body",
-      "label": "YOUR BODY"
-     }
-    ]
-   },
    "show": [
     {
      "icon": "💦",
@@ -98,38 +84,11 @@
      "at": "sweat"
     }
    ],
-   "show_y": 520
+   "show_y": 520,
+   "bg": "blender"
   },
   {
    "from_line": 2,
-   "studio": {
-    "kind": "layers",
-    "shape": "slab",
-    "explode_at": "pores",
-    "layers": [
-     {
-      "name": "WATER",
-      "note": "INSIDE THE POT",
-      "color": "water",
-      "look": "water",
-      "at": "water"
-     },
-     {
-      "name": "CLAY WALL",
-      "note": "FULL OF TINY PORES",
-      "color": "soil",
-      "look": "dots",
-      "at": "pores"
-     },
-     {
-      "name": "OUTER WALL",
-      "note": "WATER SEEPS HERE",
-      "color": "rock",
-      "look": "soil",
-      "at": "outer"
-     }
-    ]
-   },
    "show": [
     {
      "icon": "🧱",
@@ -137,7 +96,8 @@
      "at": "wall"
     }
    ],
-   "show_y": 300
+   "show_y": 300,
+   "bg": "blender"
   },
   {
    "from_line": 3,
@@ -194,56 +154,7 @@
   },
   {
    "from_line": 6,
-   "studio": {
-    "kind": "diorama",
-    "sky": "dusk",
-    "clouds": 0,
-    "ground": [
-     [
-      0,
-      10
-     ],
-     [
-      100,
-      10
-     ]
-    ],
-    "elements": [
-     {
-      "type": "mountain",
-      "x": 85,
-      "height": 16,
-      "width": 30,
-      "snow": false
-     },
-     {
-      "type": "arrow",
-      "from": [
-       25,
-       14
-      ],
-      "to": [
-       75,
-       26
-      ],
-      "label": "VAPOUR",
-      "at": "vapour"
-     },
-     {
-      "type": "arrow",
-      "from": [
-       10,
-       24
-      ],
-      "to": [
-       60,
-       32
-      ],
-      "label": "DRY AIR",
-      "at": "air"
-     }
-    ]
-   }
+   "bg": "blender"
   },
   {
    "from_line": 7,
@@ -265,7 +176,8 @@
      "value": "BARELY COOLS"
     },
     "at_right": "humid"
-   }
+   },
+   "bg": "blender"
   },
   {
    "from_line": 9,
@@ -505,7 +417,7 @@
     "matka",
     "water"
    ],
-   "shows": "map: 🧱 CLAY crossed out on \"isn't\", 🏺 MATKA, 💧 WATER pictograms"
+   "shows": "3D: a clay matka on its stand in sunlight (orbit) under the NOT THE CLAY title card"
   },
   {
    "line": 1,
@@ -513,7 +425,7 @@
     "body",
     "sweat"
    ],
-   "shows": "cutout: figure labelled YOUR BODY with push-in, 💦 SWEAT pictogram"
+   "shows": "3D: the matka's outer wall beads with water droplets (sweat) on the word 'sweat', camera pushes in"
   },
   {
    "line": 2,
@@ -524,7 +436,8 @@
     "wall",
     "outer wall"
    ],
-   "shows": "slab layers lift apart: WATER, CLAY WALL (dots = pores), OUTER WALL"
+   "shows": "3D: a cut-away matka; blue droplets travel from the water through the pore-dotted clay wall to the outer surface",
+   "mechanism": "3D: a cut-away matka; blue droplets travel from the water through the pore-dotted clay wall to the outer surface"
   },
   {
    "line": 3,
@@ -556,7 +469,8 @@
     "air",
     "vapour"
    ],
-   "shows": "diorama: DRY AIR and VAPOUR arrows drifting across"
+   "shows": "3D: a matka with vapour wisps carried sideways by the breeze, a white breeze arrow",
+   "mechanism": "3D: a matka with vapour wisps carried sideways by the breeze, a white breeze arrow"
   },
   {
    "line": 7,
@@ -565,7 +479,7 @@
     "air",
     "water"
    ],
-   "shows": "compare card: 🏜️ DRY SUMMER WELL BELOW AIR"
+   "shows": "3D: dry summer, the same pot in strong sun, vapour streams away; title card DRY SUMMER: MUCH COLDER"
   },
   {
    "line": 8,
@@ -574,7 +488,8 @@
     "vapour",
     "water"
    ],
-   "shows": "compare card right half: 🌧️ HUMID MONSOON BARELY COOLS"
+   "shows": "3D: monsoon rain falling, a dense vapour cloud stuck around the pot; title card HUMID MONSOON: BARELY COOLS",
+   "mechanism": "3D: monsoon rain falling, a dense vapour cloud stuck around the pot; title card HUMID MONSOON: BARELY COOLS"
   },
   {
    "line": 9,
@@ -970,7 +885,10 @@
      120,
      55
     ],
-    "r": 7
+    "r": 7,
+    "show": {
+     "line": 0
+    }
    },
    {
     "id": "cutpot",
@@ -983,56 +901,6 @@
     "show": {
      "line": 2,
      "offset": -0.5
-    },
-    "hide": {
-     "line": 5
-    }
-   },
-   {
-    "id": "steam1",
-    "kind": "vapour",
-    "pos": [
-     40,
-     0,
-     0.9
-    ],
-    "rad": 3.2,
-    "band": 0.9,
-    "drift": [
-     1.5,
-     0
-    ],
-    "show": {
-     "line": 3,
-     "word": "vapour"
-    },
-    "hide": {
-     "line": 5
-    }
-   },
-   {
-    "id": "jug",
-    "kind": "jug",
-    "pos": [
-     84,
-     0
-    ],
-    "show": {
-     "line": 5,
-     "word": "litre"
-    }
-   },
-   {
-    "id": "spoon",
-    "kind": "spoon",
-    "pos": [
-     72,
-     0
-    ],
-    "scale": 1.0,
-    "show": {
-     "line": 5,
-     "word": "spoonful"
     }
    },
    {
@@ -1047,7 +915,7 @@
      "offset": -0.3
     },
     "hide": {
-     "line": 8
+     "line": 9
     }
    },
    {
@@ -1071,8 +939,10 @@
      "word": "vapour"
     },
     "hide": {
-     "line": 8
-    }
+     "line": 9
+    },
+    "alpha": 0.45,
+    "size": 0.42
    },
    {
     "id": "breeze",
@@ -1093,7 +963,7 @@
      "word": "take"
     },
     "hide": {
-     "line": 8
+     "line": 9
     }
    },
    {
@@ -1108,7 +978,7 @@
      "offset": -0.3
     },
     "hide": {
-     "line": 10
+     "line": 9
     }
    },
    {
@@ -1134,7 +1004,7 @@
      "word": "nowhere"
     },
     "hide": {
-     "line": 10
+     "line": 9
     }
    },
    {
@@ -1151,85 +1021,7 @@
      "word": "monsoon"
     },
     "hide": {
-     "line": 10
-    }
-   },
-   {
-    "id": "glazed",
-    "kind": "matka",
-    "pos": [
-     200,
-     0
-    ],
-    "glazed": true,
-    "show": {
-     "line": 9,
-     "offset": -0.3
-    },
-    "hide": {
-     "line": 10
-    }
-   },
-   {
-    "id": "wind",
-    "kind": "arrow",
-    "from": [
-     -16,
-     -9,
-     6
-    ],
-    "to": [
-     -5,
-     -9,
-     6
-    ],
-    "color": "white",
-    "show": {
-     "line": 10,
-     "word": "breeze"
-    }
-   },
-   {
-    "id": "pot4",
-    "kind": "matka",
-    "pos": [
-     -14,
-     6
-    ],
-    "show": {
-     "line": 11,
-     "word": "thousands"
-    }
-   },
-   {
-    "id": "pot5",
-    "kind": "matka",
-    "pos": [
-     14,
-     8
-    ],
-    "show": {
-     "line": 11,
-     "word": "thousands"
-    }
-   },
-   {
-    "id": "vap0",
-    "kind": "vapour",
-    "pos": [
-     0,
-     0,
-     0.9
-    ],
-    "rad": 3.1,
-    "drift": [
-     6,
-     0
-    ],
-    "n": 14,
-    "show": {
-     "line": 10,
-     "word": "breeze"
+     "line": 9
     }
    }
   ],
@@ -1242,12 +1034,13 @@
      0,
      3
     ],
-    "dist": 16,
-    "height": 4,
+    "dist": 15,
+    "height": 3.5,
     "angle": [
      250,
      290
-    ]
+    ],
+    "subject": "pot"
    },
    {
     "line": 1,
@@ -1259,7 +1052,8 @@
     ],
     "dist": 14,
     "height": 3,
-    "angle": 265
+    "angle": 265,
+    "subject": "pot"
    },
    {
     "line": 2,
@@ -1271,49 +1065,8 @@
     ],
     "dist": 14,
     "height": 3,
-    "angle": 270
-   },
-   {
-    "line": 3,
-    "cam": "orbit",
-    "target": [
-     40,
-     0,
-     3.5
-    ],
-    "dist": 13,
-    "height": 4,
-    "angle": [
-     250,
-     285
-    ]
-   },
-   {
-    "line": 4,
-    "cam": "dolly",
-    "target": [
-     40,
-     0,
-     3.2
-    ],
-    "dist": 12,
-    "height": 3,
-    "angle": 275
-   },
-   {
-    "line": 5,
-    "cam": "orbit",
-    "target": [
-     77,
-     0,
-     3
-    ],
-    "dist": 15,
-    "height": 4,
-    "angle": [
-     240,
-     285
-    ]
+    "angle": 270,
+    "subject": "cutpot"
    },
    {
     "line": 6,
@@ -1328,6 +1081,10 @@
     "angle": [
      250,
      290
+    ],
+    "subject": [
+     "pot2",
+     "dryvap"
     ]
    },
    {
@@ -1340,7 +1097,11 @@
     ],
     "dist": 17,
     "height": 5,
-    "angle": 275
+    "angle": 275,
+    "subject": [
+     "pot2",
+     "dryvap"
+    ]
    },
    {
     "line": 8,
@@ -1355,78 +1116,10 @@
     "angle": [
      250,
      285
-    ]
-   },
-   {
-    "line": 9,
-    "cam": "orbit",
-    "target": [
-     200,
-     0,
-     3
     ],
-    "dist": 13,
-    "height": 3.5,
-    "angle": [
-     255,
-     290
-    ]
-   },
-   {
-    "line": 10,
-    "cam": "orbit",
-    "target": [
-     0,
-     0,
-     3
-    ],
-    "dist": 18,
-    "height": 4,
-    "angle": [
-     235,
-     275
-    ]
-   },
-   {
-    "line": 11,
-    "cam": "orbit",
-    "target": [
-     0,
-     0,
-     3
-    ],
-    "dist": 40,
-    "height": 14,
-    "angle": [
-     245,
-     295
-    ]
-   },
-   {
-    "line": 12,
-    "cam": "dolly",
-    "target": [
-     0,
-     0,
-     3.5
-    ],
-    "dist": 12,
-    "height": 3,
-    "angle": 270
-   },
-   {
-    "line": 13,
-    "cam": "orbit",
-    "target": [
-     0,
-     0,
-     3
-    ],
-    "dist": 14,
-    "height": 3.5,
-    "angle": [
-     255,
-     300
+    "subject": [
+     "pot3",
+     "humvap"
     ]
    }
   ],
@@ -1438,16 +1131,6 @@
     "kind": "title"
    },
    {
-    "line": 4,
-    "at": "two",
-    "text": "2,000+ J",
-    "sub": "HEAT TAKEN PER GRAM",
-    "color": "saffron",
-    "kind": "stat",
-    "side": "r",
-    "y": 560
-   },
-   {
     "line": 7,
     "text": "DRY SUMMER: MUCH COLDER",
     "color": "white",
@@ -1457,12 +1140,6 @@
     "line": 8,
     "text": "HUMID MONSOON: BARELY COOLS",
     "color": "white",
-    "kind": "title"
-   },
-   {
-    "line": 9,
-    "text": "NO PORES, NO SWEAT",
-    "color": "saffron",
     "kind": "title"
    }
   ],
