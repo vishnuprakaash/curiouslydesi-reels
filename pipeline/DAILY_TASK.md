@@ -67,6 +67,16 @@ again line by line against your spec.
    is on screen on which line, and a few big-number texts. The spec must STILL pass the full old-style checks
    (studio scenes, `_visual_audit`...), because that is the fallback: if painting fails or runs late, the reel is
    made in the old style and still ships. Write the old-style scenes first, then the film block.
+   **3D block (Vishnu, Dec 27: the daily reel is 3D, not a slideshow).** Every spec ALSO carries a `"blender"` block
+   (`blender3d/README.md`: sky, ground, props, shots, cards; `blender3d/navapur.json` is the worked example). The render
+   runs `blender3d/route.py`: a spec whose block passes `python blender3d/check.py specs/<date>.json` (3D share of the lines at
+   least 60%, no non-3D treatment over 40%, only prop kinds that `engine.py` can build) is rendered in Blender with the realistic
+   look; anything else falls back to the painted film style. So: build the topic's own scene (the thing it is about: the station, the
+   pot, the bridge, the road), not a generic one, with one shot per line, the camera moving, and `show` times on the spoken words.
+   Use the real place's character (ground kind, sky, sun, colours) and keep the same colours for the same thing in every shot. If the
+   topic truly cannot be shown with the prop kinds (nothing physical to show: money flows, abstract rules), say so in `_fact_check_notes`
+   and leave the block out: then the painted film path is used. Never leave a `blender` block that only draws a station and a sign
+   for a topic about something else. Both blocks are still required when 3D fits (the painted block is the fallback).
    **Match check (Vishnu, Dec 25):** for every line, the painting on screen must show the things that line names (no reusing a nearby painting). Fill `_visual_audit` nouns for every line and fix every message from `film_paint.py check` (it compares the nouns with the painting prompts) before pushing.
 4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
    line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll
@@ -114,7 +124,7 @@ again line by line against your spec.
 5. **Fact-check pass.** Re-read every line against your sources as a sceptical editor. Fix anything
    overstated. Put a short note on what you checked or softened in a `"_fact_check_notes"` field
    (it is sent to Vishnu with the reel, not shown in the video).
-6. **Validate locally:** also run `python pipeline/film_paint.py check specs/<date>.json` (no output = fine). `python pipeline/make_reel.py specs/<date>.json --check` must end with
+6. **Validate locally:** also run `python blender3d/route.py specs/<date>.json` (it must print `blender` unless you decided against 3D) and `python pipeline/film_paint.py check specs/<date>.json` (no output = fine). `python pipeline/make_reel.py specs/<date>.json --check` must end with
    `spec ok (visual check passed)`. It runs `pipeline/visual_check.py`, which measures the scenes
    against the visual rules: 4-8 studio scenes, at least 3 studio kinds, no repeated shot, every
    studio scene animates the thing its line names (a text label popping in is not enough), studio
@@ -138,8 +148,9 @@ again line by line against your spec.
    `topics/queue.md` and `topics/history.md` with the message `Reel script: <title>`, and push to
    `main`. Use today's date in India (Asia/Kolkata) for `<date>`, format YYYY-MM-DD. Do not commit
    anything under `out/`.
-   The render now first paints the film block's paintings (parallel jobs, free, about 40 min), then renders;
-   Telegram says whether the reel is film style or fell back to the old style.
+   The render goes to Blender 3D first when the spec has a passing `blender` block (voice, about 30 parallel 48-frame chunks, roughly
+   1.5 to 2.5 h), and only if that fails paints the film block's paintings (about 40 min) and renders the painted/old style;
+   Telegram says which one the reel is.
 
 ## If something fails
 It is the middle of the night, so nobody can help: retry first, then hand over to the next check.
