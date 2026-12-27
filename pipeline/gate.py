@@ -92,17 +92,13 @@ def common_problems(spec, treatments):
             m = str((audit.get(b.get("line")) or {}).get("mechanism", "")).strip()
             if len(m) < 20:
                 errors.append(f"mechanism check: line {b.get('line')} asks \"{b.get('question')}\" but `_visual_audit` has no `mechanism` (what visibly happens, 20+ characters)")
-    # style mix: at least two different real treatments, none over 75% of the reel unless the spec states why
-    body = [t for t in treatments[1:] if t != "text"] or [t for t in treatments if t != "text"]
-    kinds = sorted(set(body))
-    reason = str((spec.get("blender") or {}).get("pure_reason") or spec.get("style_reason") or "").strip()
-    if body:
-        if len(kinds) < 2 and not reason:
-            errors.append(f"style mix: the whole reel uses one treatment ({kinds[0]}); mix explainer modes (satellite map, studio scenes, graphics, 3D, paintings) or state `style_reason`")
-        share = max(body.count(k) for k in kinds) / len(body)
-        if share > MIX_MAX_SHARE and not reason and len(kinds) >= 2:
-            top = max(kinds, key=body.count)
-            errors.append(f"style mix: {share:.0%} of the lines use {top}; keep every treatment under {MIX_MAX_SHARE:.0%} or state `style_reason`")
+    # fit, not a quota: every line says WHY its treatment explains it (a chart where there is a number to compare, a map where the point
+    # is a place, 3D where it is a physical thing happening). A line best told in pure Blender is fine; nothing forces a style.
+    for i, a in sorted(audit.items(), key=lambda x: str(x[0])):
+        if len(str(a.get("why", "")).strip()) < 15:
+            errors.append(f"fit check: `_visual_audit` line {i} has no `why` (15+ characters: what this treatment explains that another would not)")
+    if len(audit) < len(spec.get("lines") or spec.get("script") or []):
+        errors.append("fit check: `_visual_audit` must have one entry per line")
     return errors
 
 

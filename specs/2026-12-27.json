@@ -216,57 +216,7 @@
   },
   {
    "from_line": 10,
-   "studio": {
-    "kind": "diorama",
-    "sky": "day",
-    "clouds": 2,
-    "ground": [
-     [
-      0,
-      10
-     ],
-     [
-      100,
-      10
-     ]
-    ],
-    "elements": [
-     {
-      "type": "arrow",
-      "from": [
-       5,
-       18
-      ],
-      "to": [
-       55,
-       18
-      ],
-      "label": "BREEZE",
-      "at": "breeze"
-     },
-     {
-      "type": "house",
-      "x": 78
-     },
-     {
-      "type": "palm",
-      "x": 90
-     }
-    ],
-    "frame": {
-     "x": 45,
-     "y": 16,
-     "zoom": 1.6
-    }
-   },
-   "show": [
-    {
-     "icon": "🏺",
-     "label": "MATKA",
-     "at": "matka"
-    }
-   ],
-   "show_y": 300
+   "bg": "blender"
   },
   {
    "from_line": 11,
@@ -300,50 +250,7 @@
   },
   {
    "from_line": 12,
-   "camera": {
-    "lon": 80,
-    "lat": 22,
-    "width": 34
-   },
-   "map": [
-    {
-     "type": "zone",
-     "lon": 78,
-     "lat": 22,
-     "radius_km": 450,
-     "color": "teal",
-     "label": "COLD SIP",
-     "at": "cold"
-    },
-    {
-     "type": "zone",
-     "lon": 78,
-     "lat": 22,
-     "radius_km": 900,
-     "color": "saffron",
-     "label": "HEAT TO AIR",
-     "at": "heat"
-    }
-   ],
-   "show": [
-    {
-     "icon": "🥛",
-     "label": "COLD SIP",
-     "at": "cold"
-    },
-    {
-     "icon": "🔥",
-     "label": "HEAT",
-     "at": "heat"
-    },
-    {
-     "icon": "💨",
-     "label": "AIR",
-     "at": "air"
-    }
-   ],
-   "show_y": 520,
-   "hero": "heat"
+   "bg": "blender"
   },
   {
    "from_line": 13,
@@ -417,7 +324,8 @@
     "matka",
     "water"
    ],
-   "shows": "3D: a clay matka on its stand in sunlight (orbit) under the NOT THE CLAY title card"
+   "shows": "3D: a clay matka on its stand in sunlight (orbit) under the NOT THE CLAY title card",
+   "why": "3D pot in daylight: the claim is about a physical object, so show it"
   },
   {
    "line": 1,
@@ -425,7 +333,8 @@
     "body",
     "sweat"
    ],
-   "shows": "3D: the matka's outer wall beads with water droplets (sweat) on the word 'sweat', camera pushes in"
+   "shows": "3D: the matka's outer wall beads with water droplets (sweat) on the word 'sweat', camera pushes in",
+   "why": "3D pot starts to sweat: the body-sweat comparison is a physical happening"
   },
   {
    "line": 2,
@@ -437,7 +346,8 @@
     "outer wall"
    ],
    "shows": "3D: a cut-away matka; blue droplets travel from the water through the pore-dotted clay wall to the outer surface",
-   "mechanism": "3D: a cut-away matka; blue droplets travel from the water through the pore-dotted clay wall to the outer surface"
+   "mechanism": "3D: a cut-away matka; blue droplets travel from the water through the pore-dotted clay wall to the outer surface",
+   "why": "3D cut-away: pores and seepage cannot be seen from outside, only in section"
   },
   {
    "line": 3,
@@ -446,12 +356,14 @@
     "vapour",
     "heat"
    ],
-   "shows": "flow: 💨 AIR, ☁️ VAPOUR, 🔥 TAKES HEAT lit on their words"
+   "shows": "flow: 💨 AIR, ☁️ VAPOUR, 🔥 TAKES HEAT lit on their words",
+   "why": "flow diagram: air to vapour to heat is a sequence of steps with a number (2,000 J/g) to attach"
   },
   {
    "line": 4,
    "nouns": [],
-   "shows": "none showable"
+   "shows": "none showable",
+   "why": "same flow: the number rides on the step it belongs to"
   },
   {
    "line": 5,
@@ -461,7 +373,8 @@
     "spoonful",
     "litre"
    ],
-   "shows": "picto: 🥄 1 SPOONFUL then 🥛 1 LITRE on their words"
+   "shows": "picto: 🥄 1 SPOONFUL then 🥛 1 LITRE on their words",
+   "why": "pictogram comparison: one spoonful against one litre is a size comparison, which a drawn pair shows at once"
   },
   {
    "line": 6,
@@ -470,7 +383,8 @@
     "vapour"
    ],
    "shows": "3D: a matka with vapour wisps carried sideways by the breeze, a white breeze arrow",
-   "mechanism": "3D: a matka with vapour wisps carried sideways by the breeze, a white breeze arrow"
+   "mechanism": "3D: a matka with vapour wisps carried sideways by the breeze, a white breeze arrow",
+   "why": "3D vapour drifting off a pot: whether air can carry vapour away is about movement in space"
   },
   {
    "line": 7,
@@ -479,7 +393,8 @@
     "air",
     "water"
    ],
-   "shows": "3D: dry summer, the same pot in strong sun, vapour streams away; title card DRY SUMMER: MUCH COLDER"
+   "shows": "3D: dry summer, the same pot in strong sun, vapour streams away; title card DRY SUMMER: MUCH COLDER",
+   "why": "3D dry air: vapour leaves freely, so the water cools well below air temperature"
   },
   {
    "line": 8,
@@ -489,7 +404,8 @@
     "water"
    ],
    "shows": "3D: monsoon rain falling, a dense vapour cloud stuck around the pot; title card HUMID MONSOON: BARELY COOLS",
-   "mechanism": "3D: monsoon rain falling, a dense vapour cloud stuck around the pot; title card HUMID MONSOON: BARELY COOLS"
+   "mechanism": "3D: monsoon rain falling, a dense vapour cloud stuck around the pot; title card HUMID MONSOON: BARELY COOLS",
+   "why": "3D humid monsoon rain: vapour piles up and has nowhere to go"
   },
   {
    "line": 9,
@@ -499,7 +415,8 @@
     "pores",
     "sweat"
    ],
-   "shows": "wipe: CLAY JAR with open pores (dots) sweeps to GLAZED JAR with no pores on 'glazed'"
+   "shows": "wipe: CLAY JAR with open pores (dots) sweeps to GLAZED JAR with no pores on 'glazed'",
+   "why": "before/after wipe: clay with pores against glazed without is a direct side-by-side comparison"
   },
   {
    "line": 10,
@@ -507,14 +424,16 @@
     "matka",
     "breeze"
    ],
-   "shows": "diorama close-up: BREEZE arrow, house, palm, 🏺 MATKA pictogram"
+   "shows": "3D: matka by a house, BREEZE arrow, vapour carried away",
+   "why": "3D pot with a breeze arrow carrying vapour away: the advice is where to place it, shown on the pot itself"
   },
   {
    "line": 11,
    "nouns": [
     "water"
    ],
-   "shows": "timeline: 🏺 THOUSANDS OF YEARS then 💧 TODAY, 💧 WATER pictogram"
+   "shows": "timeline: 🏺 THOUSANDS OF YEARS then 💧 TODAY, 💧 WATER pictogram",
+   "why": "timeline: the claim is about time (thousands of years against today)"
   },
   {
    "line": 12,
@@ -525,14 +444,16 @@
     "air",
     "matka"
    ],
-   "shows": "map: zones COLD SIP and HEAT TO AIR, 🥛 COLD SIP, 🔥 HEAT, 💨 AIR pictograms"
+   "shows": "3D: the first pot again, heat and vapour leaving it",
+   "why": "3D closing shot of the same pot with heat leaving: the final line is the same process again, so no new place or number is invented"
   },
   {
    "line": 13,
    "nouns": [
     "quiz"
    ],
-   "shows": "quiz card"
+   "shows": "quiz card",
+   "why": "quiz card: the question is a text prompt, no picture would explain it"
   }
  ],
  "_visual_brief": [
@@ -1023,6 +944,108 @@
     "hide": {
      "line": 9
     }
+   },
+   {
+    "id": "pot4",
+    "kind": "matka",
+    "pos": [
+     120,
+     0
+    ],
+    "show": {
+     "line": 10,
+     "offset": -0.3
+    },
+    "hide": {
+     "line": 11
+    }
+   },
+   {
+    "id": "house4",
+    "kind": "house",
+    "pos": [
+     104,
+     60
+    ],
+    "scale": 5,
+    "show": {
+     "line": 10,
+     "offset": -0.3
+    },
+    "hide": {
+     "line": 11
+    }
+   },
+   {
+    "id": "breeze4",
+    "kind": "arrow",
+    "from": [
+     100,
+     -9,
+     6
+    ],
+    "to": [
+     112,
+     -9,
+     6
+    ],
+    "color": "white",
+    "show": {
+     "line": 10,
+     "word": "breeze"
+    },
+    "hide": {
+     "line": 11
+    }
+   },
+   {
+    "id": "vap4",
+    "kind": "vapour",
+    "pos": [
+     120,
+     0,
+     0.9
+    ],
+    "rad": 3.2,
+    "band": 1.0,
+    "drift": [
+     14,
+     0
+    ],
+    "rise": 4.0,
+    "n": 22,
+    "alpha": 0.45,
+    "size": 0.42,
+    "show": {
+     "line": 10,
+     "word": "breeze"
+    },
+    "hide": {
+     "line": 11
+    }
+   },
+   {
+    "id": "vap5",
+    "kind": "vapour",
+    "pos": [
+     0,
+     0,
+     0.9
+    ],
+    "rad": 3.2,
+    "band": 1.0,
+    "drift": [
+     6,
+     0
+    ],
+    "rise": 5.0,
+    "n": 22,
+    "alpha": 0.45,
+    "size": 0.42,
+    "show": {
+     "line": 12,
+     "word": "heat"
+    }
    }
   ],
   "shots": [
@@ -1120,6 +1143,41 @@
     "subject": [
      "pot3",
      "humvap"
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "dolly",
+    "target": [
+     120,
+     0,
+     3.5
+    ],
+    "dist": 16,
+    "height": 4,
+    "angle": 270,
+    "subject": [
+     "pot4",
+     "vap4"
+    ]
+   },
+   {
+    "line": 12,
+    "cam": "orbit",
+    "target": [
+     0,
+     0,
+     3.2
+    ],
+    "dist": 15,
+    "height": 3.5,
+    "angle": [
+     250,
+     290
+    ],
+    "subject": [
+     "pot",
+     "vap5"
     ]
    }
   ],

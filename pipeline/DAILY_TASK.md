@@ -173,7 +173,7 @@ These are enforced by ONE gate, `pipeline/gate.py`, run by `reel.yml` before any
 all mean `blocked` (nothing renders; Telegram says why). Run `python pipeline/gate.py specs/<date>.json` before pushing: it must print
 a route other than `blocked` (`old` = map + studio, `film` = painted, `mixed` = Blender behind some scenes, `pure` = Blender throughout).
 - Every line shows what it says (`_visual_brief` + `_visual_audit`, one entry per line); a named place/object is drawn; place lines use the map.
-- Mix of treatments: at least 2 genuinely different non-text treatments, none over 75% unless `blender.pure_reason` / `style_reason` explains why.
+- Fit, never a quota (Vishnu, Dec 27): a style is used only where it explains that line (chart = a number to compare, map = the point is a place, timeline = a claim about time, 3D = a physical thing happening). Every `_visual_audit` entry carries `why` (what this treatment explains that another would not). Pure Blender on every line is fine when that is the best fit; never add a style to fill a mix.
 - Blender: use `"bg": "blender"` on scenes where a 3D shot is the right picture, so captions/overlays/maps/studio scenes keep working around it.
   Every shot needs `subject` (the prop that must be in frame, checked by projection), so no empty scenery while the action is off-screen.
   Pure Blender needs `pure_reason`.

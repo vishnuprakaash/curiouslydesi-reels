@@ -125,6 +125,9 @@ def check(spec, timing=None):
     # Dec 27: a scene with `"bg": "blender"` has real 3D footage moving behind it. A reel whose spec says `blender.pure` (with a reason)
     # is 3D from start to end: the studio count/kind/share rules are replaced by the 3D rules in blender3d/check.py.
     pure = bool((spec.get("blender") or {}).get("pure"))
+    # Dec 27 (Vishnu): explainer styles are never forced. The count/kind/share quotas below only apply to reels that opt into the
+    # old studio style (no `blender` block and no `"fit_only": true`). Fit and relevance (below) always apply.
+    pure = pure or bool(spec.get("blender")) or bool(spec.get("fit_only"))
     # 1. how many studio scenes, how many kinds, repeats
     if not pure and not STUDIO_MIN <= len(studio) <= STUDIO_MAX:
         errors.append(f"{len(studio)} studio scenes; the rule is {STUDIO_MIN}-{STUDIO_MAX}")
