@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   test:
@@ -30,7 +30,7 @@ jobs:
       - name: "Fetch the real-place pack (line 1 of place_run.txt is name|lat|lon)"
         run: |
           IFS='|' read -r NAME LAT LON < <(head -n1 blender3d/place_run.txt)
-          python blender3d/placeref.py --name "$NAME" --lat "$LAT" --lon "$LON" --out out/place --query "$NAME"
+          python blender3d/placeref.py --name "$NAME" --lat "$LAT" --lon "$LON" --out out/place --query "$NAME" --query "$NAME rail" --query "$NAME railway" --query "$NAME arch"
           cat out/place/credits.txt || true
       - name: Render plain and with-pack stills
         run: |
@@ -57,6 +57,11 @@ jobs:
             out/place/sat.jpg
             out/w/bl_plain
             out/w/bl_place
+      - name: Keep the sheet on the test branch so the thread can look at it
+        run: |
+          mkdir -p blender3d/place_out && cp out/sheet.jpg blender3d/place_out/sheet.jpg && cp out/place/credits.txt blender3d/place_out/ || true
+          git config user.name "place-test"; git config user.email "place-test@users.noreply.github.com"
+          git add blender3d/place_out && git commit -qm "place test sheet" && git push -q origin HEAD:${GITHUB_REF_NAME} || echo "sheet not committed"
       - name: Send the sheet to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

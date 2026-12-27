@@ -19,7 +19,7 @@ from PIL import Image, ImageOps
 Image.MAX_IMAGE_PIXELS = None
 UA = {"User-Agent": "CuriouslyDesiReelBot/1.0 (educational reels; open data)"}
 OK_LICENCE = [("cc0", 3), ("public domain", 3), ("pd", 3), ("cc by-sa", 1), ("cc by", 2)]  # (prefix, preference); ShareAlike needs the credit and the same licence
-BAD_TITLE = re.compile(r"map|logo|flag|svg|diagram|chart|stamp|coat|poster|screenshot|plan|drawing|interior|portrait|train no|ticket", re.I)
+BAD_TITLE = re.compile(r"map|logo|flag|svg|diagram|chart|stamp|coat|poster|screenshot|plan|drawing|interior|portrait|train no|ticket|view of earth|iss\\d|sts\\d|satellite|nasa|astronaut|landsat", re.I)
 
 
 def get(url, timeout=40, tries=3):
@@ -122,7 +122,10 @@ def find_photos(name, lat, lon, queries, limit):
         pref = licence_pref(lic)
         if pref == 0 or w < 1200 or w < 1.3 * h:
             continue
-        score = pref + 2 * sum(tk in t.lower() for tk in toks) + min(w, 4000) / 4000
+        hits = sum(tk in t.lower() for tk in toks)
+        if toks and hits == 0:  # a geosearch hit that never names the place (orbit photos, neighbours) is not this place
+            continue
+        score = pref + 2 * hits + min(w, 4000) / 4000 - (1.5 if "aerial" in t.lower() else 0)
         rows.append((score, t, ii, lic, clean((md.get("Artist") or {}).get("value", "")) or "unknown author"))
     rows.sort(key=lambda r: -r[0])
     return rows[:limit]
