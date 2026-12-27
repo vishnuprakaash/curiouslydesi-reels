@@ -27,7 +27,7 @@ jobs:
           retry sudo apt-get update -qq
           retry sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 > /dev/null
           retry pip install -q bpy numpy pillow
-      - name: Fetch the real-place pack (line 1 of place_run.txt: name|lat|lon)
+      - name: "Fetch the real-place pack (line 1 of place_run.txt is name|lat|lon)"
         run: |
           IFS='|' read -r NAME LAT LON < <(head -n1 blender3d/place_run.txt)
           python blender3d/placeref.py --name "$NAME" --lat "$LAT" --lon "$LON" --out out/place --query "$NAME"
