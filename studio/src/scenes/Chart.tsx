@@ -68,17 +68,17 @@ const Picto = ({ items, at }: { items: (Bar & { n?: number })[]; at: (w?: string
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
       {B.map((b, i) => {
-        const t0 = at(b.at, 0.3 + i * 0.9), y = top + i * rowH, n = Math.max(3, Math.min(10, b.n || 8)), c = col(b.color, [C.gold, C.leaf, C.sky][i % 3]);
+        const t0 = at(b.at, 0.3 + i * 0.9), y = top + i * rowH, n = Math.max(1, Math.min(10, b.n || 8)), c = col(b.color, [C.gold, C.leaf, C.sky][i % 3]);
         const k = spring({ frame: f - t0 * fps, fps, config: { damping: 13 } });
         if (k <= 0.01) return null;
-        const sz = Math.min(92, 900 / n);
+        const sz = Math.min(n <= 3 ? (B.length > 1 ? 120 : 190) : 92, 900 / n), x0 = 540 - (n * sz) / 2;  // few icons: big and centred, never a small strip on the left
         return (
           <g key={i} opacity={clamp(k * 1.4)}>
-            <text x={90} y={y + 70} fontFamily={BLACK} fontSize={84} fill={c} style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,.6))" }}>{(b.display || String(b.value)).toUpperCase()}</text>
-            <text x={92} y={y + 112} fontFamily={XBOLD} fontSize={34} fill={C.white} opacity={0.92}>{b.label.toUpperCase()}</text>
+            <text x={540} textAnchor="middle" y={y + 70} fontFamily={BLACK} fontSize={84} fill={c} style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,.6))" }}>{(b.display || String(b.value)).toUpperCase()}</text>
+            <text x={540} textAnchor="middle" y={y + 112} fontFamily={XBOLD} fontSize={34} fill={C.white} opacity={0.92}>{b.label.toUpperCase()}</text>
             {Array.from({ length: n }).map((_, j) => {
               const s = spring({ frame: f - (t0 + 0.25 + j * 0.07) * fps, fps, config: { damping: 10, stiffness: 200 } });
-              return s > 0.01 ? <text key={j} x={90 + j * sz * 1.0 + sz / 2} y={y + 120 + sz * 1.05} textAnchor="middle" fontSize={sz * s}>{b.icon || "●"}</text> : null;
+              return s > 0.01 ? <text key={j} x={x0 + j * sz + sz / 2} y={y + 120 + sz * 1.05} textAnchor="middle" fontSize={sz * s}>{b.icon || "●"}</text> : null;
             })}
           </g>
         );

@@ -206,6 +206,19 @@ def main():
     shutil.rmtree(os.path.join(work, "voice"), ignore_errors=True)
     mb = os.path.getsize(os.path.join(work, "reel.mp4")) / 1e6
     print(f"reel.mp4 {mb:.1f} MB")
+    try:  # standing-rules QA on the finished video (empty / lopsided / tiny explainer frames): refuses to deliver or post it
+        import gate
+        qa = gate.qa_video(work, spec)
+    except Exception as e:
+        qa = []
+        print("video QA could not run:", e)
+    if qa:
+        print("VIDEO QA FAILED:", *["  - " + x for x in qa], sep="\n", file=sys.stderr)
+        try:
+            gate.alert(spec_path, qa)
+        except Exception as e:
+            print("telegram alert failed:", e)
+        raise SystemExit(3)
     try:  # click-bait Instagram cover (RULE, Vishnu Dec 13); never blocks the reel itself
         import cover
         cover.make(work)
