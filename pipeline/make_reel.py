@@ -173,6 +173,9 @@ def main():
     os.makedirs(work, exist_ok=True)
     spec = validate(json.load(open(spec_path, encoding="utf-8")))
     visual_gate(spec, name, notify="--check" not in sys.argv)
+    if "--check" not in sys.argv:  # the standing-rules gate, again at the renderer itself (see pipeline/gate.py)
+        import gate
+        gate.require(spec_path)
     if "--check" in sys.argv:
         print("spec ok (visual check passed)")
         return

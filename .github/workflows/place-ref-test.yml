@@ -12,6 +12,9 @@ on:
 permissions:
   contents: write
 
+env:
+  REEL_GATE_EXEMPT: "manual real-place pack test on test specs, no delivery"
+
 jobs:
   test:
     runs-on: ubuntu-latest

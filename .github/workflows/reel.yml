@@ -62,14 +62,15 @@ jobs:
           if [ -z "$SPEC" ]; then SPEC=$(ls specs/*.json | sort | tail -n 1); fi
           echo "spec=$SPEC" >> "$GITHUB_OUTPUT"
           echo "name=$(basename "$SPEC" .json)" >> "$GITHUB_OUTPUT"
-          # Dec 27: ONE gate decides the route before anything renders (blender3d/route.py: the old visual gate + the 3D checks).
+          # Dec 27: ONE gate decides the route before anything renders (pipeline/gate.py: the standing rules, for every renderer).
           # mixed = Blender behind some scenes, studio/maps elsewhere; pure = Blender throughout (needs a stated reason);
-          # film = painted/old style (no `blender` block); blocked = a standing rule is broken: nothing renders, Telegram says why.
-          ROUTE=$(python3 blender3d/route.py "$SPEC" --alert)
-          if [ "${{ github.event.inputs.film }}" = "false" ]; then ROUTE=film; fi
+          # film = painted style, old = map + studio style; blocked = a rule is broken or the route has no adapter: nothing renders, Telegram says why.
+          ROUTE=$(python3 pipeline/gate.py "$SPEC" --alert) || ROUTE=blocked
+          case "$ROUTE" in old|film|mixed|pure) ;; *) ROUTE=blocked ;; esac   # fail closed: unknown output or a crash = blocked
+          if [ "$ROUTE" != "blocked" ] && [ "${{ github.event.inputs.film }}" = "false" ]; then ROUTE=old; fi
           echo "route=$ROUTE" >> "$GITHUB_OUTPUT"
           IDS=$(python3 pipeline/film_paint.py ids "$SPEC" 2>/dev/null || echo "[]")
-          if [ "$IDS" = "[]" ] || [ "${{ github.event.inputs.film }}" = "false" ] || [ "$ROUTE" = "mixed" ] || [ "$ROUTE" = "blocked" ]; then
+          if [ "$IDS" = "[]" ] || [ "$ROUTE" = "old" ] || [ "$ROUTE" = "mixed" ] || [ "$ROUTE" = "blocked" ]; then
             echo "film=" >> "$GITHUB_OUTPUT"; echo 'ids=["-"]' >> "$GITHUB_OUTPUT"
           else
             echo "film=yes" >> "$GITHUB_OUTPUT"; echo "ids=$IDS" >> "$GITHUB_OUTPUT"

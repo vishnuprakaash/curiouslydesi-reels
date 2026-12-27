@@ -35,6 +35,9 @@ FPS = A.fps
 random.seed(7)
 SPEC = json.load(open(A.spec, encoding="utf-8"))
 BL = SPEC["blender"]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
+import gate  # standing rules: a blocked spec does not render (pipeline/gate.py)
+gate.require(A.spec)
 TM = json.load(open(os.path.join(A.work, "timing.json"), encoding="utf-8"))
 LINES = TM["lines"]
 END = TM["duration"] + 1.0

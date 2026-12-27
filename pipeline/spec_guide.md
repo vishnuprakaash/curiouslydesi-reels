@@ -509,3 +509,18 @@ Lenses: where, how big or long, when, compared with what, how it works, who or w
 (`map.locator` pulls back after the landing to show neighbouring states with their borders highlighted, for any border-area topic),
 `split` card (a whole divided into parts, to scale), bars/pictograms, studio scenes, 3D props. Same colour for the same thing across
 every shot. Details in DAILY_TASK "Visual opportunity analysis". Blender specs: see `blender3d/README.md` (`locator`, `split`).
+
+<!-- standing-rules -->
+## Standing rules (apply to EVERY renderer and route, now and in future)
+These are enforced by ONE gate, `pipeline/gate.py`, run by `reel.yml` before any render and again inside every renderer
+(`make_reel.py`, `blender3d/engine.py`, `blender3d/compose.py`). It fails closed: a rule broken, a route with no adapter, or a crash
+all mean `blocked` (nothing renders; Telegram says why). Run `python pipeline/gate.py specs/<date>.json` before pushing: it must print
+a route other than `blocked` (`old` = map + studio, `film` = painted, `mixed` = Blender behind some scenes, `pure` = Blender throughout).
+- Every line shows what it says (`_visual_brief` + `_visual_audit`, one entry per line); a named place/object is drawn; place lines use the map.
+- Mix of treatments: at least 2 genuinely different non-text treatments, none over 75% unless `blender.pure_reason` / `style_reason` explains why.
+- Blender: use `"bg": "blender"` on scenes where a 3D shot is the right picture, so captions/overlays/maps/studio scenes keep working around it.
+  Every shot needs `subject` (the prop that must be in frame, checked by projection), so no empty scenery while the action is off-screen.
+  Pure Blender needs `pure_reason`.
+- "How does X work" questions need `_visual_audit[line].mechanism` (>=20 characters) naming what is drawn that shows the mechanism.
+- Changing the renderer (Blender to something else) changes nothing here: add an adapter to `gate.ADAPTERS`; CI (`tests/test_gate.py`) is red until every
+  workflow that renders calls the gate or is listed with a reason in `tests/gate_exempt.json`.

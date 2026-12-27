@@ -1,0 +1,8 @@
+{
+ "blender-compose.yml": "manual re-compose of an earlier test render, delivered to Telegram only, never an artifact reel-<date>",
+ "blender3d.yml": "manual Chenab look test, hand-dispatched, Telegram only",
+ "blender3d-hybrid.yml": "manual painted-hybrid look test, hand-dispatched, Telegram only",
+ "assets-look-test.yml": "manual HDRI/texture look test on a sample spec, no delivery",
+ "place-ref-test.yml": "manual real-place pack test on test specs, no delivery",
+ "sample.yml": "style SAMPLE (make_mixed.py), sent to Telegram as a sample, never saved as reel-<date>, never posted"
+}
