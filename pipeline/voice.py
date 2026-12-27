@@ -104,7 +104,7 @@ def trim(wav, sr, pad=0.06):
     if not len(idx):
         return wav
     a, b = max(0, idx[0] - int(pad * sr)), min(len(wav), idx[-1] + int(pad * sr))
-    return wav[a:b]
+    return fade_edges(wav[a:b], sr, 10)
 
 
 class Supertonic:
@@ -240,6 +240,28 @@ def respell(toks, lx):
     return out
 
 
+def quiet_point(wav, sr, lo, hi):
+    """Sample index of the quietest ~10 ms between times lo and hi (seconds). Whisper's word ends
+    are only good to a few tens of ms, so cutting exactly at one can slice into a word's tail or the
+    next word's onset, which is heard as a jerk. Cutting in the quietest spot avoids that."""
+    a, b = max(0, int(lo * sr)), min(len(wav), int(hi * sr))
+    w = max(8, int(0.01 * sr))
+    if b - a <= w:
+        return min(len(wav), max(0, (a + b) // 2))
+    e = np.convolve(wav[a:b] ** 2, np.ones(w) / w, "valid")
+    return a + int(np.argmin(e)) + w // 2
+
+
+def fade_edges(x, sr, ms=8):
+    """Short fade in/out so a cut never lands on a non-zero sample (that is a click)."""
+    n = min(int(ms / 1000 * sr), len(x) // 2)
+    if n > 1:
+        x = x.copy()
+        x[:n] *= np.linspace(0, 1, n, dtype=np.float32)
+        x[-n:] *= np.linspace(1, 0, n, dtype=np.float32)
+    return x
+
+
 def splice_pauses(wav, sr, words, lines, scene_starts):
     """Gemini reads the script in one take and runs sentences together. Cut the audio at each
     sentence end (between the last word and the next one) and insert a real pause there."""
@@ -259,12 +281,14 @@ def splice_pauses(wav, sr, words, lines, scene_starts):
         gap = max(0.0, nxt["start"] - w["end"])
         g = max(0.0, g - gap)  # count the silence the model already left
         if g > 0.02:
-            cuts.append((int((w["end"] + min(gap, 0.12)) * sr), g, w["end"]))
+            # cut in the quietest spot of the gap (or just after the word if there is no gap)
+            idx = quiet_point(wav, sr, w["end"] - 0.02, max(w["end"] + 0.06, nxt["start"] - 0.01))
+            cuts.append((idx, g, w["end"]))
     pieces, prev, shift_at = [], 0, []
     for idx, g, t in cuts:
-        pieces += [wav[prev:idx], np.zeros(int(g * sr), np.float32)]
+        pieces += [fade_edges(wav[prev:idx], sr, 8), np.zeros(int(g * sr), np.float32)]
         prev = idx; shift_at.append((t, g))
-    pieces.append(wav[prev:])
+    pieces.append(fade_edges(wav[prev:], sr, 8))
 
     def sh(t):
         return t + sum(g for t0, g in shift_at if t > t0 + 1e-6)
