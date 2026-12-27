@@ -239,7 +239,7 @@ def build_ground():
     for j in range(n + 1):
         for i in range(n + 1):
             x, y = -half + GS * i / n, -half + GS * j / n
-            verts.append((x, y, height(x, y)))
+            verts.append((x, y, 0.0 if G.get("flat") else height(x, y)))
     for j in range(n):
         for i in range(n):
             a = j * (n + 1) + i
@@ -261,10 +261,12 @@ def build_ground():
             c = (0.50, 0.40, 0.30) if z > 3 else (0.30, 0.38, 0.16)
         else:
             c = (0.17, 0.30, 0.09) if z < 9 else (0.36, 0.30, 0.18)
+        if G.get("colour"):  # a flat colour for studio/kitchen floors (spec ground.colour)
+            c = tuple(G["colour"])
         ca.data[p.index].color = (c[0] + r, c[1] + r, c[2] + r, 1)
     o = bpy.data.objects.new("ground", me)
     S.collection.objects.link(o)
-    m = bpy.data.materials.new("groundmat")
+    m = bpy.data.materials.new({"concrete": "concrete", "flat": "kitchenmat"}.get(G.get("surface"), "groundmat"))  # concrete = a worktop/floor texture instead of grass
     m.use_nodes = True
     cn = m.node_tree.nodes.new("ShaderNodeVertexColor")
     cn.layer_name = "Col"
@@ -284,7 +286,7 @@ if PLACE:
     PLACE.recolor(GROUND, hero_r=float(BL["place"].get("near_m", 60)) / 10)
 bpy.ops.mesh.primitive_circle_add(vertices=48, radius=6000, fill_type="NGON", location=(0, 0, -0.6))  # far land to the horizon
 _far = bpy.context.object
-_far.data.materials.append(M((0.17, 0.28, 0.10) if GK != "city" else (0.30, 0.30, 0.30), rough=1.0))
+_far.data.materials.append(M(tuple(G["colour"]) if G.get("colour") else ((0.17, 0.28, 0.10) if GK != "city" else (0.30, 0.30, 0.30)), rough=1.0))
 
 
 def ground_z(x, y):
