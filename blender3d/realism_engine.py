@@ -149,11 +149,12 @@ def station(g):
 
 def enhance(g):
     ground(g)
-    scatter(g)
-    hills(g)
-    g2 = dict(g)
-    g2["TL"] = [g["END"]]  # realism_scene.life only needs the reel's end time
-    realism_scene.life(g2)
+    if g["BL"].get("scenery", True):  # `"scenery": false` = an indoor/studio scene (a kitchen): no trees, hills, clouds or birds
+        scatter(g)
+        hills(g)
+        g2 = dict(g)
+        g2["TL"] = [g["END"]]  # realism_scene.life only needs the reel's end time
+        realism_scene.life(g2)
     if g["BL"].get("station", True):  # platform lamp posts and masts: only for station scenes
         station(g)
     print("engine realism applied", flush=True)
