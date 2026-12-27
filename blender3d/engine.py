@@ -609,6 +609,9 @@ def p_person(P, parent):
 
 
 KINDS["person"] = p_person
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import props_extra  # matka, vapour, rain, jug, spoon, sun
+props_extra.register(globals())
 
 
 def walk_person(arm, t0, t1, speed_cycle=0.55):
@@ -732,7 +735,8 @@ def ck(t, loc, look):
 shots = sorted(BL.get("shots", []), key=lambda s: when(s.get("at", {"line": s.get("line", 0)})))
 for i, sh in enumerate(shots):
     t0 = 0.0 if i == 0 else when(sh.get("at", {"line": sh.get("line", 0)})) - 0.05
-    t1 = (when(shots[i + 1].get("at", {"line": shots[i + 1].get("line", 0)})) - 0.08) if i + 1 < len(shots) else END
+    # 3 frames before the next shot's first key: 0.08 s rounded onto the same frame, so the next shot's pose overwrote this shot's last key
+    t1 = (when(shots[i + 1].get("at", {"line": shots[i + 1].get("line", 0)})) - 0.125) if i + 1 < len(shots) else END
     kind = sh.get("cam", "orbit")
     if kind == "map":  # drawn by compose.py (satellite map); the 3D camera just holds still under it
         if LAST[0]:
@@ -798,6 +802,10 @@ S.cycles.adaptive_threshold = 0.05
 S.render.resolution_x = A.res
 S.render.resolution_y = int(round(A.res * 16 / 9 / 2)) * 2
 S.render.fps = FPS
+# Shot changes are quick straight moves, not Bezier swings: auto-clamped handles made the camera drift towards the next shot's
+# target during the last seconds of a shot (seen on the close-up matka shots), since a cut is only 0.03 s of travel
+linear(cam)
+linear(tgt)
 S.frame_start, S.frame_end = 1, F(END)
 S.view_settings.view_transform = "Standard"
 S.view_settings.exposure = float(BL.get("exposure", -2.4))
