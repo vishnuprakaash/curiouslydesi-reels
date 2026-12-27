@@ -193,8 +193,13 @@ def main():
         pal = palette_of(arrs)
         json.dump(pal, open(os.path.join(A.out, "palette.json"), "w"), indent=1)
         open(os.path.join(A.out, "credits.txt"), "w", encoding="utf-8").write("\n".join(credits) + "\n")
-        best = Image.open(os.path.join(A.out, "photos", "p00.jpg"))
-        best.save(os.path.join(A.out, "backdrop.png"))
+        def skyness(a):  # share of bright, blue-ish pixels in the top third: a photo with open sky and a real horizon makes the best backdrop
+            t = a[: a.shape[0] // 3].astype(np.int32)
+            return float(((t[..., 2] > t[..., 0] + 5) & (t.sum(2) > 330)).mean())
+        k = max(range(len(arrs)), key=lambda i: skyness(arrs[i]) - (0.3 if "construction" in credits[i].lower() else 0))
+        Image.open(os.path.join(A.out, "photos", f"p{k:02d}.jpg")).save(os.path.join(A.out, "backdrop.png"))
+        credits.append(f"backdrop used: p{k:02d}.jpg")
+        open(os.path.join(A.out, "credits.txt"), "w", encoding="utf-8").write("\n".join(credits) + "\n")
         info["palette"] = pal
     json.dump(info, open(os.path.join(A.out, "place.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in info.items() if k != "palette"}), flush=True)
