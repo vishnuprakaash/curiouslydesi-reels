@@ -44,13 +44,14 @@ def pick_scene(spec, plan, c):
 def blender_cover(work, spec, plan, c):
     """Dec 27: when the cover scene is a Blender (bg: blender) scene, the cover is a frame of that 3D footage (bl_base.mp4) with the big hook
     text, not an unrelated studio scene. Returns the path, or None when the cover scene is not a Blender one."""
-    base = os.path.join(work, "bl_base.mp4")
-    if not os.path.exists(base):
-        return None
+    import footage
     sc = sorted(spec["scenes"], key=lambda s: s.get("from_line", 0))
     want = c.get("scene_line")
-    cand = [s for s in sc if s.get("bg") == "blender" and (want is None or int(s["from_line"]) == int(want))]
+    cand = [s for s in sc if footage.kind(s) and (want is None or int(s["from_line"]) == int(want))]
     if want is None or not cand:
+        return None
+    base = os.path.join(work, footage.file_of(footage.kind(cand[0])))   # Dec 28: archival photos can be the cover too
+    if not os.path.exists(base):
         return None
     hit = next((x for x in plan["scenes"] if spec["scenes"][x["i"]].get("from_line") == cand[0]["from_line"]), None)
     if hit is None:

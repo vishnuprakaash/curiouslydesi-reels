@@ -17,6 +17,8 @@ Not counted: the camera gliding over the map, headlines, captions, `stamp`/`stri
 The hook card (line 0) is exempt.
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import footage  # real footage behind a scene (blender, archival)
 
 # Limits. Each comes from a written rule; the numbers make it measurable.
 STUDIO_MIN, STUDIO_MAX = 4, 8        # "4 to 8 studio scenes per reel"
@@ -127,7 +129,7 @@ def check(spec, timing=None):
     pure = bool((spec.get("blender") or {}).get("pure"))
     # Dec 27 (Vishnu): explainer styles are never forced. The count/kind/share quotas below only apply to reels that opt into the
     # old studio style (no `blender` block and no `"fit_only": true`). Fit and relevance (below) always apply.
-    pure = pure or bool(spec.get("blender")) or bool(spec.get("fit_only"))
+    pure = pure or bool(spec.get("blender")) or bool(spec.get("archival")) or bool(spec.get("fit_only"))
     # 1. how many studio scenes, how many kinds, repeats
     if not pure and not STUDIO_MIN <= len(studio) <= STUDIO_MAX:
         errors.append(f"{len(studio)} studio scenes; the rule is {STUDIO_MIN}-{STUDIO_MAX}")
@@ -159,7 +161,7 @@ def check(spec, timing=None):
     covered = []  # intervals with a real visual
     for s, li, lj, t0, t1, words in spans:
         g = (s.get("graphic") or {}).get("type")
-        if s.get("studio") or s.get("bg") == "blender" or pure or (g and g not in TEXT_ONLY_GRAPHICS):
+        if s.get("studio") or footage.kind(s) or pure or (g and g not in TEXT_ONLY_GRAPHICS):
             covered.append((t0, t1))
             continue
         for it in s.get("map") or []:
@@ -196,7 +198,7 @@ def check(spec, timing=None):
     for s, li, lj, t0, t1, words in spans:
         g = (s.get("graphic") or {}).get("type")
         what = ("STUDIO " + "+".join(sorted(_kinds(s["studio"])))) if s.get("studio") else \
-               ("3D (Blender)" if s.get("bg") == "blender" or pure else None) or \
+               ({"blender": "3D (Blender)", "archival": "archival photo"}.get(footage.kind(s)) or ("3D (Blender)" if pure else None)) or \
                (f"graphic {g}" if g and g not in TEXT_ONLY_GRAPHICS else
                 (f"map, {len(s.get('map') or [])} item(s)" + (f" + {g} (text)" if g else "")))
         b = sum(max(0, min(t1, y) - max(t0, x)) for x, y in bare)

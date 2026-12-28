@@ -169,6 +169,24 @@ def blender_tokens(spec, i):
     return out
 
 
+def archival_tokens(spec, i):
+    """Tokens a real photo draws on line i: only what its `reads_as` (what a viewer sees) and the shot's `subject` say, read with the same word lists
+    as the lines. A photo of a crowd draws 'crowd'; it does not draw 'tax' however the caption labels it."""
+    A = spec.get("archival") or {}
+    photos = {p.get("id"): p for p in A.get("photos") or []}
+    shots = sorted(A.get("shots") or [], key=lambda s: s.get("from_line", 0))
+    cur = [s for s in shots if s.get("from_line", 0) <= i]
+    if not cur:
+        return set()
+    sh = cur[-1]
+    text = (str((photos.get(sh.get("photo")) or {}).get("reads_as", "")) + " " + str(sh.get("subject", ""))).lower()
+    out = set()
+    for words, ok in SUBJECTS.values():
+        if re.search(r"\b(" + words + r")\b", text):
+            out |= ok
+    return out
+
+
 def scene_tokens(sc):
     out = set()
     if sc.get("studio"):
@@ -206,6 +224,8 @@ def check(spec, quiet=True):
         have = scene_tokens(sc)
         if sc.get("bg") == "blender" or (spec.get("blender") or {}).get("pure"):
             have |= blender_tokens(spec, i)
+        if sc.get("bg") == "archival":
+            have |= archival_tokens(spec, i)
         fig = {str(w).lower() for w in (audit.get(i) or {}).get("figurative") or []}
         for subj, (words, ok) in SUBJECTS.items():
             m = re.search(r"\b(" + words + r")\b", said)

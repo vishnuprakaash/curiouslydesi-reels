@@ -11,6 +11,8 @@ from the hand-made UTC +5:30 reel so any topic Claude plans can be animated.
 import json, math, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import footage  # real footage behind a scene (blender, archival)
 
 Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -950,20 +952,21 @@ def overlays(plan, t, pr):
     return L
 
 
-def blender_scene_at(plan, t):
-    """True while the scene on screen is marked `"bg": "blender"` (Dec 27): its background is Blender footage, not the satellite map."""
+def footage_at(plan, t):
+    """The footage kind behind the scene on screen at t ("blender" Dec 27, "archival" Dec 28), or None for the satellite map / studio scenes."""
     for x in plan.scenes:
-        if x["t0"] <= t < x["t1"] and x["s"].get("bg") == "blender":
-            return True
-    return False
+        if x["t0"] <= t < x["t1"]:
+            return footage.kind(x["s"])
+    return None
 
 
 def render_frame(plan, f, bg=None):
     t = f / FPS
     pr = Proj(plan.camera(t))
     USED_DETAIL[0] = False
-    if bg is not None and blender_scene_at(plan, t):
-        img = Image.fromarray(bg, "RGB")  # Blender frame (bl_base.mp4, scaled to W x H), under the same captions and overlays
+    k = footage_at(plan, t)
+    if bg and k in bg:
+        img = Image.fromarray(bg[k], "RGB")  # footage frame (bl_base.mp4 / ar_base.mp4, scaled to W x H), under the same captions and overlays
     else:
         img = base_map(pr)
     detail = USED_DETAIL[0]
@@ -1001,23 +1004,24 @@ def run_segment(args):
     p = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium",
                           "-crf", "18", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
-    bgp = os.path.join(work, "bl_base.mp4")
-    rd = None
-    if os.path.exists(bgp) and any(x["s"].get("bg") == "blender" for x in _PLAN.scenes):
-        rd = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", f"{f0 / FPS:.3f}", "-i", bgp, "-vf", f"scale={W}:{H}:flags=lanczos",
-                               "-r", str(FPS), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    rds = {}   # footage kind -> ffmpeg reader of its base file, for the kinds this reel uses
+    for k in {footage.kind(x["s"]) for x in _PLAN.scenes} - {None}:
+        bgp = os.path.join(work, footage.file_of(k))
+        if os.path.exists(bgp):
+            rds[k] = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", f"{f0 / FPS:.3f}", "-i", bgp, "-vf", f"scale={W}:{H}:flags=lanczos",
+                                       "-r", str(FPS), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     for f in range(f0, f1):
-        bg = None
-        if rd is not None:
+        bg = {}
+        for k, rd in rds.items():
             raw = rd.stdout.read(W * H * 3)
             if len(raw) == W * H * 3:
-                bg = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+                bg[k] = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
         p.stdin.write(render_frame(_PLAN, f, bg).tobytes())
         if (f - f0) % 150 == 0:
             print(f"seg{i}: {f - f0}/{f1 - f0}", flush=True)
     p.stdin.close()
     p.wait()
-    if rd is not None:
+    for rd in rds.values():
         rd.kill()
     return out
 

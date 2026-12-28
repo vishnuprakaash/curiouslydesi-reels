@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "blender3d"))
+import footage  # which scenes have real footage behind them (blender 3D, archival photos)
 
 MECHANISM_Q = re.compile(r"\bhow (does|do|did)\b|mechanism", re.I)
 MIX_MAX_SHARE = 0.75
@@ -47,8 +48,8 @@ def treatments_scenes(spec):
         g = (s.get("graphic") or {}).get("type")
         if s.get("studio"):
             t = "studio"
-        elif s.get("bg") == "blender":
-            t = "blender"
+        elif footage.kind(s):
+            t = footage.kind(s)   # real footage behind the scene: "blender" (3D) or "archival" (real photos)
         elif g and g not in ("stamp", "strike"):
             t = "graphic"
         elif s.get("map"):
@@ -519,7 +520,7 @@ def qa_video(work, spec):
         errs.append(f"qa captions: the area behind the captions is too bright in {cap_bad} of 6 samples; white text will not read (darken or move the picture)")
     for i, s in enumerate(sc):
         a = int(s.get("from_line", 0))
-        if a in skip or s.get("bg") == "blender" or not (s.get("studio") or s.get("graphic") or s.get("show")):
+        if a in skip or footage.kind(s) or not (s.get("studio") or s.get("graphic") or s.get("show")):
             continue
         t0 = L[min(a, len(L) - 1)]["start"]
         t1 = L[min(int(sc[i + 1]["from_line"]), len(L) - 1)]["start"] if i + 1 < len(sc) else tm["duration"]
@@ -549,6 +550,25 @@ def adapter_film(spec):
 
 
 def adapter_blender(spec):
+    """Mixed / pure route: footage behind the scenes. Blender shots and archival photos each have their own checks; both are optional parts of
+    one mixed reel (a spec may use either or both, never neither)."""
+    has_b = bool(spec.get("blender")) or bool(footage.lines_of(spec, "blender"))
+    has_a = bool(spec.get("archival")) or bool(footage.lines_of(spec, "archival"))
+    if not (has_b or has_a):
+        return treatments_scenes(spec), ["mixed/pure route but the spec has neither a `blender` block nor an `archival` block"]
+    why = []
+    if has_a:
+        import archival_check
+        why += archival_check.spec_problems(spec)
+        if (spec.get("blender") or {}).get("pure"):
+            why.append("`blender.pure` and archival photos cannot be mixed in one spec")
+    if not has_b:
+        return treatments_scenes(spec), why
+    treat, bwhy = _adapter_blender_checks(spec)
+    return treat, why + bwhy
+
+
+def _adapter_blender_checks(spec):
     import check as blender_check
     # blender3d/check.py takes a path; write nothing: run its logic on the spec
     tmp = os.path.join(ROOT, "out", ".gate_spec.json")
@@ -586,6 +606,8 @@ def resolve_route(spec):
         return str(r)
     if spec.get("blender"):
         return "pure" if spec["blender"].get("pure") else "mixed"
+    if spec.get("archival") or any(footage.kind(x) == "archival" for x in spec.get("scenes") or []):
+        return "mixed"   # real photos behind some scenes, normal captions/overlays on top; the adapter runs the archival checks
     if isinstance(spec.get("film"), dict) and spec["film"]:
         return "film"
     return "old"
