@@ -442,7 +442,7 @@ def adapter_blender(spec):
     tmp = os.path.join(ROOT, "out", ".gate_spec.json")
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
     json.dump(spec, open(tmp, "w", encoding="utf-8"))
-    errs, _ = blender_check.run(tmp)
+    errs, _ = blender_check.run(tmp, spec.get("_path"))
     why = list(errs)
     B = spec.get("blender") or {}
     if not B.get("shots") or not (B.get("props") or B.get("legacy_scene")):

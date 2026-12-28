@@ -523,6 +523,14 @@ a route other than `blocked` (`old` = map + studio, `film` = painted, `mixed` = 
 - Blender: use `"bg": "blender"` on scenes where a 3D shot is the right picture, so captions/overlays/maps/studio scenes keep working around it.
   Every shot needs `subject` (the prop that must be in frame, checked by projection), so no empty scenery while the action is off-screen.
   Pure Blender needs `pure_reason`.
+- Shot plan (Vishnu, Dec 28: "more granular frame/scene planning starting from Blender, for all videos"). Every 3D shot (`blender.shots[]`) carries
+  `"plan": {"scene": "what is built and where: prop ids, positions, the subject complete and in frame", "camera": "start, end, why it moves",
+  "change": "what changes on screen during the shot and when", "complete": "how the subject is complete (nothing still being built or cut off)"}`.
+  Specs dated 2026-12-29 or later are BLOCKED without it; the gate also blocks: the camera aimed more than 6 units from the subject (orbit around
+  nothing), a shot of more than 2.5 s where nothing changes (static camera, nothing appears, moves or reacts), and a subject with `grow` that is
+  still building when the camera is on it. Before the long render the workflow renders 3 small test frames per shot (`blender3d/shotcheck.py`),
+  blocks the render if the subject fills under 3% of the frame, the middle is empty or nothing changes, and sends the contact sheet to Telegram.
+  `shot_skip: [line]` is the explicit escape for a deliberate shot. Long-form specs use the same block.
 - "How does X work" questions need `_visual_audit[line].mechanism` (>=20 characters) naming what is drawn that shows the mechanism.
 - Changing the renderer (Blender to something else) changes nothing here: add an adapter to `gate.ADAPTERS`; CI (`tests/test_gate.py`) is red until every
   workflow that renders calls the gate or is listed with a reason in `tests/gate_exempt.json`.
