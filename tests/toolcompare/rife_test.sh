@@ -1,7 +1,7 @@
 #!/bin/bash
 # Frame interpolation: RIFE (ncnn on software Vulkan) vs ffmpeg minterpolate, on synthetic pans with known ground truth.
 set -e; mkdir -p /tmp/r && cd /tmp/r
-IMG=$(ls $GITHUB_WORKSPACE/assets/geo/* | head -1); echo "src image $IMG"
+IMG=/tmp/r/src.png; ffmpeg -y -loglevel error -f lavfi -i "mandelbrot=s=1080x1920:end_scale=3" -frames:v 1 $IMG
 # ground truth 24 fps (72 frames) and 12 fps input (every 2nd)
 for mode in slow fast; do
   if [ $mode = slow ]; then Z="zoompan=z='1+0.0015*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=720x1280:fps=24"; else Z="zoompan=z='1+0.006*on':x='(iw-iw/zoom)*on/72':y='ih/2-(ih/zoom/2)':d=1:s=720x1280:fps=24"; fi
