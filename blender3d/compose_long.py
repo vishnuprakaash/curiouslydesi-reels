@@ -158,6 +158,10 @@ def frame_gen(path, w, h):
 _R = [None]
 
 
+def _stem(c):
+    return int(os.path.splitext(os.path.basename(c))[0])
+
+
 def reel(work):
     if _R[0] is None:
         _R[0] = Long(work)
@@ -222,7 +226,7 @@ def main(work, workers=4, only=None, part=None, assemble=False):
                     key=lambda c: int(os.path.splitext(os.path.basename(c))[0]))
     if part:  # matrix job: compose only chunks [a, b) and stop (the assemble job joins the segments)
         a, b = part
-        todo = [(work, i, c) for i, c in enumerate(chunks) if a <= i < b]
+        todo = [(work, _stem(c), c) for c in chunks if a <= _stem(c) < b]
         print(f"part {a}-{b}: {len(todo)} chunks of {len(chunks)}", flush=True)
         with Pool(workers) as p:
             for s in p.imap(do_chunk, todo):
@@ -238,7 +242,7 @@ def main(work, workers=4, only=None, part=None, assemble=False):
         print(len(chunks), "chunks,", r.T, "s of voice", flush=True)
         with Pool(workers) as p:
             segs = []
-            for s in p.imap(do_chunk, [(work, i, c) for i, c in enumerate(chunks)]):
+            for s in p.imap(do_chunk, [(work, _stem(c), c) for c in chunks]):
                 segs.append(s)
                 if len(segs) % 10 == 0:
                     print(f"composed {len(segs)}/{len(chunks)}", flush=True)

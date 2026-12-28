@@ -166,7 +166,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 24
+      max-parallel: 12
       matrix:
         part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
     steps:
@@ -180,23 +180,13 @@ jobs:
         with:
           name: voice-${{ github.run_id }}
           path: out/${{ env.NAME }}
+      - id: pat
+        run: |
+          A=$(( ${{ matrix.part }} * 6 ))
+          echo "p=chunk-${{ needs.voice.outputs.chunk_run || github.run_id }}-{$A,$((A+1)),$((A+2)),$((A+3)),$((A+4)),$((A+5))}" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
-          pattern: chunk-${{ needs.voice.outputs.chunk_run || github.run_id }}-?
-          run-id: ${{ needs.voice.outputs.chunk_run || github.run_id }}
-          github-token: ${{ github.token }}
-          path: out/${{ env.NAME }}/chunks
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: chunk-${{ needs.voice.outputs.chunk_run || github.run_id }}-??
-          run-id: ${{ needs.voice.outputs.chunk_run || github.run_id }}
-          github-token: ${{ github.token }}
-          path: out/${{ env.NAME }}/chunks
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: chunk-${{ needs.voice.outputs.chunk_run || github.run_id }}-???
+          pattern: ${{ steps.pat.outputs.p }}
           run-id: ${{ needs.voice.outputs.chunk_run || github.run_id }}
           github-token: ${{ github.token }}
           path: out/${{ env.NAME }}/chunks
