@@ -169,6 +169,9 @@ def do_chunk(args):
     seg = os.path.join(work, "seg", f"{i:03d}.mp4")
     if os.path.exists(seg):
         return seg
+    import faulthandler
+    faulthandler.dump_traceback_later(240, repeat=True)  # a chunk should take about a minute: if not, the log shows where it is stuck
+    print("start chunk", i, path, flush=True)
     r = reel(work)
     probe = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", path]).decode().strip().split(",")
     if not probe[0]:
@@ -191,6 +194,7 @@ def do_chunk(args):
     if enc.wait():
         raise SystemExit(f"ffmpeg failed on chunk {i}")
     os.replace(seg + ".part.mp4", seg)
+    faulthandler.cancel_dump_traceback_later()
     return seg
 
 

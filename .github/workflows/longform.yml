@@ -163,10 +163,10 @@ jobs:
     needs: [voice, render]
     if: ${{ !cancelled() && needs.voice.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 24
       matrix:
         part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
     steps:
@@ -213,7 +213,7 @@ jobs:
           ls out/$NAME/chunks | wc -l
           A=$(( ${{ matrix.part }} * 6 ))  # chunk artifacts download in three groups of at most 100 (the action lists 100 at a time)
           true
-          python blender3d/compose_long.py out/$NAME --workers 4 --part $A $(( A + 6 ))
+          timeout 900 python blender3d/compose_long.py out/$NAME --workers 4 --part $A $(( A + 6 ))
       - uses: actions/upload-artifact@v4
         with:
           name: seg-${{ github.run_id }}-${{ matrix.part }}
