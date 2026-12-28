@@ -29,6 +29,8 @@ ap.add_argument("--aspect", default="portrait", help="portrait (reels, 9:16) | l
 ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--still", default="")
 ap.add_argument("--keys", default="")
+ap.add_argument("--hide", default="", help="comma list of prop ids left out of the render (shotcheck.py: subject coverage = what changes when it is hidden)")
+ap.add_argument("--outname", default="bl", help="frames folder under --work (default bl)")
 ap.add_argument("--fps", type=int, default=24)
 ap.add_argument("--look", default="realistic", help="realistic (default, blender3d/realism.py) | plain")
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
@@ -80,8 +82,8 @@ PAL = {"concrete": (0.62, 0.60, 0.56), "white": (0.93, 0.94, 0.96), "red": (0.75
 _m = {}
 
 
-def M(name, emit=0.0, rough=0.7, metal=0.0):
-    key = (name, emit, rough, metal)
+def M(name, emit=0.0, rough=0.7, metal=0.0, kind=None):
+    key = (name, emit, rough, metal, kind)
     if key not in _m:
         rgb = PAL.get(name) if isinstance(name, str) else tuple(name)
         rgb = rgb or PAL["concrete"]
@@ -94,6 +96,11 @@ def M(name, emit=0.0, rough=0.7, metal=0.0):
         if emit:
             b.inputs["Emission Color"].default_value = (*rgb, 1)
             b.inputs["Emission Strength"].default_value = emit
+        try:  # Dec 28: physically based finish (surface variation, clear coat, measured IOR); REALISM_MATERIALS=0 turns it off
+            import realism_materials
+            realism_materials.finish(bpy, m, rough, metal, emit, kind)
+        except ImportError:
+            pass
         _m[key] = m
     return _m[key]
 
@@ -240,7 +247,7 @@ def build_ground():
     for j in range(n + 1):
         for i in range(n + 1):
             x, y = -half + GS * i / n, -half + GS * j / n
-            verts.append((x, y, height(x, y)))
+            verts.append((x, y, 0.0 if G.get("flat") else height(x, y)))
     for j in range(n):
         for i in range(n):
             a = j * (n + 1) + i
@@ -262,10 +269,12 @@ def build_ground():
             c = (0.50, 0.40, 0.30) if z > 3 else (0.30, 0.38, 0.16)
         else:
             c = (0.17, 0.30, 0.09) if z < 9 else (0.36, 0.30, 0.18)
+        if G.get("colour"):  # a flat colour for studio/kitchen floors (spec ground.colour)
+            c = tuple(G["colour"])
         ca.data[p.index].color = (c[0] + r, c[1] + r, c[2] + r, 1)
     o = bpy.data.objects.new("ground", me)
     S.collection.objects.link(o)
-    m = bpy.data.materials.new("groundmat")
+    m = bpy.data.materials.new({"concrete": "concrete", "flat": "kitchenmat"}.get(G.get("surface"), "groundmat"))  # concrete = a worktop/floor texture instead of grass
     m.use_nodes = True
     cn = m.node_tree.nodes.new("ShaderNodeVertexColor")
     cn.layer_name = "Col"
@@ -285,7 +294,7 @@ if PLACE:
     PLACE.recolor(GROUND, hero_r=float(BL["place"].get("near_m", 60)) / 10)
 bpy.ops.mesh.primitive_circle_add(vertices=48, radius=6000, fill_type="NGON", location=(0, 0, -0.6))  # far land to the horizon
 _far = bpy.context.object
-_far.data.materials.append(M((0.17, 0.28, 0.10) if GK != "city" else (0.30, 0.30, 0.30), rough=1.0))
+_far.data.materials.append(M(tuple(G["colour"]) if G.get("colour") else ((0.17, 0.28, 0.10) if GK != "city" else (0.30, 0.30, 0.30)), rough=1.0))
 
 
 def ground_z(x, y):
@@ -956,12 +965,17 @@ except Exception:
 S.cycles.max_bounces = 3
 S.cycles.use_adaptive_sampling = True
 S.cycles.adaptive_threshold = 0.05
+<<<<<<< HEAD
 if A.aspect == "landscape":  # 16:9 long-form: 720 -> 1280x720, the same pixel count (and render cost) as 720x1280
     S.render.resolution_x = int(round(A.res * 16 / 9 / 2)) * 2
     S.render.resolution_y = A.res
 else:
     S.render.resolution_x = A.res
     S.render.resolution_y = int(round(A.res * 16 / 9 / 2)) * 2
+=======
+S.render.resolution_x = A.res
+S.render.resolution_y = int(round(A.res * (9 / 16 if BL.get("aspect") in ("16:9", "landscape") else 16 / 9) / 2)) * 2  # portrait default; spec blender.aspect "16:9" for long form
+>>>>>>> origin/main
 S.render.fps = FPS
 # Shot changes are quick straight moves, not Bezier swings: auto-clamped handles made the camera drift towards the next shot's
 # target during the last seconds of a shot (seen on the close-up matka shots), since a cut is only 0.03 s of travel
@@ -981,7 +995,11 @@ if A.look == "realistic":  # same look preset as the Chenab scene; the spec's ow
         PLACE.backdrop(S, bpy, y_u=1500.0, width_u=3900.0, z0=-150.0)
     realism_scene.camera(globals())
     realism_engine.enhance(globals())
-out = os.path.join(A.work, "bl")
+for _id in [x for x in A.hide.split(",") if x]:
+    if _id in PROPS:
+        for _o in [PROPS[_id][1], *PROPS[_id][1].children_recursive]:
+            _o.hide_render = True
+out = os.path.join(A.work, A.outname)
 os.makedirs(out, exist_ok=True)
 if A.still:
     for t in [float(x) for x in A.still.split(",")]:

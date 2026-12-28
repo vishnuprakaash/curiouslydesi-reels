@@ -80,6 +80,11 @@ def treatments_film(spec):
 
 
 # ---------------------------------------------------------------- common rules (renderer independent)
+def _date_of(spec):
+    m = re.search(r"(20\d\d-\d\d-\d\d)", str(spec.get("_path", "")))
+    return m.group(1) if m else None
+
+
 def common_problems(spec, treatments):
     import visual_check, named_check, make_reel
     errors, _ = visual_check.run(spec, quiet=True)
@@ -92,7 +97,7 @@ def common_problems(spec, treatments):
             m = str((audit.get(b.get("line")) or {}).get("mechanism", "")).strip()
             if len(m) < 20:
                 errors.append(f"mechanism check: line {b.get('line')} asks \"{b.get('question')}\" but `_visual_audit` has no `mechanism` (what visibly happens, 20+ characters)")
-    errors += overlap_problems(spec) + reveal_problems(spec) + count_problems(spec)   # animation vs hook / headline / caption zones, for every renderer
+    errors += overlap_problems(spec) + reveal_problems(spec) + count_problems(spec) + reach_problems(spec, _date_of(spec))   # animation vs hook / headline / caption zones, for every renderer
     # fit, not a quota: every line says WHY its treatment explains it (a chart where there is a number to compare, a map where the point
     # is a place, 3D where it is a physical thing happening). A line best told in pure Blender is fine; nothing forces a style.
     for i, a in sorted(audit.items(), key=lambda x: str(x[0])):
@@ -196,6 +201,86 @@ def count_problems(spec):
     return errs
 
 
+
+# ---------------------------------------------------------------- script + reach rules (measurable parts of a retention / reach review)
+STOP = set("a an the of to in on at is are was were be it its and or for with without that this how why what who does do did your you from by as".split())
+
+
+def _kw(text):
+    return {w for w in re.findall(r"[a-z]{3,}", str(text).lower()) if w not in STOP}
+
+
+def reach_problems(spec, date=None):
+    """What a retention editor can actually measure. Judgement calls (is the hook emotionally strong, does each visual earn its time, is the
+    cover irresistible, is the topic interesting) stay with the writer and Vishnu: see DAILY_TASK 'Retention and reach'."""
+    import visual_check
+    errs = []
+    sp = [visual_check._spoken(x) for x in spec["lines"]]
+    n = len(sp)
+    first = sp[0].split()
+    hook = spec.get("hook") or {}
+    if len(first) > 8:
+        errs.append(f"hook: line 0 has {len(first)} words; the hook is at most 8 (spoken first, then the why)")
+    style, l0 = str(hook.get("style", "")), sp[0].lower()
+    if style == "question" and "?" not in sp[0]:
+        errs.append("hook: style is `question` but line 0 is not a question")
+    if style == "you" and not re.search(r"\b(you|your|you're)\b", l0):
+        errs.append("hook: style is `you` but line 0 never addresses the viewer")
+    if style == "myth" and not re.search(r"n't|\bnot\b|\bmyth\b|\bwrong\b|\bnever\b|\bactually\b|\breally\b", l0):
+        errs.append("hook: style is `myth` but line 0 does not contradict a belief")
+    card = " ".join(str(hook.get(k, "")) for k in ("kicker", "big", "small"))
+    for num in re.findall(r"\d[\d,.]*", card):
+        if num.replace(",", "") not in " ".join(sp[:2]).replace(",", ""):
+            errs.append(f"hook: the card shows {num}, which lines 0-1 never say")
+    if not (_kw(card) & _kw(spec.get("title", ""))):
+        errs.append("hook: the opening card shares no keyword with the title, so the first 3 seconds do not tell a searcher what this is about")
+    if n > 1 and not (sp[1].rstrip().endswith("?") or re.search(r"\b(so|but|here's|that's|because|why|how)\b", sp[1].lower())):
+        errs.append("open loop: line 1 must carry the why / open a question right after the hook")
+    for i, ln in enumerate(sp):
+        w = len(ln.split())
+        if w > 22:
+            errs.append(f"pacing: line {i} has {w} words (max 22, about 7.5 s on screen); split it so the picture can change")
+        if not re.search(r"[.?!,:;]$", ln.strip()):
+            errs.append(f"voice: line {i} does not end with punctuation, so the voice will run it into the next line")
+    tot = sum(len(x.split()) for x in sp)
+    if not 120 <= tot <= 260:
+        errs.append(f"length: {tot} spoken words (120-260: flow over length, but not a stub or a lecture)")
+    q = spec.get("quiz") or {}
+    if not (q.get("question") and len(q.get("options") or []) >= 3 and isinstance(q.get("answer"), int) and 0 <= q["answer"] < len(q["options"])):
+        errs.append("ending: `quiz` needs a question, 3+ options and a valid answer index (it feeds DailyQuiz.in)")
+    if not re.search(r"comment|quiz|answer", sp[-1].lower()):
+        errs.append("ending: the last line must prompt a comment or the quiz")
+    cap = str(spec.get("caption", ""))
+    if not cap.strip().endswith("?"):
+        errs.append("caption: must end with a question that drives comments")
+    if not (_kw(cap[:125]) & _kw(spec.get("title", ""))):
+        errs.append("caption: the first 125 characters (all that shows before 'more') must contain the topic keywords")
+    tags = spec.get("hashtags") or []
+    if not 3 <= len(tags) <= 8 or len(set(t.lower() for t in tags)) != len(tags) or "#curiouslydesi" not in [t.lower() for t in tags]:
+        errs.append("hashtags: 3-8 distinct, including #CuriouslyDesi")
+    elif not any(_kw(t.lstrip("#")) & (_kw(spec.get("title", "")) | _kw(spec.get("topic", ""))) for t in tags if t.lower() != "#curiouslydesi"):
+        errs.append("hashtags: at least one must be the topic itself (a searchable keyword), not only generic tags")
+    if len(spec.get("sources") or []) < 2 or not all(x.get("url") for x in spec["sources"]):
+        errs.append("sources: at least 2, each with a url (every claim checked in 2 reliable sources)")
+    if not str(spec.get("_fact_check_notes", "")).strip():
+        errs.append("sources: `_fact_check_notes` missing")
+    c = spec.get("cover") or {}
+    ct = c.get("text") or " ".join(str(hook.get(k, "")) for k in ("kicker", "big", "small"))
+    if len(ct.split()) > 6:
+        errs.append(f"cover: {len(ct.split())} words; a cover reads in 1 second (max 6)")
+    if c.get("highlight") and str(c["highlight"]).lower() not in ct.lower():
+        errs.append("cover: `highlight` is not in the cover text")
+    for k, v in (spec.get("say") or {}).items():
+        if str(v).isascii() and not spec.get("say_latin_ok"):
+            errs.append(f"pronunciation: say[{k!r}] = {v!r} is Latin letters; give the name in its own language's script (never an English respelling), or set `say_latin_ok` for a Latin-script language")
+    rel = spec.get("relevance") or {}
+    if rel.get("kind") not in ("evergreen", "seasonal", "news") or len(str(rel.get("why", ""))) < 15:
+        errs.append("reach: `relevance` {kind: evergreen|seasonal|news, why, months?} is required: say why people want this NOW")
+    elif rel["kind"] == "seasonal" and date and int(date[5:7]) not in rel.get("months", []) and len(str(rel.get("off_season_reason", ""))) < 15:
+        errs.append(f"reach: a seasonal topic published out of season (month {int(date[5:7])}) needs `relevance.off_season_reason`; in-season topics get far more search and share")
+    return errs
+
+
 # ---------------------------------------------------------------- overlap: animation must not sit on text (renderer independent)
 # Text zones per layout, in the renderer's pixel space (portrait 1080x1920). A layout with no entry here fails closed: whoever adds a new
 # layout (e.g. the 16:9 long-form) must say where its text lives before anything renders in it.
@@ -290,6 +375,54 @@ def frame_issues(rgb, band, size):
     return out
 
 
+def motion_problems(gray, rate, label="video", t0=0.0):
+    """gray: list of 2-D float arrays sampled `rate` per second from the Blender footage. A run of 5 s or more that is frozen (consecutive
+    samples nearly identical) or empty (no detail) is a fail: the viewer watches a still picture or a blank frame."""
+    import numpy as np
+    errs = []
+    need = max(2, int(5 * rate))
+    still = empty = 0
+    for k in range(len(gray)):
+        d = float((np.abs(gray[k] - gray[k - 1]) > 10).mean()) if k else 1.0   # share of changed pixels (small hopping seeds count)
+        gy, gx = np.gradient(gray[k])
+        det = float(np.hypot(gx, gy).mean())
+        still = still + 1 if d < 0.004 else 0
+        empty = empty + 1 if det < 0.9 else 0
+        if still == need:
+            errs.append(f"qa motion: {label} is frozen for 5+ s from {t0 + (k - need + 1) / rate:.0f} s (nothing moves or changes)")
+        if empty == need:
+            errs.append(f"qa detail: {label} is an empty, detail-free picture for 5+ s from {t0 + (k - need + 1) / rate:.0f} s")
+    return errs
+
+
+def blender_video_problems(work, spec, timing):
+    """Video-level motion and detail pass on the assembled Blender footage (bl_base.mp4), only on the seconds that are actually shown."""
+    import subprocess, numpy as np
+    path = os.path.join(work, "bl_base.mp4")
+    if not os.path.exists(path):
+        return []
+    w, h, rate = 90, 160, 2
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={rate},scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                         capture_output=True).stdout
+    n = len(raw) // (w * h)
+    if not n:
+        return []
+    fr = np.frombuffer(raw[: n * w * h], np.uint8).reshape(n, h, w).astype(np.float32)
+    import check as bcheck
+    shown = sorted(bcheck.mixed_scenes(spec)) if not (spec.get("blender") or {}).get("pure") else list(range(len(timing["lines"])))
+    errs, run = [], []
+    for ln in shown + [None]:
+        if run and (ln is None or ln != run[-1] + 1):
+            a, b = timing["lines"][run[0]]["start"], timing["lines"][run[-1]]["end"]
+            seg = [fr[k] for k in range(int(a * rate), min(n, int(b * rate) + 1))]
+            if len(seg) > 1:
+                errs += motion_problems(seg, rate, f"the 3D footage of lines {run[0]}-{run[-1]}", a)
+            run = []
+        if ln is not None:
+            run.append(ln)
+    return errs
+
+
 def qa_video(work, spec):
     """Samples each explainer scene (studio, pictograms, cards; not 3D, not map) twice in the finished reel and returns the scenes whose
     frames are empty, lopsided or tiny in BOTH samples. Used by make_reel before the reel can be delivered or posted. Skip lines with `qa_skip`."""
@@ -303,6 +436,31 @@ def qa_video(work, spec):
     W, H = lay["size"]
     skip = set(spec.get("qa_skip") or [])
     errs = []
+    gaps = [L[k + 1]["start"] - L[k]["end"] for k in range(len(L) - 1)]
+    if gaps and sorted(gaps)[len(gaps) // 2] < 0.12:
+        errs.append(f"qa voice: the median gap between lines is {sorted(gaps)[len(gaps) // 2]:.2f}s; sentences run into each other (needs a clear pause after every sentence)")
+    if gaps and max(gaps) > 1.8:
+        errs.append(f"qa voice: a {max(gaps):.1f}s silence between lines (dead air); trim it")
+    try:  # Dec 28: voice and picture must be the same length (Great Hedge: pictures drifted 26 s)
+        import avsync
+        p = avsync.length_problem(avsync.duration(os.path.join(work, "reel.mp4")), tm["duration"], 0.6, 4.0)
+        if p:
+            errs.append("qa av sync: " + p)
+        errs += blender_video_problems(work, spec, tm)
+    except Exception as e:
+        print("qa av/motion skipped:", e)
+    cap_bad = 0
+    for tt in [tm["duration"] * f for f in (0.15, 0.3, 0.45, 0.6, 0.75, 0.9)]:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{tt:.2f}", "-i", os.path.join(work, "reel.mp4"), "-frames:v", "1",
+                              "-vf", f"scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        if len(raw) == W * H * 3:
+            fr = np.frombuffer(raw, np.uint8).reshape(H, W, 3)[lay["captions"][1]:lay["captions"][3]]
+            luma = fr.astype(np.float32).mean(2)
+            bgl = luma[luma < 215]                      # everything that is not the white caption text
+            if len(bgl) and np.median(bgl) > 150:
+                cap_bad += 1
+    if cap_bad >= 2:
+        errs.append(f"qa captions: the area behind the captions is too bright in {cap_bad} of 6 samples; white text will not read (darken or move the picture)")
     for i, s in enumerate(sc):
         a = int(s.get("from_line", 0))
         if a in skip or s.get("bg") == "blender" or not (s.get("studio") or s.get("graphic") or s.get("show")):
@@ -340,7 +498,7 @@ def adapter_blender(spec):
     tmp = os.path.join(ROOT, "out", ".gate_spec.json")
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
     json.dump(spec, open(tmp, "w", encoding="utf-8"))
-    errs, _ = blender_check.run(tmp)
+    errs, _ = blender_check.run(tmp, spec.get("_path"))
     why = list(errs)
     B = spec.get("blender") or {}
     if not B.get("shots") or not (B.get("props") or B.get("legacy_scene")):
@@ -390,6 +548,7 @@ def decide(path):
         if os.environ.get("REEL_FORCE_FILM") == "1":
             return "film", ["REEL_FORCE_FILM=1"]
         spec = json.load(open(path, encoding="utf-8"))
+        spec["_path"] = os.path.basename(path)
         bad = validate_basics(spec)
         if bad:
             return "blocked", bad

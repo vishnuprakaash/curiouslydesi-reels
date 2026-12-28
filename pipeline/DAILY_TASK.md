@@ -176,9 +176,31 @@ a route other than `blocked` (`old` = map + studio, `film` = painted, `mixed` = 
 - Fit, never a quota (Vishnu, Dec 27): a style is used only where it explains that line (chart = a number to compare, map = the point is a place, timeline = a claim about time, 3D = a physical thing happening). Every `_visual_audit` entry carries `why` (what this treatment explains that another would not). Pure Blender on every line is fine when that is the best fit; never add a style to fill a mix.
 - No animation over text (checked by the gate for every layout in `gate.LAYOUTS`): `show` pictograms and graphic cards stay out of the hook text (y 280-740 while line 0 is spoken), the scene headline, and the caption zone (y 1180+); use `show_y` or drop them. A new layout needs its text zones added before it can render.
 - No empty gaps (Vishnu, Dec 27): a studio scene shows its first item within 2 s of starting, every `at` word is one the narrator really says in that scene (numbers are spoken as words: use `joules`, not `2,000`), and pictogram counts match the words (1 spoonful = 1 spoon). The gate checks the first two. Picture counts match the narrated number ("one spoonful": `n: 1`; the gate reads the number before the `at` word). After rendering, the gate samples each explainer scene twice and refuses to deliver a reel whose picture is empty, hugging one side, or tiny with large empty areas (`gate.qa_video`; same table of zones per layout, so 16:9 long-form needs its `content_band` too; a deliberate exception goes in `qa_skip: [line]`).
+- Shot plan (Vishnu, Dec 28, all videos): every 3D shot carries `plan` {scene, camera, change, complete} (see spec_guide "Shot plan"); the gate blocks specs dated 2026-12-29+ without it, a camera aimed at nothing, a shot where nothing changes and a subject still building; a `shotcheck` job renders 3 test frames per shot before the long render and blocks on empty or subject-less shots. Write the plan BEFORE choosing camera numbers.
 - Blender: use `"bg": "blender"` on scenes where a 3D shot is the right picture, so captions/overlays/maps/studio scenes keep working around it.
   Every shot needs `subject` (the prop that must be in frame, checked by projection), so no empty scenery while the action is off-screen.
   Pure Blender needs `pure_reason`.
 - "How does X work" questions need `_visual_audit[line].mechanism` (>=20 characters) naming what is drawn that shows the mechanism.
 - Changing the renderer (Blender to something else) changes nothing here: add an adapter to `gate.ADAPTERS`; CI (`tests/test_gate.py`) is red until every
   workflow that renders calls the gate or is listed with a reason in `tests/gate_exempt.json`.
+
+<!-- retention-reach -->
+## Retention and reach (Vishnu, Dec 27: judge what is IN the reel and how it is made, not just that a file came out)
+Write as a retention editor and a reach expert. The gate (`pipeline/gate.py`) blocks the measurable parts; the rest is your judgement.
+- **Hook, first 3 seconds:** line 0 is at most 8 spoken words, in the declared `hook.style` (question ends in ?, you addresses the viewer, myth
+  contradicts a belief). The opening card shares a keyword with the title (so a searcher knows what this is), shows no unspoken number, and
+  something moves on screen from frame 1. Line 1 opens the loop (the why / "so what does?").
+- **Pacing:** no line over 22 spoken words; every line ends with punctuation so the voice pauses; 120-260 words in all. Re-hook about every
+  10-15 s with a new question, number or reversal (the strongest twist is not saved for the last 20 s).
+- **Visuals earn their time:** a picture is on screen because it explains that line; its first item appears within 2 s; counts match the
+  narration; nothing sits on text; nothing hugs one side. If a line is best as a plain 3D shot, use it.
+- **Captions:** big, white on a dark enough picture (the gate samples the caption zone's brightness after rendering).
+- **Title and caption (Instagram search reads text, not video):** title 25-70 characters in the words people search; caption's first 125
+  characters carry the topic keywords and the caption ends with a question; 3-8 distinct hashtags: #CuriouslyDesi, the topic itself, 1-2 wide ones.
+- **Timing:** every spec has `"relevance": {"kind": "evergreen|seasonal|news", "why": "...", "months": [...], "off_season_reason": "..."}`. Prefer
+  topics people want NOW (monsoon in June, matka in summer). A seasonal topic out of season needs a stated reason, and is a reach risk.
+- **Cover:** at most 6 words, true click-bait, a frame of the actual subject (for a 3D scene the cover is a frame of that footage).
+- **Ending:** last line prompts a comment/quiz; `quiz` has 3+ options and a valid answer; the final line should echo the hook to invite a replay.
+- **Not measurable, so judged by you and Vishnu:** whether the hook is emotionally strong, whether the curiosity gap is worth the wait, humour,
+  whether a visual is the best picture, whether the cover is irresistible, whether the topic is interesting. Say in `_fact_check_notes` what
+  you judged and why.

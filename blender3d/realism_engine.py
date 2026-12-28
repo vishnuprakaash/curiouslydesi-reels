@@ -151,12 +151,13 @@ def station(g):
 def enhance(g):
     custom = bool((g.get("BL") or {}).get("hills_center"))  # spec-placed world: no Navapur scatter or station
     ground(g)
-    if not custom:
-        scatter(g)
-    hills(g)
-    g2 = dict(g)
-    g2["TL"] = [g["END"]]  # realism_scene.life only needs the reel's end time
-    realism_scene.life(g2)
+    if g["BL"].get("scenery", True):  # `"scenery": false` = an indoor/studio scene (a kitchen): no trees, hills, clouds or birds
+        if not custom:
+            scatter(g)
+        hills(g)
+        g2 = dict(g)
+        g2["TL"] = [g["END"]]  # realism_scene.life only needs the reel's end time
+        realism_scene.life(g2)
     if not custom and g["BL"].get("station", True):  # platform lamp posts and masts: only for station scenes
         station(g)
     print("engine realism applied", flush=True)

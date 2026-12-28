@@ -16,6 +16,7 @@ Rules for both:
 import json, math, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 # subject centre height and radius per prop kind, in prop-scale units (see engine.py / props_extra.py)
 SIZE = {"matka": (3.0, 3.2), "vapour": (3.5, 4.0), "jug": (4.0, 3.0), "spoon": (0.8, 2.6), "sun": (0.0, 7.0), "house": (5.0, 8.0),
         "station": (4.0, 30.0), "train": (3.0, 14.0), "tracks": (0.5, 30.0), "tree": (4.0, 4.0), "tower": (10.0, 8.0), "bridge": (10.0, 30.0),
@@ -23,6 +24,7 @@ SIZE = {"matka": (3.0, 3.2), "vapour": (3.5, 4.0), "jug": (4.0, 3.0), "spoon": (
         "bars": (4.0, 6.0), "stall": (2.5, 4.0), "vault": (1.5, 2.5), "bags": (0.8, 2.5), "bench": (0.8, 2.5), "arrow": (2.0, 5.0),
         "line": (1.0, 6.0), "rain": (10.0, 14.0), "road": (0.1, 20.0), "water": (0.2, 20.0)}
 FRAC_SAMPLES = (0.04, 0.3, 0.55, 0.8, 0.96)
+WALL_KINDS = ("wall", "hedge", "fence")  # props with `length`, `rot`, optional `closed`
 
 
 def _v(a, b):
@@ -85,10 +87,14 @@ def cam_pose(sh, f, props):
     return loc, look
 
 
+<<<<<<< HEAD
 LANDSCAPE = [False]  # set by framing() from the spec's format: 16:9 long-form frames are wide, not tall
 
 
 def project(loc, look, p, lens):
+=======
+def project(loc, look, p, lens, landscape=False):
+>>>>>>> origin/main
     fwd = _unit(_v(look, loc))
     right = _unit(_cross(fwd, [0, 0, 1]))
     up = _cross(right, fwd)
@@ -96,11 +102,19 @@ def project(loc, look, p, lens):
     z = _dot(v, fwd)
     if z <= 0.05:
         return None
+<<<<<<< HEAD
     if LANDSCAPE[0]:  # 16:9: the 36 mm sensor width spans the horizontal side
         th = 18.0 / lens
         tv = th * 9 / 16
     else:
         tv = 18.0 / lens  # portrait frame: the 36 mm sensor width spans the longer side
+=======
+    if landscape:  # 16:9 (long form): the 36 mm sensor spans the longer, horizontal side
+        th = 18.0 / lens
+        tv = th * 9 / 16
+    else:  # portrait frame: the 36 mm sensor width spans the longer side
+        tv = 18.0 / lens
+>>>>>>> origin/main
         th = tv * 9 / 16
     return _dot(v, right) / z / th, _dot(v, up) / z / tv, z, tv
 
@@ -151,7 +165,7 @@ def framing(spec, errs):
                     z += float(P.get("rise", 5.0)) / 2
                     rad = float(P.get("rad", 3.0)) + 1.0
                     sc = 1.0
-                pr = project(loc, look, [pos[0], pos[1], z + hh * sc], lens)
+                pr = project(loc, look, [pos[0], pos[1], z + hh * sc], lens, bool(B.get("aspect") in ("16:9", "landscape")))
                 if pr is None:
                     why.append(f"{i}: behind the camera")
                     continue
@@ -169,6 +183,153 @@ def framing(spec, errs):
                 break
 
 
+# ---------------------------------------------------------------- shot plan (Dec 28 2026)
+PLAN_FROM = "2026-12-29"  # specs dated on or after this MUST carry a plan per 3D shot; earlier ones only get warnings
+
+
+def _when(timing, a, end=False):
+    if a is None:
+        return 0.0
+    if isinstance(a, (int, float)):
+        return float(a)
+    L = timing["lines"]
+    ln = L[max(0, min(len(L) - 1, int(a.get("line", 0))))]
+    t = ln["end"] if end else ln["start"]
+    if a.get("word"):
+        hit = [w for w in ln.get("words", []) if a["word"].lower() in w["w"].lower()]
+        if hit:
+            t = hit[0]["start"]
+    return t + float(a.get("offset", 0))
+
+
+def shot_spans(spec, timing, visible=True):
+    """(shot, start s, end s) as engine.py cuts them. visible=True clips a shot at the end of the last Blender line it covers: in a
+    mixed reel the lines after that show studio scenes, so the 3D shot is not seen there (and its props may already be gone)."""
+    B = spec["blender"]
+    shots = sorted(B.get("shots", []), key=line_of)
+    end = timing.get("duration") or timing["lines"][-1]["end"] + 1.0
+    out = []
+    for i, s in enumerate(shots):
+        at = s.get("at", {"line": line_of(s)})
+        t0 = 0.0 if i == 0 else _when(timing, at) - 0.05
+        nxt = shots[i + 1] if i + 1 < len(shots) else None
+        t1 = (_when(timing, nxt.get("at", {"line": line_of(nxt)})) - 0.125) if nxt else end
+        if visible and not B.get("pure"):
+            bl = mixed_scenes(spec)
+            k = line_of(s)
+            while k + 1 in bl and (not nxt or k + 1 < line_of(nxt)):
+                k += 1
+            t1 = min(t1, timing["lines"][k]["end"])
+        out.append((s, t0, t1))
+    return out
+
+
+def plan_problems(spec, path="", timing=None):
+    """The shot plan: for every 3D shot the exact scene, the camera path and what changes, plus three mechanical checks.
+    Returns (errors, warnings); older specs only get warnings."""
+    import re
+    m = re.search(r"(20\d\d-\d\d-\d\d)", str(path))
+    strict = bool(m and m.group(1) >= PLAN_FROM)
+    B = spec.get("blender") or {}
+    if B.get("legacy_scene"):
+        return [], []
+    if timing is None:
+        import visual_check
+        timing = visual_check.estimate_timing(spec)
+    props = prop_map(B)
+    msgs = []
+    for sh, t0, t1 in shot_spans(spec, timing):
+        if sh.get("cam") in ("map", "painted"):
+            continue
+        ln = line_of(sh)
+        if ln in (sh.get("plan_skip") or []) or ln in (spec.get("shot_skip") or []):
+            continue
+        tag = f"shot at line {ln}"
+        pl = sh.get("plan") or {}
+        for k, mn, what in (("scene", 25, "what is built and where (prop ids, positions), subject complete and in frame"),
+                            ("camera", 10, "the camera path: start, end, why it moves"),
+                            ("change", 15, "what changes on screen during the shot, and when"),
+                            ("complete", 10, "how the subject is complete in frame (nothing still being built or cut off)"),
+                            ("reads_as", 20, "why this prop, seen like this, reads as what the line says (what a viewer sees and recognises)")):
+            if len(str(pl.get(k) or "").strip()) < mn:
+                msgs.append(f"{tag}: `plan.{k}` missing or too short: state {what}")
+        cam = sh.get("cam", "orbit")
+        ids = [i for i in subject_ids(sh, props, ln) if i in props]
+        # 1. orbit around nothing: the point the camera circles/looks at must be on the subject
+        t = sh.get("target")
+        if ids and not isinstance(t, str):
+            look = list(t if t is not None else [0, 0, 3])
+            pts = [(props[i].get("pos", [0, 0]), SIZE.get(props[i]["kind"], (3.0, 4.0))[1] * float(props[i].get("scale", 1.0))) for i in ids]
+            cx, cy = sum(p[0][0] for p in pts) / len(pts), sum(p[0][1] for p in pts) / len(pts)
+            reach = max(math.hypot(p[0][0] - cx, p[0][1] - cy) + p[1] for p in pts)  # circle around all subjects of the shot
+            best = math.hypot(look[0] - cx, look[1] - cy) - reach
+            if best is not None and best > 6.0:
+                msgs.append(f"{tag}: the camera {'circles' if cam == 'orbit' else 'looks at'} {look[:2]}, {best:.0f} units from the subject {ids}: orbit around nothing. Set `target` to the subject")
+        # 2. something must change on screen
+        a0 = sh.get("angle", [200, 250] if cam == "orbit" else [250])
+        moving = cam in ("dolly", "fly", "follow") or (cam == "orbit" and isinstance(a0, list) and len(a0) > 1 and abs(a0[1] - a0[0]) >= 25)
+        events = False
+        _, look_mid = cam_pose(sh, 0.5, props)
+        for i, P in props.items():
+            if math.hypot(P.get("pos", [0, 0])[0] - look_mid[0], P.get("pos", [0, 0])[1] - look_mid[1]) > 45 and i not in ids:
+                continue  # too far from what the camera looks at to be seen in this shot
+            for key in ("show", "hide", "crack", "pop", "point"):
+                v = P.get(key)
+                if isinstance(v, dict) and t0 - 0.2 <= _when(timing, v) <= t1:
+                    events = True
+            # props that animate on their own while visible (wisps, rain, hopping seeds, a pan on a flame)
+            live = P["kind"] in ("vapour", "rain") or (P["kind"] == "seeds" and P.get("hot", True)) or (P["kind"] == "pan" and P.get("flame"))
+            shown = _when(timing, P["show"]) if isinstance(P.get("show"), dict) else 0.0
+            gone = _when(timing, P["hide"]) if isinstance(P.get("hide"), dict) else 9e9
+            if live and shown < t1 and gone > t0:
+                events = True
+            mv = P.get("move")
+            if mv and _when(timing, mv.get("from"), 0.0) < t1 and _when(timing, mv.get("until"), 9e9, True) > t0:
+                events = True
+        if not moving and not events and (t1 - t0) > 2.5:
+            msgs.append(f"{tag}: nothing changes on screen for {t1 - t0:.0f} s (static camera, no prop appears, moves or reacts): add a camera move or a change")
+        # 3. the subject must be finished before the camera sits on it
+        for i in ids:
+            P = props[i]
+            grow = P.get("grow")
+            if grow is None and P["kind"] == "line":
+                grow = 1.5
+            if grow is not None:
+                done = _when(timing, P.get("show")) + float(grow)
+                if done > t0 + 0.5 * (t1 - t0):
+                    msgs.append(f"{tag}: subject {i} is still building until {done:.1f} s but the shot runs {t0:.1f}-{t1:.1f} s; the camera would show an unfinished {P['kind']}. Shorten `grow` or show it earlier")
+    # same subject in 3+ consecutive 3D shots: the picture stops telling anything new
+    seq = [(line_of(sh), frozenset(i for i in subject_ids(sh, props, line_of(sh)) if i in props)) for sh, _, _ in shot_spans(spec, timing)
+           if sh.get("cam") not in ("map", "painted") and line_of(sh) not in (spec.get("shot_skip") or [])]
+    for k in range(2, len(seq)):
+        if seq[k][1] and seq[k][1] == seq[k - 1][1] == seq[k - 2][1]:
+            msgs.append(f"shots at lines {seq[k - 2][0]}, {seq[k - 1][0]}, {seq[k][0]} all show {sorted(seq[k][1])}: the same subject fills 3 shots in a row; show another aspect or cut to another treatment")
+    # wall / hedge / fence: an open end in view reads as unfinished. Ends must be out of frame, or the ring `closed`.
+    for sh, t0, t1 in shot_spans(spec, timing):
+        if sh.get("cam") in ("map", "painted") or line_of(sh) in (spec.get("shot_skip") or []):
+            continue
+        for i, P in props.items():
+            if P.get("kind") not in WALL_KINDS or P.get("closed"):
+                continue
+            ln_ = float(P.get("length", P.get("len", 20.0)))
+            rot = math.radians(float(P.get("rot", 0)))
+            pos = P.get("pos", [0, 0])
+            ends = [[pos[0] + math.cos(rot) * ln_ / 2 * sg, pos[1] + math.sin(rot) * ln_ / 2 * sg, 0.0] for sg in (-1, 1)]
+            if i not in subject_ids(sh, props, line_of(sh)):
+                continue
+            for f in FRAC_SAMPLES:
+                loc, look = cam_pose(sh, f, props)
+                seen = []
+                for e in ends:
+                    pr = project(loc, look, e, float(B.get("lens", 30)), bool(B.get("aspect") in ("16:9", "landscape")))
+                    if pr and abs(pr[0]) < 0.95 and abs(pr[1]) < 0.95:
+                        seen.append(e)
+                if seen:
+                    msgs.append(f"shot at line {line_of(sh)}: an open end of {P['kind']} {i} is in frame at {int(f * 100)}%: it reads as unfinished. Move the camera so both ends are out of frame, or set `closed: true` on a ring")
+                    break
+    return (msgs, []) if strict else ([], msgs)
+
+
 def mixed_scenes(spec):
     n = len(spec["lines"])
     sc = sorted(spec.get("scenes") or [], key=lambda s: s.get("from_line", 0))
@@ -181,7 +342,7 @@ def mixed_scenes(spec):
     return blender_lines
 
 
-def run(path):
+def run(path, date_path=None):
     d = json.load(open(path, encoding="utf-8"))
     B = d.get("blender") or {}
     shots = B.get("shots", [])
@@ -239,6 +400,9 @@ def run(path):
         warns.append("legacy hand-built scene (scene.py): subject-in-frame check skipped")
     else:
         framing(d, errs)
+        pe, pw = plan_problems(d, date_path or path)
+        errs += pe
+        warns += pw
     for c in B.get("cards", []):
         if c.get("kind") not in ("title", "stat", "route", "none", None):
             warns.append(f"unknown card kind {c.get('kind')}")

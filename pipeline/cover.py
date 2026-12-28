@@ -41,6 +41,59 @@ def pick_scene(spec, plan, c):
     return max(studio, key=lambda s: len(json.dumps(s["studio"])))
 
 
+def blender_cover(work, spec, plan, c):
+    """Dec 27: when the cover scene is a Blender (bg: blender) scene, the cover is a frame of that 3D footage (bl_base.mp4) with the big hook
+    text, not an unrelated studio scene. Returns the path, or None when the cover scene is not a Blender one."""
+    base = os.path.join(work, "bl_base.mp4")
+    if not os.path.exists(base):
+        return None
+    sc = sorted(spec["scenes"], key=lambda s: s.get("from_line", 0))
+    want = c.get("scene_line")
+    cand = [s for s in sc if s.get("bg") == "blender" and (want is None or int(s["from_line"]) == int(want))]
+    if want is None or not cand:
+        return None
+    hit = next((x for x in plan["scenes"] if spec["scenes"][x["i"]].get("from_line") == cand[0]["from_line"]), None)
+    if hit is None:
+        return None
+    t = hit["t0"] + max(0.0, (hit["t1"] - hit["t0"]) * float(c.get("at", 0.6)))
+    png = os.path.join(work, "cover_bl.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", base, "-frames:v", "1", png], check=True)
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.open(png).convert("RGB").resize((1080, 1920))
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    for y in range(900, 1920):  # dark gradient under the text, inside the 3:4 profile crop (y 240-1680)
+        d.line([(0, y), (1080, y)], fill=(0, 0, 0, int(190 * min(1, (y - 900) / 350))))
+    im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
+    d = ImageDraw.Draw(im)
+    fp = next(iter(sorted(glob.glob(os.path.join(ROOT, "assets", "fonts", "Montserrat*Black*")))), None) or \
+        next(iter(sorted(glob.glob(os.path.join(ROOT, "assets", "fonts", "Montserrat*")))), None)
+    font = ImageFont.truetype(fp, 118) if fp else ImageFont.load_default()
+    hl = str(c.get("highlight", "")).upper()
+    words, lines, cur = c["text"].upper().split(), [], []
+    for w in words:
+        trial = " ".join(cur + [w])
+        if cur and d.textlength(trial, font=font) > 940:
+            lines.append(cur); cur = [w]
+        else:
+            cur.append(w)
+    lines.append(cur)
+    y = 1330 - 70 * len(lines)
+    for ln in lines:
+        wlen = [d.textlength(w + " ", font=font) for w in ln]
+        x = 540 - sum(wlen) / 2
+        for w, wl in zip(ln, wlen):
+            col = (255, 153, 31) if w.strip(".,!?") in hl.split() else (255, 255, 255)
+            d.text((x + 4, y + 4), w, font=font, fill=(0, 0, 0)); d.text((x, y), w, font=font, fill=col)
+            x += wl
+        y += 140
+    out = os.path.join(work, "cover.jpg")
+    im.save(out, quality=93)
+    os.remove(png)
+    print("cover (3D frame):", out)
+    return out
+
+
 def make(work):
     spec = json.load(open(os.path.join(work, "spec.json"), encoding="utf-8"))
     sdir = os.path.join(ROOT, "studio")
@@ -54,6 +107,9 @@ def make(work):
     for f in glob.glob(os.path.join(ROOT, "assets", "fonts", "Montserrat*")):
         shutil.copy(f, os.path.join(pub, "fonts"))
     c = cover_text(spec)
+    done = blender_cover(work, spec, plan, c)
+    if done:
+        return done
     sc = pick_scene(spec, plan, c)
     frame = 0
     if sc:

@@ -1,0 +1,765 @@
+{
+ "topic": "Why mustard seeds pop in a tadka: a little water in a tight shell turns to steam in oil above 100 C, takes about 1,700 times the room, and the shell bursts; the pop tells you the oil is hot enough",
+ "title": "Why mustard seeds pop in a tadka",
+ "hook": {
+  "style": "you",
+  "kicker": "YOUR TADKA",
+  "big": "EXPLODES",
+  "small": "HERE'S WHY MUSTARD SEEDS POP",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "Why do mustard seeds pop in hot oil?",
+    "cover": "WHY DO THEY POP?"
+   },
+   {
+    "style": "myth",
+    "line": "Mustard seeds don't pop because they're dry.",
+    "cover": "NOT DRY, WET"
+   }
+  ]
+ },
+ "cover": {
+  "text": "TADKA SEEDS ARE TINY BOMBS",
+  "highlight": "BOMBS",
+  "scene_line": 6,
+  "at": 0.7
+ },
+ "music": "docu-pluck",
+ "say": {
+  "tadka": "तड़का"
+ },
+ "lines": [
+  "Your tadka is full of tiny explosions.",
+  "So why does a mustard seed pop the moment it hits hot oil?",
+  "A dry-looking seed still holds up to {9 percent|nine percent} water, locked inside a hard shell.",
+  "Drop it into oil hotter than {100 degrees|a hundred degrees}, and that water starts to turn into steam.",
+  "And steam takes up about {1,700|seventeen hundred} times more room than the water it came from.",
+  "The shell is tight, so the steam has nowhere to go, and the pressure climbs.",
+  "Then the shell splits, the seed jumps, and you hear that crack.",
+  "It's the same trick that turns corn into popcorn.",
+  "That's why cooks wait for the pop: it tells you the oil is hot enough to wake up the flavour.",
+  "In cold oil, nothing happens. The water just warms up, and the seeds sit there raw.",
+  "Wait too long, though, and the seeds burn.",
+  "So when your tadka crackles, listen. A spoonful of seeds is hundreds of tiny pressure cookers going off.",
+  "Quick quiz: what makes mustard seeds pop? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "bg": "blender"
+  },
+  {
+   "from_line": 1,
+   "bg": "blender"
+  },
+  {
+   "from_line": 2,
+   "bg": "blender"
+  },
+  {
+   "from_line": 3,
+   "studio": {
+    "kind": "flow",
+    "from_color": "gold",
+    "to_color": "teal",
+    "stages": [
+     {
+      "icon": "🍳",
+      "label": "OIL OVER 100°C",
+      "at": "oil"
+     },
+     {
+      "icon": "💧",
+      "label": "WATER TURNS TO STEAM",
+      "at": "steam"
+     },
+     {
+      "icon": "💨",
+      "label": "1,700× THE ROOM",
+      "at": "seventeen"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 5,
+   "bg": "blender"
+  },
+  {
+   "from_line": 6,
+   "bg": "blender"
+  },
+  {
+   "from_line": 7,
+   "bg": "blender"
+  },
+  {
+   "from_line": 8,
+   "bg": "blender"
+  },
+  {
+   "from_line": 9,
+   "bg": "blender"
+  },
+  {
+   "from_line": 10,
+   "bg": "blender",
+   "show": [
+    {
+     "icon": "🔥",
+     "label": "BURNT",
+     "at": "burn"
+    }
+   ],
+   "show_y": 330
+  },
+  {
+   "from_line": 11,
+   "bg": "blender"
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What makes mustard seeds pop in hot oil?",
+  "options": [
+   "Cold air trapped in the seed",
+   "Water inside turning into steam",
+   "Oil seeping into the seed"
+  ],
+  "answer": 1
+ },
+ "caption": "Why do mustard seeds pop in a tadka? A dry-looking seed still holds a little water. In oil hotter than 100 degrees that water turns to steam, takes about 1,700 times the room, and the tight shell bursts, the same trick as popcorn. The pop tells you the oil is hot enough. What is the first thing you put in your tadka?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#MustardSeeds",
+  "#Tadka",
+  "#IndianKitchen",
+  "#FoodScience",
+  "#DesiScience"
+ ],
+ "sources": [
+  {
+   "claim": "Mustard seeds contain moisture; in oil above 100 C that water turns to steam, pressure builds inside each seed and it bursts, like popcorn",
+   "title": "Why do mustard seeds crackle in hot oil? Vedantu",
+   "url": "https://www.vedantu.com/question-answer/mustard-seeds-crackle-in-hot-oil-class-11-chemistry-cbse-609a874d85eabf4cb02d1db1"
+  },
+  {
+   "claim": "Water increases in volume about 1,700 times when it becomes steam at standard temperature and pressure",
+   "title": "Steam, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Steam"
+  },
+  {
+   "claim": "Dry mustard seed still holds a few percent water: India's WDRA grade standard allows up to 6 percent in the general characteristics (8-10 percent in its range table)",
+   "title": "Mustard seeds, WDRA (Government of India)",
+   "url": "https://wdra.gov.in/web/wdra/mustard-seeds"
+  },
+  {
+   "claim": "Mustard for storage should be kept below 9 percent moisture; harvest is about 9 percent",
+   "title": "Mustard harvest, handling and storage, Government of Saskatchewan",
+   "url": "https://www.saskatchewan.ca/en/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/crops-and-irrigation/field-crops/oilseeds/mustard-harvest-handling-and-storage"
+  },
+  {
+   "claim": "In tempering, mustard seeds are added first and as they sizzle and pop they go from raw and bitter to nutty and aromatic",
+   "title": "Real reason behind popping mustard seeds, Onmanorama",
+   "url": "https://www.onmanorama.com/food/features/2025/06/06/real-rfeason-behind-popping-mustard-seeds-in-south-indian-cooking.amp.html"
+  }
+ ],
+ "_fact_check_notes": "Checked in 5 sources. Softened: moisture is said as 'up to nine percent' (WDRA general grade 6 percent, range table 8-10, Saskatchewan under 9 for storage); 'hotter than 100 degrees' is the threshold from Vedantu, real tadka oil is far hotter; 'tiny pressure cookers' and 'hundreds of seeds in a spoonful' are loose images (a teaspoon holds on the order of a thousand seeds). Judgement, not measured: hook strength, whether the cut-away seed is the best picture for line 2 and 5, cover appeal.",
+ "relevance": {
+  "kind": "evergreen",
+  "why": "Tadka is cooked daily in Indian kitchens, and winter is sarson da saag and mustard season, so the sizzle is on the stove right now"
+ },
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "tadka",
+    "explosions"
+   ],
+   "shows": "3D pan, oil, flame and popping seeds",
+   "why": "3D pan of oil with seeds already popping: the hook is a physical sizzle, so show it moving",
+   "figurative": "tiny explosions is the pop shown as seeds hopping"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "mustard seed",
+    "hot oil"
+   ],
+   "shows": "3D close-up of seeds hopping on hot oil",
+   "why": "close 3D shot of seeds hopping in oil: the question is about exactly this"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "seed",
+    "water",
+    "shell"
+   ],
+   "shows": "3D cut-away seed with blue water droplets inside the shell",
+   "why": "3D cut-away seed: water locked in a shell can only be seen in section"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "oil",
+    "water",
+    "steam"
+   ],
+   "shows": "flow: HOT OIL, WATER TURNS TO STEAM, 1,700x THE ROOM",
+   "why": "flow diagram: oil over 100 C, water to steam, 1,700 times the room is a sequence of steps with a number to attach",
+   "mechanism": "oil above 100 C boils the seed's water into steam, shown as a three-step flow with the 1,700 times number"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "steam",
+    "water"
+   ],
+   "shows": "flow continues to 1,700x THE ROOM",
+   "why": "same flow: the 1,700 times number rides on its step"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "shell",
+    "steam",
+    "pressure"
+   ],
+   "shows": "3D cut-away seed full of swelling steam",
+   "why": "3D cut-away: steam swelling inside a tight shell is pressure, which only a section shows",
+   "mechanism": "3D cut-away seed: steam fills the shell and swells against it until it splits"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "shell",
+    "seed"
+   ],
+   "shows": "3D shell halves flying apart with steam puffs",
+   "why": "3D: the shell splits and the halves fly apart with steam, the pop itself"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "corn",
+    "popcorn"
+   ],
+   "shows": "3D pan with seeds popping (the popcorn comparison is spoken)",
+   "why": "3D pan keeps the popping on screen while the popcorn comparison is spoken; no honest picture of popcorn is needed",
+   "figurative": "popcorn is named as a comparison; the seeds popping stay on screen"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "cooks",
+    "oil",
+    "flavour"
+   ],
+   "shows": "3D pan with aroma wisps rising",
+   "why": "3D pan with aroma wisps: the line is about the oil being hot enough to release flavour"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "cold oil",
+    "water",
+    "seeds"
+   ],
+   "shows": "3D cold pan with still seeds beside a hot pan with popping seeds",
+   "why": "3D side by side: cold pan with still seeds against hot pan with popping seeds is a direct comparison",
+   "mechanism": "cold oil stays below 100 C so the seed's water only warms and the seeds sit still; in the hot pan the water boils and the seeds hop"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "seeds"
+   ],
+   "shows": "3D seeds turning black with smoke, BURNT pictogram",
+   "why": "3D: the seeds darken and smoke as they burn, the consequence of waiting"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "tadka",
+    "seeds",
+    "pressure cookers"
+   ],
+   "shows": "3D first pan, seeds popping",
+   "why": "3D return to the first pan: the closing line is the same process again"
+  },
+  {
+   "line": 12,
+   "nouns": [],
+   "shows": "quiz card",
+   "why": "quiz card: the question is a text prompt, no picture would explain it"
+  }
+ ],
+ "_visual_brief": [
+  {
+   "line": 2,
+   "question": "what is inside a mustard seed that can explode?",
+   "visual": "3D cut-away seed with water droplets",
+   "done": true
+  },
+  {
+   "line": 4,
+   "question": "how much bigger is steam than water?",
+   "visual": "flow step with the 1,700x number",
+   "done": true
+  },
+  {
+   "line": 5,
+   "question": "how does steam make a seed burst?",
+   "visual": "3D cut-away: steam swelling inside the shell",
+   "done": true
+  },
+  {
+   "line": 9,
+   "question": "how does hot oil differ from cold oil?",
+   "visual": "3D side-by-side pans",
+   "done": true
+  }
+ ],
+ "blender": {
+  "sky": "day",
+  "mood": "overcast",
+  "station": false,
+  "ground": {
+   "kind": "plain",
+   "size": 500,
+   "colour": [
+    0.4,
+    0.36,
+    0.32
+   ],
+   "surface": "flat",
+   "flat": true
+  },
+  "props": [
+   {
+    "id": "panA",
+    "kind": "pan",
+    "pos": [
+     0,
+     0
+    ],
+    "flame": true,
+    "show": {
+     "line": 0
+    }
+   },
+   {
+    "id": "seedsA",
+    "kind": "seeds",
+    "pos": [
+     0,
+     0
+    ],
+    "n": 22,
+    "show": {
+     "line": 0
+    }
+   },
+   {
+    "id": "sc1",
+    "kind": "seedcut",
+    "pos": [
+     40,
+     0
+    ],
+    "mode": "water",
+    "show": {
+     "line": 2,
+     "offset": -0.4
+    },
+    "hide": {
+     "line": 3
+    }
+   },
+   {
+    "id": "sc2",
+    "kind": "seedcut",
+    "pos": [
+     80,
+     0
+    ],
+    "mode": "steam",
+    "show": {
+     "line": 5,
+     "offset": -0.4
+    },
+    "hide": {
+     "line": 6
+    }
+   },
+   {
+    "id": "sc3",
+    "kind": "seedcut",
+    "pos": [
+     120,
+     0
+    ],
+    "mode": "crack",
+    "crack": {
+     "line": 6,
+     "word": "splits"
+    },
+    "show": {
+     "line": 6,
+     "offset": -0.4
+    },
+    "hide": {
+     "line": 7
+    }
+   },
+   {
+    "id": "vapA",
+    "kind": "vapour",
+    "pos": [
+     0,
+     0,
+     2.0
+    ],
+    "rad": 3.0,
+    "band": 0.6,
+    "drift": [
+     2,
+     0
+    ],
+    "rise": 6.0,
+    "n": 18,
+    "alpha": 0.4,
+    "size": 0.5,
+    "show": {
+     "line": 8,
+     "word": "wake"
+    }
+   },
+   {
+    "id": "panC",
+    "kind": "pan",
+    "pos": [
+     160,
+     0
+    ],
+    "show": {
+     "line": 9,
+     "offset": -0.4
+    },
+    "hide": {
+     "line": 10
+    }
+   },
+   {
+    "id": "seedsC",
+    "kind": "seeds",
+    "pos": [
+     160,
+     0
+    ],
+    "n": 18,
+    "hot": false,
+    "seed": 6,
+    "show": {
+     "line": 9,
+     "offset": -0.4
+    },
+    "hide": {
+     "line": 10
+    }
+   },
+   {
+    "id": "panH",
+    "kind": "pan",
+    "pos": [
+     182,
+     0
+    ],
+    "flame": true,
+    "show": {
+     "line": 9,
+     "offset": -0.4
+    },
+    "hide": {
+     "line": 10
+    }
+   },
+   {
+    "id": "seedsH",
+    "kind": "seeds",
+    "pos": [
+     182,
+     0
+    ],
+    "n": 18,
+    "seed": 7,
+    "show": {
+     "line": 9,
+     "offset": -0.4
+    },
+    "hide": {
+     "line": 10
+    }
+   },
+   {
+    "id": "panB",
+    "kind": "pan",
+    "pos": [
+     230,
+     0
+    ],
+    "flame": true,
+    "show": {
+     "line": 10,
+     "offset": -0.4
+    },
+    "hide": {
+     "line": 11
+    }
+   },
+   {
+    "id": "seedsB",
+    "kind": "seeds",
+    "pos": [
+     230,
+     0
+    ],
+    "n": 22,
+    "seed": 8,
+    "slow": 0.8,
+    "show": {
+     "line": 10,
+     "offset": -0.4
+    },
+    "hide": {
+     "line": 10,
+     "word": "burn"
+    }
+   },
+   {
+    "id": "seedsBb",
+    "kind": "seeds",
+    "pos": [
+     230,
+     0
+    ],
+    "n": 22,
+    "seed": 8,
+    "slow": 0.8,
+    "tone": "burnt",
+    "show": {
+     "line": 10,
+     "word": "burn"
+    },
+    "hide": {
+     "line": 11
+    }
+   },
+   {
+    "id": "smokeB",
+    "kind": "vapour",
+    "pos": [
+     230,
+     0,
+     2.0
+    ],
+    "rad": 2.5,
+    "band": 0.6,
+    "drift": [
+     0,
+     0
+    ],
+    "rise": 6.0,
+    "n": 14,
+    "alpha": 0.3,
+    "size": 0.5,
+    "show": {
+     "line": 10,
+     "word": "burn"
+    },
+    "hide": {
+     "line": 11
+    }
+   }
+  ],
+  "shots": [
+   {
+    "line": 0,
+    "cam": "orbit",
+    "target": [
+     0,
+     0,
+     2
+    ],
+    "dist": 19,
+    "height": 10,
+    "angle": [
+     230,
+     310
+    ],
+    "subject": [
+     "panA",
+     "seedsA"
+    ]
+   },
+   {
+    "line": 1,
+    "cam": "dolly",
+    "target": [
+     0,
+     0,
+     1.5
+    ],
+    "dist": 13,
+    "height": 9,
+    "angle": 265,
+    "subject": [
+     "panA",
+     "seedsA"
+    ]
+   },
+   {
+    "line": 2,
+    "cam": "dolly",
+    "target": [
+     40,
+     0,
+     3
+    ],
+    "dist": 16,
+    "height": 4,
+    "angle": 270,
+    "subject": "sc1"
+   },
+   {
+    "line": 5,
+    "cam": "orbit",
+    "target": [
+     80,
+     0,
+     3
+    ],
+    "dist": 16,
+    "height": 4,
+    "angle": [
+     250,
+     290
+    ],
+    "subject": "sc2"
+   },
+   {
+    "line": 6,
+    "cam": "dolly",
+    "target": [
+     120,
+     0,
+     3.5
+    ],
+    "dist": 24,
+    "height": 7,
+    "angle": 270,
+    "subject": "sc3"
+   },
+   {
+    "line": 7,
+    "cam": "orbit",
+    "target": [
+     0,
+     0,
+     2
+    ],
+    "dist": 14,
+    "height": 9,
+    "angle": [
+     200,
+     250
+    ],
+    "subject": [
+     "panA",
+     "seedsA"
+    ]
+   },
+   {
+    "line": 8,
+    "cam": "dolly",
+    "target": [
+     0,
+     0,
+     3
+    ],
+    "dist": 15,
+    "height": 7,
+    "angle": 270,
+    "subject": [
+     "panA",
+     "vapA"
+    ]
+   },
+   {
+    "line": 9,
+    "cam": "static",
+    "target": [
+     171,
+     0,
+     2
+    ],
+    "dist": 42,
+    "height": 20,
+    "angle": 270,
+    "subject": [
+     "panC",
+     "panH"
+    ]
+   },
+   {
+    "line": 10,
+    "cam": "orbit",
+    "target": [
+     230,
+     0,
+     2
+    ],
+    "dist": 15,
+    "height": 9,
+    "angle": [
+     240,
+     290
+    ],
+    "subject": [
+     "panB",
+     "seedsB"
+    ]
+   },
+   {
+    "line": 11,
+    "cam": "dolly",
+    "target": [
+     0,
+     0,
+     2
+    ],
+    "dist": 13,
+    "height": 9,
+    "angle": 280,
+    "subject": [
+     "panA",
+     "seedsA"
+    ]
+   }
+  ],
+  "cards": [],
+  "scenery": false
+ }
+}

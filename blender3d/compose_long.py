@@ -187,6 +187,8 @@ def do_chunk(args):
     enc = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", seg + ".part.mp4"], stdin=subprocess.PIPE)
     for k, raw in enumerate(frame_gen(path, w, h)):
+        if k >= int(CHUNK_S * FPS):  # a render chunk can carry a few extra frames (101, not 96): they would push every later picture late
+            break
         t = i * CHUNK_S + k / FPS
         im = raw.resize((W, H), Image.LANCZOS) if (w, h) != (W, H) else raw
         im = r.zoom_blend(im, t)
