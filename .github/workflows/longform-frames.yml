@@ -33,14 +33,7 @@ jobs:
           VR=$(sed -n 3p blender3d/longform_frames_run.txt | tr -dc '0-9')
           if [ -n "$VR" ]; then
             mkdir -p vo && gh run download $VR -R ${{ github.repository }} -n voice-$VR -D vo
-            python - <<'PY' > blender3d/longform_out/timing_report.txt
-import json, subprocess
-t = json.load(open("vo/timing.json"))
-L = t["lines"]
-print("lines", len(L), "last line start/end", L[-1]["start"], L[-1]["end"], "line 77 end", L[77]["end"], "line 78 start", L[78]["start"], "keys", list(t.keys())[:8])
-print("voice.wav", subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0","vo/voice.wav"]).decode().strip())
-print("episode", subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0","ep/episode.mp4"]).decode().strip())
-PY
+            python blender3d/timing_report.py > blender3d/longform_out/timing_report.txt
           fi
       - name: Commit the sheets
         run: |
