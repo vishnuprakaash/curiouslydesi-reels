@@ -1,0 +1,7 @@
+lines 80 last line start/end 506.442 518.685 | line 77 end 497.23 | line 78 start 497.93
+duration 519.185
+engine edge
+voice M1
+tempo 1.0
+vo/voice.wav 519.185292
+ep/episode.mp4 519.185000
