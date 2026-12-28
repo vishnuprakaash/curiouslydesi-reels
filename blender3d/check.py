@@ -24,6 +24,7 @@ SIZE = {"matka": (3.0, 3.2), "vapour": (3.5, 4.0), "jug": (4.0, 3.0), "spoon": (
         "bars": (4.0, 6.0), "stall": (2.5, 4.0), "vault": (1.5, 2.5), "bags": (0.8, 2.5), "bench": (0.8, 2.5), "arrow": (2.0, 5.0),
         "line": (1.0, 6.0), "rain": (10.0, 14.0), "road": (0.1, 20.0), "water": (0.2, 20.0)}
 FRAC_SAMPLES = (0.04, 0.3, 0.55, 0.8, 0.96)
+WALL_KINDS = ("wall", "hedge", "fence")  # props with `length`, `rot`, optional `closed`
 
 
 def _v(a, b):
@@ -86,7 +87,7 @@ def cam_pose(sh, f, props):
     return loc, look
 
 
-def project(loc, look, p, lens):
+def project(loc, look, p, lens, landscape=False):
     fwd = _unit(_v(look, loc))
     right = _unit(_cross(fwd, [0, 0, 1]))
     up = _cross(right, fwd)
@@ -94,8 +95,12 @@ def project(loc, look, p, lens):
     z = _dot(v, fwd)
     if z <= 0.05:
         return None
-    tv = 18.0 / lens  # portrait frame: the 36 mm sensor width spans the longer side
-    th = tv * 9 / 16
+    if landscape:  # 16:9 (long form): the 36 mm sensor spans the longer, horizontal side
+        th = 18.0 / lens
+        tv = th * 9 / 16
+    else:  # portrait frame: the 36 mm sensor width spans the longer side
+        tv = 18.0 / lens
+        th = tv * 9 / 16
     return _dot(v, right) / z / th, _dot(v, up) / z / tv, z, tv
 
 
@@ -142,7 +147,7 @@ def framing(spec, errs):
                     z += float(P.get("rise", 5.0)) / 2
                     rad = float(P.get("rad", 3.0)) + 1.0
                     sc = 1.0
-                pr = project(loc, look, [pos[0], pos[1], z + hh * sc], lens)
+                pr = project(loc, look, [pos[0], pos[1], z + hh * sc], lens, bool(B.get("aspect") in ("16:9", "landscape")))
                 if pr is None:
                     why.append(f"{i}: behind the camera")
                     continue
@@ -226,7 +231,8 @@ def plan_problems(spec, path="", timing=None):
         for k, mn, what in (("scene", 25, "what is built and where (prop ids, positions), subject complete and in frame"),
                             ("camera", 10, "the camera path: start, end, why it moves"),
                             ("change", 15, "what changes on screen during the shot, and when"),
-                            ("complete", 10, "how the subject is complete in frame (nothing still being built or cut off)")):
+                            ("complete", 10, "how the subject is complete in frame (nothing still being built or cut off)"),
+                            ("reads_as", 20, "why this prop, seen like this, reads as what the line says (what a viewer sees and recognises)")):
             if len(str(pl.get(k) or "").strip()) < mn:
                 msgs.append(f"{tag}: `plan.{k}` missing or too short: state {what}")
         cam = sh.get("cam", "orbit")
@@ -274,6 +280,35 @@ def plan_problems(spec, path="", timing=None):
                 done = _when(timing, P.get("show")) + float(grow)
                 if done > t0 + 0.5 * (t1 - t0):
                     msgs.append(f"{tag}: subject {i} is still building until {done:.1f} s but the shot runs {t0:.1f}-{t1:.1f} s; the camera would show an unfinished {P['kind']}. Shorten `grow` or show it earlier")
+    # same subject in 3+ consecutive 3D shots: the picture stops telling anything new
+    seq = [(line_of(sh), frozenset(i for i in subject_ids(sh, props, line_of(sh)) if i in props)) for sh, _, _ in shot_spans(spec, timing)
+           if sh.get("cam") not in ("map", "painted") and line_of(sh) not in (spec.get("shot_skip") or [])]
+    for k in range(2, len(seq)):
+        if seq[k][1] and seq[k][1] == seq[k - 1][1] == seq[k - 2][1]:
+            msgs.append(f"shots at lines {seq[k - 2][0]}, {seq[k - 1][0]}, {seq[k][0]} all show {sorted(seq[k][1])}: the same subject fills 3 shots in a row; show another aspect or cut to another treatment")
+    # wall / hedge / fence: an open end in view reads as unfinished. Ends must be out of frame, or the ring `closed`.
+    for sh, t0, t1 in shot_spans(spec, timing):
+        if sh.get("cam") in ("map", "painted") or line_of(sh) in (spec.get("shot_skip") or []):
+            continue
+        for i, P in props.items():
+            if P.get("kind") not in WALL_KINDS or P.get("closed"):
+                continue
+            ln_ = float(P.get("length", P.get("len", 20.0)))
+            rot = math.radians(float(P.get("rot", 0)))
+            pos = P.get("pos", [0, 0])
+            ends = [[pos[0] + math.cos(rot) * ln_ / 2 * sg, pos[1] + math.sin(rot) * ln_ / 2 * sg, 0.0] for sg in (-1, 1)]
+            if i not in subject_ids(sh, props, line_of(sh)):
+                continue
+            for f in FRAC_SAMPLES:
+                loc, look = cam_pose(sh, f, props)
+                seen = []
+                for e in ends:
+                    pr = project(loc, look, e, float(B.get("lens", 30)), bool(B.get("aspect") in ("16:9", "landscape")))
+                    if pr and abs(pr[0]) < 0.95 and abs(pr[1]) < 0.95:
+                        seen.append(e)
+                if seen:
+                    msgs.append(f"shot at line {line_of(sh)}: an open end of {P['kind']} {i} is in frame at {int(f * 100)}%: it reads as unfinished. Move the camera so both ends are out of frame, or set `closed: true` on a ring")
+                    break
     return (msgs, []) if strict else ([], msgs)
 
 

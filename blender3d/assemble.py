@@ -36,3 +36,8 @@ while pos < total:
 enc.stdin.close()
 enc.wait()
 print("bl_base.mp4", total, "frames")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
+import avsync  # Dec 28: exactly `total` frames, or the pictures drift against the voice
+_p = avsync.frame_problem(avsync.frame_count(os.path.join(work, "bl_base.mp4")), total, "bl_base.mp4")
+if _p:
+    raise SystemExit("AV SYNC: " + _p)

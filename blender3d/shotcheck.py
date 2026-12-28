@@ -5,7 +5,7 @@ Why: the Great Hedge long video had shots orbiting an unfinished wall, and nonse
 For each shot: stills at 15%, 50%, 85% of the shot (270 px, 4 samples, about 2 s each), plus the same stills with the subject prop hidden.
 The pixels that change when the subject is hidden are the subject; so we know, without any model, how much of the frame it fills.
 Flags (ERRORS block the render, like pipeline/gate.py):
-  - subject barely visible (under 3% of the frame in 2+ of 3 frames): orbit around nothing, or subject too small / off screen
+  - subject barely visible (under 4% of the frame in 2+ of 3 frames): orbit around nothing, or subject too small / off screen
   - frame is empty (no detail in the middle of the frame)
   - nothing changes between the 15% and the 85% frame in a shot longer than 2.5 s
   - subject fills the whole frame in 2+ frames  [warning]
@@ -21,7 +21,7 @@ import check as bcheck  # noqa: E402
 
 FRACS = (0.15, 0.5, 0.85)
 RES, SAMPLES = 270, 4
-MIN_COVER, FULL_COVER, EMPTY_STD, MIN_CHANGE = 0.03, 0.92, 6.0, 2.0
+MIN_COVER, FULL_COVER, EMPTY_STD, MIN_CHANGE, MAX_PLAIN = 0.04, 0.92, 6.0, 2.0, 0.60
 
 
 def analyse(a_imgs, b_imgs, secs, moving_ok=False):
@@ -37,7 +37,7 @@ def analyse(a_imgs, b_imgs, secs, moving_ok=False):
         low += c < MIN_COVER
         full += c > FULL_COVER
     if low >= 2:
-        errs.append(f"the subject fills under 3% of the frame in {low} of 3 test frames (best {max(cov) * 100:.1f}%): orbit around nothing, subject too small, gone, or off screen")
+        errs.append(f"the subject fills under 4% of the frame in {low} of 3 test frames (best {max(cov) * 100:.1f}%): orbit around nothing, subject too small, gone, or off screen")
     elif full >= 2:
         warns.append("the subject fills the whole frame: the camera may be inside it")
     g = [np.asarray(x, dtype=np.float32).mean(axis=2) for x in a_imgs]
@@ -45,14 +45,21 @@ def analyse(a_imgs, b_imgs, secs, moving_ok=False):
     centre = g[1][h // 5: h * 4 // 5, w // 5: w * 4 // 5]
     if float(centre.std()) < EMPTY_STD:
         errs.append(f"the middle of the frame is empty (detail {centre.std():.1f}, needs {EMPTY_STD})")
+    plain = []
+    for x, y, z in zip(g, a_imgs, b_imgs):  # plain ground / sky = pixels with almost no local detail, NOT counting the subject itself
+        gy, gx = np.gradient(x)
+        sub = np.abs(np.asarray(y, dtype=np.int16) - np.asarray(z, dtype=np.int16)).max(axis=2) > 14
+        plain.append(float(((np.hypot(gx, gy) < 1.2) & ~sub).mean()))
+    if sum(p > MAX_PLAIN for p in plain) >= 2:
+        errs.append(f"plain ground or sky (outside the subject) fills {max(plain) * 100:.0f}% of the test frames (limit {int(MAX_PLAIN * 100)}%): too much empty space, bring the camera closer or add scene")
     moved = float((np.abs(g[0] - g[2]) > 12).mean())  # share of pixels that differ (small hopping seeds count, a whole-frame mean would not)
     if secs > 2.5 and float(np.abs(g[0] - g[2]).mean()) < MIN_CHANGE and moved < 0.004:
         errs.append(f"nothing changes between the start and the end of this {secs:.0f} s shot")
     return errs, warns, cov
 
 
-def render(work, spec_path, times, hide, name):
-    cmd = [sys.executable, os.path.join(HERE, "engine.py"), "--work", work, "--spec", spec_path, "--res", str(RES),
+def render(work, spec_path, times, hide, name, res=RES):
+    cmd = [sys.executable, os.path.join(HERE, "engine.py"), "--work", work, "--spec", spec_path, "--res", str(res),
            "--samples", str(SAMPLES), "--still", ",".join(f"{t:.2f}" for t in times), "--outname", name]
     if hide:
         cmd += ["--hide", ",".join(hide)]
@@ -69,6 +76,8 @@ def run(work, spec_path, only=None):
     timing = json.load(open(os.path.join(work, "timing.json"), encoding="utf-8"))
     props = bcheck.prop_map(B)
     skip = set(spec.get("shot_skip") or [])
+    land = B.get("aspect") in ("16:9", "landscape")  # the real aspect ratio: long form is 16:9 (Dec 28)
+    res = 480 if land else RES
     errs, warns, tiles = [], [], []
     for sh, t0, t1 in bcheck.shot_spans(spec, timing):
         if sh.get("cam") in ("map", "painted"):
@@ -78,8 +87,8 @@ def run(work, spec_path, only=None):
             continue
         ids = [i for i in bcheck.subject_ids(sh, props, ln) if i in props]
         times = [round(t0 + (t1 - t0) * f, 2) for f in FRACS]
-        a = [Image.open(p).convert("RGB") for p in render(work, spec_path, times, [], f"shotcheck/a{ln}")]
-        b = [Image.open(p).convert("RGB") for p in render(work, spec_path, times, ids, f"shotcheck/b{ln}")] if ids else a
+        a = [Image.open(p).convert("RGB") for p in render(work, spec_path, times, [], f"shotcheck/a{ln}", res)]
+        b = [Image.open(p).convert("RGB") for p in render(work, spec_path, times, ids, f"shotcheck/b{ln}", res)] if ids else a
         e, w, cov = analyse(a, b, t1 - t0)
         errs += [f"shot at line {ln}: {x}" for x in e]
         warns += [f"shot at line {ln}: {x}" for x in w]
@@ -87,11 +96,11 @@ def run(work, spec_path, only=None):
     sheet = os.path.join(work, "shotcheck", "sheet.jpg")
     os.makedirs(os.path.dirname(sheet), exist_ok=True)
     if tiles:
-        tw, th = RES * 9 // 16, RES
+        tw, th = (480, 270) if land else (RES * 9 // 16, RES)
         rows = (len(tiles) + 1) // 2
-        im = Image.new("RGB", (tw * 6, th * rows), (20, 20, 20))
+        im = Image.new("RGB", (tw * 6, th * rows), (20, 20, 20)) if not land else Image.new("RGB", (tw * 3, th * len(tiles)), (20, 20, 20))
         for k, (ln, a, cov, bad) in enumerate(tiles):
-            ox, oy = (k % 2) * tw * 3, (k // 2) * th
+            ox, oy = ((k % 2) * tw * 3, (k // 2) * th) if not land else (0, k * th)
             for j, fr in enumerate(a):
                 im.paste(fr.resize((tw, th)), (ox + j * tw, oy))
             d = ImageDraw.Draw(im)
