@@ -28,6 +28,8 @@ ap.add_argument("--res", type=int, default=720)
 ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--still", default="")
 ap.add_argument("--keys", default="")
+ap.add_argument("--hide", default="", help="comma list of prop ids left out of the render (shotcheck.py: subject coverage = what changes when it is hidden)")
+ap.add_argument("--outname", default="bl", help="frames folder under --work (default bl)")
 ap.add_argument("--fps", type=int, default=24)
 ap.add_argument("--look", default="realistic", help="realistic (default, blender3d/realism.py) | plain")
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
@@ -830,7 +832,11 @@ if A.look == "realistic":  # same look preset as the Chenab scene; the spec's ow
         PLACE.backdrop(S, bpy, y_u=1500.0, width_u=3900.0, z0=-150.0)
     realism_scene.camera(globals())
     realism_engine.enhance(globals())
-out = os.path.join(A.work, "bl")
+for _id in [x for x in A.hide.split(",") if x]:
+    if _id in PROPS:
+        for _o in [PROPS[_id][1], *PROPS[_id][1].children_recursive]:
+            _o.hide_render = True
+out = os.path.join(A.work, A.outname)
 os.makedirs(out, exist_ok=True)
 if A.still:
     for t in [float(x) for x in A.still.split(",")]:

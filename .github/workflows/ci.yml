@@ -17,4 +17,6 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml numpy pillow
       - name: Standing-rules gate tests
-        run: python tests/test_gate.py
+        run: |
+          python tests/test_gate.py
+          python tests/test_shotcheck.py
