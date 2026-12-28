@@ -30,15 +30,15 @@ def build_film(doc):
     film.add(Card(law_x, 300, 3400, 1900, L(3) + 0.1, title="THE SALT LAW", lines=["Only the government may make salt", "Indians must buy it, taxed"],
                   accent=(176, 24, 20), title_size=300, body_size=190))
     film.add(Stamp("ILLEGAL TO MAKE", law_x + 200, 1800, size=250, rot=-7, t_in=W(3, "could") - 0.1))
-    film.add(Card(law_x + 4800, 300, 3400, 1900, L(4) + 0.1, title="EVERY FAMILY", lines=["Needs salt", "The poorest most of all"],
+    film.add(Card(law_x + 4000, 300, 3400, 1900, L(4) + 0.1, title="EVERY FAMILY", lines=["Needs salt", "The poorest most of all"],
                   accent=(60, 90, 140), title_size=300, body_size=200))
     cam(L(3) + 0.5, law_x, 700, 0.62, 0.3)
     cam(W(3, "tax") + 0.2, law_x, 900, 0.7, 0.0)
-    cam(L(4) + 0.5, law_x + 4800, 700, 0.62, -0.3)
-    cam(E(4) + 0.1, law_x + 4800, 900, 0.7, 0.0)
+    cam(L(4) + 0.5, law_x + 4000, 700, 0.62, -0.3)
+    cam(E(4) + 0.1, law_x + 4000, 900, 0.7, 0.0)
 
     # 5 the departure: Naidu welcomes Gandhi, 78 others, the date
-    naidu_x = LEFT + 11000
+    naidu_x = LEFT + 12800
     film.add(BigText("12 MARCH 1930", naidu_x, -2300, 560, L(5) + 0.1, type_on=0.6, rgb=(244, 240, 232), shadow=False, hit=None))
     film.add(Print("P03", naidu_x, 400, 2700, rot=1.5, t_in=L(5) + 0.2, label="GANDHI AT SABARMATI", label_t=W(5, "ashram")))
     film.add(Counter(naidu_x + 3000, 900, 760, 78, W(5, "seventy-eight") - 0.1, dur=0.9, caption="OTHERS WITH HIM"))
