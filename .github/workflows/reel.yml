@@ -50,6 +50,8 @@ jobs:
       route: ${{ steps.pick.outputs.route }}
       reuse: ${{ github.event.inputs.reuse_run }}
       ids: ${{ steps.pick.outputs.ids }}
+      has_blender: ${{ steps.pick.outputs.has_blender }}
+      has_archival: ${{ steps.pick.outputs.has_archival }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,6 +76,9 @@ jobs:
           case "$ROUTE" in old|film|mixed|pure) ;; *) ROUTE=blocked ;; esac   # fail closed: unknown output or a crash = blocked
           if [ "$ROUTE" != "blocked" ] && [ "${{ github.event.inputs.film }}" = "false" ]; then ROUTE=old; fi
           echo "route=$ROUTE" >> "$GITHUB_OUTPUT"
+          # Dec 28: which kinds of footage the spec uses (pipeline/footage.py): `bg: blender` scenes need the 3D jobs, `bg: archival` scenes the archival job
+          echo "has_blender=$(python3 -c "import json,sys; sys.path.insert(0,'pipeline'); import footage; s=json.load(open('$SPEC')); print('yes' if s.get('blender') or footage.lines_of(s,'blender') else '')" 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
+          echo "has_archival=$(python3 -c "import json,sys; sys.path.insert(0,'pipeline'); import footage; s=json.load(open('$SPEC')); print('yes' if s.get('archival') or footage.lines_of(s,'archival') else '')" 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
           IDS=$(python3 pipeline/film_paint.py ids "$SPEC" 2>/dev/null || echo "[]")
           if [ "$IDS" = "[]" ] || [ "$ROUTE" = "old" ] || [ "$ROUTE" = "mixed" ] || [ "$ROUTE" = "blocked" ]; then
             echo "film=" >> "$GITHUB_OUTPUT"; echo 'ids=["-"]' >> "$GITHUB_OUTPUT"
@@ -150,7 +155,7 @@ jobs:
   # when a shot orbits nothing, has no visible subject, is empty or never changes. Contact sheet goes to Telegram.
   shotcheck:
     needs: [plan, voice3d]
-    if: ${{ (needs.plan.outputs.route == 'mixed' || needs.plan.outputs.route == 'pure') && needs.plan.outputs.reuse == '' }}
+    if: ${{ (needs.plan.outputs.route == 'mixed' || needs.plan.outputs.route == 'pure') && needs.plan.outputs.reuse == '' && needs.plan.outputs.has_blender == 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -190,6 +195,7 @@ jobs:
 
   render3d:
     needs: [plan, voice3d, shotcheck]
+    if: ${{ needs.plan.outputs.has_blender == 'yes' && needs.plan.outputs.route != 'blocked' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -236,6 +242,53 @@ jobs:
           name: chunk3d-${{ github.run_id }}-${{ matrix.chunk.i }}
           path: chunks/*.mp4
           retention-days: 2
+
+  # 1d. Archival photos (Dec 28 2026): real public-domain photos as slow camera moves behind the scenes marked `bg: archival`. Same gate as every renderer:
+  # archival/render.py calls gate.require() itself, refuses a photo that is not free, and checks the footage has exactly the voice's frame count.
+  archival:
+    needs: [plan, voice3d]
+    if: ${{ !cancelled() && needs.plan.outputs.has_archival == 'yes' && (needs.plan.outputs.route == 'mixed') && (needs.voice3d.result == 'success' || needs.plan.outputs.reuse != '') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SPEC: ${{ needs.plan.outputs.spec }}
+      NAME: ${{ needs.plan.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.reuse == ''
+        with:
+          name: voice3d-${{ github.run_id }}
+          path: out/${{ env.NAME }}
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.reuse != ''
+        with:
+          name: voice3d-${{ needs.plan.outputs.reuse }}
+          run-id: ${{ needs.plan.outputs.reuse }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install tools
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq ffmpeg libraqm0 > /dev/null
+          retry pip install -q -r requirements.txt
+      - name: Use the CURRENT spec with the voice's timings
+        run: cp "$SPEC" "out/$NAME/spec.json"
+      - name: Photos to footage (gate first, free licences only, exact frame count)
+        run: python3 archival/render.py "out/$NAME" "$SPEC"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archival-${{ github.run_id }}
+          path: |
+            out/${{ env.NAME }}/ar_base.mp4
+            out/${{ env.NAME }}/credits.md
+            out/${{ env.NAME }}/archival_meta.json
+          retention-days: 3
 
   compose3d:
     needs: [plan, voice3d, render3d]
@@ -380,7 +433,7 @@ jobs:
 
   # 3. The reel itself: film style when every painting arrived, otherwise the old studio style.
   render:
-    needs: [plan, paint, voice3d, shotcheck, render3d, compose3d]
+    needs: [plan, paint, voice3d, shotcheck, render3d, compose3d, archival]
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.route != 'blocked' && needs.shotcheck.result != 'failure' && needs.compose3d.result != 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 100
@@ -418,6 +471,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: voice3d-${{ github.run_id }}
+          path: out/${{ needs.plan.outputs.name }}
+      - name: Archival footage (mixed route)
+        if: needs.plan.outputs.has_archival == 'yes' && needs.archival.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: archival-${{ github.run_id }}
           path: out/${{ needs.plan.outputs.name }}
       - name: Blender chunks (mixed route)
         if: needs.plan.outputs.route == 'mixed' && needs.render3d.result == 'success'
@@ -490,7 +550,7 @@ jobs:
           github-token: ${{ github.token }}
           path: out/${{ needs.plan.outputs.name }}
       - name: Reuse that run's Blender chunks (re-compose only)
-        if: needs.plan.outputs.route == 'mixed' && needs.plan.outputs.reuse != ''
+        if: needs.plan.outputs.route == 'mixed' && needs.plan.outputs.reuse != '' && needs.plan.outputs.has_blender == 'yes'
         uses: actions/download-artifact@v4
         with:
           pattern: chunk3d-${{ needs.plan.outputs.reuse }}-*
@@ -507,12 +567,21 @@ jobs:
         run: |
           D=out/${{ steps.pick.outputs.name }}
           mkdir -p $D
-          if [ "${{ needs.plan.outputs.route }}" = "mixed" ] && { [ "${{ needs.render3d.result }}" = "success" ] || [ -n "${{ needs.plan.outputs.reuse }}" ]; }; then
+          if [ "${{ needs.plan.outputs.has_blender }}" != "yes" ]; then
+            :   # archival-only reel: no Blender footage to assemble
+          elif [ "${{ needs.plan.outputs.route }}" = "mixed" ] && { [ "${{ needs.render3d.result }}" = "success" ] || [ -n "${{ needs.plan.outputs.reuse }}" ]; }; then
             python3 -m pip install -q numpy
             python3 blender3d/assemble.py $D && echo "3d-mixed" > $D/blender_used
           else
             echo "3D result: voice ${{ needs.voice3d.result }}, render ${{ needs.render3d.result }}, compose ${{ needs.compose3d.result }}; the scenes marked for Blender show the map instead (run ${{ github.run_id }})." > $D/blender_failed
           fi
+
+      - name: Archival photos under the scenes, or a note that they fell back
+        if: needs.plan.outputs.has_archival == 'yes'
+        run: |
+          D=out/${{ steps.pick.outputs.name }}
+          if [ -s "$D/ar_base.mp4" ]; then echo "archival" > $D/archival_used
+          else echo "Archival job: ${{ needs.archival.result }}; the scenes marked for photos show the map instead (run ${{ github.run_id }})." > $D/archival_failed; fi
 
       - name: Make the reel
         id: make
