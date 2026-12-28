@@ -30,6 +30,11 @@ jobs:
           mkdir -p blender3d/longform_out/frames
           ffmpeg -hide_banner -loglevel error -y -i ep/episode.mp4 -vf "fps=1/4,scale=640:360" blender3d/longform_out/frames/f_%03d.jpg
           python blender3d/longform_review.py ep/episode.mp4 blender3d/longform_out
+          SR=$(sed -n 4p blender3d/longform_frames_run.txt | tr -dc '0-9')
+          if [ -n "$SR" ]; then
+            mkdir -p sg && gh run download $SR -R ${{ github.repository }} -p "seg-$SR-*" -D sg
+            for f in $(ls sg/*/*.mp4 sg/*.mp4 2>/dev/null | sort); do echo "$(basename $f) $(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets,r_frame_rate -show_entries format=duration -of csv=p=0 $f | tr '\n' ' ')"; done > blender3d/longform_out/seg_report.txt
+          fi
           VR=$(sed -n 3p blender3d/longform_frames_run.txt | tr -dc '0-9')
           if [ -n "$VR" ]; then
             mkdir -p vo && gh run download $VR -R ${{ github.repository }} -n voice-$VR -D vo
