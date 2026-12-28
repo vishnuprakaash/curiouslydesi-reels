@@ -1,0 +1,116 @@
+{
+  "total_duration": 62.385,
+  "lead_in": 0.9,
+  "tail_out": 3.0,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01_open",
+      "caption": "A pinch of salt shook an empire.",
+      "vo": "A pinch of salt shook an empire.",
+      "start": 0.9,
+      "end": 2.627,
+      "duration": 1.727
+    },
+    {
+      "id": 2,
+      "scene": "T01_open",
+      "caption": "Why would anyone fight over salt?",
+      "vo": "Why would anyone fight over salt?",
+      "start": 3.077,
+      "end": 4.864,
+      "duration": 1.788
+    },
+    {
+      "id": 3,
+      "scene": "T02_law",
+      "caption": "Because British law said Indians could not make their own salt. They had to buy it from the government, with a tax on top.",
+      "vo": "Because British law said Indians could not make their own salt. They had to buy it from the government, with a tax on top.",
+      "start": 5.864,
+      "end": 12.572,
+      "duration": 6.707
+    },
+    {
+      "id": 4,
+      "scene": "T02_law",
+      "caption": "And salt is not a luxury. Every family needs it, the poorest most of all.",
+      "vo": "And salt is not a luxury. Every family needs it, the poorest most of all.",
+      "start": 13.022,
+      "end": 17.631,
+      "duration": 4.609
+    },
+    {
+      "id": 5,
+      "scene": "T03_march",
+      "caption": "So on 12 March 1930, Gandhi left his ashram in Sabarmati, with 78 others.",
+      "vo": "So on twelve March nineteen thirty, Gandhi left his ashram in Sabarmati, with seventy-eight others.",
+      "start": 18.631,
+      "end": 24.345,
+      "duration": 5.715
+    },
+    {
+      "id": 6,
+      "scene": "T03_march",
+      "caption": "Their goal was the sea at Dandi, about 240 miles away.",
+      "vo": "Their goal was the sea at Dandi, about two hundred forty miles away.",
+      "start": 24.795,
+      "end": 28.747,
+      "duration": 3.952
+    },
+    {
+      "id": 7,
+      "scene": "T03_march",
+      "caption": "They walked for 24 days, and crowds joined them along the way.",
+      "vo": "They walked for twenty-four days, and crowds joined them along the way.",
+      "start": 29.197,
+      "end": 33.282,
+      "duration": 4.085
+    },
+    {
+      "id": 8,
+      "scene": "T04_beach",
+      "caption": "On the morning of 6 April, Gandhi bent down on the beach and picked up a lump of salty mud.",
+      "vo": "On the morning of six April, Gandhi bent down on the beach and picked up a lump of salty mud.",
+      "start": 34.282,
+      "end": 39.357,
+      "duration": 5.075
+    },
+    {
+      "id": 9,
+      "scene": "T04_beach",
+      "caption": "That small act broke the law, and the whole country understood the message.",
+      "vo": "That small act broke the law, and the whole country understood the message.",
+      "start": 39.807,
+      "end": 43.959,
+      "duration": 4.152
+    },
+    {
+      "id": 10,
+      "scene": "T05_close",
+      "caption": "Over the next months, more than 60,000 people were jailed for following his example.",
+      "vo": "Over the next months, more than sixty thousand people were jailed for following his example.",
+      "start": 44.959,
+      "end": 50.226,
+      "duration": 5.267
+    },
+    {
+      "id": 11,
+      "scene": "T05_close",
+      "caption": "A tax nobody could escape became a protest everybody could join.",
+      "vo": "A tax nobody could escape became a protest everybody could join.",
+      "start": 50.676,
+      "end": 54.346,
+      "duration": 3.669
+    },
+    {
+      "id": 12,
+      "scene": "T05_close",
+      "caption": "Quick quiz: how many people did Gandhi set out with? Comment your answer.",
+      "vo": "Quick quiz: how many people did Gandhi set out with? Comment your answer.",
+      "start": 54.796,
+      "end": 59.385,
+      "duration": 4.589
+    }
+  ]
+}

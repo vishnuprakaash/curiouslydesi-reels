@@ -1,0 +1,19 @@
+route 'old' -> blocked
+   - 0 studio scenes; the rule is 4-8
+   - studio kinds used: none; the rule is at least 3
+   - 55.3s with nothing new on screen (2.9-58.3s, line(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]: "Why would anyone fight over salt?"); max 4.0s. Show what the line says.
+   - 100% of the reel shows nothing new (map/text only); max 15%
+   - studio scenes fill 0% of the reel; min 40% (the crux must be shown animated, not told over the map)
+   - show what you say: _visual_audit is missing: audit every line (see spec_guide 'Show what you say')
+   - line 0: says "salt" but nothing on screen draws a salt (map scene from line 0; labels/headlines don't count). Draw it: a diorama/cutout element or a `show` pictogram ['🧂']
+   - line 1: says "salt" but nothing on screen draws a salt (map scene from line 1; labels/headlines don't count). Draw it: a diorama/cutout element or a `show` pictogram ['🧂']
+   - line 2: says "salt" but nothing on screen draws a salt (map scene from line 2; labels/headlines don't count). Draw it: a diorama/cutout element or a `show` pictogram ['🧂']
+   - line 2: says "tax" but nothing on screen draws a money (map scene from line 2; labels/headlines don't count). Draw it: a diorama/cutout element or a `show` pictogram ['₹', '💰', '💴']
+   - line 3: says "family" but nothing on screen draws a person (map scene from line 3; labels/headlines don't count). Draw it: a diorama/cutout element or a `show` pictogram ['👑', '👥', '👨']
+   - line 3: says "salt" but nothing on screen draws a salt (map scene from line 3; labels/headlines don't count). Draw it: a diorama/cutout element or a `show` pictogram ['🧂']
+   - line 5: says "sea" but nothing on screen draws a water (map scene from line 5; labels/headlines don't count). Draw it: a diorama/cutout element or a `show` pictogram ['🌊', '🏞️', '💧']
+   - line 6: says "crowds" but nothing on screen draws a person (map scene from line 6; labels/headlines don't count). Draw it: a diorama/cutout element or a `show` pictogram ['👑', '👥', '👨']
+   (23 reasons in total)
+route 'archival' -> blocked
+   - no gate adapter for route 'archival': add one in pipeline/gate.py (ADAPTERS) before any renderer can use it
+   (1 reasons in total)
