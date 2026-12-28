@@ -1,14 +1,17 @@
 from mathutils import Matrix, Vector
 import math
-arm.location=(-0.9,3.45,0); arm.rotation_euler=(0,0,math.radians(-40))
+arm.location=(-0.9,3.45,0); from mathutils import Quaternion
+FACE=140
+arm.rotation_quaternion=Quaternion((0,0,1),math.radians(FACE))@Quaternion((1,0,0),math.radians(90))
 for b in arm.pose.bones: b.rotation_mode='QUATERNION'
 def reset():
     for b in arm.pose.bones: b.rotation_quaternion=(1,0,0,0)
     bpy.context.view_layer.update()
 def PB(n): return arm.pose.bones['mixamorig:'+n]
+CHILD={'Spine':'Spine1','Spine2':'Neck','Neck':'Head','Head':'HeadTop_End','RightArm':'RightForeArm','RightForeArm':'RightHand','LeftArm':'LeftForeArm','LeftForeArm':'LeftHand'}
 def aim(n,target_w):
     pb=PB(n); inv=arm.matrix_world.inverted()
-    t=inv@Vector(target_w); head=pb.head.copy(); d=(pb.tail-pb.head).normalized(); w=(t-head).normalized()
+    t=inv@Vector(target_w); head=pb.head.copy(); ch=CHILD[n]; d=(PB(ch).head-pb.head).normalized(); w=(t-head).normalized()
     R=d.rotation_difference(w).to_matrix().to_4x4()
     T=Matrix.Translation(head); pb.matrix=T@R@T.inverted()@pb.matrix
     bpy.context.view_layer.update()
