@@ -19,8 +19,8 @@ for mode in slow fast; do
   ffmpeg -y -loglevel error -framerate 12 -i in_$mode/%04d.png -vf "minterpolate=fps=24:mi_mode=mci" mi_$mode.mp4
   mkdir -p mi_$mode; ffmpeg -y -loglevel error -i mi_$mode.mp4 mi_$mode/%04d.png
   for m in rife mi; do
-    ffmpeg -loglevel error -framerate 24 -i gt_$mode/%04d.png -framerate 24 -i ${m}_$mode/%04d.png -lavfi psnr=stats_file=/dev/null -f null - 2>&1 | tail -1 || true
-    P=$(ffmpeg -framerate 24 -i gt_$mode/%04d.png -framerate 24 -i ${m}_$mode/%04d.png -lavfi psnr -f null - 2>&1 | grep -o "average:[0-9.]*" | tail -1)
+    ffmpeg -loglevel error -framerate 24 -i gt_$mode/%04d.png -framerate 24 -i ${m}_$mode/$( [ $m = rife ] && echo %08d || echo %04d ).png -lavfi psnr -f null - 2>&1 | tail -1 || true
+    P=$(ffmpeg -framerate 24 -i gt_$mode/%04d.png -framerate 24 -i ${m}_$mode/$( [ $m = rife ] && echo %08d || echo %04d ).png -frames:v 72 -lavfi psnr -f null - 2>&1 | grep -o "average:[0-9.]*" | tail -1)
     echo "::notice title=rife::$mode $m PSNR vs ground truth $P"
   done
 done
