@@ -20,11 +20,11 @@ jobs:
         run: |
           retry() { for w in 20 60; do "$@" && return 0; sleep $w; done; "$@"; }
           retry sudo apt-get update -qq
-          retry sudo apt-get install -y -qq espeak-ng libegl1 libgl1 libfontconfig1 > /dev/null
+          retry sudo apt-get install -y -qq ffmpeg espeak-ng libegl1 libgl1 libfontconfig1 > /dev/null
           pip install -q skia-python numpy pillow scipy
       - name: Build the film
         run: |
-          set -e
+          set -eo pipefail
           V=$PWD/blender3d/archival/vendor/scripts
           rm -rf work && cp -r blender3d/archival/salt work && cd work
           python $V/fetch_commons.py get --project .
