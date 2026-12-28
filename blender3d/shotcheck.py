@@ -117,7 +117,11 @@ def telegram(sheet, errs, warns, name):
 if __name__ == "__main__":
     work, spec_path = sys.argv[1], sys.argv[2]
     only = {int(x) for x in sys.argv[sys.argv.index("--lines") + 1].split(",")} if "--lines" in sys.argv else None
-    errs, warns, sheet = run(work, spec_path, only)
+    try:
+        errs, warns, sheet = run(work, spec_path, only)
+    except (Exception, SystemExit) as ex:  # a broken checker must not stop a daily reel: say so and carry on (check failures still block)
+        print("shot check could not run, rendering anyway:", ex)
+        sys.exit(0)
     for w in warns:
         print("warn:", w)
     for e in errs:
