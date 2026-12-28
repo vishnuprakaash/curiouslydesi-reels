@@ -203,7 +203,12 @@ jobs:
           ls out/$NAME/chunks | wc -l
           A=$(( ${{ matrix.part }} * 6 ))  # chunk artifacts download in three groups of at most 100 (the action lists 100 at a time)
           true
-          timeout 900 python blender3d/compose_long.py out/$NAME --workers 4 --part $A $(( A + 6 ))
+          ok=0
+          for try in 1 2 3 4; do  # some runners hang at start for no visible reason; finished segments are kept, so a retry only does what is left
+            timeout 400 python blender3d/compose_long.py out/$NAME --workers 4 --part $A $(( A + 6 )) && { ok=1; break; }
+            echo "attempt $try did not finish; retrying"; pkill -f ffmpeg || true
+          done
+          [ $ok = 1 ]
       - uses: actions/upload-artifact@v4
         with:
           name: seg-${{ github.run_id }}-${{ matrix.part }}
