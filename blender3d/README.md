@@ -73,3 +73,9 @@ Optional eased camera: `"ease": true` in the `blender` block (or env `CAM_EASE=1
 ## Matka props and scene options (Dec 27 2026, `props_extra.py`)
 Kinds: `matka` (clay pot; `glazed`, `cut` cut-away with seeping droplets and pores, `sweat` {line, word} droplets pop on the wall, `stand`), `vapour` (rising wisps: `rad`, `rise`, `n`, `drift` [dx, dy] per cycle for wind, `alpha`, `size`),
 `rain`, `jug`, `spoon`, `sun`. Blender block option `"station": false` leaves out the Navapur lamp posts and masts. Camera fix: a shot's last key is now 3 frames before the next shot (it used to be overwritten, so close shots drifted to the next target), and camera keys are linear.
+
+## Physically based finish (Dec 28 2026)
+`realism_materials.py` is called by `engine.M()` for every material: object-space noise gives colour and roughness variation and a small
+bump, glossy things get a clear coat, and liquids/glass get measured IOR (water 1.333, oil 1.47, glass 1.52). The class (metal, liquid,
+glaze, glossy, matte, rough) is guessed from `rough`/`metal`/`emit`, or set with `M(..., kind="oil")`. Glowing materials are left clean.
+Off with env `REALISM_MATERIALS=0` (frames then match the old look). Never raises.
