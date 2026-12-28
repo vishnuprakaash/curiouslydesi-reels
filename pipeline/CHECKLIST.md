@@ -58,6 +58,7 @@ A newer correction replaces an older one: edit the line, do not add a second one
 - [gate] hook <= 8 words and style fits; card keyword and numbers; line 1 opens the loop; line length; punctuation pauses; word count; quiz; caption/title/hashtags/sources; cover length; native-script `say`; relevance/season.
 - [gate] every line shows what it says; named noun drawn; map for place lines; mechanism drawn; subject in frame; fit `why`; no animation over text; first reveal <= 2 s; spoken trigger words; picture counts.
 - [gate] shot plan per 3D shot (scene, camera, change, complete) from 2026-12-29; orbit around nothing; nothing changes; subject still building. [shot check, before the long render] 3 test frames per shot: subject coverage >= 3%, not empty, changes over the shot, contact sheet to Telegram (`blender3d/shotcheck.py`, job `shotcheck` in reel.yml).
+- [gate+qa] Dec 28 round 2: reads_as note, same subject 3 shots in a row, open wall ends, plain share, aspect-aware checks; AV sync (frames per chunk, video = voice length); motion/detail pass on the Blender footage.
 - [qa] empty / lopsided / tiny explainer frames; caption contrast; dead air or run-together sentences.
 - [CI] every renderer workflow gated; voice Charon + tempo; free-only secrets allow-list.
 - [judgement] emotional strength of the hook, curiosity gap, humour, best picture per line, cover appeal, topic interest, palette and style harmony, emoji meaning, prop mismatch (boat for fish), illustrated not photo-real, explanations that depict the mechanism.

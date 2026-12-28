@@ -375,6 +375,54 @@ def frame_issues(rgb, band, size):
     return out
 
 
+def motion_problems(gray, rate, label="video", t0=0.0):
+    """gray: list of 2-D float arrays sampled `rate` per second from the Blender footage. A run of 5 s or more that is frozen (consecutive
+    samples nearly identical) or empty (no detail) is a fail: the viewer watches a still picture or a blank frame."""
+    import numpy as np
+    errs = []
+    need = max(2, int(5 * rate))
+    still = empty = 0
+    for k in range(len(gray)):
+        d = float((np.abs(gray[k] - gray[k - 1]) > 10).mean()) if k else 1.0   # share of changed pixels (small hopping seeds count)
+        gy, gx = np.gradient(gray[k])
+        det = float(np.hypot(gx, gy).mean())
+        still = still + 1 if d < 0.004 else 0
+        empty = empty + 1 if det < 0.9 else 0
+        if still == need:
+            errs.append(f"qa motion: {label} is frozen for 5+ s from {t0 + (k - need + 1) / rate:.0f} s (nothing moves or changes)")
+        if empty == need:
+            errs.append(f"qa detail: {label} is an empty, detail-free picture for 5+ s from {t0 + (k - need + 1) / rate:.0f} s")
+    return errs
+
+
+def blender_video_problems(work, spec, timing):
+    """Video-level motion and detail pass on the assembled Blender footage (bl_base.mp4), only on the seconds that are actually shown."""
+    import subprocess, numpy as np
+    path = os.path.join(work, "bl_base.mp4")
+    if not os.path.exists(path):
+        return []
+    w, h, rate = 90, 160, 2
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={rate},scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                         capture_output=True).stdout
+    n = len(raw) // (w * h)
+    if not n:
+        return []
+    fr = np.frombuffer(raw[: n * w * h], np.uint8).reshape(n, h, w).astype(np.float32)
+    import check as bcheck
+    shown = sorted(bcheck.mixed_scenes(spec)) if not (spec.get("blender") or {}).get("pure") else list(range(len(timing["lines"])))
+    errs, run = [], []
+    for ln in shown + [None]:
+        if run and (ln is None or ln != run[-1] + 1):
+            a, b = timing["lines"][run[0]]["start"], timing["lines"][run[-1]]["end"]
+            seg = [fr[k] for k in range(int(a * rate), min(n, int(b * rate) + 1))]
+            if len(seg) > 1:
+                errs += motion_problems(seg, rate, f"the 3D footage of lines {run[0]}-{run[-1]}", a)
+            run = []
+        if ln is not None:
+            run.append(ln)
+    return errs
+
+
 def qa_video(work, spec):
     """Samples each explainer scene (studio, pictograms, cards; not 3D, not map) twice in the finished reel and returns the scenes whose
     frames are empty, lopsided or tiny in BOTH samples. Used by make_reel before the reel can be delivered or posted. Skip lines with `qa_skip`."""
@@ -393,6 +441,14 @@ def qa_video(work, spec):
         errs.append(f"qa voice: the median gap between lines is {sorted(gaps)[len(gaps) // 2]:.2f}s; sentences run into each other (needs a clear pause after every sentence)")
     if gaps and max(gaps) > 1.8:
         errs.append(f"qa voice: a {max(gaps):.1f}s silence between lines (dead air); trim it")
+    try:  # Dec 28: voice and picture must be the same length (Great Hedge: pictures drifted 26 s)
+        import avsync
+        p = avsync.length_problem(avsync.duration(os.path.join(work, "reel.mp4")), tm["duration"], 0.6, 4.0)
+        if p:
+            errs.append("qa av sync: " + p)
+        errs += blender_video_problems(work, spec, tm)
+    except Exception as e:
+        print("qa av/motion skipped:", e)
     cap_bad = 0
     for tt in [tm["duration"] * f for f in (0.15, 0.3, 0.45, 0.6, 0.75, 0.9)]:
         raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{tt:.2f}", "-i", os.path.join(work, "reel.mp4"), "-frames:v", "1",

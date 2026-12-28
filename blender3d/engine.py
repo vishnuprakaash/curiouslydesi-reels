@@ -812,7 +812,7 @@ S.cycles.max_bounces = 3
 S.cycles.use_adaptive_sampling = True
 S.cycles.adaptive_threshold = 0.05
 S.render.resolution_x = A.res
-S.render.resolution_y = int(round(A.res * 16 / 9 / 2)) * 2
+S.render.resolution_y = int(round(A.res * (9 / 16 if BL.get("aspect") in ("16:9", "landscape") else 16 / 9) / 2)) * 2  # portrait default; spec blender.aspect "16:9" for long form
 S.render.fps = FPS
 # Shot changes are quick straight moves, not Bezier swings: auto-clamped handles made the camera drift towards the next shot's
 # target during the last seconds of a shot (seen on the close-up matka shots), since a cut is only 0.03 s of travel

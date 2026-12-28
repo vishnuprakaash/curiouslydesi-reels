@@ -531,6 +531,12 @@ a route other than `blocked` (`old` = map + studio, `film` = painted, `mixed` = 
   still building when the camera is on it. Before the long render the workflow renders 3 small test frames per shot (`blender3d/shotcheck.py`),
   blocks the render if the subject fills under 3% of the frame, the middle is empty or nothing changes, and sends the contact sheet to Telegram.
   `shot_skip: [line]` is the explicit escape for a deliberate shot. Long-form specs use the same block.
+  Round 2 (Dec 28, from the Great Hedge video): `plan.reads_as` (>= 20 characters) says why this prop, seen like this, reads as what the line says;
+  the same subject in 3 consecutive shots is blocked; a `wall`/`hedge`/`fence` prop (`length`, `rot`, optional `closed`) must have both ends out of frame
+  in its shot unless `closed: true`; the test frames are blocked when plain ground or sky outside the subject is over 60% of the frame in 2 of 3 frames
+  and when the subject fills under 4%; 16:9 specs set `blender.aspect: "16:9"` so the checks use the real frame; after the render `pipeline/avsync.py`
+  needs exactly the expected frames per chunk and a video as long as the voice, and the assembled Blender footage is checked for 5 s runs that are
+  frozen or empty.
 - "How does X work" questions need `_visual_audit[line].mechanism` (>=20 characters) naming what is drawn that shows the mechanism.
 - Changing the renderer (Blender to something else) changes nothing here: add an adapter to `gate.ADAPTERS`; CI (`tests/test_gate.py`) is red until every
   workflow that renders calls the gate or is listed with a reason in `tests/gate_exempt.json`.

@@ -230,6 +230,7 @@ jobs:
           mkdir -p chunks
           ffmpeg -hide_banner -loglevel error -y -framerate 24 -start_number ${{ matrix.chunk.s }} -i out/$NAME/bl/%05d.png \
             -c:v libx264 -preset veryfast -crf 12 -pix_fmt yuv420p chunks/$(printf '%03d' ${{ matrix.chunk.i }}).mp4
+          python3 pipeline/avsync.py frames chunks/$(printf '%03d' ${{ matrix.chunk.i }}).mp4 $(( ${{ matrix.chunk.e }} - ${{ matrix.chunk.s }} ))
       - uses: actions/upload-artifact@v4
         with:
           name: chunk3d-${{ github.run_id }}-${{ matrix.chunk.i }}
