@@ -1,0 +1,22 @@
+name: Tool comparison test (one-off)
+on:
+  push:
+    paths: ["tests/toolcompare/run.txt"]
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q whisperx faster-whisper numpy
+      - run: python3 tests/toolcompare/align_test.py
+  rife:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg bc > /dev/null
+      - run: bash tests/toolcompare/rife_test.sh
