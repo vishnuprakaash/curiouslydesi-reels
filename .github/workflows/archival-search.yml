@@ -24,4 +24,4 @@ jobs:
       - name: Commit candidates to this branch
         run: |
           git config user.name "claude-test"; git config user.email "noreply@anthropic.com"
-          git add blender3d/archival/out && git commit -q -m "archival: Commons candidates" && git pull -q --rebase && git push -q
+          git add -f blender3d/archival/out && git commit -q -m "archival: Commons candidates" && git pull -q --rebase && git push -q
