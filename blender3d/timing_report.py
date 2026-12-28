@@ -7,3 +7,4 @@ for k in t:
         print(k, t[k] if not isinstance(t[k], (list, dict)) else "...")
 for f in ("vo/voice.wav", "ep/episode.mp4"):
     print(f, subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).decode().strip())
+print("line starts:", [round(l["start"], 1) for l in L])
