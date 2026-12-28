@@ -531,6 +531,7 @@ a route other than `blocked` (`old` = map + studio, `film` = painted, `mixed` = 
   still building when the camera is on it. Before the long render the workflow renders 3 small test frames per shot (`blender3d/shotcheck.py`),
   blocks the render if the subject fills under 3% of the frame, the middle is empty or nothing changes, and sends the contact sheet to Telegram.
   `shot_skip: [line]` is the explicit escape for a deliberate shot. Long-form specs use the same block.
+  Long form (16:9 YouTube, Dec 28): `format: landscape` is allowed ONLY for specs under specs/longform/ (the gate blocks it anywhere else). It replaces the reel rules on length (1,000-1,600 words), hook (<= 16 words), caption (a 300+ character description whose first 125 characters carry the topic), cover (a 30-70 character title plus `thumbnail.text` of at most 5 words), hashtags (3-15) and adds `chapters` (3+, first at line 0). Every other rule applies, including 22 words per line.
   Round 2 (Dec 28, from the Great Hedge video): `plan.reads_as` (>= 20 characters) says why this prop, seen like this, reads as what the line says;
   the same subject in 3 consecutive shots is blocked; a `wall`/`hedge`/`fence` prop (`length`, `rot`, optional `closed`) must have both ends out of frame
   in its shot unless `closed: true`; the test frames are blocked when plain ground or sky outside the subject is over 60% of the frame in 2 of 3 frames

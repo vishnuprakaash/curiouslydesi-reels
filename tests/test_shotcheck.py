@@ -178,5 +178,41 @@ for sh in mover["blender"]["shots"]:
 e, w = plan(mover, "2026-12-29.json")
 expect("a static camera on a moving prop is not 'nothing changes'", not any("line 5: nothing changes" in x for x in e))
 
+# ---- long-form mode in the gate (Dec 28): replaces the reel length/caption/cover/hashtag rules, nothing else; reels cannot use it
+lf = copy.deepcopy(spec)
+words = (" ".join(lf["lines"]) + " ").split() * 6
+lf["lines"] = [lf["lines"][0], lf["lines"][1]] + [" ".join(words[i:i + 18]) + "." for i in range(0, 1100, 18)] + [lf["lines"][-1]]
+lf.update({"format": "landscape", "title": "The Great Mustard Seed: why a tadka pops and what it tells us",
+           "caption": "Why do mustard seeds pop in hot oil? " + "The water inside turns to steam and the shell bursts. " * 6,
+           "thumbnail": {"text": "WHY SEEDS POP"}, "chapters": [{"title": "Pop", "line": 0}, {"title": "Steam", "line": 10}, {"title": "Cook", "line": 30}],
+           "hashtags": ["#CuriouslyDesi", "#MustardSeeds", "#Tadka"] + [f"#Tag{i}" for i in range(9)]})
+lf.pop("cover", None)
+lf["_dir"] = "longform"
+e = gate.reach_problems(lf, "2026-12-29")
+expect("long form: 1,000+ words, 12 hashtags, no cover and a description pass the long-form rules",
+       not any(k in x for x in e for k in ("length:", "hashtags:", "cover:", "caption:", "description:", "title:", "thumbnail:", "chapters:", "longform:")))
+reel_like = copy.deepcopy(lf)
+reel_like["_dir"] = "specs"
+e = gate.reach_problems(reel_like, "2026-12-29")
+expect("a reel cannot claim long-form mode", any("only allowed for specs under specs/longform/" in x for x in e))
+short = copy.deepcopy(lf)
+short["lines"] = short["lines"][:20]
+e = gate.reach_problems(short, "2026-12-29")
+expect("long form still needs 1,000 words", any("length:" in x and "1,000-1,600" in x for x in e))
+long_line = copy.deepcopy(lf)
+long_line["lines"][5] = " ".join(["word"] * 30) + "."
+e = gate.reach_problems(long_line, "2026-12-29")
+expect("the 22-word line rule still applies to long form", any("pacing" in x for x in e))
+nothumb = copy.deepcopy(lf)
+nothumb.pop("thumbnail")
+e = gate.reach_problems(nothumb, "2026-12-29")
+expect("long form needs thumbnail text", any("thumbnail" in x for x in e))
+e = gate.reach_problems(copy.deepcopy(spec), "2026-12-28")
+expect("a normal reel is still judged by the reel rules", not any("longform" in x for x in e))
+reel_long = copy.deepcopy(spec)
+reel_long["lines"] = lf["lines"]
+e = gate.reach_problems(reel_long, "2026-12-28")
+expect("a reel with 1,100 words is still too long", any("120-260" in x for x in e))
+
 print("shot tests:", "ok (0 failures)" if not fails else f"{len(fails)} FAILED")
 sys.exit(1 if fails else 0)

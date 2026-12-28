@@ -210,6 +210,41 @@ def _kw(text):
     return {w for w in re.findall(r"[a-z]{3,}", str(text).lower()) if w not in STOP}
 
 
+def is_longform(spec):
+    """Long-form (16:9, YouTube) episode: `format: landscape|longform` or `longform: true`. Only specs under specs/longform/ may claim it."""
+    return str(spec.get("format", "")).lower() in ("landscape", "longform") or bool(spec.get("longform"))
+
+
+def longform_problems(spec):
+    """YouTube long-form replaces the reel rules on length, hook, caption/description, hashtags and cover; every other rule still applies."""
+    import visual_check
+    errs = []
+    sp = [visual_check._spoken(x) for x in spec["lines"]]
+    if spec.get("_dir") != "longform":
+        errs.append("longform: `format: landscape|longform` is only allowed for specs under specs/longform/; a reel must meet the reel rules (120-260 words, 6-word cover, comment-question caption)")
+    desc = str(spec.get("caption", spec.get("description", "")))
+    if len(desc) < 300:
+        errs.append(f"description: {len(desc)} characters; a YouTube description needs 300+ (what the episode covers, the key facts, sources)")
+    if not (_kw(desc[:125]) & _kw(spec.get("title", ""))):
+        errs.append("description: the first 125 characters (shown before 'show more') must contain the title's topic keywords")
+    t = str(spec.get("title", ""))
+    if not 30 <= len(t) <= 70:
+        errs.append(f"title: {len(t)} characters; a YouTube title is 30-70 (longer is cut off in search and suggested)")
+    th = spec.get("thumbnail") or {}
+    if not str(th.get("text", "")).strip() or len(str(th["text"]).split()) > 5:
+        errs.append("thumbnail: `thumbnail.text` is required and at most 5 words (it must read at phone size next to the title)")
+    ch = spec.get("chapters") or []
+    if len(ch) < 3 or ch[0].get("line") != 0 or any(not str(c.get("title", "")).strip() for c in ch) or [c.get("line") for c in ch] != sorted(c.get("line", 0) for c in ch):
+        errs.append("chapters: YouTube chapters need 3+ entries with titles, the first at line 0, in order")
+    tags = spec.get("hashtags") or []
+    if not 3 <= len(tags) <= 15 or len(set(x.lower() for x in tags)) != len(tags) or "#curiouslydesi" not in [x.lower() for x in tags]:
+        errs.append("hashtags: 3-15 distinct, including #CuriouslyDesi (YouTube ignores all hashtags when there are more than 15)")
+    tot = sum(len(x.split()) for x in sp)
+    if not 1000 <= tot <= 1600:
+        errs.append(f"length: {tot} spoken words (long form 1,000-1,600: about 7-12 minutes at the house pace)")
+    return errs
+
+
 def reach_problems(spec, date=None):
     """What a retention editor can actually measure. Judgement calls (is the hook emotionally strong, does each visual earn its time, is the
     cover irresistible, is the topic interesting) stay with the writer and Vishnu: see DAILY_TASK 'Retention and reach'."""
@@ -219,8 +254,11 @@ def reach_problems(spec, date=None):
     n = len(sp)
     first = sp[0].split()
     hook = spec.get("hook") or {}
-    if len(first) > 8:
-        errs.append(f"hook: line 0 has {len(first)} words; the hook is at most 8 (spoken first, then the why)")
+    lf = is_longform(spec)
+    if lf:
+        errs += longform_problems(spec)
+    if len(first) > (16 if lf else 8):
+        errs.append(f"hook: line 0 has {len(first)} words; the hook is at most {16 if lf else 8} (spoken first, then the why)")
     style, l0 = str(hook.get("style", "")), sp[0].lower()
     if style == "question" and "?" not in sp[0]:
         errs.append("hook: style is `question` but line 0 is not a question")
@@ -243,22 +281,25 @@ def reach_problems(spec, date=None):
         if not re.search(r"[.?!,:;]$", ln.strip()):
             errs.append(f"voice: line {i} does not end with punctuation, so the voice will run it into the next line")
     tot = sum(len(x.split()) for x in sp)
-    if not 120 <= tot <= 260:
+    if not lf and not 120 <= tot <= 260:
         errs.append(f"length: {tot} spoken words (120-260: flow over length, but not a stub or a lecture)")
     q = spec.get("quiz") or {}
     if not (q.get("question") and len(q.get("options") or []) >= 3 and isinstance(q.get("answer"), int) and 0 <= q["answer"] < len(q["options"])):
         errs.append("ending: `quiz` needs a question, 3+ options and a valid answer index (it feeds DailyQuiz.in)")
-    if not re.search(r"comment|quiz|answer", sp[-1].lower()):
+    if not re.search(r"comment|quiz|answer|subscribe|next episode|part two|next time", sp[-1].lower()) if lf else not re.search(r"comment|quiz|answer", sp[-1].lower()):
         errs.append("ending: the last line must prompt a comment or the quiz")
     cap = str(spec.get("caption", ""))
-    if not cap.strip().endswith("?"):
+    if not lf and not cap.strip().endswith("?"):
         errs.append("caption: must end with a question that drives comments")
-    if not (_kw(cap[:125]) & _kw(spec.get("title", ""))):
+    if not lf and not (_kw(cap[:125]) & _kw(spec.get("title", ""))):
         errs.append("caption: the first 125 characters (all that shows before 'more') must contain the topic keywords")
     tags = spec.get("hashtags") or []
-    if not 3 <= len(tags) <= 8 or len(set(t.lower() for t in tags)) != len(tags) or "#curiouslydesi" not in [t.lower() for t in tags]:
+    bad_tags = not lf and (not 3 <= len(tags) <= 8 or len(set(t.lower() for t in tags)) != len(tags) or "#curiouslydesi" not in [t.lower() for t in tags])
+    if bad_tags:  # (long-form hashtag count is checked in longform_problems: 3-15)
         errs.append("hashtags: 3-8 distinct, including #CuriouslyDesi")
-    elif not any(_kw(t.lstrip("#")) & (_kw(spec.get("title", "")) | _kw(spec.get("topic", ""))) for t in tags if t.lower() != "#curiouslydesi"):
+    elif not any((_kw(t.lstrip("#")) & (_kw(spec.get("title", "")) | _kw(spec.get("topic", ""))))
+                 or any(k in t.lower() for k in (_kw(spec.get("title", "")) | _kw(spec.get("topic", ""))) if len(k) >= 4)  # #GreatHedgeOfIndia holds "hedge"
+                 for t in tags if t.lower() != "#curiouslydesi"):
         errs.append("hashtags: at least one must be the topic itself (a searchable keyword), not only generic tags")
     if len(spec.get("sources") or []) < 2 or not all(x.get("url") for x in spec["sources"]):
         errs.append("sources: at least 2, each with a url (every claim checked in 2 reliable sources)")
@@ -266,9 +307,9 @@ def reach_problems(spec, date=None):
         errs.append("sources: `_fact_check_notes` missing")
     c = spec.get("cover") or {}
     ct = c.get("text") or " ".join(str(hook.get(k, "")) for k in ("kicker", "big", "small"))
-    if len(ct.split()) > 6:
+    if not lf and len(ct.split()) > 6:
         errs.append(f"cover: {len(ct.split())} words; a cover reads in 1 second (max 6)")
-    if c.get("highlight") and str(c["highlight"]).lower() not in ct.lower():
+    if not lf and c.get("highlight") and str(c["highlight"]).lower() not in ct.lower():
         errs.append("cover: `highlight` is not in the cover text")
     for k, v in (spec.get("say") or {}).items():
         if str(v).isascii() and not spec.get("say_latin_ok"):
@@ -297,6 +338,21 @@ LAYOUTS = {
 }
 
 
+LAYOUTS["landscape"] = {  # 16:9 long form (Dec 28). CONSERVATIVE default: the long-form thread owns the real numbers and should correct them
+    "size": (1920, 1080),
+    "handle": (0, 0, 0, 0),
+    "hook": (0, 230, 1920, 700),
+    "headline": (100, 200, 1820, 360),
+    "captions": (160, 880, 1760, 1040),
+    "show_default_y": 450,
+    "content_band": (140, 880),
+}
+
+
+def layout_name(spec):
+    return spec.get("layout") or ("landscape" if is_longform(spec) else "portrait")
+
+
 def show_box(n, it, y0):
     """Pixel box of one `show` pictogram (mirrors studio/src/Show.tsx: circle R, icon rows, label 58 px under the circle)."""
     cnt = max(1, min(12, int(it.get("count") or 1)))
@@ -314,7 +370,7 @@ def hit(a_top, a_bot, zone):
 
 def overlap_problems(spec, timing=None):
     import visual_check
-    lay = LAYOUTS.get(spec.get("layout", "portrait"))
+    lay = LAYOUTS.get(layout_name(spec))
     if lay is None:
         return [f"overlap check: no text-zone map for layout {spec.get('layout')!r}; add it to gate.LAYOUTS before rendering in it"]
     timing = timing or visual_check.estimate_timing(spec)
@@ -427,7 +483,7 @@ def qa_video(work, spec):
     """Samples each explainer scene (studio, pictograms, cards; not 3D, not map) twice in the finished reel and returns the scenes whose
     frames are empty, lopsided or tiny in BOTH samples. Used by make_reel before the reel can be delivered or posted. Skip lines with `qa_skip`."""
     import subprocess, numpy as np
-    lay = LAYOUTS.get(spec.get("layout", "portrait"))
+    lay = LAYOUTS.get(layout_name(spec))
     if lay is None:
         return [f"qa: no layout {spec.get('layout')!r}"]
     tm = json.load(open(os.path.join(work, "timing.json"), encoding="utf-8"))
@@ -549,6 +605,7 @@ def decide(path):
             return "film", ["REEL_FORCE_FILM=1"]
         spec = json.load(open(path, encoding="utf-8"))
         spec["_path"] = os.path.basename(path)
+        spec["_dir"] = os.path.basename(os.path.dirname(os.path.abspath(path)))
         bad = validate_basics(spec)
         if bad:
             return "blocked", bad
