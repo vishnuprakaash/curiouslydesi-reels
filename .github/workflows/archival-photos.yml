@@ -15,6 +15,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -q pillow numpy
       - run: |
+          mkdir -p tmp_archival/out
           IFS='|' read -ra T < tmp_archival/run.txt
           python tmp_archival/probe.py "${T[@]}" | tee tmp_archival/out/probe.txt
       - run: |
