@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: longform-${{ github.run_id }}
@@ -180,17 +181,18 @@ jobs:
         with:
           name: voice-${{ github.run_id }}
           path: out/${{ env.NAME }}
-      - id: pat
+      - name: Download this part's six chunk artifacts (the download action lists only the newest 100 artifacts of a run, so use gh)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          CR=${{ needs.voice.outputs.chunk_run || github.run_id }}
           A=$(( ${{ matrix.part }} * 6 ))
-          echo "p=chunk-${{ needs.voice.outputs.chunk_run || github.run_id }}-{$A,$((A+1)),$((A+2)),$((A+3)),$((A+4)),$((A+5))}" >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: ${{ steps.pat.outputs.p }}
-          run-id: ${{ needs.voice.outputs.chunk_run || github.run_id }}
-          github-token: ${{ github.token }}
-          path: out/${{ env.NAME }}/chunks
-          merge-multiple: true
+          mkdir -p out/$NAME/chunks
+          for i in $(seq $A $((A + 5))); do
+            [ $i -gt 130 ] && continue
+            for t in 1 2 3; do gh run download $CR -R ${{ github.repository }} -n chunk-$CR-$i -D out/$NAME/chunks && break; sleep 10; done
+          done
+          ls out/$NAME/chunks
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

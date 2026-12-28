@@ -236,6 +236,9 @@ def main(work, workers=4, only=None, part=None, assemble=False):
     if assemble:
         segs = sorted(glob.glob(os.path.join(work, "seg", "*.mp4")))
         print(len(segs), "segments", flush=True)
+        need = math.ceil(r.T / CHUNK_S)
+        if len(segs) < need:  # never deliver a video that stops early (an earlier attempt shipped 99 of 130 segments)
+            raise SystemExit(f"only {len(segs)} segments for {r.T:.0f} s of voice (need {need}); not assembling")
     else:
         if only:
             chunks = chunks[: max(1, int(only / CHUNK_S))]
