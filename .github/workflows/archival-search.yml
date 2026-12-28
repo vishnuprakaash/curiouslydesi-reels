@@ -1,16 +1,15 @@
 # Dec 28 2026 prototype, NOT part of the daily pipeline: archival Commons photos + the cinematic-skill drawing engine (MIT, vendored).
 # Stage A (push blender3d/archival/search.txt): search Commons from a runner, commit candidates + contact sheet to this branch.
 # Stage B (push blender3d/archival/run.txt): fetch the chosen photos, render the clip, run the shared gate on its spec, send to Telegram only.
-name: archival-test
+name: archival-search
 on:
   push:
     branches: ["claude/project-thread-g7531a"]
-    paths: ["blender3d/archival/search.txt", "blender3d/archival/run.txt"]
+    paths: ["blender3d/archival/search.txt"]
 permissions:
   contents: write
 jobs:
   search:
-    if: contains(join(github.event.commits.*.modified, ','), 'archival/search.txt') || contains(join(github.event.commits.*.added, ','), 'archival/search.txt')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
