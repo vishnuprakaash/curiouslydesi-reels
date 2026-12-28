@@ -212,19 +212,31 @@ def mix_long(work, T):
     print("mix.wav", round(T, 1), "s", flush=True)
 
 
-def main(work, workers=4, only=None):
+def main(work, workers=4, only=None, part=None, assemble=False):
     r = Long(work)
-    mix_long(work, r.T)
     chunks = sorted(glob.glob(os.path.join(work, "chunks", "*.mp4")))
-    if only:
-        chunks = chunks[: max(1, int(only / CHUNK_S))]
-    print(len(chunks), "chunks,", r.T, "s of voice", flush=True)
-    with Pool(workers) as p:
-        segs = []
-        for s in p.imap(do_chunk, [(work, i, c) for i, c in enumerate(chunks)]):
-            segs.append(s)
-            if len(segs) % 10 == 0:
-                print(f"composed {len(segs)}/{len(chunks)}", flush=True)
+    if part:  # matrix job: compose only chunks [a, b) and stop (the assemble job joins the segments)
+        a, b = part
+        todo = [(work, i, c) for i, c in enumerate(chunks) if a <= i < b]
+        print(f"part {a}-{b}: {len(todo)} chunks of {len(chunks)}", flush=True)
+        with Pool(workers) as p:
+            for s in p.imap(do_chunk, todo):
+                print("composed", s, flush=True)
+        return
+    mix_long(work, r.T)
+    if assemble:
+        segs = sorted(glob.glob(os.path.join(work, "seg", "*.mp4")))
+        print(len(segs), "segments", flush=True)
+    else:
+        if only:
+            chunks = chunks[: max(1, int(only / CHUNK_S))]
+        print(len(chunks), "chunks,", r.T, "s of voice", flush=True)
+        with Pool(workers) as p:
+            segs = []
+            for s in p.imap(do_chunk, [(work, i, c) for i, c in enumerate(chunks)]):
+                segs.append(s)
+                if len(segs) % 10 == 0:
+                    print(f"composed {len(segs)}/{len(chunks)}", flush=True)
     lst = os.path.join(work, "segs.txt")
     open(lst, "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
     out = os.path.join(work, "episode.mp4")
@@ -258,4 +270,5 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     only = float(a[a.index("--only") + 1]) if "--only" in a else None
     wk = int(a[a.index("--workers") + 1]) if "--workers" in a else 4
-    main(os.path.abspath(a[0]), wk, only)
+    part = (int(a[a.index("--part") + 1]), int(a[a.index("--part") + 2])) if "--part" in a else None
+    main(os.path.abspath(a[0]), wk, only, part, "--assemble" in a)
