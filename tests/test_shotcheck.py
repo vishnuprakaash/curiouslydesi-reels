@@ -159,5 +159,24 @@ p169 = check.project(lo, lk, [20, 0, 3], 30, True)
 p916 = check.project(lo, lk, [20, 0, 3], 30, False)
 expect("the same point is nearer the centre in 16:9 than in portrait", abs(p169[0]) < abs(p916[0]))
 
+# regression (Dec 28): a prop `move` with from/until dicts crashed plan_problems (TypeError, blocked the spec)
+mvs = copy.deepcopy(full)
+mvs["blender"]["props"].append({"kind": "car", "id": "c1", "pos": [0, 0], "show": {"line": 0},
+                                "move": {"to": [60, 0], "from": {"line": 1}, "until": {"line": 3}}})
+mvs["blender"]["props"].append({"kind": "car", "id": "c2", "pos": [0, 5], "show": {"line": 0}, "move": {"to": [60, 5]}})
+try:
+    e, w = plan(mvs, "2026-12-29.json")
+    expect("move with from/until dicts does not crash", True)
+except TypeError as ex:
+    expect(f"move with from/until dicts does not crash ({ex})", False)
+# a moving subject counts as a change: static camera on the mover passes the nothing-changes check
+mover = copy.deepcopy(full)
+mover["blender"]["props"].append({"kind": "car", "id": "c3", "pos": [300, 0], "show": {"line": 0}, "move": {"to": [330, 0], "from": {"line": 4}, "until": {"line": 6}}})
+for sh in mover["blender"]["shots"]:
+    if sh.get("line") == 4 or sh.get("line") == 5:
+        sh.update({"cam": "static", "subject": ["c3"], "target": "c3", "dist": 25, "height": 6, "angle": [180]})
+e, w = plan(mover, "2026-12-29.json")
+expect("a static camera on a moving prop is not 'nothing changes'", not any("line 5: nothing changes" in x for x in e))
+
 print("shot tests:", "ok (0 failures)" if not fails else f"{len(fails)} FAILED")
 sys.exit(1 if fails else 0)

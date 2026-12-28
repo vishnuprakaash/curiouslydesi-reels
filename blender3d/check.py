@@ -266,7 +266,9 @@ def plan_problems(spec, path="", timing=None):
             if live and shown < t1 and gone > t0:
                 events = True
             mv = P.get("move")
-            if mv and _when(timing, mv.get("from"), 0.0) < t1 and _when(timing, mv.get("until"), 9e9, True) > t0:
+            mv_from = _when(timing, mv.get("from")) if mv and mv.get("from") else 0.0
+            mv_until = _when(timing, mv["until"], True) if mv and mv.get("until") else 9e9  # no `until`: moves to the end
+            if mv and mv_from < t1 and mv_until > t0:
                 events = True
         if not moving and not events and (t1 - t0) > 2.5:
             msgs.append(f"{tag}: nothing changes on screen for {t1 - t0:.0f} s (static camera, no prop appears, moves or reacts): add a camera move or a change")
