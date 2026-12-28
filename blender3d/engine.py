@@ -79,8 +79,8 @@ PAL = {"concrete": (0.62, 0.60, 0.56), "white": (0.93, 0.94, 0.96), "red": (0.75
 _m = {}
 
 
-def M(name, emit=0.0, rough=0.7, metal=0.0):
-    key = (name, emit, rough, metal)
+def M(name, emit=0.0, rough=0.7, metal=0.0, kind=None):
+    key = (name, emit, rough, metal, kind)
     if key not in _m:
         rgb = PAL.get(name) if isinstance(name, str) else tuple(name)
         rgb = rgb or PAL["concrete"]
@@ -93,6 +93,11 @@ def M(name, emit=0.0, rough=0.7, metal=0.0):
         if emit:
             b.inputs["Emission Color"].default_value = (*rgb, 1)
             b.inputs["Emission Strength"].default_value = emit
+        try:  # Dec 28: physically based finish (surface variation, clear coat, measured IOR); REALISM_MATERIALS=0 turns it off
+            import realism_materials
+            realism_materials.finish(bpy, m, rough, metal, emit, kind)
+        except ImportError:
+            pass
         _m[key] = m
     return _m[key]
 
