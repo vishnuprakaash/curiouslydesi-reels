@@ -1,0 +1,66 @@
+{
+ "P01": {
+  "license": "Public domain",
+  "credit": "Yann (talk)",
+  "source": "https://commons.wikimedia.org/wiki/File:Marche_sel.jpg",
+  "date": "1930-03",
+  "file": "P01.jpg",
+  "size": [
+   3496,
+   2348
+  ],
+  "declared": null,
+  "got": [
+   3496,
+   2348
+  ]
+ },
+ "P02": {
+  "license": "Public domain",
+  "credit": "Unknown authorUnknown author",
+  "source": "https://commons.wikimedia.org/wiki/File:Gandhi_at_Dandi,_5_April_1930.jpg",
+  "date": "1930-04-05",
+  "file": "P02.jpg",
+  "size": [
+   4416,
+   6291
+  ],
+  "declared": null,
+  "got": [
+   3840,
+   5470
+  ]
+ },
+ "P03": {
+  "license": "Public domain",
+  "credit": "Unknown authorUnknown author",
+  "source": "https://commons.wikimedia.org/wiki/File:Sarojini_Naidu_receives_Gandhi_on_the_Salt_March.jpg",
+  "date": "Dandi, 1930",
+  "file": "P03.jpg",
+  "size": [
+   571,
+   600
+  ],
+  "declared": null,
+  "got": [
+   571,
+   600
+  ]
+ },
+ "P04": {
+  "license": "Public domain",
+  "credit": "Unknown authorUnknown author",
+  "source": "https://commons.wikimedia.org/wiki/File:Salt_Satyagraha.jpg",
+  "date": "1930",
+  "file": "P04.jpg",
+  "size": [
+   3872,
+   2592
+  ],
+  "declared": null,
+  "got": [
+   3840,
+   2571
+  ]
+ }
+}
