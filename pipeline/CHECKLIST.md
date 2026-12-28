@@ -55,6 +55,8 @@ A newer correction replaces an older one: edit the line, do not add a second one
 - Do not make him wait or repeat himself: check the work before sending it, and save new corrections here.
 
 ## Enforcement map (Dec 27 audit): "[gate]" blocks every route before render (`pipeline/gate.py`), "[qa]" blocks after render before delivery, "[CI]" is pinned by tests/test_gate.py, "[judgement]" cannot be measured
+
+- [gate+CI] Archival photos (`bg: archival`, Dec 28): `pipeline/archival_check.py` (source, size, `reads_as`, subject box inside the frame for the whole camera move, no same photo 3x, shot per scene, Commons credit in caption) runs inside the mixed-route adapter; named-thing counts only what `reads_as` says; `archival/render.py` calls `gate.require`, refuses non-free licences, and the footage must have exactly the voice's frame count. Pinned in tests/test_gate.py.
 - [gate] hook <= 8 words and style fits; card keyword and numbers; line 1 opens the loop; line length; punctuation pauses; word count; quiz; caption/title/hashtags/sources; cover length; native-script `say`; relevance/season.
 - [gate] every line shows what it says; named noun drawn; map for place lines; mechanism drawn; subject in frame; fit `why`; no animation over text; first reveal <= 2 s; spoken trigger words; picture counts.
 - [gate] shot plan per 3D shot (scene, camera, change, complete) from 2026-12-29; orbit around nothing; nothing changes; subject still building. [shot check, before the long render] 3 test frames per shot: subject coverage >= 3%, not empty, changes over the shot, contact sheet to Telegram (`blender3d/shotcheck.py`, job `shotcheck` in reel.yml).

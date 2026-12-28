@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "blender3d"))
 import yaml  # noqa: E402
 import gate  # noqa: E402
 
-RENDERER = re.compile(r"make_reel\.py(?! +\S+ +--check)|blender3d/(engine|scene|compose|hybrid)\.py|pipeline/(render|film|make_mixed|studio_mix|anim_clips)\.py|"
+RENDERER = re.compile(r"make_reel\.py(?! +\S+ +--check)|blender3d/(engine|scene|compose|hybrid)\.py|archival/render\.py|pipeline/(render|film|make_mixed|studio_mix|anim_clips)\.py|"
                       r"remotion render|film_paint\.py +paint|hyperframes|ffmpeg.*reel\.mp4")
 EXEMPT = json.load(open(os.path.join(ROOT, "tests", "gate_exempt.json")))
 failures = []
@@ -238,6 +238,63 @@ def test_voice_and_cost_settings_are_pinned():
         for sec in re.findall(r"secrets\.([A-Z0-9_]+)", body):
             if sec not in allowed:
                 fail(f"{name} uses secret {sec}: free tools only, so a new paid-service key needs Vishnu's OK (add it to the allow-list in tests/test_gate.py)")
+
+
+def test_archival_route_runs_the_same_gate_and_catches_its_failures():
+    """Dec 28: real-photo footage (`bg: archival`) goes through the one gate as the mixed route; its own checks fail closed."""
+    spec = json.load(open(os.path.join(ROOT, "tests", "archival", "salt-march.json"), encoding="utf-8"))
+    tmp = os.path.join(ROOT, "out", ".gate_test_archival.json")
+    os.makedirs(os.path.dirname(tmp), exist_ok=True)
+
+    def verdict(sp):
+        json.dump(sp, open(tmp, "w", encoding="utf-8"))
+        return gate.decide(tmp)
+
+    r, why = verdict(spec)
+    if r != "mixed":
+        fail(f"the archival fixture should pass as mixed, got {r}: {why[:3]}")
+
+    def broken(label, edit, expect):
+        s = copy.deepcopy(spec)
+        edit(s)
+        r, why = verdict(s)
+        if r != "blocked" or expect not in " ".join(why):
+            fail(f"archival: {label} must be blocked with '{expect}', got {r}: {why[:2]}")
+
+    broken("an unknown photo id", lambda s: s["archival"]["shots"][0].update(photo="P99"), "unknown photo")
+    broken("a photo that does not say what it shows", lambda s: s["archival"]["photos"][0].update(reads_as=""), "reads_as")
+    broken("a photo without a source", lambda s: s["archival"]["photos"][0].pop("commons"), "needs `commons`")
+    broken("a subject outside the frame", lambda s: s["archival"]["shots"][0].update(focus=[0.9, 0.5], focus_end=None), "cut off")
+    broken("a scene with no shot of its own", lambda s: s["archival"]["shots"].pop(1), "no shot of its own")
+    broken("bg archival without the block", lambda s: s.pop("archival"), "no `archival` block")
+    broken("the same photo three times running", lambda s: [x.update(photo="P01") for x in s["archival"]["shots"][:3]], "three times")
+    broken("no photo credit in the caption", lambda s: s.update(caption="How many set out with him?"), "Wikimedia Commons")
+
+    def no_audit_why(s):
+        s["_visual_audit"][0].pop("why")
+    broken("no fit reason for a photo line (common rules still apply)", no_audit_why, "fit check")
+    # the named-thing rule counts only what the photo shows: a crowd photo does not draw salt
+    def wrong_photo(s):
+        s["archival"]["photos"][1]["reads_as"] = "a quiet street with parked bicycles and no one on it"
+    broken("a photo that does not show the thing the line names", wrong_photo, "nothing on screen draws")
+    # fetched photos: a non-free licence is refused, a wrong size is caught
+    import archival_check
+    if not archival_check.fetched_problems({"P01": {"license": "CC BY-NC 4.0", "size": [100, 100], "declared": [100, 100]}}):
+        fail("archival: a non-free licence must be refused after download")
+    if not archival_check.fetched_problems({"P01": {"license": "Public domain", "size": [100, 100], "declared": [200, 100]}}):
+        fail("archival: a declared size that differs from the real file must be caught")
+
+
+def test_archival_footage_has_exact_frames_and_the_job_is_gated():
+    import yaml
+    d = yaml.safe_load(open(os.path.join(ROOT, ".github", "workflows", "reel.yml"), encoding="utf-8"))
+    job = d["jobs"].get("archival")
+    if not job or "outputs.route" not in str(job.get("if")):
+        fail("reel.yml must have an `archival` job behind the route gate")
+    src = open(os.path.join(ROOT, "archival", "render.py"), encoding="utf-8").read()
+    for need in ("gate.require(", "frame_problem", "fetched_problems"):
+        if need not in src:
+            fail(f"archival/render.py must call {need}")
 
 
 def test_docs_state_the_rules_route_agnostically():

@@ -1,0 +1,478 @@
+{
+ "topic": "The Salt March of 1930: how a tax on salt became India's most famous protest",
+ "title": "A pinch of salt shook an empire",
+ "hook": {
+  "style": "statement",
+  "kicker": "SALT MARCH",
+  "big": "SALT",
+  "small": "SHOOK AN EMPIRE"
+ },
+ "cover": {
+  "text": "SALT SHOOK AN EMPIRE",
+  "highlight": "SALT",
+  "scene_line": 7,
+  "at": 0.5
+ },
+ "music": "docu-pluck",
+ "lines": [
+  "A pinch of salt shook an empire.",
+  "Why would anyone fight over salt?",
+  "British law banned Indians from making their own salt. They had to buy it from the government, with a tax.",
+  "And salt is not a luxury. Every family needs it, the poorest most of all.",
+  "So on 12 March 1930, Gandhi left his ashram in Sabarmati, with 78 others.",
+  "Their goal was the sea at Dandi, about 240 miles away.",
+  "They walked for 24 days, and crowds joined them along the way.",
+  "On the morning of 6 April, Gandhi bent down on the beach and picked up a lump of salty mud.",
+  "That small act broke the law, and the whole country understood the message.",
+  "Over the next months, more than 60,000 people were jailed for following his example.",
+  "A tax nobody could escape became a protest everybody could join.",
+  "Quick quiz: how many people did Gandhi set out with? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "bg": "archival",
+   "show": [
+    {
+     "icon": "🧂",
+     "label": "SALT",
+     "at": "salt"
+    }
+   ],
+   "show_y": 860
+  },
+  {
+   "from_line": 1,
+   "bg": "archival"
+  },
+  {
+   "from_line": 2,
+   "studio": {
+    "kind": "flow",
+    "from_color": "gold",
+    "to_color": "chili",
+    "stages": [
+     {
+      "icon": "⚖️",
+      "label": "BRITISH LAW",
+      "at": "British"
+     },
+     {
+      "icon": "🧂",
+      "label": "GOVERNMENT SALT",
+      "at": "government"
+     },
+     {
+      "icon": "💸",
+      "label": "TAX ON TOP",
+      "at": "tax"
+     },
+     {
+      "icon": "👪",
+      "label": "EVERY FAMILY",
+      "at": "family"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 4,
+   "bg": "archival"
+  },
+  {
+   "from_line": 5,
+   "camera": {
+    "lon": 72.7,
+    "lat": 21.9,
+    "width": 6
+   },
+   "map": [
+    {
+     "type": "route",
+     "points": [
+      [
+       72.58,
+       23.06
+      ],
+      [
+       72.8,
+       20.9
+      ]
+     ],
+     "color": "gold",
+     "label": "240 MILES",
+     "at": "miles"
+    },
+    {
+     "type": "place",
+     "name": "DANDI",
+     "lon": 72.8,
+     "lat": 20.9,
+     "color": "gold",
+     "side": "r",
+     "at": "Dandi"
+    }
+   ]
+  },
+  {
+   "from_line": 6,
+   "bg": "archival"
+  },
+  {
+   "from_line": 7,
+   "bg": "archival"
+  },
+  {
+   "from_line": 8,
+   "bg": "archival"
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "chart",
+    "type": "picto",
+    "items": [
+     {
+      "icon": "👥",
+      "display": "60,000+",
+      "label": "JAILED",
+      "n": 3,
+      "at": "next"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 10,
+   "bg": "archival",
+   "show": [
+    {
+     "icon": "💸",
+     "label": "TAX",
+     "at": "tax"
+    }
+   ],
+   "show_y": 520
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 72.7,
+    "lat": 21.9,
+    "width": 6
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "How many people did Gandhi set out with on 12 March 1930?",
+  "options": [
+   "About 10",
+   "79 including Gandhi",
+   "About 500"
+  ],
+  "answer": 1
+ },
+ "caption": "In 1930 a law banned Indians from making their own salt. Gandhi walked about 240 miles to the sea at Dandi, picked up salty mud on 6 April, and more than 60,000 people were jailed for following him. Photos: Wikimedia Commons, public domain. How many people set out with him on day one?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#SaltMarch",
+  "#Gandhi",
+  "#IndianHistory",
+  "#DandiMarch"
+ ],
+ "sources": [
+  {
+   "claim": "12 March 1930 start, 78 others with Gandhi, about 240 miles, 24 days, salt picked 6 April 1930, over 60,000 jailed",
+   "title": "Salt March, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Salt_March"
+  },
+  {
+   "claim": "British salt monopoly and tax, march length and arrests",
+   "title": "Gandhi's Salt March, History.com",
+   "url": "https://www.history.com/articles/gandhi-salt-march-india-british-colonial-rule"
+  }
+ ],
+ "relevance": {
+  "kind": "evergreen",
+  "why": "Salt March is a core Indian history story, taught in school and widely shared around Independence anniversaries"
+ },
+ "date": "2026-12-29",
+ "say": {},
+ "archival": {
+  "grade": "bw",
+  "photos": [
+   {
+    "id": "P01",
+    "commons": "File:Marche sel.jpg",
+    "size": [
+     3496,
+     2348
+    ],
+    "what": "Gandhi leading marchers on the Salt March, March 1930",
+    "reads_as": "Gandhi walking with a staff at the head of a column of marchers on a road"
+   },
+   {
+    "id": "P02",
+    "commons": "File:Gandhi at Dandi, 5 April 1930.jpg",
+    "size": [
+     4416,
+     6291
+    ],
+    "what": "Gandhi picking up salt at Dandi beach, April 1930",
+    "reads_as": "Gandhi bending down to pick up salt from the ground while followers watch"
+   },
+   {
+    "id": "P04",
+    "commons": "File:Salt Satyagraha.jpg",
+    "size": [
+     3872,
+     2592
+    ],
+    "what": "Marchers on the Dandi March, 1930 (film still)",
+    "reads_as": "a dense crowd of marchers walking down a dusty road"
+   }
+  ],
+  "shots": [
+   {
+    "from_line": 0,
+    "photo": "P01",
+    "mode": "cover",
+    "subject": "Gandhi",
+    "box": [
+     0.4,
+     0.16,
+     0.57,
+     0.9
+    ],
+    "focus": [
+     0.485,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.12
+    ]
+   },
+   {
+    "from_line": 1,
+    "photo": "P02",
+    "mode": "cover",
+    "subject": "Gandhi picking up salt",
+    "box": [
+     0.12,
+     0.35,
+     0.73,
+     0.96
+    ],
+    "focus": [
+     0.45,
+     0.6
+    ],
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   {
+    "from_line": 4,
+    "photo": "P01",
+    "mode": "cover",
+    "subject": "marchers beside Gandhi",
+    "box": [
+     0.12,
+     0.12,
+     0.4,
+     0.9
+    ],
+    "focus": [
+     0.26,
+     0.5
+    ],
+    "focus_end": [
+     0.27,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   {
+    "from_line": 6,
+    "photo": "P04",
+    "mode": "cover",
+    "subject": "the crowd on the road",
+    "box": [
+     0.32,
+     0.3,
+     0.58,
+     0.78
+    ],
+    "focus": [
+     0.45,
+     0.43
+    ],
+    "zoom": [
+     1.25,
+     1.3
+    ]
+   },
+   {
+    "from_line": 7,
+    "photo": "P02",
+    "mode": "cover",
+    "subject": "Gandhi's reaching hand and head",
+    "box": [
+     0.1,
+     0.38,
+     0.58,
+     0.93
+    ],
+    "focus": [
+     0.34,
+     0.62
+    ],
+    "zoom": [
+     1.05,
+     1.25
+    ]
+   },
+   {
+    "from_line": 8,
+    "photo": "P01",
+    "mode": "cover",
+    "subject": "marchers on the right",
+    "box": [
+     0.72,
+     0.1,
+     0.97,
+     0.92
+    ],
+    "focus": [
+     0.84,
+     0.5
+    ],
+    "focus_end": [
+     0.86,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   {
+    "from_line": 10,
+    "photo": "P04",
+    "mode": "cover",
+    "subject": "the crowd on the right",
+    "box": [
+     0.62,
+     0.3,
+     0.88,
+     0.78
+    ],
+    "focus": [
+     0.75,
+     0.43
+    ],
+    "zoom": [
+     1.25,
+     1.3
+    ]
+   }
+  ]
+ },
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [],
+   "shows": "archival photo",
+   "why": "a real photo of the walk itself: the hook is about a historic event, and archival proof beats an illustration"
+  },
+  {
+   "line": 1,
+   "nouns": [],
+   "shows": "archival photo",
+   "why": "Gandhi bending for salt: the question about salt is answered by the real moment salt was lifted"
+  },
+  {
+   "line": 2,
+   "nouns": [],
+   "shows": "see scene",
+   "why": "a flow shows the chain law, government salt, tax, family: a process, not a place"
+  },
+  {
+   "line": 3,
+   "nouns": [],
+   "shows": "see scene",
+   "why": "same flow lights up family: salt as something every home needs, so show it in the chain"
+  },
+  {
+   "line": 4,
+   "nouns": [],
+   "shows": "archival photo",
+   "why": "the departure: a real photo of marchers with Gandhi shows who set out, not an invented crowd"
+  },
+  {
+   "line": 5,
+   "nouns": [],
+   "shows": "see scene",
+   "why": "a map: the point of the line is a distance between two places"
+  },
+  {
+   "line": 6,
+   "nouns": [],
+   "shows": "archival photo",
+   "why": "the real crowd on the road: the line says crowds joined the walk"
+  },
+  {
+   "line": 7,
+   "nouns": [],
+   "shows": "archival photo",
+   "why": "the real moment on the beach: Gandhi picking up salty mud, the subject of the line"
+  },
+  {
+   "line": 8,
+   "nouns": [],
+   "shows": "archival photo",
+   "why": "real marchers: the law broken by a march and the country's response, shown with the people who did it"
+  },
+  {
+   "line": 9,
+   "nouns": [],
+   "shows": "see scene",
+   "why": "a count of people jailed: a number to compare, shown as pictogram people"
+  },
+  {
+   "line": 10,
+   "nouns": [],
+   "shows": "archival photo",
+   "why": "the real crowd again: a protest everybody could join, shown by who joined"
+  },
+  {
+   "line": 11,
+   "nouns": [],
+   "shows": "see scene",
+   "why": "quiz card asks the viewer; the card is the content"
+  }
+ ],
+ "_visual_brief": [
+  {
+   "line": 1,
+   "question": "What did the salt fight look like?",
+   "visual": "real photo of Gandhi lifting salt",
+   "done": true
+  },
+  {
+   "line": 7,
+   "question": "What exactly did Gandhi do on the beach?",
+   "visual": "real photo of the moment",
+   "done": true
+  }
+ ],
+ "_fact_check_notes": "Verified Dec 28 against Wikipedia 'Salt March' and History.com: 12 March 1930 start, Gandhi plus 78 others, about 240 miles, 24 days, salt picked 6 April, over 60,000 jailed. TEST SPEC for the archival route (tests/archival), not for the daily folder."
+}

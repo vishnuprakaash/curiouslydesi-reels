@@ -107,9 +107,13 @@ def prepare(spec, work, meta):
         x0, y0, x1, y1 = geometry.view_rect(pw, ph, "cover", [0.5, 0.5], 1.0)
         bg = im.resize((W, H), Image.BILINEAR, box=(x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(26))
         bg = Image.eval(bg, lambda v: int(v * 0.42))
-        who = re.sub(r"\s+", " ", (m.get("credit") or "").strip())[:34] or "unknown"
-        out[pid] = {"img": im, "bg": bg, "credit": f"Photo: {who} · Wikimedia Commons · {m.get('license', '')}"[:78]
-                    if "commons" in (m.get("source") or "commons") else f"Photo: {who} · {m.get('license', '')}"[:78]}
+        who = re.sub(r"\s+", " ", (m.get("credit") or "").strip())
+        half = len(who) // 2
+        if half and who[:half].strip() == who[half:].strip():
+            who = who[:half].strip()          # Commons sometimes repeats the author ("Unknown authorUnknown author")
+        who = who[:28] or "unknown"
+        out[pid] = {"img": im, "bg": bg, "credit": f"Photo: {who} · Wikimedia Commons · {m.get('license', '')}"[:64]
+                    if "commons" in (m.get("source") or "commons") else f"Photo: {who} · {m.get('license', '')}"[:64]}
     return out
 
 
@@ -142,7 +146,7 @@ def finish(arr, credit, rng):
     a += rng.standard_normal(a.shape[:2], dtype=np.float32)[..., None] * 3.2
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
     d = ImageDraw.Draw(im, "RGBA")
-    d.text((26, int(H * 0.775)), credit, font=font(17), fill=(255, 255, 255, 165))
+    d.text((26, int(H * 0.775)), credit, font=font(15), fill=(255, 255, 255, 165))
     return np.asarray(im)
 
 

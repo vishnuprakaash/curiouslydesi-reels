@@ -1,8 +1,0 @@
-photo P01: 'Public domain', 3496x2348, fetched 3496x2348
-photo P02: 'Public domain', 4416x6291, fetched 3840x5470
-photo P03: 'Public domain', 571x600, fetched 571x600
-photo P04: 'Public domain', 3872x2592, fetched 3840x2571
-P01 [3496, 2348] Public domain | Yann (talk) | 1930-03
-P02 [4416, 6291] Public domain | Unknown authorUnknown author | 1930-04-05
-P03 [571, 600] Public domain | Unknown authorUnknown author | Dandi, 1930
-P04 [3872, 2592] Public domain | Unknown authorUnknown author | 1930
