@@ -1,0 +1,997 @@
+{
+ "topic": "What the six digits of an Indian PIN code mean: region, sub-region, sorting district, post office; launched 15 Aug 1972; zone 9 = Army Postal Service; DIGIPIN 2025",
+ "title": "What your PIN code digits really mean",
+ "hook": {
+  "style": "myth",
+  "kicker": "YOUR PIN CODE",
+  "big": "NOT RANDOM",
+  "small": "IT'S A MAP",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "Why does every PIN code have six digits?",
+    "cover": "WHY SIX DIGITS?"
+   },
+   {
+    "style": "you",
+    "line": "Six digits can find any door in India.",
+    "cover": "6 DIGITS, ANY DOOR"
+   }
+  ]
+ },
+ "cover": {
+  "text": "YOUR PIN IS A MAP",
+  "highlight": "MAP",
+  "kicker": "NOT RANDOM",
+  "scene_line": 7,
+  "at": 0.8
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Delhi": "दिल्ली",
+  "Kolkata": "কলকাতা",
+  "Bilaspurs": "बिलासपुर",
+  "Bilaspur": "बिलासपुर",
+  "Himachal": "हिमाचल",
+  "Chhattisgarh": "छत्तीसगढ़",
+  "lakh": "लाख",
+  "DIGIPIN": "डिजीपिन"
+ },
+ "lines": [
+  "Your PIN code isn't random numbers.",
+  "Each digit is a step closer to your door. How?",
+  "You typed six digits into your last online order. A sorter, then a postman, followed them.",
+  "Before {1972|nineteen seventy-two}, many towns shared one name, and addresses came in many languages.",
+  "So on {15 August 1972|the fifteenth of August, nineteen seventy-two}, the postal department launched the PIN, the Postal Index Number.",
+  "Think of it as zooming in. The first digit picks one of eight regions.",
+  "Delhi starts with one. Mumbai, four. Bengaluru, five. Chennai, six. Kolkata, seven.",
+  "The next two narrow it to a sorting district, the hub where your area's mail gathers.",
+  "The last three point to your post office, one of over {1.64 lakh|one point six four lakh}.",
+  "That's how a sorter tells two Bilaspurs apart: the Himachal one starts with one, the Chhattisgarh one with four.",
+  "And nine isn't a region. It's the Army Postal Service, so a soldier's mail follows them wherever they're posted.",
+  "India Post is now zooming in further.",
+  "Since {2025|twenty twenty-five}, DIGIPIN gives every {4 by 4 metre|four by four metre} square its own ten-character code.",
+  "So your PIN isn't random. It's a map, six digits long.",
+  "Quick quiz: what does a PIN's first digit stand for? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 30
+   },
+   "show": [
+    {
+     "icon": "📮",
+     "label": "PIN CODE",
+     "at": "PIN"
+    },
+    {
+     "icon": "🔢",
+     "label": "NOT RANDOM",
+     "at": "random"
+    }
+   ],
+   "show_y": 900
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "headline": {
+    "text": "6 DIGITS",
+    "sub": "ONE DOOR",
+    "color": "saffron",
+    "at": "digit"
+   },
+   "show": [
+    {
+     "icon": "🏠",
+     "label": "YOUR DOOR",
+     "at": "door"
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "teal",
+     "at": "digit"
+    },
+    {
+     "type": "place",
+     "name": "ANY DOOR",
+     "lon": 73.86,
+     "lat": 18.52,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "door"
+    }
+   ]
+  },
+  {
+   "from_line": 2,
+   "studio": {
+    "kind": "flow",
+    "from_color": "gold",
+    "to_color": "teal",
+    "stages": [
+     {
+      "icon": "📱",
+      "label": "YOU TYPE 6 DIGITS",
+      "at": "typed"
+     },
+     {
+      "icon": "📮",
+      "label": "SORTER READS THEM",
+      "at": "sorter"
+     },
+     {
+      "icon": "🛵",
+      "label": "POSTMAN DELIVERS",
+      "at": "postman"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 3,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "BEFORE 1972",
+      "label": "SAME NAMES, MANY LANGUAGES",
+      "icon": "✉️",
+      "at": "towns",
+      "color": "chili"
+     },
+     {
+      "year": "15 AUG 1972",
+      "label": "PIN LAUNCHED",
+      "icon": "📮",
+      "at": "launched",
+      "color": "saffron"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 5,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "headline": {
+    "text": "FIRST DIGIT",
+    "sub": "= ONE OF 8 REGIONS",
+    "color": "saffron",
+    "at": "first"
+   },
+   "show": [
+    {
+     "icon": "🔍",
+     "label": "ZOOM IN",
+     "at": "zooming"
+    },
+    {
+     "icon": "🔢",
+     "label": "FIRST DIGIT",
+     "at": "first"
+    },
+    {
+     "icon": "🗺️",
+     "label": "8 REGIONS",
+     "at": "eight",
+     "count": 1
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "region",
+     "name": "Delhi",
+     "color": "teal",
+     "at": "first"
+    },
+    {
+     "type": "region",
+     "name": "Haryana",
+     "color": "teal",
+     "at": "first"
+    },
+    {
+     "type": "region",
+     "name": "Punjab",
+     "color": "teal",
+     "at": "first"
+    },
+    {
+     "type": "region",
+     "name": "Himachal Pradesh",
+     "color": "teal",
+     "at": "first"
+    },
+    {
+     "type": "region",
+     "name": "Jammu and Kashmir",
+     "color": "teal",
+     "at": "first"
+    },
+    {
+     "type": "region",
+     "name": "Ladakh",
+     "color": "teal",
+     "at": "first"
+    },
+    {
+     "type": "region",
+     "name": "Maharashtra",
+     "color": "saffron",
+     "at": "eight"
+    },
+    {
+     "type": "region",
+     "name": "Madhya Pradesh",
+     "color": "saffron",
+     "at": "eight"
+    },
+    {
+     "type": "region",
+     "name": "Goa",
+     "color": "saffron",
+     "at": "eight"
+    },
+    {
+     "type": "region",
+     "name": "Chhattisgarh",
+     "color": "saffron",
+     "at": "eight"
+    },
+    {
+     "type": "region",
+     "name": "Karnataka",
+     "color": "gold",
+     "at": "eight"
+    },
+    {
+     "type": "region",
+     "name": "Andhra Pradesh",
+     "color": "gold",
+     "at": "eight"
+    },
+    {
+     "type": "region",
+     "name": "Telangana",
+     "color": "gold",
+     "at": "eight"
+    },
+    {
+     "type": "region",
+     "name": "Tamil Nadu",
+     "color": "leaf",
+     "at": "eight"
+    },
+    {
+     "type": "region",
+     "name": "Kerala",
+     "color": "leaf",
+     "at": "eight"
+    },
+    {
+     "type": "region",
+     "name": "West Bengal",
+     "color": "chili",
+     "at": "eight"
+    },
+    {
+     "type": "region",
+     "name": "Odisha",
+     "color": "chili",
+     "at": "eight"
+    },
+    {
+     "type": "sweep",
+     "from_lon": 68,
+     "to_lon": 97,
+     "label": "REGION BY REGION",
+     "at": "regions"
+    }
+   ]
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Delhi",
+     "color": "teal",
+     "at": "Delhi"
+    },
+    {
+     "type": "region",
+     "name": "Haryana",
+     "color": "teal",
+     "at": "Delhi"
+    },
+    {
+     "type": "region",
+     "name": "Punjab",
+     "color": "teal",
+     "at": "Delhi"
+    },
+    {
+     "type": "region",
+     "name": "Himachal Pradesh",
+     "color": "teal",
+     "at": "Delhi"
+    },
+    {
+     "type": "region",
+     "name": "Jammu and Kashmir",
+     "color": "teal",
+     "at": "Delhi"
+    },
+    {
+     "type": "region",
+     "name": "Ladakh",
+     "color": "teal",
+     "at": "Delhi"
+    },
+    {
+     "type": "region",
+     "name": "Maharashtra",
+     "color": "saffron",
+     "at": "Mumbai"
+    },
+    {
+     "type": "region",
+     "name": "Madhya Pradesh",
+     "color": "saffron",
+     "at": "Mumbai"
+    },
+    {
+     "type": "region",
+     "name": "Goa",
+     "color": "saffron",
+     "at": "Mumbai"
+    },
+    {
+     "type": "region",
+     "name": "Chhattisgarh",
+     "color": "saffron",
+     "at": "Mumbai"
+    },
+    {
+     "type": "region",
+     "name": "Karnataka",
+     "color": "gold",
+     "at": "Bengaluru"
+    },
+    {
+     "type": "region",
+     "name": "Andhra Pradesh",
+     "color": "gold",
+     "at": "Bengaluru"
+    },
+    {
+     "type": "region",
+     "name": "Telangana",
+     "color": "gold",
+     "at": "Bengaluru"
+    },
+    {
+     "type": "region",
+     "name": "Tamil Nadu",
+     "color": "leaf",
+     "at": "Chennai"
+    },
+    {
+     "type": "region",
+     "name": "Kerala",
+     "color": "leaf",
+     "at": "Chennai"
+    },
+    {
+     "type": "region",
+     "name": "West Bengal",
+     "color": "chili",
+     "at": "Kolkata"
+    },
+    {
+     "type": "region",
+     "name": "Odisha",
+     "color": "chili",
+     "at": "Kolkata"
+    },
+    {
+     "type": "place",
+     "name": "DELHI 1",
+     "lon": 77.21,
+     "lat": 28.61,
+     "color": "white",
+     "side": "r",
+     "at": "Delhi"
+    },
+    {
+     "type": "place",
+     "name": "MUMBAI 4",
+     "lon": 72.88,
+     "lat": 19.08,
+     "color": "white",
+     "side": "l",
+     "at": "Mumbai"
+    },
+    {
+     "type": "place",
+     "name": "BENGALURU 5",
+     "lon": 77.59,
+     "lat": 12.97,
+     "color": "white",
+     "side": "r",
+     "at": "Bengaluru"
+    },
+    {
+     "type": "place",
+     "name": "CHENNAI 6",
+     "lon": 80.27,
+     "lat": 13.08,
+     "color": "white",
+     "side": "r",
+     "at": "Chennai"
+    },
+    {
+     "type": "place",
+     "name": "KOLKATA 7",
+     "lon": 88.36,
+     "lat": 22.57,
+     "color": "white",
+     "side": "r",
+     "at": "Kolkata"
+    }
+   ]
+  },
+  {
+   "from_line": 7,
+   "studio": {
+    "kind": "layers",
+    "shape": "slab",
+    "explode_at": "narrow",
+    "layers": [
+     {
+      "name": "1ST: REGION",
+      "note": "EIGHT REGIONS",
+      "color": "saffron",
+      "look": "grid",
+      "at": "next"
+     },
+     {
+      "name": "2ND: SUB-REGION",
+      "note": "WITHIN THE REGION",
+      "color": "teal",
+      "look": "dots",
+      "at": "two"
+     },
+     {
+      "name": "3RD: SORTING HUB",
+      "note": "THE MAIL HUB",
+      "color": "gold",
+      "look": "plain",
+      "at": "sorting"
+     },
+     {
+      "name": "LAST 3: POST OFFICE",
+      "note": "ONE OF 1.64 LAKH",
+      "color": "leaf",
+      "look": "plain",
+      "at": "last"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 9,
+   "camera": {
+    "lon": 79.5,
+    "lat": 26.5,
+    "width": 22
+   },
+   "headline": {
+    "text": "TWO BILASPURS",
+    "sub": "SAME NAME, DIFFERENT PIN",
+    "color": "saffron",
+    "at": "Bilaspurs"
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Himachal Pradesh",
+     "color": "teal",
+     "at": "Himachal"
+    },
+    {
+     "type": "region",
+     "name": "Chhattisgarh",
+     "color": "saffron",
+     "at": "Chhattisgarh"
+    },
+    {
+     "type": "place",
+     "name": "BILASPUR 1…",
+     "lon": 76.76,
+     "lat": 31.33,
+     "color": "white",
+     "side": "r",
+     "pulse": true,
+     "at": "Himachal"
+    },
+    {
+     "type": "place",
+     "name": "BILASPUR 4…",
+     "lon": 82.15,
+     "lat": 22.09,
+     "color": "white",
+     "side": "r",
+     "pulse": true,
+     "at": "Chhattisgarh"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       76.76,
+       31.33
+      ],
+      [
+       82.15,
+       22.09
+      ]
+     ],
+     "color": "gold",
+     "label": "FAR APART",
+     "curved": true,
+     "at": "apart"
+    }
+   ]
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "cutout",
+    "time": "dawn",
+    "backdrop": "hills",
+    "year": "ARMY POST",
+    "year_at": "Army",
+    "props": [
+     {
+      "kind": "hut",
+      "x": 22,
+      "scale": 1,
+      "at": "region"
+     }
+    ],
+    "people": [
+     {
+      "pose": "stand",
+      "x": 45,
+      "scale": 1.1,
+      "at": "Army",
+      "label": "SOLDIER"
+     },
+     {
+      "pose": "carry",
+      "x": 72,
+      "scale": 1.0,
+      "at": "mail",
+      "label": "ARMY MAIL"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 78.0,
+    "lat": 17.4,
+    "width": 6
+   },
+   "headline": {
+    "text": "ZOOM IN",
+    "sub": "EVEN FURTHER",
+    "color": "teal",
+    "at": "zooming"
+   },
+   "show": [
+    {
+     "icon": "🔍",
+     "label": "CLOSER",
+     "at": "zooming"
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "place",
+     "name": "HYDERABAD",
+     "lon": 78.47,
+     "lat": 17.4,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "zooming"
+    },
+    {
+     "type": "region",
+     "name": "Telangana",
+     "color": "teal",
+     "at": "further"
+    }
+   ]
+  },
+  {
+   "from_line": 12,
+   "studio": {
+    "kind": "scale",
+    "items": [
+     {
+      "label": "YOU",
+      "size": 1.7,
+      "shape": "person",
+      "tag": "1.7 M",
+      "color": "teal",
+      "at": "every"
+     },
+     {
+      "label": "ONE DIGIPIN SQUARE",
+      "size": 4,
+      "shape": "box",
+      "tag": "4 M",
+      "color": "saffron",
+      "at": "four"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "hero": "map",
+   "headline": {
+    "text": "YOUR PIN",
+    "sub": "IS A MAP",
+    "color": "saffron",
+    "at": "map"
+   },
+   "show": [
+    {
+     "icon": "📮",
+     "label": "6 DIGITS",
+     "at": "six",
+     "count": 6
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "teal",
+     "label": "INDIA",
+     "at": "PIN"
+    },
+    {
+     "type": "place",
+     "name": "DELHI",
+     "lon": 77.21,
+     "lat": 28.61,
+     "color": "white",
+     "side": "r",
+     "at": "six"
+    },
+    {
+     "type": "place",
+     "name": "MUMBAI",
+     "lon": 72.88,
+     "lat": 19.08,
+     "color": "white",
+     "side": "l",
+     "at": "six"
+    },
+    {
+     "type": "place",
+     "name": "BENGALURU",
+     "lon": 77.59,
+     "lat": 12.97,
+     "color": "white",
+     "side": "r",
+     "at": "six"
+    },
+    {
+     "type": "place",
+     "name": "CHENNAI",
+     "lon": 80.27,
+     "lat": 13.08,
+     "color": "white",
+     "side": "r",
+     "at": "six"
+    },
+    {
+     "type": "place",
+     "name": "KOLKATA",
+     "lon": 88.36,
+     "lat": 22.57,
+     "color": "white",
+     "side": "r",
+     "at": "six"
+    }
+   ]
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 80.5,
+    "lat": 24.5,
+    "width": 16
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "In a six-digit PIN code, what does the first digit stand for?",
+  "options": [
+   "Your state",
+   "One of India's postal regions",
+   "Your street"
+  ],
+  "answer": 1
+ },
+ "caption": "What do the six digits of your PIN code actually mean? The first picks one of eight postal regions, the next two a sorting district, the last three your post office, and 9 belongs to the Army. It was launched on 15 August 1972. Which digit does your PIN start with?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#PINCode",
+  "#IndiaPost",
+  "#DIGIPIN",
+  "#DesiFacts"
+ ],
+ "sources": [
+  {
+   "claim": "PIN introduced on 15 Aug 1972 by Shriram Bhikaji Velankar; digit meanings; nine zones (1-8 regions, 9 Army Postal Service); city zones; zone lists",
+   "title": "Postal Index Number, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Postal_Index_Number"
+  },
+  {
+   "claim": "1972 problem (same place names, many languages), digit meanings, 9 = Army Postal Service",
+   "title": "From a 1972 Sorting Problem to DIGIPIN, The Better India",
+   "url": "https://thebetterindia.com/governance/india-pin-code-six-digits-meaning-12758184"
+  },
+  {
+   "claim": "DIGIPIN: 4 x 4 m grid, 10-character code, Department of Posts with NRSC-ISRO and IIT Hyderabad, launched 2025; over 1.64 lakh post offices",
+   "title": "Ministry of Communications, PIB",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206480"
+  },
+  {
+   "claim": "1,64,999 post offices on 31 March 2025, nearly 90 percent rural",
+   "title": "India's postal power, Onmanorama (citing Department of Posts)",
+   "url": "https://www.onmanorama.com/news/india/2026/10/15/india-largest-postal-network-statistics-2025.html"
+  }
+ ],
+ "relevance": {
+  "kind": "evergreen",
+  "why": "Everyone types a PIN code on every online order and form, and festive-season and new-year deliveries put it in front of people daily"
+ },
+ "_fact_check_notes": "Checked in 4 sources (Wikipedia 'Postal Index Number', The Better India, PIB release on DIGIPIN, Onmanorama citing Department of Posts). Scores: uncommon 3 (many know PIN exists, few know the digit meanings), curiosity 4, touches your life 5 (typed on every order), visual 4, verifiable 5, shareable 5 (counts double); picked over the queue because the last reel was SCIENCE and no railway/tolls/power topics are allowed this fortnight. Facts: PIN launched 15 Aug 1972 (Wikipedia and Better India agree); credited to Shriram Bhikaji Velankar, Ministry of Communications, NOT named in the voiceover because no verified native-script spelling for the voice (named here and in the caption instead). Digit meanings per Wikipedia: 1st zone, 2nd sub-zone, 1st-3rd sorting district, 4th route, 5th-6th delivery office; the voice says 'the last three point to your post office' (a simplification of digits 4-6). Zones 1-8 are regions, 9 is Army Postal Service; city zones: Delhi 1, Mumbai 4, Bengaluru 5, Chennai 6, Kolkata 7 (all inside the zone lists). Bilaspur example: Bilaspur (Himachal) PINs start 174 and Bilaspur (Chhattisgarh) 495, consistent with zone 1 (Himachal) and zone 4 (Chhattisgarh); I could not open the PIN-directory pages (fetch error), so the claim rests on the zone lists plus search-result titles, said only as 'starts with one / four'. 'Over 1.64 lakh post offices' is PIB's wording (1,64,999 on 31 Mar 2025). DIGIPIN: PIB says launched 2025 (7 Mar 2025, web app 27 May 2025), 10 characters, 4 x 4 m, Department of Posts with NRSC-ISRO and IIT Hyderabad. Softened: 'many towns shared one name' (sources say similar place names and many languages), no claim that mail was actually mis-sorted a given number of times, no PIN count stated. Judged, not measured: hook strength (myth style), whether the layers picture is the best way to show the digits, cover appeal. Scene kinds that would have shown it better: a map zoom through 4 levels (region to sub-region to district to post office).",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "PIN code",
+    "numbers"
+   ],
+   "shows": "satellite map of India with a PIN CODE pictogram and a NOT RANDOM number pictogram",
+   "why": "opening on the satellite map: the PIN covers the whole country"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "digit",
+    "door"
+   ],
+   "shows": "headline 6 DIGITS / ONE DOOR and a YOUR DOOR pictogram",
+   "why": "hook follow-up: the door is the end point of the PIN, drawn when it is spoken",
+   "mechanism": "the rest of the reel shows how the digits step down from region to door; this line only opens the question with the door icon"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "digits",
+    "online order",
+    "sorter",
+    "postman"
+   ],
+   "shows": "flow: phone (YOU TYPE 6 DIGITS), mail stack (SORTER READS THEM), delivery scooter (POSTMAN DELIVERS)",
+   "why": "a three-step journey of one order, so a flow explains it better than a map",
+   "mechanism": "particles travel phone to sorter to postman, changing colour as the order moves"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "towns",
+    "name",
+    "languages",
+    "addresses"
+   ],
+   "shows": "timeline: BEFORE 1972 same names many languages, then 15 AUG 1972 PIN launched",
+   "why": "a claim about time: the problem before 1972 and the fix on one date, which only a timeline can place"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "India Post",
+    "PIN",
+    "Postal Index Number"
+   ],
+   "shows": "timeline second item: 15 AUG 1972 PIN LAUNCHED with a mailbox icon",
+   "why": "the same timeline: the launch date lands on the spoken word"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "map",
+    "digit",
+    "regions"
+   ],
+   "shows": "satellite map with the five region colours revealed on first/eight, a ZOOM IN, FIRST DIGIT and 8 REGIONS pictogram",
+   "why": "the point of this line is where: regions of India belong on the satellite map"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "Delhi",
+    "Mumbai",
+    "Bengaluru",
+    "Chennai",
+    "Kolkata"
+   ],
+   "shows": "each city dot labelled with its first digit, zone colours stay",
+   "why": "five cities on the map with their first digits, so the viewer can compare with their own PIN",
+   "mechanism": "each city's label shows the first digit of its PIN in the colour of its region"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "digits",
+    "sorting district",
+    "hub",
+    "mail"
+   ],
+   "shows": "layers: the PIN broken into region, sub-region and sorting-district slabs that lift apart",
+   "why": "what a PIN is made of: stacked parts that lift apart show digits narrowing the place",
+   "mechanism": "slabs lift apart and each is labelled with the digit it stands for, region then sub-region then sorting district"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "post office",
+    "last three digits",
+    "1.64 lakh"
+   ],
+   "shows": "layers: the fourth slab, LAST 3: POST OFFICE, ONE OF 1.64 LAKH",
+   "why": "same exploded stack: the last slab is the post office and carries the 1.64 lakh figure"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "sorter",
+    "Bilaspur",
+    "Himachal",
+    "Chhattisgarh"
+   ],
+   "shows": "satellite map: Himachal Pradesh in teal and Chhattisgarh in saffron, pulsing BILASPUR dots with first digits 1 and 4",
+   "why": "two same-named towns are a where question: the map shows them far apart"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "Army Postal Service",
+    "soldier",
+    "mail",
+    "region"
+   ],
+   "shows": "cutout at dawn with a hut, a soldier and a mail carrier, ARMY POST year tag",
+   "why": "people and a moment: the soldier is why zone nine is not a place",
+   "figurative": "nine is not a region; the cutout shows the soldier whose mail it carries"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "India Post"
+   ],
+   "shows": "satellite map zoom to Hyderabad with a CLOSER and ISRO HELP pictogram",
+   "why": "the zoom-in is literal: the camera tightens to show finer addresses"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "square",
+    "code",
+    "4 by 4 metre"
+   ],
+   "shows": "scale: a person 1.7 m beside a 4 m DIGIPIN square",
+   "why": "how big: a 4 metre square only means something next to a person",
+   "figurative": "ten-character code is spoken, not drawn"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "PIN",
+    "map",
+    "six digits"
+   ],
+   "shows": "satellite map of India in teal with six mailbox pictograms and the five city dots",
+   "why": "payoff echoes the opening: the PIN is a map of India"
+  },
+  {
+   "line": 14,
+   "nouns": [],
+   "shows": "quiz card",
+   "why": "quiz card: a text question, no picture would explain it"
+  }
+ ],
+ "_visual_brief": [
+  {
+   "line": 2,
+   "question": "what journey does one order take?",
+   "visual": "flow phone to sorter to postman",
+   "done": true
+  },
+  {
+   "line": 3,
+   "question": "when was the problem fixed?",
+   "visual": "timeline before 1972 then 15 Aug 1972",
+   "done": true
+  },
+  {
+   "line": 6,
+   "question": "does my own PIN fit?",
+   "visual": "five city dots with first digits and region colours",
+   "done": true
+  },
+  {
+   "line": 7,
+   "question": "what do the digits stand for?",
+   "visual": "layers: slabs lift apart per digit",
+   "done": true
+  },
+  {
+   "line": 9,
+   "question": "how are two same-named towns told apart?",
+   "visual": "map of both Bilaspurs, far apart, first digits 1 and 4",
+   "done": true
+  },
+  {
+   "line": 12,
+   "question": "how big is a 4 by 4 metre square?",
+   "visual": "scale: person beside a 4 m square",
+   "done": true
+  }
+ ]
+}

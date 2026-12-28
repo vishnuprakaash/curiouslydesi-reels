@@ -109,3 +109,13 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [HOW] [OFFBEAT] Burhanpur's Kundi Bhandara: Mughal-era tunnels (1615) that still bring water by gravity alone (wait 2+ weeks after Chand Baori) | "This 400-year-old water supply has no pump."
 - [ ] [FAKE] [OFFBEAT] Chandipur, Odisha: the beach where the sea pulls back up to about 5 km at low tide (wait 2+ weeks after Alang; check distance) | "At this beach, the sea leaves twice a day."
 - [ ] [KNOW] [OFFBEAT] Khichan, Rajasthan: the village that feeds thousands of migrating demoiselle cranes every winter (now a Ramsar site) | "Every winter, this village feeds thousands of foreign guests."
+- [x] 2026-12-29 [KNOW] What the six digits of your PIN code mean (launched 15 Aug 1972; zones; Army zone 9; DIGIPIN) | "Your PIN code isn't random numbers."
+- [ ] [SCIENCE] [OFFBEAT] Loktak Lake, Manipur: phumdis (floating biomass islands) carry the world's only floating national park, Keibul Lamjao, and the sangai deer (sources: Wikipedia Phumdi, Keibul Lamjao, Mongabay) | "India has a national park that floats."
+- [ ] [HISTGEO] [OFFBEAT] Lonar crater lake, Maharashtra: a meteor impact in basalt, salty-alkaline lake (sources: Wikipedia, The Wire; confirm age range before use) | "A meteor dug this lake in solid rock."
+- [ ] [HOW] [OFFBEAT] Meghalaya's living root bridges: Khasi/Jaintia people guide rubber fig roots over rivers, bridges that grow stronger with time (needs 2 sources) | "In Meghalaya, bridges are grown, not built."
+- [ ] [HISTGEO] [OFFBEAT] Majuli, Assam: one of the world's largest river islands, shrinking with Brahmaputra erosion (needs area figures from 2 sources) | "India's biggest river island is disappearing."
+- [ ] [FAKE] [OFFBEAT] Why Indian trucks say "Horn OK Please" (needs 2 sources on origin) | "Every truck in India tells you to honk. Why?"
+- [ ] [KNOW] The rupee symbol: chosen in 2010 after a national design contest, designed by D. Udaya Kumar (needs 2 sources) | "The rupee symbol was chosen in a contest."
+- [ ] [DECODED] Amul and Operation Flood: how milk made India the world's largest producer (NDDB data) | "How did India become the world's biggest milk producer?"
+- [ ] [KNOW] [OFFBEAT] Raised marks on Indian banknotes for blind users (RBI; needs 2 sources) | "Your banknote has a secret only fingers can read."
+
