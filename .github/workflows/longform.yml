@@ -182,7 +182,21 @@ jobs:
           path: out/${{ env.NAME }}
       - uses: actions/download-artifact@v4
         with:
-          pattern: chunk-${{ needs.voice.outputs.chunk_run || github.run_id }}-*
+          pattern: chunk-${{ needs.voice.outputs.chunk_run || github.run_id }}-?
+          run-id: ${{ needs.voice.outputs.chunk_run || github.run_id }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}/chunks
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-${{ needs.voice.outputs.chunk_run || github.run_id }}-??
+          run-id: ${{ needs.voice.outputs.chunk_run || github.run_id }}
+          github-token: ${{ github.token }}
+          path: out/${{ env.NAME }}/chunks
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-${{ needs.voice.outputs.chunk_run || github.run_id }}-???
           run-id: ${{ needs.voice.outputs.chunk_run || github.run_id }}
           github-token: ${{ github.token }}
           path: out/${{ env.NAME }}/chunks
@@ -197,8 +211,8 @@ jobs:
       - name: Compose six chunks (subtitles, cards, maps) at 1920x1080
         run: |
           ls out/$NAME/chunks | wc -l
-          A=$(( ${{ matrix.part }} * 6 ))
-          for f in out/$NAME/chunks/*.mp4; do n=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$f" 2>&1 | head -1); [ -z "$n" ] && echo "NO VIDEO STREAM: $f $(stat -c %s "$f")"; done; true
+          A=$(( ${{ matrix.part }} * 6 ))  # chunk artifacts download in three groups of at most 100 (the action lists 100 at a time)
+          true
           python blender3d/compose_long.py out/$NAME --workers 4 --part $A $(( A + 6 ))
       - uses: actions/upload-artifact@v4
         with:

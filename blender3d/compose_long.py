@@ -214,7 +214,8 @@ def mix_long(work, T):
 
 def main(work, workers=4, only=None, part=None, assemble=False):
     r = Long(work)
-    chunks = sorted(glob.glob(os.path.join(work, "chunks", "*.mp4")))
+    chunks = sorted((c for c in glob.glob(os.path.join(work, "chunks", "*.mp4")) if os.path.getsize(c) > 2000),  # numeric order; a surplus empty last chunk is skipped
+                    key=lambda c: int(os.path.splitext(os.path.basename(c))[0]))
     if part:  # matrix job: compose only chunks [a, b) and stop (the assemble job joins the segments)
         a, b = part
         todo = [(work, i, c) for i, c in enumerate(chunks) if a <= i < b]
