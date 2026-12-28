@@ -461,7 +461,7 @@ spec = {
     "_visual_audit": AUDIT,
     "chapters": [{"title": CHAPTERS[ch], "line": LB[next(lab for lab, c, _ in SCRIPT if c == ch)]} for ch in sorted(CHAPTERS)],
     "_fact_check_notes": "All figures come from Wikipedia's Inland Customs Line article (which cites Roy Moxham's 2001 book) cross-checked against Atlas Obscura, TheCollector and Live History India. Customs LINE = 4,030 km (1869); living HEDGE = more than 1,100 miles (Halsey, 1878): the script keeps them apart. Salt tax per-maund figures are Wikipedia's. The 1 April 1879 abandonment is Wikipedia and Live History India; TheCollector says the department was disbanded in 1879. Famine death toll is Wikipedia's. Quote attributed to Hume is paraphrased as 'wrote that'. Items still to confirm in the Moxham book before any re-use: 18 million miles, 5 vs 3 rupees pay, the 112-smuggler attack. Sources detail: " + json.dumps(SOURCES, ensure_ascii=False),
-    "blender": {"sky": "day", "sun_rot": 200, "ground": {"kind": "flat", "size": 3000}, "props": props, "shots": shots, "cards": cards, "ease": True, "hills_center": [275, 270], "hills_pad": 650},
+    "blender": {"sky": "day", "sun_rot": 200, "ground": {"kind": "flat", "size": 3000}, "props": props, "shots": shots, "cards": cards, "ease": True, "aspect": "16:9", "hills_center": [275, 270], "hills_pad": 650},
 }
 out = os.path.join(ROOT, "specs", "longform", "great-hedge-ep1.json")
 os.makedirs(os.path.dirname(out), exist_ok=True)
