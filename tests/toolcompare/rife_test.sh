@@ -24,3 +24,12 @@ for mode in slow fast; do
     echo "::notice title=rife::$mode $m PSNR vs ground truth $P"
   done
 done
+# diagnostics: are RIFE's copied (odd) frames right, and what do interpolated (even) frames look like?
+for mode in slow; do
+  for par in "mod(n\,2)=0:odd(copied)" "mod(n\,2)=1:even(interpolated)"; do
+    e=${par%%:*}; l=${par##*:}
+    P=$(ffmpeg -framerate 24 -i gt_$mode/%04d.png -framerate 24 -i rife_$mode/%08d.png -frames:v 72 -lavfi "[0][1]psnr=stats_file=/tmp/p.txt" -f null - 2>&1 | grep -o "average:[0-9.a-z]*")
+  done
+  awk '{print $1,$6}' /tmp/p.txt | head -6 | tr '\n' ';' | sed 's/^/::notice title=rife::per-frame psnr first 6: /'; echo
+  ls rife_$mode | head -3; file rife_$mode/00000001.png rife_$mode/00000002.png gt_$mode/0001.png
+done
