@@ -1,0 +1,10 @@
+{
+ "grade": "bw",
+ "photos": [
+  {"id": "P01", "what": "Gandhi and marchers on the Salt March, March 1930", "kind": "photo", "commons": "File:Marche sel.jpg"},
+  {"id": "P02", "what": "Gandhi picking up salt at Dandi, April 1930", "kind": "photo", "commons": "File:Gandhi at Dandi, 5 April 1930.jpg"},
+  {"id": "P03", "what": "Sarojini Naidu receives Gandhi on the Salt March, 1930", "kind": "photo", "commons": "File:Sarojini Naidu receives Gandhi on the Salt March.jpg"},
+  {"id": "P04", "what": "Crowd on the Dandi March, 1930", "kind": "photo", "commons": "File:Salt Satyagraha.jpg"}
+ ],
+ "recreations": []
+}

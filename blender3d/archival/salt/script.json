@@ -1,0 +1,117 @@
+{
+ "title": "The Salt March",
+ "takes": [
+  {
+   "take": "T01_open",
+   "lines": [
+    {
+     "id": 1,
+     "text": "A pinch of salt shook an empire.",
+     "spoken": "A pinch of salt shook an empire.",
+     "hero": "see scene.py",
+     "typed": ""
+    },
+    {
+     "id": 2,
+     "text": "Why would anyone fight over salt?",
+     "spoken": "Why would anyone fight over salt?",
+     "hero": "see scene.py",
+     "typed": ""
+    }
+   ]
+  },
+  {
+   "take": "T02_law",
+   "lines": [
+    {
+     "id": 3,
+     "text": "Because British law said Indians could not make their own salt. They had to buy it from the government, with a tax on top.",
+     "spoken": "Because British law said Indians could not make their own salt. They had to buy it from the government, with a tax on top.",
+     "hero": "see scene.py",
+     "typed": ""
+    },
+    {
+     "id": 4,
+     "text": "And salt is not a luxury. Every family needs it, the poorest most of all.",
+     "spoken": "And salt is not a luxury. Every family needs it, the poorest most of all.",
+     "hero": "see scene.py",
+     "typed": ""
+    }
+   ]
+  },
+  {
+   "take": "T03_march",
+   "lines": [
+    {
+     "id": 5,
+     "text": "So on 12 March 1930, Gandhi left his ashram in Sabarmati, with 78 others.",
+     "spoken": "So on twelve March nineteen thirty, Gandhi left his ashram in Sabarmati, with seventy-eight others.",
+     "hero": "see scene.py",
+     "typed": ""
+    },
+    {
+     "id": 6,
+     "text": "Their goal was the sea at Dandi, about 240 miles away.",
+     "spoken": "Their goal was the sea at Dandi, about two hundred forty miles away.",
+     "hero": "see scene.py",
+     "typed": ""
+    },
+    {
+     "id": 7,
+     "text": "They walked for 24 days, and crowds joined them along the way.",
+     "spoken": "They walked for twenty-four days, and crowds joined them along the way.",
+     "hero": "see scene.py",
+     "typed": ""
+    }
+   ]
+  },
+  {
+   "take": "T04_beach",
+   "lines": [
+    {
+     "id": 8,
+     "text": "On the morning of 6 April, Gandhi bent down on the beach and picked up a lump of salty mud.",
+     "spoken": "On the morning of six April, Gandhi bent down on the beach and picked up a lump of salty mud.",
+     "hero": "see scene.py",
+     "typed": ""
+    },
+    {
+     "id": 9,
+     "text": "That small act broke the law, and the whole country understood the message.",
+     "spoken": "That small act broke the law, and the whole country understood the message.",
+     "hero": "see scene.py",
+     "typed": ""
+    }
+   ]
+  },
+  {
+   "take": "T05_close",
+   "lines": [
+    {
+     "id": 10,
+     "text": "Over the next months, more than 60,000 people were jailed for following his example.",
+     "spoken": "Over the next months, more than sixty thousand people were jailed for following his example.",
+     "hero": "see scene.py",
+     "typed": ""
+    },
+    {
+     "id": 11,
+     "text": "A tax nobody could escape became a protest everybody could join.",
+     "spoken": "A tax nobody could escape became a protest everybody could join.",
+     "hero": "see scene.py",
+     "typed": ""
+    },
+    {
+     "id": 12,
+     "text": "Quick quiz: how many people did Gandhi set out with? Comment your answer.",
+     "spoken": "Quick quiz: how many people did Gandhi set out with? Comment your answer.",
+     "hero": "see scene.py",
+     "typed": ""
+    }
+   ]
+  }
+ ],
+ "fact_notes": [
+  "Wikipedia Salt March, History.com: 12 Mar 1930, Gandhi + 78 others (79), about 240 miles, 24 days, salt picked 6 Apr 1930, 60,000+ jailed"
+ ]
+}

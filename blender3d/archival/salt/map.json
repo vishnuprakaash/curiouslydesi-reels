@@ -1,0 +1,11 @@
+{
+ "maps": [{
+  "name": "india",
+  "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson",
+  "projection": {"type": "equirect", "lon0": 79, "lat0": 22},
+  "keep": ["India"],
+  "neighbors": {"source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson",
+                "keep": ["Pakistan", "Nepal", "China", "Bangladesh", "Sri Lanka", "Bhutan", "Myanmar", "Afghanistan"], "dark": ["China", "Myanmar", "Afghanistan"], "clip": [58, 4, 100, 40]},
+  "places": {"Sabarmati Ashram": [23.0606, 72.5807], "Dandi": [20.8951, 72.8036]}
+ }]
+}
