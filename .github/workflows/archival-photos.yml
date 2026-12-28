@@ -16,7 +16,7 @@ jobs:
       - run: pip install -q pillow numpy
       - run: |
           mkdir -p tmp_archival/out
-          IFS='|' read -ra T < tmp_archival/run.txt
+          IFS='|' read -ra T < tmp_archival/run.txt || true
           python tmp_archival/probe.py "${T[@]}" | tee tmp_archival/out/probe.txt
       - run: |
           git config user.name "claude-test"; git config user.email "noreply@anthropic.com"
