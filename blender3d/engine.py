@@ -31,7 +31,7 @@ ap.add_argument("--keys", default="")
 ap.add_argument("--hide", default="", help="comma list of prop ids left out of the render (shotcheck.py: subject coverage = what changes when it is hidden)")
 ap.add_argument("--outname", default="bl", help="frames folder under --work (default bl)")
 ap.add_argument("--fps", type=int, default=24)
-ap.add_argument("--look", default="realistic", help="realistic (default, blender3d/realism.py) | plain")
+ap.add_argument("--look", default="realistic", help="realistic (default, blender3d/realism.py) | atmosphere (realistic + realism_atmosphere.py) | plain")
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 FPS = A.fps
 random.seed(7)
@@ -823,7 +823,8 @@ S.view_settings.view_transform = "Standard"
 S.view_settings.exposure = float(BL.get("exposure", -2.4))
 S.render.image_settings.file_format = "PNG"
 S.render.image_settings.compression = 15
-if A.look == "realistic":  # same look preset as the Chenab scene; the spec's own sun direction is kept
+LOOK_NAME = BL.get("look", A.look)  # spec `blender.look: "atmosphere"` opts one reel into the natural-atmosphere look (Dec 29 test); default unchanged
+if LOOK_NAME in ("realistic", "atmosphere"):  # same look preset as the Chenab scene; the spec's own sun direction is kept
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import realism, realism_scene
     import realism_engine
@@ -832,6 +833,9 @@ if A.look == "realistic":  # same look preset as the Chenab scene; the spec's ow
         PLACE.backdrop(S, bpy, y_u=1500.0, width_u=3900.0, z0=-150.0)
     realism_scene.camera(globals())
     realism_engine.enhance(globals())
+    if LOOK_NAME == "atmosphere":  # on top of the realistic look: exp depth haze, grade, wet surfaces, softer bloom. No fog volume: the camera moves through these scenes and a camera inside a volume renders black.
+        import realism_atmosphere
+        realism_atmosphere.apply(S, bpy, samples=A.samples, look={"volume": False, "world": False, "exposure": -1.0, "haze_k": 3.5, "haze_max": 0.6, "bloom_threshold": 3.0, "bloom_strength": 0.15, "contrast": 0.15, "wet": 0.3, **(BL.get("atmos") or {})})
 for _id in [x for x in A.hide.split(",") if x]:
     if _id in PROPS:
         for _o in [PROPS[_id][1], *PROPS[_id][1].children_recursive]:

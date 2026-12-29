@@ -49,7 +49,7 @@ def _world(S, A):
 def _wet(bpy, A):
     """Step 4: damp look. Lower roughness with noise, darker puddle patches, on ground and foliage."""
     for m in bpy.data.materials:
-        if not m.use_nodes or m.name in ("tail", "head"):
+        if not m.use_nodes or m.name in ("tail", "head") or m.name.startswith(("water", "lantern", "foam")):
             continue
         nt = m.node_tree
         b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
@@ -238,14 +238,16 @@ def apply(S, bpy, samples=24, look=None):
     A.update(look or {})
     import json, os
     A.update(json.loads(os.environ.get("ATMOS_LOOK", "{}")))
-    _world(S, A)
+    if A.get("world", True):  # False = keep the scene's own sky/HDRI and mist settings (engine and scene reels)
+        _world(S, A)
     _wet(bpy, A)
     if A["volume"] and S.camera is not None:
         try:
             _volume(S, bpy, A)
         except Exception as e:
             print("volume skipped:", e, flush=True)
-    S.cycles.max_bounces, S.cycles.diffuse_bounces, S.cycles.glossy_bounces = 6, 4, 4
+    if A.get("world", True):
+        S.cycles.max_bounces, S.cycles.diffuse_bounces, S.cycles.glossy_bounces = 6, 4, 4
     S.view_settings.view_transform = "AgX"
     try:
         S.view_settings.look = "AgX - Base Contrast"
