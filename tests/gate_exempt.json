@@ -5,5 +5,6 @@
  "assets-look-test.yml": "manual HDRI/texture look test on a sample spec, no delivery",
  "place-ref-test.yml": "manual real-place pack test on test specs, no delivery",
  "sample.yml": "style SAMPLE (make_mixed.py), sent to Telegram as a sample, never saved as reel-<date>, never posted",
- "atmosphere-test.yml": "manual natural-atmosphere look test on a procedural forest scene, Telegram sheet only, no reel"
+ "atmosphere-test.yml": "manual natural-atmosphere look test on a procedural forest scene, Telegram sheet only, no reel",
+ "backwater-test.yml": "manual backwater look test (instancing, water, wake, night) on a procedural scene, Telegram sheet only, no reel"
 }
