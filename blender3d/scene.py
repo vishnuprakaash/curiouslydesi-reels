@@ -554,7 +554,7 @@ S.view_settings.gamma = 1.0
 S.render.image_settings.file_format = "PNG"
 S.render.image_settings.compression = 15
 S.render.threads_mode = "AUTO"
-if A.look == "realistic":
+if A.look in ("realistic", "atmosphere"):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import realism
     realism.apply(S, bpy, samples=A.samples, look=PLACE.look() if PLACE else None)
@@ -562,6 +562,9 @@ if A.look == "realistic":
         PLACE.backdrop(S, bpy, flip=os.environ.get("PLACE_FLIP") == "1")
     import realism_scene
     realism_scene.enhance(globals())
+    if A.look == "atmosphere":  # opt-in natural-atmosphere layer (Dec 29 test), no fog volume because the camera moves
+        import realism_atmosphere
+        realism_atmosphere.apply(S, bpy, samples=A.samples, look={"volume": False, "world": False, "exposure": -1.0, "haze_k": 3.5, "haze_max": 0.6, "bloom_threshold": 3.0, "bloom_strength": 0.15, "contrast": 0.15, "wet": 0.3})
 
 out = os.path.join(A.work, "bl")
 os.makedirs(out, exist_ok=True)
