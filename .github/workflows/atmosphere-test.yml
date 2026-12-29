@@ -1,0 +1,60 @@
+name: Natural atmosphere look test (Blender)
+
+# Dec 29 2026 test, NOT part of the daily pipeline. Renders a small forest-track scene (blender3d/atmosphere_test.py) with the
+# current realism look and with the natural-atmosphere look (blender3d/realism_atmosphere.py), sends an old-vs-new sheet to Telegram.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-5yj581"]
+    paths: ["blender3d/atmosphere_run.txt"]
+
+permissions:
+  contents: read
+
+env:
+  REEL_GATE_EXEMPT: "manual natural-atmosphere look test on a procedural forest scene, Telegram sheet only, no reel"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Blender (bpy wheel) and libraries
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 > /dev/null
+          retry pip install -q bpy numpy pillow
+      - name: Render old and new look
+        run: |
+          for L in old new; do
+            python blender3d/atmosphere_test.py --out out/$L --look $L --res 720 --samples 32 --frames 0,1,2 2>&1 | grep -E "^frame|^done|skipped|Error|Traceback"
+          done
+          python - <<'PY'
+          from PIL import Image
+          r = [[Image.open(f"out/{l}/f_{i}.png").convert("RGB") for i in range(3)] for l in ("old", "new")]
+          w, h = r[0][0].size
+          s = Image.new("RGB", (w * 3 + 16, h * 2 + 8), "white")
+          for y in range(2):
+              for x in range(3):
+                  s.paste(r[y][x], (x * (w + 8), y * (h + 8)))
+          s = s.resize((s.width // 2, s.height // 2))
+          s.save("out/sheet.jpg", quality=88)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atmosphere-look
+          path: out
+      - name: Send the sheet to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          CID=$(python -c "import sys; sys.path.insert(0, 'pipeline'); import os, deliver; print(deliver.chat_id(os.environ['TELEGRAM_BOT_TOKEN'].strip()))")
+          curl -s -m 120 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendPhoto" -F chat_id="$CID" \
+            -F caption="Same forest-track scene, same geometry. Top: our current realistic look. Bottom: natural-atmosphere look (low sun in the haze, depth falloff, real fog volume with light shafts, wet ground, bloom, one grade). Test only, nothing posted." \
+            -F photo=@out/sheet.jpg | head -c 200
