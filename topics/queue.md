@@ -27,7 +27,7 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [x] 2026-12-23 [HOW] [OFFBEAT] How the British surveyors measured Everest from India, and Radhanath Sikdar's calculation | "The first man to calculate Everest's height was from Kolkata."
 - [ ] [DECODED] One Nation, One Grid: how India's power grid runs in sync | "A turbine in Assam and your fan in Chennai spin in sync."
 - [ ] [KNOW] 112, the single emergency number | "One number for police, fire and ambulance."
-- [ ] [KNOW] [OFFBEAT] The indelible election ink and the one Mysuru factory that makes it | "The ink on your finger comes from one factory in Mysuru."
+- [x] 2026-12-31 [KNOW] [OFFBEAT] The indelible election ink and the one Mysuru factory that makes it | "The ink on your finger comes from one factory in Mysuru."
 - [ ] [HISTGEO] Atal Tunnel and the new high-altitude tunnels: how they keep Ladakh and the borders connected all year | "This road used to close for six months every year."
 - [ ] [FAKE] Lonar crater lake, made by a meteorite | "A meteorite made a lake in Maharashtra."
 - [ ] [HISTGEO] [OFFBEAT] Lothal, one of the world's oldest dockyards, in Gujarat | "4,500 years ago, Gujarat had a dockyard."
