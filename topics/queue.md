@@ -20,7 +20,7 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [FAKE] Navapur station, split between Maharashtra and Gujarat | "At this station, the train stops in two states at once."
 - [x] 2026-12-14 [FAKE] [OFFBEAT] Kongthong, Meghalaya's "whistling village", where each person has a tune as a name | "In this village, your name is a song."
 - [x] 2026-12-26 [HOW] How FASTag and RFID work | "Your car pays the toll before you even see the booth."
-- [ ] [HISTGEO] Bombay given as a royal wedding dowry in 1661 | "Mumbai was once given away as a wedding gift."
+- [x] 2026-12-30 [HISTGEO] Bombay given as a royal wedding dowry in 1661 | "Mumbai was once given away as a wedding gift."
 - [x] 2026-12-25 [SCIENCE] [OFFBEAT] Why some Indian beaches glow blue at night (Noctiluca bioluminescence) | "Some nights, India's waves glow blue."
 - [ ] [DECODED] India's digital public infrastructure (Aadhaar, UPI, DigiLocker): why other countries are adopting it | "Why are other countries copying India's digital plumbing?"
 - [x] [SCIENCE] Why mustard seeds pop in tadka | "Every tadka has hundreds of tiny explosions in it."

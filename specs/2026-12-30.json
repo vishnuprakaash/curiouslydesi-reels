@@ -1,0 +1,926 @@
+{
+ "topic": "Bombay: part of Catherine of Braganza's 1661 dowry, leased to the East India Company in 1668 for £10 a year, and how it became Mumbai",
+ "title": "How Mumbai was once a wedding gift",
+ "hook": {
+  "style": "impossible",
+  "kicker": "MUMBAI WAS ONCE",
+  "big": "A GIFT",
+  "small": "A WEDDING GIFT",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "How did Mumbai end up as a wedding gift?",
+    "cover": "MUMBAI WAS GIVEN AWAY"
+   },
+   {
+    "style": "number",
+    "line": "Mumbai was once rented for ten pounds a year.",
+    "cover": "£10 A YEAR"
+   }
+  ]
+ },
+ "cover": {
+  "text": "MUMBAI WAS A DOWRY",
+  "highlight": "DOWRY",
+  "kicker": "WEDDING GIFT",
+  "scene_line": 3,
+  "at": 0.9
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Mumbai": "मुंबई"
+ },
+ "lines": [
+  "Mumbai was once a wedding gift.",
+  "So how did a dowry become the city of your bank, your shares and your films?",
+  "In {1661|sixteen sixty-one}, it was seven marshy islands, owned by Portugal.",
+  "Portugal wanted England on its side, so it offered the English king a bride, Catherine of Braganza.",
+  "Her dowry: two million coins, a port called Tangier, and those seven islands.",
+  "The wedding came in {1662|sixteen sixty-two}. But Portuguese officials in India kept refusing, and the islands only changed hands in {1665|sixteen sixty-five}.",
+  "Now the king owned islands months away by sea.",
+  "So in {1668|sixteen sixty-eight}, he leased them to the East India Company.",
+  "The rent? {£10|ten pounds} a year.",
+  "The Company built a port, and people poured in.",
+  "From about {10,000|ten thousand} people in {1661|sixteen sixty-one} to an estimated {60,000|sixty thousand} by {1675|sixteen seventy-five}.",
+  "Ships need docks, and docks need land. So the seven islands were slowly joined together.",
+  "By {1845|eighteen forty-five}, the seven were one island.",
+  "Today that city holds the Reserve Bank, the Bombay Stock Exchange and the NSE.",
+  "Next time you check a share price, remember: it trades in a city once rented for ten pounds a year.",
+  "Quick quiz: what yearly rent did the East India Company pay for Bombay? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 72.9,
+    "lat": 19.0,
+    "width": 8
+   },
+   "show": [
+    {
+     "icon": "🎁",
+     "label": "WEDDING GIFT",
+     "at": "gift"
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "place",
+     "name": "MUMBAI",
+     "lon": 72.83,
+     "lat": 18.95,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "Mumbai"
+    }
+   ]
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 72.9,
+    "lat": 19.0,
+    "width": 6
+   },
+   "headline": {
+    "text": "A DOWRY",
+    "sub": "NOW A CITY",
+    "color": "saffron",
+    "at": "dowry"
+   },
+   "show": [
+    {
+     "icon": "🏦",
+     "label": "YOUR BANK",
+     "at": "bank"
+    },
+    {
+     "icon": "📈",
+     "label": "SHARES",
+     "at": "shares"
+    },
+    {
+     "icon": "🎬",
+     "label": "FILMS",
+     "at": "films"
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "place",
+     "name": "MUMBAI",
+     "lon": 72.83,
+     "lat": 18.95,
+     "color": "saffron",
+     "side": "r",
+     "at": "dowry"
+    }
+   ]
+  },
+  {
+   "from_line": 2,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      9,
+      19
+     ],
+     [
+      13,
+      19
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      26,
+      8
+     ],
+     [
+      29,
+      18
+     ],
+     [
+      33,
+      18
+     ],
+     [
+      36,
+      8
+     ],
+     [
+      46,
+      8
+     ],
+     [
+      49,
+      20
+     ],
+     [
+      53,
+      20
+     ],
+     [
+      56,
+      8
+     ],
+     [
+      66,
+      8
+     ],
+     [
+      69,
+      17
+     ],
+     [
+      73,
+      17
+     ],
+     [
+      76,
+      8
+     ],
+     [
+      100,
+      8
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 100,
+      "level": 14
+     },
+     {
+      "type": "palm",
+      "x": 11,
+      "at": "seven"
+     },
+     {
+      "type": "palm",
+      "x": 31,
+      "at": "seven"
+     },
+     {
+      "type": "palm",
+      "x": 51,
+      "at": "seven"
+     },
+     {
+      "type": "palm",
+      "x": 71,
+      "at": "seven"
+     },
+     {
+      "type": "boat",
+      "x": 84,
+      "to_x": 62,
+      "at": "marshy"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 14,
+     "zoom": 1
+    }
+   }
+  },
+  {
+   "from_line": 3,
+   "studio": {
+    "kind": "cutout",
+    "time": "day",
+    "backdrop": "sea",
+    "year": "1661",
+    "year_at": "sixteen",
+    "props": [
+     {
+      "kind": "fort",
+      "x": 18,
+      "scale": 1,
+      "at": "Portugal"
+     }
+    ],
+    "people": [
+     {
+      "pose": "stand",
+      "x": 40,
+      "scale": 1.1,
+      "at": "king",
+      "label": "ENGLISH KING"
+     },
+     {
+      "pose": "stand",
+      "x": 70,
+      "scale": 1.1,
+      "at": "bride",
+      "label": "CATHERINE"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "🪙",
+     "label": "2 MILLION COINS",
+     "at": "coins"
+    },
+    {
+     "icon": "⚓",
+     "label": "TANGIER",
+     "at": "Tangier"
+    },
+    {
+     "icon": "🏝️",
+     "label": "7 ISLANDS",
+     "at": "islands",
+     "count": 7
+    }
+   ],
+   "show_y": 900
+  },
+  {
+   "from_line": 5,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "1662",
+      "label": "WEDDING",
+      "icon": "💍",
+      "at": "wedding",
+      "color": "saffron"
+     },
+     {
+      "year": "1665",
+      "label": "BOMBAY HANDED OVER",
+      "icon": "📜",
+      "at": "changed",
+      "color": "teal"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 6,
+   "camera": {
+    "lon": 38,
+    "lat": 35,
+    "width": 120
+   },
+   "show": [
+    {
+     "icon": "👑",
+     "label": "THE KING",
+     "at": "king"
+    },
+    {
+     "icon": "🚢",
+     "label": "MONTHS BY SEA",
+     "at": "months"
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "place",
+     "name": "LONDON",
+     "lon": -0.12,
+     "lat": 51.5,
+     "color": "white",
+     "side": "r",
+     "at": "king"
+    },
+    {
+     "type": "place",
+     "name": "BOMBAY",
+     "lon": 72.83,
+     "lat": 18.95,
+     "color": "saffron",
+     "side": "l",
+     "at": "islands"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       -0.12,
+       51.5
+      ],
+      [
+       -9.0,
+       38.7
+      ],
+      [
+       18.5,
+       -34.3
+      ],
+      [
+       72.83,
+       18.95
+      ]
+     ],
+     "color": "gold",
+     "label": "MONTHS BY SEA",
+     "curved": true,
+     "at": "months"
+    }
+   ]
+  },
+  {
+   "from_line": 7,
+   "studio": {
+    "kind": "flow",
+    "from_color": "gold",
+    "to_color": "teal",
+    "stages": [
+     {
+      "icon": "👑",
+      "label": "KING CHARLES II",
+      "at": "he"
+     },
+     {
+      "icon": "📜",
+      "label": "LEASE, 1668",
+      "at": "leased"
+     },
+     {
+      "icon": "🚢",
+      "label": "EAST INDIA COMPANY",
+      "at": "Company"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 8,
+   "studio": {
+    "kind": "chart",
+    "type": "count",
+    "value": 10,
+    "display": "10",
+    "prefix": "£",
+    "suffix": "",
+    "label": "RENT A YEAR",
+    "count_at": "ten"
+   }
+  },
+  {
+   "from_line": 9,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      10
+     ],
+     [
+      30,
+      10
+     ],
+     [
+      36,
+      24
+     ],
+     [
+      100,
+      24
+     ]
+    ],
+    "elements": [
+     {
+      "type": "water",
+      "kind": "sea",
+      "x0": 0,
+      "x1": 32,
+      "level": 20
+     },
+     {
+      "type": "house",
+      "x": 50,
+      "at": "port",
+      "label": "PORT TOWN"
+     },
+     {
+      "type": "house",
+      "x": 66,
+      "at": "built"
+     },
+     {
+      "type": "palm",
+      "x": 82
+     },
+     {
+      "type": "boat",
+      "x": 12,
+      "to_x": 26,
+      "at": "port"
+     },
+     {
+      "type": "person",
+      "kind": "villager",
+      "x": 96,
+      "count": 5,
+      "spacing": 4,
+      "to_x": 56,
+      "secs": 3,
+      "at": "people",
+      "label": "NEW PEOPLE"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "chart",
+    "type": "picto",
+    "items": [
+     {
+      "icon": "🧑",
+      "display": "≈ 10,000",
+      "label": "1661",
+      "n": 1,
+      "at": "ten"
+     },
+     {
+      "icon": "🧑",
+      "display": "≈ 60,000",
+      "label": "1675",
+      "n": 6,
+      "at": "sixty"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 11,
+   "studio": {
+    "kind": "wipe",
+    "at": "docks",
+    "before_label": "1661",
+    "after_label": "1845",
+    "before": {
+     "kind": "iso",
+     "grid": [
+      "SSSSSSSS",
+      "SSLSSLSS",
+      "SSSSSSSS",
+      "SLSSLSSS",
+      "SSSSSSLS",
+      "SSLSSSSS",
+      "SSSSSSSS"
+     ]
+    },
+    "after": {
+     "kind": "iso",
+     "grid": [
+      "SSSSSSSS",
+      "SSLLLLSS",
+      "SSLLLLSS",
+      "SSLLLLSS",
+      "SSLLLLSS",
+      "SSSLLSSS",
+      "SSSSSSSS"
+     ]
+    }
+   },
+   "show": [
+    {
+     "icon": "🚢",
+     "label": "SHIPS",
+     "at": "Ships"
+    }
+   ],
+   "show_y": 900
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 72.85,
+    "lat": 18.99,
+    "width": 0.22
+   },
+   "show": [
+    {
+     "icon": "🏦",
+     "label": "RESERVE BANK",
+     "at": "Reserve"
+    },
+    {
+     "icon": "📈",
+     "label": "STOCK EXCHANGES",
+     "at": "Exchange"
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "place",
+     "name": "RBI",
+     "lon": 72.8353,
+     "lat": 18.9322,
+     "color": "saffron",
+     "side": "l",
+     "pulse": true,
+     "at": "Reserve"
+    },
+    {
+     "type": "place",
+     "name": "BSE",
+     "lon": 72.8333,
+     "lat": 18.93,
+     "color": "teal",
+     "side": "r",
+     "pulse": true,
+     "at": "Bombay"
+    },
+    {
+     "type": "place",
+     "name": "NSE",
+     "lon": 72.8636,
+     "lat": 19.0603,
+     "color": "gold",
+     "side": "r",
+     "pulse": true,
+     "at": "NSE"
+    }
+   ]
+  },
+  {
+   "from_line": 14,
+   "camera": {
+    "lon": 72.85,
+    "lat": 19.0,
+    "width": 6
+   },
+   "hero": "ten",
+   "show": [
+    {
+     "icon": "💰",
+     "label": "SHARE PRICE",
+     "at": "price"
+    }
+   ],
+   "show_y": 900,
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "📜",
+     "title": "1668",
+     "value": "£10 A YEAR"
+    },
+    "right": {
+     "icon": "📈",
+     "title": "TODAY",
+     "value": "FINANCIAL CAPITAL"
+    },
+    "at_right": "city"
+   }
+  },
+  {
+   "from_line": 15,
+   "camera": {
+    "lon": 72.85,
+    "lat": 19.0,
+    "width": 10
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "What yearly rent did the East India Company pay for Bombay in 1668?",
+  "options": [
+   "£10",
+   "£100",
+   "£1,000"
+  ],
+  "answer": 0
+ },
+ "caption": "Mumbai was once part of a royal wedding dowry. Portugal gave Bombay to England's King Charles II with Catherine of Braganza, and in 1668 he leased it to the East India Company for just £10 a year. How much would you have paid?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Mumbai",
+  "#Bombay",
+  "#IndianHistory",
+  "#DesiFacts"
+ ],
+ "relevance": {
+  "kind": "evergreen",
+  "why": "Mumbai's banks, exchanges and films reach people daily; a surprising origin story is shareable any week"
+ },
+ "length": "long",
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "Mumbai",
+    "wedding gift"
+   ],
+   "shows": "satellite map zoomed on Mumbai with a pulsing MUMBAI dot and a gift pictogram",
+   "why": "the point is the place: the opening lands on Mumbai on the satellite map"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "dowry",
+    "city",
+    "bank",
+    "shares",
+    "films"
+   ],
+   "shows": "same satellite map; headline A DOWRY / NOW A CITY and pictograms of a bank, a rising share chart and a film clapper on their words",
+   "why": "hook follow-up: the three everyday things the viewer uses are drawn the moment they are named"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "seven islands",
+    "marshy",
+    "Portugal",
+    "sea"
+   ],
+   "shows": "diorama: sea cross-section with four palm-topped islands rising out of it and a small boat sailing between them",
+   "why": "a physical place: islands in the sea, which a diorama draws better than a map label"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "Portugal",
+    "king",
+    "bride",
+    "Catherine"
+   ],
+   "shows": "cutout: a fort (Portugal), an English king and a bride (CATHERINE) stand under the tag 1661",
+   "why": "who is involved: two people and a fort, as paper cutouts"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "dowry",
+    "coins",
+    "Tangier",
+    "islands"
+   ],
+   "shows": "same cutout scene: pictograms for 2 million coins, the port Tangier (anchor) and 7 islands pop in on their words",
+   "why": "the three parts of the dowry named one by one, each drawn on its word"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "wedding",
+    "handover",
+    "years"
+   ],
+   "shows": "timeline: 1662 WEDDING, then 1665 ISLANDS HANDED OVER",
+   "why": "a claim about time: the gap between the wedding and the handover"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "king",
+    "islands",
+    "sea",
+    "months"
+   ],
+   "shows": "satellite map of the world: London and Bombay dots, a curved route round Africa labelled MONTHS BY SEA, plus king and ship pictograms",
+   "why": "how far: the distance is the point, so the world map with the sea route"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "king",
+    "lease",
+    "East India Company"
+   ],
+   "shows": "flow: crown (KING CHARLES II) to scroll (LEASE, 1668) to ship (EAST INDIA COMPANY)",
+   "why": "a handover in three steps, which a flow shows in order"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "rent",
+    "pounds"
+   ],
+   "shows": "chart count: a big £10 counting up, label RENT A YEAR",
+   "why": "one number that should land"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "Company",
+    "port",
+    "people",
+    "houses"
+   ],
+   "shows": "diorama: sea on the left, houses and a palm on the shore, a boat arriving at the port and a row of villagers walking in",
+   "why": "what changes: an empty shore fills with a port town and people"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "people",
+    "population",
+    "1661",
+    "1675"
+   ],
+   "shows": "chart picto: one person icon labelled 1661 (10,000) beside a row of six labelled 1675 (60,000)",
+   "why": "an amount of people, drawn as people, six times as many"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "ships",
+    "docks",
+    "land",
+    "islands",
+    "joined"
+   ],
+   "shows": "wipe: seven separate islands in 1661 swept into one joined landmass, with a ship pictogram on 'Ships'",
+   "why": "what changes: a before and after of the same islands"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "seven",
+    "one island",
+    "1845"
+   ],
+   "shows": "same wipe, after side: one joined island labelled 1845",
+   "why": "the result of the joining, same scene"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "city",
+    "Reserve Bank",
+    "Stock Exchange",
+    "NSE"
+   ],
+   "shows": "satellite map close up of Mumbai with dots for the RBI, BSE and NSE, and bank and exchange pictograms",
+   "why": "where the institutions sit: the place is the point"
+  },
+  {
+   "line": 14,
+   "nouns": [
+    "share price",
+    "city",
+    "rent",
+    "ten pounds"
+   ],
+   "shows": "compare card: 1668 £10 A YEAR against TODAY FINANCIAL CAPITAL, and a money pictogram on 'price'",
+   "why": "echoes the hook: the two ends of the story side by side"
+  },
+  {
+   "line": 15,
+   "nouns": [
+    "quiz",
+    "rent"
+   ],
+   "shows": "quiz card with the question and three options",
+   "why": "the closing quiz, as every reel"
+  }
+ ],
+ "_visual_brief": [
+  {
+   "line": 2,
+   "question": "what did Bombay look like before the city?",
+   "visual": "diorama of seven small islands in the sea",
+   "done": true
+  },
+  {
+   "line": 4,
+   "question": "what exactly was in the dowry?",
+   "visual": "coins, Tangier and islands pictograms beside the couple",
+   "done": true
+  },
+  {
+   "line": 6,
+   "question": "how far away was Bombay from the king?",
+   "visual": "world map with the long sea route from London",
+   "done": true
+  },
+  {
+   "line": 8,
+   "question": "how small was the rent?",
+   "visual": "a big £10 counter, then the compare card against today",
+   "done": true
+  },
+  {
+   "line": 10,
+   "question": "how many people came?",
+   "visual": "picto: one person (1661) against six (1675)",
+   "done": true
+  },
+  {
+   "line": 11,
+   "question": "what changed on the ground?",
+   "visual": "before and after wipe: seven islands become one",
+   "done": true
+  },
+  {
+   "line": 13,
+   "question": "where do the bank and the exchanges sit?",
+   "visual": "close satellite map of Mumbai with RBI, BSE and NSE dots",
+   "done": true
+  }
+ ],
+ "sources": [
+  {
+   "claim": "1661 marriage treaty (23 June 1661): dowry with Bombay, Tangier and two million crowns; 1665 handover; 1668 lease to the East India Company for £10 a year; seven islands joined by 1845",
+   "title": "History of Bombay under British rule (1661-1947), Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_Bombay_under_British_rule_(1661%E2%80%931947)"
+  },
+  {
+   "claim": "Portugal cedes Bombay: treaty 23 June 1661, dowry, 1665 transfer after years of Portuguese resistance, 1668 lease for ten pounds a year plus a loan",
+   "title": "Portugal Cedes Bombay to the English, EBSCO Research Starters",
+   "url": "https://www.ebsco.com/research-starters/history/portugal-cedes-bombay-english"
+  },
+  {
+   "claim": "Charles II married Catherine of Braganza in May 1662; Bombay was part of her dowry",
+   "title": "Charles II, Catherine of Braganza and Bombay, Royal Collection Trust",
+   "url": "https://www.rct.uk/charles-ii-catherine-of-braganza-and-bombay"
+  },
+  {
+   "claim": "Seven islands (Colaba, Old Woman's Island, Bombay, Mazagaon, Parel, Worli, Mahim) joined into one by 1845; 1668 lease at £10 a year",
+   "title": "Seven Islands of Bombay, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Seven_Islands_of_Bombay"
+  },
+  {
+   "claim": "Royal Charter of 27 March 1668: Bombay passes from the Crown to the East India Company at £10 a year",
+   "title": "Royal Charter of 27 March 1668, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Royal_Charter_of_27_March_1668"
+  },
+  {
+   "claim": "Population estimated at 10,000 in 1661 and 60,000 in 1675, rent payable each 30 September",
+   "title": "The Seventeenth Century, Bombay history, TIFR",
+   "url": "https://theory.tifr.res.in/bombay/history/c17.html"
+  },
+  {
+   "claim": "Mumbai is India's financial capital and houses the Reserve Bank of India, the BSE and the NSE",
+   "title": "Mumbai, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mumbai"
+  }
+ ],
+ "_fact_check_notes": "Checked in 6 sources (Wikipedia 'History of Bombay under British rule', EBSCO 'Portugal Cedes Bombay', Royal Collection Trust, Wikipedia 'Seven Islands of Bombay' and 'Royal Charter of 27 March 1668', TIFR Bombay history, Wikipedia 'Mumbai'). Scores: uncommon 3 (the dowry is known to historians, few viewers know the £10 rent), curiosity 5, touches your life 4 (banks, shares and films all run from Mumbai), visual 4, verifiable 5, shareable 5 (counts double). Picked because the last reel was KNOW and the queue's other non-KNOW lines were blocked by the fortnight rules (railways/Navapur, bridges, toll, kitchen science, PIN); HISTGEO last used Dec 23 on a different place and theme. No scouting run this morning (the midnight task did not write a script, so this was written at 7:30 AM IST). Facts: treaty 23 June 1661 (Wikipedia, EBSCO); wedding May 1662 (RCT); handover 1665 (Wikipedia gives 18 Jan, EBSCO 18 Feb, so only the year is spoken); lease 27 March 1668 (charter), £10 a year (4 sources); the loan to the king (about £50,000 at 6%, Wikipedia) is NOT spoken; population 10,000 to 60,000 is TIFR's estimate and is said as an estimate; 'seven were one island by 1845' per Wikipedia (the Hornby Vellard dates conflict, so no project dates are given). Dowry: Bombay, Tangier and two million crowns (Wikipedia, EBSCO). 'Portugal wanted England on its side' is EBSCO's reading (a counterweight to Dutch power). 'Months away by sea' is general voyage knowledge, not a figure. RBI, BSE and NSE are in Mumbai (Wikipedia 'Mumbai'); NSE sits at BKC, not on the old island, so the line says 'that city'. Map dots: RBI Fort, BSE Dalal Street, NSE BKC, approximate coordinates. Left out on purpose: the `film` and `blender` blocks (a 1660s story with no real physical set to build, and the Dec 29 PIN reel shipped the same way), so the route is `old`. Scene kinds that would have shown it better: a 17th-century harbour with a big sailing ship, and a seven-island reclamation animation on the real coastline. Judged, not measured: hook strength (impossible style, six words), whether the iso wipe reads as 'islands joined', cover appeal."
+}
