@@ -3,7 +3,8 @@
 set -eu
 sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
 cd reel
-read W H FPS < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0:s=' ' reel.mp4 | awk '{split($3,a,"/");print $1,$2,a[1]/a[2]}')
+IFS=, read W H R < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 reel.mp4)
+FPS=$(python3 -c "a,b=('$R'.split('/')+['1'])[:2];print(round(int(a)/int(b),3))")
 echo "reel $W x $H @ $FPS"
 S=65.8; L=6
 ffmpeg -hide_banner -loglevel error -y -i reel.mp4 -i ../cpp3d-test/mumbai-night-cutaway.mp4 -filter_complex \
