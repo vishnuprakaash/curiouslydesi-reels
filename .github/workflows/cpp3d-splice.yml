@@ -15,6 +15,16 @@ jobs:
           mkdir -p reel && cd reel
           gh api repos/${{ github.repository }}/actions/artifacts/18202449045/zip > a.zip
           unzip -o -q a.zip && ls -laR . | head -40
-          for f in $(find . -name '*.mp4'); do echo $f; ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact $f; done
-          find . -name '*.json' | head; 
-          cat $(find . -iname '*timing*.json' | head -1) | head -c 3000
+          python3 - <<'PY'
+import json
+d=json.load(open('timing.json'))
+print(type(d), list(d.keys()) if isinstance(d,dict) else len(d))
+def show(x,depth=0):
+    if isinstance(x,dict):
+        for k,v in x.items():
+            if isinstance(v,(list,dict)): print(' '*depth+k, type(v).__name__, len(v)); 
+            else: print(' '*depth+k, v)
+show(d)
+for k,v in (d.items() if isinstance(d,dict) else []):
+    if isinstance(v,list): print(k, json.dumps(v[-8:])[:1500])
+PY
