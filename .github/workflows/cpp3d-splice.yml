@@ -1,0 +1,20 @@
+# One-off test: drop the C++ 3D cutaway into the Dec 30 reel and send it to Telegram. Nothing is posted.
+name: cpp3d-splice
+on:
+  push:
+    paths: ["cpp3d-test/splice.txt"]
+jobs:
+  splice:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the reel artifact
+        run: |
+          mkdir -p reel && cd reel
+          gh api repos/${{ github.repository }}/actions/artifacts/18202449045/zip > a.zip
+          unzip -o -q a.zip && ls -laR . | head -40
+          for f in $(find . -name '*.mp4'); do echo $f; ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact $f; done
+          find . -name '*.json' | head; 
+          cat $(find . -iname '*timing*.json' | head -1) | head -c 3000
