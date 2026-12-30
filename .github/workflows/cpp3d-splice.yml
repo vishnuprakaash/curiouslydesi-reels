@@ -15,4 +15,13 @@ jobs:
           mkdir -p reel && cd reel
           gh api repos/${{ github.repository }}/actions/artifacts/18202449045/zip > a.zip
           unzip -o -q a.zip && ls -laR . | head -40
-          python3 ../cpp3d-test/inspect.py timing.json
+      - name: Splice the cutaway into the reel
+        run: bash cpp3d-test/splice.sh
+      - name: Send to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          CHAT=$(cat topics/telegram_chat.txt)
+          curl -sS --fail -X POST "https://api.telegram.org/bot$TOKEN/sendVideo" -F chat_id="$CHAT" \
+            -F video=@reel-cutaway-test.mp4 -F supports_streaming=true \
+            --form-string caption="Test: the Dec 30 Mumbai reel with a 6 s C++ 3D rainy-night cutaway on 'Today that city holds the Reserve Bank, the Stock Exchange and the NSE' (65.8 s). Only the picture is swapped, the voice is untouched. Not posted." | head -c 200
