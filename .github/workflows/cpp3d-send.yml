@@ -1,0 +1,18 @@
+# One-off: send the C++ 3D style test clip (Kolkata tram, adapted from cpp-3d-styles #503) to Telegram. Test only.
+name: cpp3d-send
+on:
+  push:
+    paths: ["cpp3d-test/send.txt"]
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -sS --fail -X POST "https://api.telegram.org/bot$TOKEN/sendVideo" -F chat_id="$CHAT" \
+            -F video=@cpp3d-test/kolkata-tram-cpp.mp4 -F supports_streaming=true \
+            --form-string caption="C++ 3D test (cpp-3d-styles #503 adapted): rainy Kolkata night, tram 24 Esplanade. 6 s, 1024x576, silent. Rendered on 4 CPU cores in about 8 min. Test only, not posted."
