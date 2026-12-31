@@ -22,9 +22,10 @@ def limb(cv,piv,ang,L,w,col,hand=None,foot=None):
     if hand: cv.ell(e[0],e[1],w*0.62,w*0.62,hand)
     return e
 
-def draw(R,t):
-    """t in seconds. R = role dict."""
-    cv=Cv(); p=t*2*math.pi/0.9; sw=math.sin(p); bob=abs(math.sin(p))*7
+def draw(R,t,pose='walk'):
+    """t in seconds. R = role dict. pose: walk | talk | point (standing, props lowered)."""
+    cv=Cv(); p=t*2*math.pi/0.9; walk=pose=='walk'
+    sw=math.sin(p) if walk else 0.12*math.sin(t*1.7); bob=abs(math.sin(p))*7 if walk else 2*math.sin(t*2.2)
     cx=W/2; hip=(cx,520-bob); sh=(cx,330-bob)
     skin=R['skin']; ol=R.get('outline')
     # --- back layers (cape/mantle)
@@ -68,6 +69,7 @@ def draw(R,t):
         for sx in (-1,1): cv.d.ellipse([S(hd[0]+sx*27-20),S(hd[1]-14),S(hd[0]+sx*27+20),S(hd[1]+20)],outline=hx('#222222'),width=S(5))
         cv.line((hd[0]-7,hd[1]),(hd[0]+7,hd[1]),5,'#222222')
     if R.get('beard'): cv.poly([(hd[0]-54,hd[1]+8),(hd[0]-30,hd[1]+50),(hd[0]+30,hd[1]+50),(hd[0]+54,hd[1]+8),(hd[0]+48,hd[1]+66),(hd[0],hd[1]+104),(hd[0]-48,hd[1]+66)],R['beard']); cv.ell(hd[0],hd[1]+40,15,5,'#8a3b2b'); cv.ell(hd[0],hd[1]+28,30,24,skin)
+    elif pose=='talk': cv.ell(hd[0],hd[1]+46,13,6+10*max(0,math.sin(t*11)),'#5a1d17')
     else: cv.d.arc([S(hd[0]-20),S(hd[1]+36),S(hd[0]+20),S(hd[1]+62)],10,170,fill=hx('#7a2f24'),width=S(5))
     if R.get('mustache'): 
         for sx in (-1,1): cv.ell(hd[0]+sx*20,hd[1]+34,24,8,R['mustache'])
@@ -90,7 +92,9 @@ def draw(R,t):
     elif hg=='hijab': pass
     # --- front arm + props
     fa=(sh[0]+62,sh[1]+10)
-    if R.get('prop')=='sceptre':
+    if pose=='talk': limb(cv,fa,62+12*math.sin(t*6),150,34,R['sleeve'],hand=skin)
+    elif pose=='point': limb(cv,fa,88,155,34,R['sleeve'],hand=skin)
+    elif R.get('prop')=='sceptre':
         e=limb(cv,fa,28+sw*5,140,34,R['sleeve'],hand=skin); cv.line((e[0]-2,e[1]+70),(e[0]+4,e[1]-200),9,R['gold']); cv.ell(e[0]+4,e[1]-212,18,18,R['gold']); cv.ell(e[0]+4,e[1]-212,8,8,R['velvet'])
     elif R.get('prop')=='hoe':
         e=limb(cv,fa,26+sw*4,138,34,R['sleeve'],hand=skin); cv.line((e[0]-20,e[1]+90),(e[0]+22,e[1]-200),9,'#6b4a2a'); cv.poly([(e[0]+18,e[1]-200),(e[0]+78,e[1]-186),(e[0]+62,e[1]-158),(e[0]+22,e[1]-174)],'#9aa0a6')
