@@ -124,7 +124,7 @@ jobs:
           REEL_SPEAKER: Mary
           REEL_ENGINE: gemini
           GEMINI_VOICE: Charon
-          GEMINI_STYLE: "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal"
+          GEMINI_STYLE: "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal. Speak with a natural Indian English accent, and pronounce Indian place names exactly as local people do."
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           mkdir -p out/$NAME
@@ -526,7 +526,7 @@ jobs:
           # falls back to indic automatically if Gemini fails). GEMINI_VOICE = the picked Gemini voice.
           REEL_ENGINE: gemini
           GEMINI_VOICE: Charon
-          GEMINI_STYLE: "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal"
+          GEMINI_STYLE: "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal. Speak with a natural Indian English accent, and pronounce Indian place names exactly as local people do."
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           REEL_NO_FILM: ${{ needs.plan.outputs.route == 'mixed' && '1' || '' }}
         run: |
