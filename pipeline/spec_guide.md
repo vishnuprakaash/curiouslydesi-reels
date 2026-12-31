@@ -306,8 +306,11 @@ widest water), `bubbles` (oxygen rising, label), `solar` (a solar panel). Use th
 that lives, grows or breathes in water; never a `boat` for fish.
 People and goods (Dec 20): `hedge` (a living green thorn hedge from `x0` to `x1`, `height`, grows
 up on `at`; `cactus: false` drops the prickly-pear paddles; NEVER draw a hedge as a mud `wall`),
-`person` (`kind`: guard (turban + lathi) / traveller (head bundle) / villager, `count` 1-8 in a row,
-`spacing`, `to_x` + `secs` to walk), `cart` (bullock cart rolling from `x` to `to_x` over `secs`;
+`person` (`kind`: guard (turban + lathi) / traveller (head bundle) / villager, or a **role character**
+(Dec 31): `mughal` (Mughal emperor), `british_king` (Georgian king), `farmer`, `doctor`; `pose`: stand / talk / point,
+walking when `to_x` is set; `count` 1-8 in a row, `spacing`, `to_x` + `secs` to walk). **Whoever is on screen must look like
+their role**: a king gets a crown, a farmer a pagri and hoe, a doctor a white coat; never a generic villager for a named person
+(new roles: add them to `studio/src/scenes/Roles.tsx`), `cart` (bullock cart rolling from `x` to `to_x` over `secs`;
 `load`: "salt" or "sacks"), `salt` (`kind`: "pile" (white sparkling heap) or "sacks" with `count`).
 Points may go below the ground line (y below the lowest ground): the picture fits them in. Every element takes `at` (appears on that spoken word) and most take `label`
 and `color`. Ground and water are drawn in cross-section, so underground things (aquifers, tunnels,
