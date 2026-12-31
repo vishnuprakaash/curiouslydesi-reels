@@ -624,6 +624,8 @@ KINDS["person"] = p_person
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import props_extra  # matka, vapour, rain, jug, spoon, sun
 props_extra.register(globals())
+import props_hsr  # viaduct, bullet, cow, tunnel, fields (Dec 31 fast-cut test)
+props_hsr.register(globals())
 
 
 def walk_person(arm, t0, t1, speed_cycle=0.55):
@@ -799,6 +801,26 @@ for i, sh in enumerate(shots):
         if frac == 1.0 and i + 1 < len(shots):  # hold the end pose, then the next shot's first key is a cut
             pass
 
+
+# ---------------------------------------------------------------- pins: screen position of labelled objects per frame
+# spec blender.pins: [{"id", "prop": prop id | "point": [x,y,z], "offset": [x,y,z], "text"}]; written as pins_<start>.json
+# ({frame: {id: [u, v, in_front]}}, u/v 0..1 from the top-left) and drawn by compose.py as pill labels with a leader line.
+PIN_LOG = {}
+
+
+def pin_positions():
+    from bpy_extras.object_utils import world_to_camera_view
+    out = {}
+    for pn in BL.get("pins", []):
+        if pn.get("prop") in PROPS:
+            c = Vector(PROPS[pn["prop"]][1].matrix_world.translation)
+        else:
+            c = Vector(pn["point"])
+        c = c + Vector(pn.get("offset", [0, 0, 0]))
+        v = world_to_camera_view(S, cam, c)
+        out[pn["id"]] = [round(v.x, 4), round(1 - v.y, 4), 1 if v.z > 0 else 0]
+    return out
+
 # ---------------------------------------------------------------- render
 S.render.engine = "CYCLES"
 S.cycles.device = "CPU"
@@ -859,3 +881,7 @@ else:
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
         print(f"frame {f}: {time.time() - t0:.1f}s", flush=True)
+        if BL.get("pins"):
+            PIN_LOG[f] = pin_positions()
+    if BL.get("pins"):
+        json.dump(PIN_LOG, open(os.path.join(A.work, f"pins_{A.start:05d}.json"), "w"))

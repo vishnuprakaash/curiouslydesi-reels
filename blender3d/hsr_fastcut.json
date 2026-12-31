@@ -1,0 +1,1455 @@
+{
+ "topic": "Why India's bullet train mostly runs on stilts",
+ "title": "India's bullet train runs in the sky",
+ "hook": {
+  "style": "statement",
+  "kicker": "BULLET TRAIN",
+  "big": "IN THE SKY",
+  "small": ""
+ },
+ "music": "docu-pluck",
+ "lines": [
+  "India's bullet train mostly runs in the sky.",
+  "Why? About nine in ten kilometres of track are lifted high above the ground.",
+  "The line runs from Mumbai to Ahmedabad: {508 km|five hundred and eight kilometres}, with {12|twelve} stations.",
+  "Fields, roads and rivers pass underneath, so a cow wandering below never meets a train.",
+  "Above, trains will run at {320 km/h|three hundred and twenty kilometres an hour}.",
+  "Tall walls on both sides cut the noise for the homes nearby.",
+  "Rivers are crossed on {24|twenty four} bridges, and {28|twenty eight} steel bridges span roads and railways.",
+  "Near Mumbai, the track dives into a {21 km|twenty one kilometre} tunnel.",
+  "{Seven|Seven} kilometres of it run under Thane Creek, beneath the sea.",
+  "With limited stops, the trip should take about {2 hours 7 minutes|two hours seven minutes}.",
+  "The whole project is budgeted at {1.08 lakh crore|one point zero eight lakh crore} rupees.",
+  "Quick quiz: how long is the tunnel under Thane Creek? Comment your answer, and take today's quiz on {DailyQuiz.in|Daily Quiz dot in}."
+ ],
+ "say": {
+  "Mumbai": "मुंबई",
+  "Ahmedabad": "અમદાવાદ",
+  "Thane": "ठाणे"
+ },
+ "caption": "India's Mumbai to Ahmedabad bullet train runs about 90% on elevated track. The 508 km line has 12 stations, a 21 km tunnel with 7 km under Thane Creek, and noise barriers on both sides. Comment your answer: how long is the tunnel under Thane Creek?",
+ "hashtags": [
+  "#BulletTrain",
+  "#IndianRailways",
+  "#Mumbai",
+  "#Ahmedabad",
+  "#CuriouslyDesi"
+ ],
+ "sources": [
+  {
+   "title": "NHSRCL: project overview",
+   "url": "https://nhsrcl.in/en/project/project-overview"
+  },
+  {
+   "title": "NHSRCL: FAQs",
+   "url": "https://www.nhsrcl.in/en/faqs"
+  }
+ ],
+ "quiz": {
+  "question": "How long is the tunnel under Thane Creek?",
+  "options": [
+   "3 km",
+   "7 km",
+   "21 km"
+  ],
+  "answer": 1
+ },
+ "scenes": [
+  {
+   "from_line": 0
+  }
+ ],
+ "relevance": {
+  "kind": "evergreen",
+  "why": "India's first bullet train is in the news as sections open, and people wonder why it runs on stilts."
+ },
+ "_visual_brief": [
+  {
+   "line": 0,
+   "question": "what does 'in the sky' look like",
+   "visual": "a bullet train passing on a tall concrete viaduct, camera low then high",
+   "done": true
+  },
+  {
+   "line": 1,
+   "question": "how high is lifted",
+   "visual": "viaduct on piers with a cow and field below, labelled about 90%",
+   "done": true
+  },
+  {
+   "line": 2,
+   "question": "where and how long",
+   "visual": "satellite map zoom Mumbai to Ahmedabad, then a station",
+   "done": true
+  },
+  {
+   "line": 3,
+   "question": "what passes underneath",
+   "visual": "fields, a road with a car, a river and the cow under the viaduct, train above",
+   "done": true
+  },
+  {
+   "line": 4,
+   "question": "how fast",
+   "visual": "train following shot with a 320 km/h label",
+   "done": true
+  },
+  {
+   "line": 5,
+   "question": "what are the walls",
+   "visual": "close-up of the noise barrier on the viaduct edge, then houses nearby",
+   "done": true
+  },
+  {
+   "line": 6,
+   "question": "what do the bridges look like",
+   "visual": "a steel arch bridge over a river with a train crossing",
+   "done": true
+  },
+  {
+   "line": 7,
+   "question": "where is the tunnel",
+   "visual": "train entering a tunnel portal in a hill",
+   "done": true
+  },
+  {
+   "line": 8,
+   "question": "how can a tunnel go under the sea",
+   "visual": "wide view of the creek water beside the hill portal and a fly-in",
+   "done": true
+  },
+  {
+   "line": 9,
+   "question": "how long is the trip",
+   "visual": "a train pulling into a station, a time sign",
+   "done": true
+  },
+  {
+   "line": 10,
+   "question": "what does it cost",
+   "visual": "bags of money",
+   "done": true
+  },
+  {
+   "line": 11,
+   "question": "recap",
+   "visual": "the garlanded cow, then the viaduct at distance",
+   "done": true
+  }
+ ],
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "bullet train",
+    "sky"
+   ],
+   "shows": "bullet train on the tall viaduct against the sky",
+   "why": "3D shows the height and speed of a real structure"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "track",
+    "ground"
+   ],
+   "shows": "viaduct on piers above the ground with the cow below",
+   "why": "3D shows the lift-off from the ground better than a map"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "Mumbai",
+    "Ahmedabad",
+    "stations"
+   ],
+   "shows": "satellite map of the route then a 3D station",
+   "why": "the point is a place, so the map; the station shows what a stop is"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "fields",
+    "roads",
+    "rivers",
+    "cow",
+    "train"
+   ],
+   "shows": "fields, a road with a car, a river, the cow and the train above",
+   "why": "3D shows things passing under the line at one glance"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "trains"
+   ],
+   "shows": "train following shot at speed",
+   "why": "3D shows the speed against the viaduct"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "walls",
+    "homes"
+   ],
+   "shows": "noise barriers on the viaduct edge and a house nearby",
+   "why": "3D shows what the walls are and where homes are"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "rivers",
+    "bridges",
+    "steel bridges",
+    "roads",
+    "railways"
+   ],
+   "shows": "steel arch bridge over a river with a train on it",
+   "why": "3D shows the bridge type"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "track",
+    "tunnel"
+   ],
+   "shows": "train entering the tunnel portal",
+   "why": "3D shows the dive underground"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "tunnel",
+    "Thane Creek",
+    "sea"
+   ],
+   "shows": "the creek water next to the hill and a fly-in to the portal",
+   "why": "3D shows water above and tunnel below"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "stops",
+    "trip",
+    "hours",
+    "minutes"
+   ],
+   "shows": "train arriving at a station and a time sign",
+   "why": "3D station gives the stop, the sign gives the time"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "project",
+    "rupees",
+    "money"
+   ],
+   "shows": "bags of money",
+   "why": "a pile shows cost better than a bare number"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "tunnel",
+    "Thane Creek"
+   ],
+   "shows": "the cow again and the viaduct",
+   "why": "closing callback to the opening world"
+  }
+ ],
+ "_fact_check_notes": "NHSRCL project overview (fetched Dec 31): 508 km, 12 stations, 320 km/h, about 90% of alignment elevated, 21 km tunnel section with 7 km under Thane Creek, 24 river bridges and 28 steel bridges, limited-stop trip about 2 h 7 min (Surat, Vadodara, Ahmedabad), INR 1,08,000 crore. Style test: the 3D world is stylised, not to scale.",
+ "trim_after_word": "answer,",
+ "blender": {
+  "pure": true,
+  "pure_reason": "style test: a persistent 3D world with many camera angles, like the reference",
+  "style": "fastcut",
+  "emph": {
+   "sky": "cyan",
+   "bullet": "orange",
+   "ground": "green",
+   "lifted": "green",
+   "fields": "green",
+   "rivers": "cyan",
+   "cow": "orange",
+   "walls": "cyan",
+   "noise": "red",
+   "steel": "cyan",
+   "tunnel": "orange",
+   "sea": "cyan",
+   "Thane": "green",
+   "quiz": "green",
+   "limited": "orange",
+   "DailyQuiz.in": "gold",
+   "Mumbai": "orange",
+   "Ahmedabad": "orange",
+   "stations": "green"
+  },
+  "sky": "day",
+  "sun_rot": 215,
+  "ground": {
+   "kind": "plain",
+   "size": 3600
+  },
+  "ease": true,
+  "props": [
+   {
+    "id": "via",
+    "kind": "viaduct",
+    "pos": [
+     0,
+     0
+    ],
+    "length": 700,
+    "height": 9
+   },
+   {
+    "id": "t1",
+    "kind": "bullet",
+    "pos": [
+     -380,
+     0
+    ],
+    "lift": 10.45,
+    "cars": 4,
+    "move": {
+     "to": [
+      380,
+      0
+     ],
+     "from": {
+      "line": 0
+     },
+     "until": {
+      "line": 1
+     }
+    },
+    "hide": {
+     "line": 2
+    },
+    "show": {
+     "line": 0
+    },
+    "look_h": 3
+   },
+   {
+    "id": "t2",
+    "kind": "bullet",
+    "pos": [
+     -330,
+     0
+    ],
+    "lift": 10.45,
+    "cars": 4,
+    "show": {
+     "line": 3,
+     "word": "wandering"
+    },
+    "hide": {
+     "line": 4
+    },
+    "move": {
+     "to": [
+      200,
+      0
+     ],
+     "from": {
+      "line": 3,
+      "word": "wandering"
+     },
+     "until": {
+      "line": 3
+     }
+    },
+    "look_h": 3
+   },
+   {
+    "id": "t3",
+    "kind": "bullet",
+    "pos": [
+     -170,
+     0
+    ],
+    "lift": 10.45,
+    "cars": 4,
+    "show": {
+     "line": 4
+    },
+    "hide": {
+     "line": 5,
+     "word": "Tall"
+    },
+    "move": {
+     "to": [
+      200,
+      0
+     ],
+     "from": {
+      "line": 4
+     },
+     "until": {
+      "line": 4
+     }
+    },
+    "look_h": 3
+   },
+   {
+    "id": "t4",
+    "kind": "bullet",
+    "pos": [
+     640,
+     0
+    ],
+    "cars": 4,
+    "show": {
+     "line": 7
+    },
+    "hide": {
+     "line": 8,
+     "word": "Seven"
+    },
+    "move": {
+     "to": [
+      985,
+      0
+     ],
+     "from": {
+      "line": 7
+     },
+     "until": {
+      "line": 7
+     }
+    },
+    "look_h": 3
+   },
+   {
+    "id": "t5",
+    "kind": "bullet",
+    "pos": [
+     -1090,
+     0
+    ],
+    "cars": 4,
+    "show": {
+     "line": 9
+    },
+    "move": {
+     "to": [
+      -960,
+      0
+     ],
+     "from": {
+      "line": 9
+     },
+     "until": {
+      "line": 9
+     }
+    },
+    "look_h": 3
+   },
+   {
+    "id": "t6",
+    "kind": "bullet",
+    "pos": [
+     -200,
+     500
+    ],
+    "lift": 15.6,
+    "cars": 3,
+    "show": {
+     "line": 6
+    },
+    "move": {
+     "to": [
+      200,
+      500
+     ],
+     "from": {
+      "line": 6
+     },
+     "until": {
+      "line": 6
+     }
+    },
+    "look_h": 3
+   },
+   {
+    "id": "cow",
+    "kind": "cow",
+    "pos": [
+     -30,
+     -17
+    ],
+    "rot": -20,
+    "scale": 1.7,
+    "garland": true,
+    "graze": true
+   },
+   {
+    "id": "chai",
+    "kind": "stall",
+    "pos": [
+     14,
+     -24
+    ],
+    "rot": 200
+   },
+   {
+    "id": "uncle",
+    "kind": "person",
+    "pos": [
+     10,
+     -22
+    ],
+    "rot": 30,
+    "vest": "blue",
+    "pants": "white",
+    "helmet": "saffron",
+    "shirt": "white",
+    "scale": 1.0
+   },
+   {
+    "id": "house",
+    "kind": "house",
+    "pos": [
+     38,
+     -46
+    ],
+    "color": "sand"
+   },
+   {
+    "id": "fields1",
+    "kind": "fields",
+    "pos": [
+     0,
+     -110
+    ],
+    "w": 760,
+    "d": 120,
+    "n": 10
+   },
+   {
+    "id": "fields2",
+    "kind": "fields",
+    "pos": [
+     0,
+     110
+    ],
+    "w": 760,
+    "d": 120,
+    "n": 10,
+    "seed": 5
+   },
+   {
+    "id": "trees",
+    "kind": "tree",
+    "pos": [
+     -70,
+     -48
+    ],
+    "n": 6
+   },
+   {
+    "id": "trees2",
+    "kind": "tree",
+    "pos": [
+     60,
+     40
+    ],
+    "n": 5
+   },
+   {
+    "id": "road",
+    "kind": "road",
+    "pos": [
+     70,
+     0
+    ],
+    "rot": 90,
+    "length": 220,
+    "w": 10
+   },
+   {
+    "id": "car",
+    "kind": "car",
+    "pos": [
+     67,
+     -90
+    ],
+    "rot": 90,
+    "color": "red",
+    "move": {
+     "to": [
+      67,
+      90
+     ],
+     "from": {
+      "line": 3,
+      "word": "roads"
+     },
+     "until": {
+      "line": 4
+     }
+    }
+   },
+   {
+    "id": "river",
+    "kind": "water",
+    "pos": [
+     -120,
+     0
+    ],
+    "w": 60,
+    "d": 300
+   },
+   {
+    "id": "tracks_t",
+    "kind": "tracks",
+    "pos": [
+     880,
+     0
+    ],
+    "length": 240,
+    "tracks": 2
+   },
+   {
+    "id": "tunnel",
+    "kind": "tunnel",
+    "pos": [
+     1000,
+     0
+    ]
+   },
+   {
+    "id": "sea",
+    "kind": "water",
+    "pos": [
+     880,
+     -230
+    ],
+    "w": 520,
+    "d": 300
+   },
+   {
+    "id": "creek",
+    "kind": "sign",
+    "text": "THANE CREEK",
+    "pos": [
+     930,
+     -70
+    ],
+    "board": "blue",
+    "size": 1.0,
+    "height": 6,
+    "show": {
+     "line": 8,
+     "word": "Thane"
+    }
+   },
+   {
+    "id": "tracks_s",
+    "kind": "tracks",
+    "pos": [
+     -1000,
+     0
+    ],
+    "length": 300,
+    "tracks": 2
+   },
+   {
+    "id": "station",
+    "kind": "station",
+    "pos": [
+     -1000,
+     1.5
+    ],
+    "length": 100
+   },
+   {
+    "id": "time",
+    "kind": "sign",
+    "text": "2 H 07 MIN",
+    "pos": [
+     -1030,
+     28
+    ],
+    "board": "green",
+    "size": 1.1,
+    "height": 7,
+    "show": {
+     "line": 9,
+     "word": "hours"
+    }
+   },
+   {
+    "id": "bridge",
+    "kind": "bridge",
+    "pos": [
+     0,
+     500
+    ],
+    "span": 70,
+    "rise": 14
+   },
+   {
+    "id": "riv2",
+    "kind": "water",
+    "pos": [
+     0,
+     500
+    ],
+    "w": 130,
+    "d": 50
+   },
+   {
+    "id": "money",
+    "kind": "coin",
+    "value": "1",
+    "year": "",
+    "r": 3.2,
+    "pos": [
+     -200,
+     -70
+    ]
+   },
+   {
+    "id": "money2",
+    "kind": "coin",
+    "value": "1",
+    "year": "",
+    "r": 3.2,
+    "pos": [
+     -192,
+     -74
+    ]
+   },
+   {
+    "id": "money3",
+    "kind": "coin",
+    "value": "1",
+    "year": "",
+    "r": 3.2,
+    "pos": [
+     -207,
+     -76
+    ]
+   }
+  ],
+  "shots": [
+   {
+    "at": {
+     "line": 0
+    },
+    "cam": "follow",
+    "subject": "t1",
+    "target": "t1",
+    "dist": 70,
+    "height": 12,
+    "angle": [
+     250
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject t1 complete in frame",
+     "camera": "follow camera on t1 from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "t1 is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 0,
+     "word": "sky"
+    },
+    "cam": "orbit",
+    "subject": "via",
+    "target": [
+     0,
+     0,
+     10
+    ],
+    "dist": 190,
+    "height": 80,
+    "angle": [
+     255,
+     290
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject via complete in frame",
+     "camera": "orbit camera on via from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "via is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 1
+    },
+    "cam": "dolly",
+    "subject": "via",
+    "target": [
+     0,
+     0,
+     10
+    ],
+    "dist": 70,
+    "height": 3,
+    "angle": 270,
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject via complete in frame",
+     "camera": "dolly camera on via from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "via is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 1,
+     "word": "ground"
+    },
+    "cam": "orbit",
+    "subject": "cow",
+    "target": "cow",
+    "dist": 26,
+    "height": 4,
+    "angle": [
+     200,
+     240
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject cow complete in frame",
+     "camera": "orbit camera on cow from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "cow is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 2,
+     "offset": -0.15
+    },
+    "cam": "map",
+    "map": {
+     "lon": 72.75,
+     "lat": 21.05,
+     "from_lon": 79,
+     "from_lat": 22.5,
+     "from_width": 30,
+     "to_width": 7.5,
+     "label": "Mumbai to Ahmedabad",
+     "color": "saffron",
+     "zoom_s": 1.6
+    }
+   },
+   {
+    "at": {
+     "line": 2,
+     "word": "stations",
+     "offset": -0.3
+    },
+    "cam": "orbit",
+    "subject": "station",
+    "target": "station",
+    "dist": 90,
+    "height": 12,
+    "angle": [
+     230,
+     262
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject station complete in frame",
+     "camera": "orbit camera on station from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "station is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 3
+    },
+    "cam": "fly",
+    "subject": "fields1",
+    "target": [
+     0,
+     -110,
+     3
+    ],
+    "points": [
+     [
+      -200,
+      -60,
+      14
+     ],
+     [
+      200,
+      -60,
+      10
+     ]
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject fields1 complete in frame",
+     "camera": "fly camera on fields1 from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "fields1 is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 3,
+     "word": "roads"
+    },
+    "cam": "orbit",
+    "subject": "road",
+    "target": "road",
+    "dist": 60,
+    "height": 14,
+    "angle": [
+     200,
+     250
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject road complete in frame",
+     "camera": "orbit camera on road from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "road is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 3,
+     "word": "rivers"
+    },
+    "cam": "orbit",
+    "subject": "river",
+    "target": [
+     -120,
+     0,
+     1
+    ],
+    "dist": 110,
+    "height": 40,
+    "angle": [
+     220,
+     255
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject river complete in frame",
+     "camera": "orbit camera on river from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "river is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 3,
+     "word": "cow"
+    },
+    "cam": "dolly",
+    "subject": "cow",
+    "target": "cow",
+    "dist": 16,
+    "height": 2.2,
+    "angle": 215,
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject cow complete in frame",
+     "camera": "dolly camera on cow from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "cow is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 3,
+     "word": "train",
+     "offset": -0.2
+    },
+    "cam": "static",
+    "subject": "t2",
+    "target": "t2",
+    "dist": 40,
+    "height": 2,
+    "angle": 250,
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject t2 complete in frame",
+     "camera": "static camera on t2 from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "t2 is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 4
+    },
+    "cam": "follow",
+    "subject": "t3",
+    "target": "t3",
+    "dist": 34,
+    "height": 5,
+    "angle": [
+     250
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject t3 complete in frame",
+     "camera": "follow camera on t3 from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "t3 is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 4,
+     "word": "320"
+    },
+    "cam": "follow",
+    "subject": "t3",
+    "target": "t3",
+    "dist": 46,
+    "height": 22,
+    "angle": [
+     100
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject t3 complete in frame",
+     "camera": "follow camera on t3 from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "t3 is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 5
+    },
+    "cam": "static",
+    "subject": "via",
+    "target": [
+     0,
+     5.4,
+     11
+    ],
+    "dist": 26,
+    "height": 3,
+    "angle": 265,
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject via complete in frame",
+     "camera": "static camera on via from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "via is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 5,
+     "word": "homes"
+    },
+    "cam": "orbit",
+    "subject": "house",
+    "target": "house",
+    "dist": 60,
+    "height": 9,
+    "angle": [
+     240,
+     275
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject house complete in frame",
+     "camera": "orbit camera on house from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "house is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 6
+    },
+    "cam": "orbit",
+    "subject": "bridge",
+    "target": [
+     0,
+     500,
+     10
+    ],
+    "dist": 100,
+    "height": 22,
+    "angle": [
+     235,
+     270
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject bridge complete in frame",
+     "camera": "orbit camera on bridge from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "bridge is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 6,
+     "word": "steel"
+    },
+    "cam": "follow",
+    "subject": "t6",
+    "target": "t6",
+    "dist": 38,
+    "height": 8,
+    "angle": [
+     255
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject t6 complete in frame",
+     "camera": "follow camera on t6 from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "t6 is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 7
+    },
+    "cam": "follow",
+    "subject": "t4",
+    "target": "t4",
+    "dist": 60,
+    "height": 9,
+    "angle": [
+     250
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject t4 complete in frame",
+     "camera": "follow camera on t4 from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "t4 is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 7,
+     "word": "tunnel"
+    },
+    "cam": "static",
+    "subject": "tunnel",
+    "target": [
+     1000,
+     0,
+     3
+    ],
+    "dist": 70,
+    "height": 5,
+    "angle": 180,
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject tunnel complete in frame",
+     "camera": "static camera on tunnel from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "tunnel is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 8
+    },
+    "cam": "orbit",
+    "subject": "sea",
+    "target": [
+     880,
+     -230,
+     1
+    ],
+    "dist": 170,
+    "height": 50,
+    "angle": [
+     110,
+     150
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject sea complete in frame",
+     "camera": "orbit camera on sea from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "sea is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 8,
+     "word": "beneath"
+    },
+    "cam": "fly",
+    "subject": "tunnel",
+    "target": [
+     1000,
+     0,
+     3
+    ],
+    "points": [
+     [
+      940,
+      -120,
+      40
+     ],
+     [
+      995,
+      -20,
+      9
+     ]
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject tunnel complete in frame",
+     "camera": "fly camera on tunnel from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "tunnel is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 9
+    },
+    "cam": "orbit",
+    "subject": "station",
+    "target": "station",
+    "dist": 80,
+    "height": 10,
+    "angle": [
+     215,
+     245
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject station complete in frame",
+     "camera": "orbit camera on station from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "station is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 9,
+     "word": "hours"
+    },
+    "cam": "static",
+    "subject": "time",
+    "target": "time",
+    "dist": 40,
+    "height": 6,
+    "angle": 250,
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject time complete in frame",
+     "camera": "static camera on time from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "time is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 10
+    },
+    "cam": "orbit",
+    "subject": "money",
+    "target": "money",
+    "dist": 22,
+    "height": 3,
+    "angle": [
+     255,
+     285
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject money complete in frame",
+     "camera": "orbit camera on money from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "money is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 11
+    },
+    "cam": "dolly",
+    "subject": "cow",
+    "target": "cow",
+    "dist": 22,
+    "height": 2.2,
+    "angle": 205,
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject cow complete in frame",
+     "camera": "dolly camera on cow from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "cow is fully built before the shot and sits inside the frame"
+    }
+   },
+   {
+    "at": {
+     "line": 11,
+     "word": "answer"
+    },
+    "cam": "orbit",
+    "subject": "via",
+    "target": [
+     0,
+     0,
+     10
+    ],
+    "dist": 170,
+    "height": 40,
+    "angle": [
+     250,
+     230
+    ],
+    "plan": {
+     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject via complete in frame",
+     "camera": "orbit camera on via from a new angle than the previous shot, to keep the cut rhythm",
+     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
+     "complete": "via is fully built before the shot and sits inside the frame"
+    }
+   }
+  ],
+  "pins": [
+   {
+    "id": "p1",
+    "prop": "via",
+    "offset": [
+     0,
+     0,
+     10
+    ],
+    "text": "viaduct: about 90% of the route",
+    "show": {
+     "line": 1,
+     "word": "lifted"
+    },
+    "hide": {
+     "line": 1
+    }
+   },
+   {
+    "id": "p2",
+    "prop": "cow",
+    "offset": [
+     0,
+     0,
+     1.8
+    ],
+    "text": "cow below, train above",
+    "show": {
+     "line": 3,
+     "word": "cow"
+    },
+    "hide": {
+     "line": 3,
+     "word": "train"
+    }
+   },
+   {
+    "id": "p3",
+    "prop": "t3",
+    "offset": [
+     11,
+     0,
+     5
+    ],
+    "text": "320 km/h",
+    "show": {
+     "line": 4,
+     "word": "320"
+    },
+    "hide": {
+     "line": 4
+    }
+   },
+   {
+    "id": "p4",
+    "point": [
+     0,
+     5.4,
+     11.5
+    ],
+    "text": "noise barrier",
+    "show": {
+     "line": 5,
+     "word": "walls"
+    },
+    "hide": {
+     "line": 5,
+     "word": "homes"
+    }
+   },
+   {
+    "id": "p5",
+    "point": [
+     0,
+     500,
+     16
+    ],
+    "text": "24 river bridges",
+    "show": {
+     "line": 6,
+     "word": "Rivers"
+    },
+    "hide": {
+     "line": 6,
+     "word": "28"
+    }
+   },
+   {
+    "id": "p6",
+    "point": [
+     0,
+     500,
+     12
+    ],
+    "text": "28 steel bridges",
+    "show": {
+     "line": 6,
+     "word": "steel"
+    },
+    "hide": {
+     "line": 6
+    }
+   },
+   {
+    "id": "p7",
+    "point": [
+     1000,
+     0,
+     6.5
+    ],
+    "text": "21 km tunnel",
+    "show": {
+     "line": 7,
+     "word": "tunnel"
+    },
+    "hide": {
+     "line": 7
+    }
+   },
+   {
+    "id": "p8",
+    "point": [
+     900,
+     -150,
+     1
+    ],
+    "text": "7 km under Thane Creek",
+    "show": {
+     "line": 8,
+     "word": "Thane"
+    },
+    "hide": {
+     "line": 8
+    }
+   },
+   {
+    "id": "p9",
+    "prop": "station",
+    "offset": [
+     0,
+     6,
+     5
+    ],
+    "text": "limited stops",
+    "show": {
+     "line": 9,
+     "word": "limited"
+    },
+    "hide": {
+     "line": 9,
+     "word": "hours"
+    }
+   }
+  ],
+  "cards": []
+ }
+}
