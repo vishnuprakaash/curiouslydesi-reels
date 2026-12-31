@@ -1,0 +1,20 @@
+# One-off: send the role costume test clip to Telegram (test only, nothing is posted anywhere).
+name: roles-send
+on:
+  push:
+    branches: ["claude/project-thread-yvfz4x"]
+    paths: ["blender3d/roles/send.txt"]
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          CHAT_ID="$CHAT"; [ -z "$CHAT_ID" ] && CHAT_ID=$(cat topics/telegram_chat.txt)
+          curl -sS --fail -X POST "https://api.telegram.org/bot$TOKEN/sendVideo" -F chat_id="$CHAT_ID" \
+            -F video=@blender3d/roles/roles-test.mp4 -F supports_streaming=true \
+            --form-string caption="Role costume test (6 s): Mughal emperor and a British king, free CC0 rig + procedural costume kit. Tech test, not posted anywhere." | head -c 200
