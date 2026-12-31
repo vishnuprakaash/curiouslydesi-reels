@@ -848,7 +848,11 @@ S.view_settings.exposure = float(BL.get("exposure", -2.4))
 S.render.image_settings.file_format = "PNG"
 S.render.image_settings.compression = 15
 LOOK_NAME = BL.get("look", A.look)  # spec `blender.look: "atmosphere"` opts one reel into the natural-atmosphere look (Dec 29 test); default unchanged
-if LOOK_NAME in ("realistic", "atmosphere"):  # same look preset as the Chenab scene; the spec's own sun direction is kept
+if BL.get("layers") is not None:  # ordered layer stack (Dec 31 test): wet > instancing > pbr > fog > bloom > ripples > volumetric > grade
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import realism_layers
+    realism_layers.apply(globals())
+elif LOOK_NAME in ("realistic", "atmosphere"):  # same look preset as the Chenab scene; the spec's own sun direction is kept
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import realism, realism_scene
     import realism_engine

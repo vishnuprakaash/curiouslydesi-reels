@@ -263,26 +263,29 @@
   "pure": true,
   "pure_reason": "style test: a persistent 3D world with many camera angles, like the reference",
   "style": "fastcut",
-  "look": "atmosphere",
-  "atmos": {
-   "exposure": -0.3,
-   "haze_rgb": [
-    0.8,
-    0.87,
-    0.95
-   ],
-   "haze_max": 0.45,
-   "haze_k": 2.6,
-   "contrast": 0.12,
-   "wet": 0.0,
-   "saturation": 1.12,
-   "gain": [
-    1.06,
-    1.03,
-    0.96
-   ],
-   "bloom_strength": 0.2
-  },
+  "layers": [
+   "wet",
+   "instancing",
+   "pbr",
+   {
+    "id": "fog",
+    "preset": "monsoon",
+    "haze_max": 0.5
+   },
+   "bloom",
+   {
+    "id": "ripples",
+    "skip": true
+   },
+   {
+    "id": "volumetric",
+    "vol_density": 0.0025
+   },
+   {
+    "id": "grade",
+    "preset": "aces"
+   }
+  ],
   "emph": {
    "sky": "cyan",
    "bullet": "orange",
