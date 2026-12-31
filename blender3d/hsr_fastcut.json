@@ -263,6 +263,26 @@
   "pure": true,
   "pure_reason": "style test: a persistent 3D world with many camera angles, like the reference",
   "style": "fastcut",
+  "look": "atmosphere",
+  "atmos": {
+   "exposure": -0.3,
+   "haze_rgb": [
+    0.8,
+    0.87,
+    0.95
+   ],
+   "haze_max": 0.45,
+   "haze_k": 2.6,
+   "contrast": 0.12,
+   "wet": 0.0,
+   "saturation": 1.12,
+   "gain": [
+    1.06,
+    1.03,
+    0.96
+   ],
+   "bloom_strength": 0.2
+  },
   "emph": {
    "sky": "cyan",
    "bullet": "orange",
@@ -479,10 +499,31 @@
      -30,
      -17
     ],
-    "rot": -20,
-    "scale": 1.7,
+    "rot": -8,
+    "scale": 1.6,
     "garland": true,
-    "graze": true
+    "walk": {
+     "from": {
+      "line": 1,
+      "word": "ground"
+     },
+     "until": {
+      "line": 3
+     }
+    },
+    "move": {
+     "to": [
+      -14,
+      -16
+     ],
+     "from": {
+      "line": 1,
+      "word": "ground"
+     },
+     "until": {
+      "line": 3
+     }
+    }
    },
    {
     "id": "chai",
@@ -495,7 +536,7 @@
    },
    {
     "id": "uncle",
-    "kind": "person",
+    "kind": "person2",
     "pos": [
      10,
      -22
@@ -505,7 +546,7 @@
     "pants": "white",
     "helmet": "saffron",
     "shirt": "white",
-    "scale": 1.0
+    "scale": 1.25
    },
    {
     "id": "house",
@@ -541,7 +582,7 @@
    },
    {
     "id": "trees",
-    "kind": "tree",
+    "kind": "tree2",
     "pos": [
      -70,
      -48
@@ -550,12 +591,32 @@
    },
    {
     "id": "trees2",
-    "kind": "tree",
+    "kind": "tree2",
     "pos": [
      60,
      40
     ],
     "n": 5
+   },
+   {
+    "id": "trees3",
+    "kind": "tree2",
+    "pos": [
+     -20,
+     -60
+    ],
+    "n": 7,
+    "seed": 4
+   },
+   {
+    "id": "trees4",
+    "kind": "tree2",
+    "pos": [
+     100,
+     -45
+    ],
+    "n": 6,
+    "seed": 9
    },
    {
     "id": "road",

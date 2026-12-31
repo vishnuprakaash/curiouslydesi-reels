@@ -626,6 +626,8 @@ import props_extra  # matka, vapour, rain, jug, spoon, sun
 props_extra.register(globals())
 import props_hsr  # viaduct, bullet, cow, tunnel, fields (Dec 31 fast-cut test)
 props_hsr.register(globals())
+import props_hsr2  # polish pass: organic cow, smooth person2, rounded train/viaduct/tunnel, leafy trees
+props_hsr2.register(globals())
 
 
 def walk_person(arm, t0, t1, speed_cycle=0.55):
@@ -657,7 +659,7 @@ for P in BL.get("props", []):
     x, y = P.get("pos", [0, 0])[:2]
     z = P["pos"][2] if len(P.get("pos", [])) > 2 else ground_z(x, y)
     g = empty((x, y, z + float(P.get("lift", 0))), float(P.get("rot", 0)))
-    s = float(P.get("scale", 1.0)) if k != "person" else 1.0
+    s = float(P.get("scale", 1.0)) if k not in ("person", "person2") else 1.0
     g.scale = (s, s, s)
     KINDS[k](P, g)
     PROPS[P.get("id", f"{k}{len(PROPS)}")] = (P, g)
@@ -672,9 +674,9 @@ for P in BL.get("props", []):
         g.location = (b[0], b[1], b[2] if len(b) > 2 else ground_z(b[0], b[1]) + float(P.get("lift", 0)))
         g.keyframe_insert("location", frame=F(t1))
         linear(g)
-        if k == "person":
+        if k in ("person", "person2"):
             walk_person(P["_arm"], t0, t1)
-    if k == "person" and P.get("point"):
+    if k in ("person", "person2") and P.get("point"):
         point_person(P["_arm"], when(P["point"]))
 
 # ---------------------------------------------------------------- sky, sun, camera
