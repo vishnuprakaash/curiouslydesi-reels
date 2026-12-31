@@ -32,3 +32,6 @@ Test clip: `roles-test.mp4` (Mughal emperor, British king), sent to Telegram onl
 
 ## Pick
 Option 1 as the daily-capable core (add roles as small functions: farmer, doctor, engineer, soldier, scientist, plus Quaternius animals), option 4 for real historical portraits, option 2 later if Vishnu wants realistic proportions.
+
+## Update Dec 31: flat 2D characters (Vishnu's preference)
+Vishnu: keep our existing backgrounds; place only the characters small on them, and prefer 2D animation-style over lego-like 3D. `flat2d/role2d.py` draws storybook cut-out characters with Pillow (no assets, no licence issue, CPU, ~0.1 s/frame): mughal, british_king, farmer, doctor, each with walk cycle, blink and prop. `flat2d/comp.py` overlays them with soft shadows on a real reel video (test: vox-kolkata-wetlands map). A new role is one dict. Placement must stay out of the gate's text zones (captions 1180-1450 px in 1080x1920), which the test did not enforce yet.

@@ -16,5 +16,5 @@ jobs:
         run: |
           CHAT_ID="$CHAT"; [ -z "$CHAT_ID" ] && CHAT_ID=$(cat topics/telegram_chat.txt)
           curl -sS --fail -X POST "https://api.telegram.org/bot$TOKEN/sendVideo" -F chat_id="$CHAT_ID" \
-            -F video=@blender3d/roles/miniature-test.mp4 -F supports_streaming=true \
-            --form-string caption="Miniature test (4 s): the same role characters used small inside a scene, walking out of a Mughal tomb and a Georgian palace. Placeholder buildings, tech test, not posted anywhere." | head -c 200
+            -F video=@blender3d/roles/flat2d/chars2d-test.mp4 -F supports_streaming=true \
+            --form-string caption="2D character test (5.6 s): flat cut-out Mughal emperor and British king walking small on our existing Kolkata map reel. Tech test, not posted anywhere." | head -c 200
