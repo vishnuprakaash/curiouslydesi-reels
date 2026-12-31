@@ -1,5 +1,8 @@
 import { AbsoluteFill, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { BLACK, BOLD, C, XBOLD, col, shadow } from "../theme";
+import { BLACK, BOLD, C, H, XBOLD, col, shadow } from "../theme";
+
+// content band (matches pipeline/gate.py LAYOUTS portrait content_band): nothing a studio scene draws may go below this
+const CONTENT_BOTTOM = 1180, CONTENT_SHIFT = 40;
 import { Pot } from "./Pot";
 import { Diorama, Stamp } from "./Diorama";
 import { Aerial } from "./Aerial";
@@ -98,7 +101,9 @@ export const Studio = ({ scene, dur, enter, exit, dissolve = 0, chunks }: { scen
     const skip = Math.max(0, Math.round(((st._clip_len ?? 0) - dur / 30) * 30));
     return (
       <AbsoluteFill style={{ clipPath: `circle(${r}% at 50% 48%)`, opacity: op, backgroundColor: "#050a18" }}>
-        <OffthreadVideo src={staticFile(`clips/s${scene.i}.mp4`)} startFrom={skip} muted />
+        <AbsoluteFill style={{ clipPath: `inset(0 0 ${H - CONTENT_BOTTOM}px 0)`, WebkitMaskImage: `linear-gradient(to bottom, black ${CONTENT_BOTTOM - 120}px, transparent ${CONTENT_BOTTOM}px)` }}>
+          <OffthreadVideo src={staticFile(`clips/s${scene.i}.mp4`)} startFrom={skip} muted />
+        </AbsoluteFill>
         {/* same brand mark as every other scene, so the clip reads as part of the reel */}
         <div style={{ position: "absolute", left: 60, top: 150, fontFamily: XBOLD, fontSize: 32, color: "rgba(255,255,255,0.85)", textShadow: shadow }}>@curiouslydesi</div>
       </AbsoluteFill>
@@ -109,7 +114,13 @@ export const Studio = ({ scene, dur, enter, exit, dissolve = 0, chunks }: { scen
       <Background />
       <div style={{ position: "absolute", left: 60, top: 150, fontFamily: XBOLD, fontSize: 32, color: "rgba(255,255,255,0.75)" }}>@curiouslydesi</div>
       {scene.headline && <Headline hl={scene.headline} />}
-      {st.kind === "wipe" ? <Wipe st={st} at={at} /> : <Kind st={st} at={at} />}
+      {/* Dec 31 (Vishnu: illustrations overlap text): picture content lives above the caption zone (captions start at y 1250).
+          Shifted up a little and hard-clipped at CONTENT_BOTTOM so nothing a scene draws can ever reach the captions. */}
+      <AbsoluteFill style={{ clipPath: `inset(0 0 ${H - CONTENT_BOTTOM}px 0)` }}>
+        <AbsoluteFill style={{ transform: `translateY(${-CONTENT_SHIFT}px)` }}>
+          {st.kind === "wipe" ? <Wipe st={st} at={at} /> : <Kind st={st} at={at} />}
+        </AbsoluteFill>
+      </AbsoluteFill>
       {st.stamp && st.kind !== "pot" && <Stamp text={String(st.stamp).toUpperCase()} t0={at(st.stamp_at, 1.0)} />}
     </AbsoluteFill>
   );

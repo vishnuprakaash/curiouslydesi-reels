@@ -240,6 +240,28 @@ def test_voice_and_cost_settings_are_pinned():
                 fail(f"{name} uses secret {sec}: free tools only, so a new paid-service key needs Vishnu's OK (add it to the allow-list in tests/test_gate.py)")
 
 
+def test_indian_names_need_a_respelling():
+    """Dec 31: Uttar Pradesh / Lakshadweep were misread. A known Indian name in the narration with no `say` entry must be blocked."""
+    spec = {"lines": ["Nagaland needed a few.", "Meghalaya needed fewer."], "say": {}}
+    errs = gate.pronunciation_problems(spec)
+    if not any("nagaland" in e for e in errs) or not any("meghalaya" in e for e in errs):
+        fail("gate.pronunciation_problems no longer flags a known place name that has no respelling")
+    spec["say"] = {"Nagaland": "নাগাল্যান্ড", "Meghalaya": "মেঘালয়"}
+    if gate.pronunciation_problems(spec):
+        fail("gate.pronunciation_problems blocks a spec whose names all have respellings")
+
+
+def test_picture_must_not_reach_captions():
+    import numpy as np
+    lay = gate.LAYOUTS["portrait"]
+    clean = np.zeros((1920, 1080, 3), np.uint8); clean[:] = (10, 20, 48)
+    dirty = clean.copy(); dirty[1195:1225, 100:900] = (230, 120, 60)
+    if gate.gutter_ink(clean, lay) > 3 or gate.gutter_ink(dirty, lay) < 3:
+        fail("gate.gutter_ink no longer tells a picture running into the caption area from a clean frame")
+    if "CONTENT_BOTTOM" not in open(os.path.join(ROOT, "studio", "src", "scenes", "Studio.tsx"), encoding="utf-8").read():
+        fail("studio/src/scenes/Studio.tsx lost the CONTENT_BOTTOM clip that keeps scene pictures above the captions")
+
+
 def test_docs_state_the_rules_route_agnostically():
     for f in ("pipeline/DAILY_TASK.md", "pipeline/spec_guide.md"):
         if "<!-- standing-rules -->" not in open(os.path.join(ROOT, f), encoding="utf-8").read():

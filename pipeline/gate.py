@@ -314,11 +314,36 @@ def reach_problems(spec, date=None):
     for k, v in (spec.get("say") or {}).items():
         if str(v).isascii() and not spec.get("say_latin_ok"):
             errs.append(f"pronunciation: say[{k!r}] = {v!r} is Latin letters; give the name in its own language's script (never an English respelling), or set `say_latin_ok` for a Latin-script language")
+    errs += pronunciation_problems(spec)
     rel = spec.get("relevance") or {}
     if rel.get("kind") not in ("evergreen", "seasonal", "news") or len(str(rel.get("why", ""))) < 15:
         errs.append("reach: `relevance` {kind: evergreen|seasonal|news, why, months?} is required: say why people want this NOW")
     elif rel["kind"] == "seasonal" and date and int(date[5:7]) not in rel.get("months", []) and len(str(rel.get("off_season_reason", ""))) < 15:
         errs.append(f"reach: a seasonal topic published out of season (month {int(date[5:7])}) needs `relevance.off_season_reason`; in-season topics get far more search and share")
+    return errs
+
+
+def pronunciation_problems(spec):
+    """Dec 31 (Vishnu): every Indian place/local name in the narration needs a native-script respelling in `say` (or pipeline/pronounce.json).
+    Fails closed: pipeline/indian_names.json lists the names; a name said without a respelling blocks the reel. `say_skip: [names]` waives one
+    with a reason in `_say_skip_why`."""
+    import re
+    here = os.path.dirname(os.path.abspath(__file__))
+    known = json.load(open(os.path.join(here, "indian_names.json"), encoding="utf-8"))["names"]
+    lx = json.load(open(os.path.join(here, "pronounce.json"), encoding="utf-8"))
+    lx.update(spec.get("say") or {})
+    norm = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower().replace("-", " ")).strip()
+    have = {norm(k) for k in lx if not k.startswith("_")}
+    skip = {norm(k) for k in spec.get("say_skip") or []}
+    if skip and len(str(spec.get("_say_skip_why", ""))) < 15:
+        return ["pronunciation: `say_skip` needs `_say_skip_why` (15+ chars)"]
+    text = " " + norm(" ".join(re.sub(r"\{([^|}]*)\|[^}]*\}", r"\1", l) for l in spec.get("lines", []))) + " "
+    text = re.sub(r"\b(\w+) s\b", r"\1", text)  # possessive 's
+    errs = []
+    for n in known:
+        n = norm(n)
+        if f" {n} " in text and n not in have and n not in skip:
+            errs.append(f"pronunciation: the narration says {n!r} but `say` has no native-script respelling for it (add it to `say`, in the place's own language script)")
     return errs
 
 
@@ -333,6 +358,7 @@ LAYOUTS = {
         "headline": (60, 270, 1020, 450),          # a scene `headline` (390 without a sub line)
         "captions": (60, 1180, 1020, 1450),        # render.py zone 1180-1420, Remotion Captions top 1250 (2 rows of 100 px)
         "show_default_y": 640,
+        "gutter_end": 1230,                         # Remotion captions start at y 1250: the strip 1190-1230 must hold no picture
         "content_band": (230, 1180),               # where explainer content lives: below the handle/hook, above the captions
     },
 }
@@ -431,6 +457,19 @@ def frame_issues(rgb, band, size):
     return out
 
 
+def gutter_ink(rgb, lay):
+    """% of bright or colourful pixels in the strip between the bottom of the content band and the caption text. That strip is plain
+    background in a clean frame; picture content there means it runs into the captions. Absolute thresholds (not a blur comparison, which
+    mistakes the glow around caption text for picture)."""
+    import numpy as np
+    W, H = lay["size"]
+    y0, y1 = int(H * (lay["content_band"][1] + 10) / 1920) if H == 1920 else lay["content_band"][1] + 10, lay.get("gutter_end", lay["captions"][1])
+    st = rgb[y0:y1].astype(np.int16)
+    luma = st.mean(2)
+    ink = (luma > 85) | (((st.max(2) - st.min(2)) > 90) & (luma > 55))
+    return float(100 * ink.mean())
+
+
 def motion_problems(gray, rate, label="video", t0=0.0):
     """gray: list of 2-D float arrays sampled `rate` per second from the Blender footage. A run of 5 s or more that is frozen (consecutive
     samples nearly identical) or empty (no detail) is a fail: the viewer watches a still picture or a blank frame."""
@@ -525,14 +564,22 @@ def qa_video(work, spec):
         t1 = L[min(int(sc[i + 1]["from_line"]), len(L) - 1)]["start"] if i + 1 < len(sc) else tm["duration"]
         if t1 - t0 < 1.8 or (s.get("graphic") or {}).get("type") in ("quiz", "cta"):
             continue
-        bad = []
+        bad, gut = [], []
         for f in (0.5, 0.85):
             t = t0 + f * (t1 - t0)
             raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", os.path.join(work, "reel.mp4"), "-frames:v", "1",
                                   "-vf", f"scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
             if len(raw) != W * H * 3:
                 continue
-            bad.append((t, frame_issues(np.frombuffer(raw, np.uint8).reshape(H, W, 3), lay["content_band"], lay["size"])))
+            fr_ = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+            gut.append((t, fr_))
+            bad.append((t, frame_issues(fr_, lay["content_band"], lay["size"])))
+        # Dec 31 (Vishnu: pictures overlap the text): nothing but background may sit in the gutter between the content band and the captions
+        for t, raw in gut:
+            g = gutter_ink(raw, lay)
+            if g > 3.0:
+                errs.append(f"qa overlap: scene at line {a} at {t:.1f}s has picture content ({g:.0f}% ink) in the gutter above the captions (y {lay['content_band'][1] + 10}-{lay.get('gutter_end')}); it overlaps the caption text")
+                break
         if len(bad) == 2 and all(b[1] for b in bad):
             errs.append(f"qa: scene at line {a} ({(s.get('studio') or {}).get('kind') or 'card'}), at {bad[0][0]:.1f}s and {bad[1][0]:.1f}s: " + "; ".join(bad[1][1]))
     return errs
