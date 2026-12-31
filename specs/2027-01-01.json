@@ -1,0 +1,795 @@
+{
+  "topic": "Why India's financial year starts on April 1, not January 1: a British decision from 1867",
+  "title": "Why your tax year starts in April, not January",
+  "hook": {
+    "style": "you",
+    "kicker": "NEW YEAR, BUT",
+    "big": "NOT TODAY",
+    "small": "YOUR TAX YEAR",
+    "alternates": [
+      {
+        "style": "question",
+        "line": "Why does India's money year start in April?",
+        "cover": "WHY APRIL?"
+      },
+      {
+        "style": "myth",
+        "line": "January was never India's money new year.",
+        "cover": "NOT JANUARY"
+      }
+    ]
+  },
+  "cover": {
+    "text": "BRITAIN SET YOUR TAX YEAR",
+    "highlight": "BRITAIN",
+    "scene_line": 2,
+    "at": 0.95
+  },
+  "music": "docu-pluck",
+  "say": {},
+  "lines": [
+    "Your tax year didn't start today.",
+    "The world resets on January first. India's money resets on April first, so why the gap?",
+    "It wasn't an Indian choice. The British government set it in {1867|eighteen sixty-seven}.",
+    "That date decides when your tax year begins, when your bank closes its books, and when businesses count their profit.",
+    "Before that, India's financial year ran from {1 May|the first of May} to the end of April.",
+    "Then it was switched to April first, to match the British government's own year.",
+    "That way, accounts from India and Britain could be compared on the same calendar.",
+    "In {1947|nineteen forty-seven}, India became free, but the money calendar stayed.",
+    "Changing it would mean rewriting tax laws and breaking years of data that all start in April.",
+    "A committee in {1984|nineteen eighty-four} suggested January, because the monsoon shapes so much of our economy.",
+    "In {2017|twenty seventeen}, a parliamentary panel also recommended the calendar year.",
+    "What did change in {2017|twenty seventeen} is the Budget date.",
+    "It moved to February first, so Parliament can pass it before April begins.",
+    "So when someone says Happy New Year, remember: India's money still follows a calendar set in {1867|eighteen sixty-seven}.",
+    "Quick quiz: when does India's financial year start? Comment your answer."
+  ],
+  "scenes": [
+    {
+      "from_line": 0,
+      "camera": {
+        "lon": 80,
+        "lat": 22,
+        "width": 34
+      },
+      "show": [
+        {
+          "icon": "🗓️",
+          "label": "YOUR TAX YEAR",
+          "at": "tax"
+        },
+        {
+          "icon": "₹",
+          "label": "TAX",
+          "at": "tax",
+          "y": 1040
+        }
+      ],
+      "show_y": 900,
+      "map": [
+        {
+          "type": "region",
+          "name": "India",
+          "color": "saffron",
+          "label": "INDIA",
+          "at": "year"
+        }
+      ]
+    },
+    {
+      "from_line": 1,
+      "camera": {
+        "lon": 60,
+        "lat": 22,
+        "width": 120
+      },
+      "show": [
+        {
+          "icon": "🌍",
+          "label": "WORLD: 1 JAN",
+          "at": "January",
+          "y": 780
+        },
+        {
+          "icon": "💰",
+          "label": "INDIA: 1 APR",
+          "at": "April",
+          "y": 1000
+        }
+      ],
+      "show_y": 780,
+      "map": [
+        {
+          "type": "region",
+          "name": "India",
+          "color": "saffron",
+          "label": "INDIA",
+          "at": "India's"
+        }
+      ]
+    },
+    {
+      "from_line": 2,
+      "studio": {
+        "kind": "cutout",
+        "time": "dusk",
+        "backdrop": "city",
+        "year": "1867",
+        "year_at": "eighteen",
+        "props": [
+          {
+            "kind": "house",
+            "x": 72,
+            "scale": 1.2,
+            "at": "It",
+            "label": "BRITISH OFFICE"
+          }
+        ],
+        "people": [
+          {
+            "pose": "point",
+            "x": 30,
+            "scale": 1.2,
+            "at": "set",
+            "label": "OFFICIAL"
+          }
+        ]
+      }
+    },
+    {
+      "from_line": 3,
+      "studio": {
+        "kind": "flow",
+        "from_color": "#f39c12",
+        "to_color": "#27ae60",
+        "stages": [
+          {
+            "icon": "₹",
+            "label": "YOUR TAX YEAR",
+            "at": "tax"
+          },
+          {
+            "icon": "🏦",
+            "label": "BANK",
+            "at": "bank"
+          },
+          {
+            "icon": "📕",
+            "label": "BOOKS CLOSE",
+            "at": "books"
+          },
+          {
+            "icon": "🏢",
+            "label": "BUSINESS PROFIT",
+            "at": "businesses"
+          }
+        ]
+      }
+    },
+    {
+      "from_line": 4,
+      "studio": {
+        "kind": "timeline",
+        "items": [
+          {
+            "year": "1 MAY",
+            "label": "OLD YEAR STARTS",
+            "icon": "📅",
+            "at": "Before",
+            "color": "teal"
+          },
+          {
+            "year": "30 APR",
+            "label": "OLD YEAR ENDS",
+            "icon": "🗓️",
+            "at": "April",
+            "color": "chili"
+          }
+        ]
+      }
+    },
+    {
+      "from_line": 5,
+      "studio": {
+        "kind": "wipe",
+        "at": "switched",
+        "before_label": "BEFORE 1867",
+        "after_label": "FROM 1867",
+        "before": {
+          "kind": "layers",
+          "shape": "slab",
+          "layers": [
+            {
+              "name": "OLD YEAR",
+              "note": "1 MAY TO 30 APR",
+              "color": "chili",
+              "look": "plain",
+              "at": "Then"
+            }
+          ]
+        },
+        "after": {
+          "kind": "layers",
+          "shape": "slab",
+          "layers": [
+            {
+              "name": "INDIA'S NEW YEAR",
+              "note": "1 APR TO 31 MAR",
+              "color": "teal",
+              "look": "grid",
+              "at": "switched"
+            },
+            {
+              "name": "BRITISH GOVT YEAR",
+              "note": "SAME DATES",
+              "color": "paper",
+              "look": "plain",
+              "at": "match"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "from_line": 6,
+      "camera": {
+        "lon": 44,
+        "lat": 36,
+        "width": 125
+      },
+      "show": [
+        {
+          "icon": "📒",
+          "label": "ACCOUNTS",
+          "at": "accounts",
+          "y": 900
+        }
+      ],
+      "show_y": 900,
+      "map": [
+        {
+          "type": "place",
+          "name": "INDIA",
+          "lon": 78,
+          "lat": 22,
+          "color": "saffron",
+          "side": "b",
+          "at": "India"
+        },
+        {
+          "type": "place",
+          "name": "BRITAIN",
+          "lon": -1.5,
+          "lat": 52.5,
+          "color": "teal",
+          "side": "t",
+          "at": "Britain"
+        },
+        {
+          "type": "route",
+          "points": [
+            [
+              78,
+              22
+            ],
+            [
+              -1.5,
+              52.5
+            ]
+          ],
+          "color": "gold",
+          "curved": true,
+          "label": "ONE CALENDAR",
+          "at": "calendar"
+        }
+      ]
+    },
+    {
+      "from_line": 7,
+      "camera": {
+        "lon": 80,
+        "lat": 22,
+        "width": 34
+      },
+      "headline": {
+        "text": "1947",
+        "sub": "INDIA IS FREE",
+        "color": "saffron",
+        "at": "nineteen"
+      },
+      "show": [
+        {
+          "icon": "🗓️",
+          "label": "SAME CALENDAR",
+          "at": "stayed"
+        },
+        {
+          "icon": "💰",
+          "label": "INDIA'S MONEY",
+          "at": "money",
+          "y": 1040
+        }
+      ],
+      "show_y": 900,
+      "map": [
+        {
+          "type": "region",
+          "name": "India",
+          "color": "saffron",
+          "label": "INDIA",
+          "at": "India"
+        }
+      ]
+    },
+    {
+      "from_line": 8,
+      "studio": {
+        "kind": "layers",
+        "shape": "slab",
+        "explode_at": "rewriting",
+        "layers": [
+          {
+            "name": "TAX LAWS",
+            "note": "REWRITE",
+            "color": "gold",
+            "look": "grid",
+            "at": "tax"
+          },
+          {
+            "name": "YEARS OF DATA",
+            "note": "ALL START IN APRIL",
+            "color": "water",
+            "look": "dots",
+            "at": "data"
+          }
+        ]
+      },
+      "show": [
+        {
+          "icon": "₹",
+          "label": "TAX",
+          "at": "tax"
+        }
+      ],
+      "show_y": 975
+    },
+    {
+      "from_line": 9,
+      "studio": {
+        "kind": "diorama",
+        "sky": "day",
+        "clouds": 3,
+        "rain": true,
+        "ground": [
+          [
+            0,
+            20
+          ],
+          [
+            100,
+            20
+          ]
+        ],
+        "elements": [
+          {
+            "type": "person",
+            "kind": "villager",
+            "x": 12,
+            "count": 3,
+            "spacing": 7,
+            "at": "committee",
+            "label": "1984 COMMITTEE"
+          },
+          {
+            "type": "field",
+            "x0": 52,
+            "x1": 96,
+            "crop": "rice",
+            "flooded": false,
+            "label": "FARMS",
+            "at": "monsoon"
+          },
+          {
+            "type": "person",
+            "kind": "villager",
+            "x": 36,
+            "count": 3,
+            "spacing": 7,
+            "at": "panel",
+            "label": "2017 PANEL"
+          },
+          {
+            "type": "label",
+            "x": 70,
+            "y": 44,
+            "text": "CALENDAR YEAR",
+            "at": "calendar"
+          }
+        ],
+        "frame": {
+          "x": 50,
+          "y": 28,
+          "zoom": 1.1
+        }
+      }
+    },
+    {
+      "from_line": 11,
+      "studio": {
+        "kind": "timeline",
+        "items": [
+          {
+            "year": "1 FEB",
+            "label": "BUDGET DAY",
+            "icon": "🏛️",
+            "at": "What",
+            "color": "saffron"
+          },
+          {
+            "year": "31 MAR",
+            "label": "PARLIAMENT PASSES IT",
+            "icon": "📜",
+            "at": "pass",
+            "color": "teal"
+          },
+          {
+            "year": "1 APR",
+            "label": "YEAR STARTS",
+            "icon": "🗓️",
+            "at": "April",
+            "color": "leaf"
+          }
+        ]
+      }
+    },
+    {
+      "from_line": 13,
+      "studio": {
+        "kind": "chart",
+        "type": "count",
+        "value": 1867,
+        "display": "1867",
+        "prefix": "",
+        "suffix": "",
+        "label": "THE YEAR THE CALENDAR WAS SET",
+        "count_at": "eighteen"
+      },
+      "show": [
+        {
+          "icon": "🎉",
+          "label": "HAPPY NEW YEAR",
+          "at": "Happy"
+        },
+        {
+          "icon": "💰",
+          "label": "INDIA'S MONEY",
+          "at": "money"
+        }
+      ],
+      "show_y": 270
+    },
+    {
+      "from_line": 14,
+      "camera": {
+        "lon": 80,
+        "lat": 22,
+        "width": 34
+      },
+      "graphic": {
+        "type": "quiz"
+      }
+    }
+  ],
+  "quiz": {
+    "question": "When does India's financial year start?",
+    "options": [
+      "1 January",
+      "1 April",
+      "1 May"
+    ],
+    "answer": 1
+  },
+  "caption": "Why does India's financial year start on April 1, not January 1? A British decision from 1867 still decides your tax year, your bank's books and the Budget calendar. Did you know it was set in London?",
+  "hashtags": [
+    "#CuriouslyDesi",
+    "#FinancialYear",
+    "#IncomeTax",
+    "#UnionBudget",
+    "#DesiFacts"
+  ],
+  "relevance": {
+    "kind": "evergreen",
+    "why": "Posted on New Year's Day, when everyone is thinking about new years; always relevant around the Union Budget (usually 1 February) and the 1 April financial year start",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April"
+    ]
+  },
+  "_visual_audit": [
+    {
+      "line": 0,
+      "nouns": [
+        "tax year",
+        "tax"
+      ],
+      "shows": "satellite map of India with a calendar pictogram labelled YOUR TAX YEAR on the word tax and a rupee TAX pictogram",
+      "why": "the opening is a place-and-idea frame: this is about India's year"
+    },
+    {
+      "line": 1,
+      "nouns": [
+        "world",
+        "January",
+        "India",
+        "money",
+        "April"
+      ],
+      "shows": "world satellite map, India filled saffron; a globe pictogram WORLD 1 JAN, then a money pictogram INDIA 1 APR on the spoken words",
+      "why": "the contrast is between the world and one country, so the map"
+    },
+    {
+      "line": 2,
+      "nouns": [
+        "British government",
+        "office",
+        "official",
+        "1867"
+      ],
+      "shows": "paper-cutout scene: a British office building and an official pointing, with the 1867 tag landing on eighteen",
+      "why": "an anecdote about who decided and when, which a cutout shows better than a map"
+    },
+    {
+      "line": 3,
+      "nouns": [
+        "tax year",
+        "bank",
+        "books",
+        "businesses",
+        "profit"
+      ],
+      "shows": "three-step flow: calendar for your tax year, bank, then a business building, each lighting on its word",
+      "why": "one date sitting under three everyday things, a chain",
+      "mechanism": "the date passes along a chain: the rupee mark for your tax year, a bank, a closing book, then a business building, each lighting on its word"
+    },
+    {
+      "line": 4,
+      "nouns": [
+        "financial year",
+        "May",
+        "April"
+      ],
+      "shows": "timeline: 1 MAY old year starts, then 30 APR old year ends",
+      "why": "the claim is about dates, so a timeline"
+    },
+    {
+      "line": 5,
+      "nouns": [
+        "April",
+        "Britain's government year",
+        "switch"
+      ],
+      "shows": "wipe: before, an OLD YEAR slab 1 MAY TO 30 APR; the divider sweeps to INDIA'S NEW YEAR 1 APR TO 31 MAR stacked on a BRITISH GOVT YEAR slab with the same dates",
+      "why": "before and after: the change and the match with Britain",
+      "mechanism": "two slabs with identical dates sit on top of each other after the divider passes, so the match is drawn, not said"
+    },
+    {
+      "line": 6,
+      "nouns": [
+        "accounts",
+        "India",
+        "Britain",
+        "calendar"
+      ],
+      "shows": "world map: INDIA and BRITAIN dots joined by a curved gold route labelled ONE CALENDAR, ACCOUNTS pictogram",
+      "why": "the point is two places sharing one calendar, so the map"
+    },
+    {
+      "line": 7,
+      "nouns": [
+        "India",
+        "free",
+        "calendar"
+      ],
+      "shows": "satellite map of India, headline 1947 INDIA IS FREE, SAME CALENDAR pictogram on stayed and a money pictogram",
+      "why": "back to the one country, where the calendar stayed"
+    },
+    {
+      "line": 8,
+      "nouns": [
+        "tax laws",
+        "data",
+        "April"
+      ],
+      "shows": "exploded slabs: TAX LAWS marked REWRITE and YEARS OF DATA marked ALL START IN APRIL; a rupee TAX pictogram on tax",
+      "why": "what would have to change, layers inside the system",
+      "mechanism": "slabs lift apart to show the tax laws layer and the data layer that would both have to be redone"
+    },
+    {
+      "line": 9,
+      "nouns": [
+        "committee",
+        "monsoon",
+        "economy",
+        "January"
+      ],
+      "shows": "cut-away landscape in rain: three villagers labelled 1984 COMMITTEE, rain falling on rice farms labelled FARMS",
+      "why": "the monsoon link is a physical thing: rain on farms"
+    },
+    {
+      "line": 10,
+      "nouns": [
+        "panel",
+        "calendar year"
+      ],
+      "shows": "same landscape: a second group labelled 2017 PANEL appears and a CALENDAR YEAR label",
+      "why": "continues the scene: the second committee"
+    },
+    {
+      "line": 11,
+      "nouns": [
+        "Budget",
+        "date"
+      ],
+      "shows": "timeline: 1 FEB BUDGET DAY, then 31 MAR PARLIAMENT PASSES IT, then 1 APR YEAR STARTS",
+      "why": "the claim is about dates, so a timeline"
+    },
+    {
+      "line": 12,
+      "nouns": [
+        "February",
+        "Parliament",
+        "April"
+      ],
+      "shows": "timeline: 1 FEB BUDGET DAY, then 31 MAR PARLIAMENT PASSES IT, then 1 APR YEAR STARTS",
+      "why": "the claim is about dates, so a timeline"
+    },
+    {
+      "line": 13,
+      "nouns": [
+        "someone",
+        "Happy New Year",
+        "money",
+        "calendar",
+        "1867"
+      ],
+      "shows": "big counter climbing to 1867 labelled THE YEAR THE CALENDAR WAS SET, party pictogram HAPPY NEW YEAR and INDIA'S MONEY pictogram",
+      "why": "the payoff echoes the hook with the year the calendar was set"
+    },
+    {
+      "line": 14,
+      "nouns": [
+        "quiz"
+      ],
+      "shows": "quiz card over the India map",
+      "why": "ends with the quiz"
+    }
+  ],
+  "_visual_brief": [
+    {
+      "line": 0,
+      "question": "which year is this about?",
+      "visual": "India map with a tax-year calendar",
+      "done": true
+    },
+    {
+      "line": 1,
+      "question": "how far apart are the two new years?",
+      "visual": "world map: 1 JAN against 1 APR",
+      "done": true
+    },
+    {
+      "line": 2,
+      "question": "who decided and when?",
+      "visual": "cutout: British office, official, 1867 tag",
+      "done": true
+    },
+    {
+      "line": 3,
+      "question": "where does this date show up in my day?",
+      "visual": "flow: tax year, bank, business",
+      "done": true
+    },
+    {
+      "line": 4,
+      "question": "what was it before?",
+      "visual": "timeline: 1 May to 30 April",
+      "done": true
+    },
+    {
+      "line": 5,
+      "question": "what changed?",
+      "visual": "wipe: old slab to new slab matching Britain's",
+      "done": true
+    },
+    {
+      "line": 6,
+      "question": "why match Britain?",
+      "visual": "world map route between India and Britain",
+      "done": true
+    },
+    {
+      "line": 7,
+      "question": "why did it not change in 1947?",
+      "visual": "India map, 1947, same calendar",
+      "done": true
+    },
+    {
+      "line": 8,
+      "question": "what would changing it break?",
+      "visual": "exploded slabs: tax laws and data",
+      "done": true
+    },
+    {
+      "line": 9,
+      "question": "who asked for a change?",
+      "visual": "landscape: 1984 committee and monsoon rain on farms",
+      "done": true
+    },
+    {
+      "line": 10,
+      "question": "who asked again?",
+      "visual": "same landscape: 2017 panel and CALENDAR YEAR",
+      "done": true
+    },
+    {
+      "line": 11,
+      "question": "what did change?",
+      "visual": "timeline: 1 Feb Budget, 31 Mar passed, 1 Apr year starts",
+      "done": true
+    },
+    {
+      "line": 12,
+      "question": "when does the Budget now arrive?",
+      "visual": "same timeline",
+      "done": true
+    },
+    {
+      "line": 13,
+      "question": "what is the take-away?",
+      "visual": "counter to 1867 with New Year and money pictograms",
+      "done": true
+    },
+    {
+      "line": 14,
+      "question": "quiz",
+      "visual": "quiz card",
+      "done": true
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Before 1867 India's fiscal year ran 1 May to 30 April; the 1 April to 31 March year was adopted in 1867 to align with the British Empire's financial year",
+      "title": "Fiscal year, Wikipedia (India section)",
+      "url": "https://en.wikipedia.org/wiki/Fiscal_year"
+    },
+    {
+      "claim": "April to March year adopted in 1867 to match Britain's; earlier it ran 1 May to 30 April",
+      "title": "Scroll.in: why India's financial year starts on April 1",
+      "url": "https://scroll.in/article/814865/scroll_in"
+    },
+    {
+      "claim": "India inherited the April-March year set by the British in 1867; 1984 L.K. Jha committee recommended a January start because of the monsoon's impact; 2017 Standing Committee report recommended the calendar year; government stance on why it stayed (tax and procedure amendments, data disruption)",
+      "title": "Arthapedia (Indian Economic Service): Financial Year (FY) or Fiscal Year",
+      "url": "https://ies.gov.in/arthapedia/concept/financial-year-fy-or-fiscal-year"
+    },
+    {
+      "claim": "Parliamentary Standing Committee on Finance recommended shifting the financial year to January-December (March 2017)",
+      "title": "BloombergQuint: Parliament panel for shifting fiscal year to January-December",
+      "url": "https://www.bloombergquint.com/business/2017/03/17/parliament-panel-for-shifting-fiscal-year-to-january-december"
+    },
+    {
+      "claim": "Union Budget advanced and merged with the Rail Budget; first combined Budget presented on 1 February 2017",
+      "title": "Business Standard: Why India merged the Railway and Union Budget in 2017",
+      "url": "https://www.business-standard.com/budget/article/budget-2018-why-india-merged-railway-union-budget-in-2017-118011700938_1.html"
+    },
+    {
+      "claim": "Cabinet moved the Budget earlier so Parliament can pass it by 31 March, before the financial year starts on 1 April",
+      "title": "IBEF: Cabinet merges Rail and Union Budgets, agrees in principle to advancing date",
+      "url": "https://www.ibef.org/news/cabinet-merges-rail-union-budgets-agrees-in-principle-to-advancing-date"
+    }
+  ],
+  "_fact_check_notes": "Sources: Wikipedia Fiscal year (India section), Scroll.in, Arthapedia (Indian Economic Service), BloombergQuint (Mar 2017), Business Standard (Budget 1 Feb 2017), IBEF (cabinet, Parliament to pass Budget by 31 March). Scores: uncommon 3 (many know April 1, few know why), curiosity 4, touches your life 5 (tax year, bank books), visual 3 (dates and slabs, no physical prop), verifiable 4, shareable 5 (counts double) = 30. Runner-up: Loktak floating national park (5,5,3,5,4,3 = 28), kept in the queue, weaker personal link. Picked: DECODED, differs from the last reel (KNOW); hook style 'you', last was 'question'; money/tax overlaps loosely with Dec 24 mint marks and Dec 20 salt tax but the subject is different. Timely: New Year's Day, Budget (usually 1 Feb) next month. No scouting run today (queue already has well over 15 unticked lines). Softened: the sources say 1867 'to align with the British Empire's / British government's financial year', so the script says 'to match Britain's own government year' and does not claim a reason beyond that. Pre-1867 start of 1 May comes from Wikipedia and Scroll (two sources); the goodreturns page does not mention it. Not stated: the exact reason the British picked April (Britain's own April tax year dates from its 1752 calendar change; left out as not needed). 'After 1947 India kept it because it was practical' is from goodreturns and Arthapedia (government's stated reasons: tax amendments, data disruption); the script says only that changing it would mean rewriting tax laws and breaking years of data. 1984: the L.K. Jha committee recommended a January start 'mainly because of the monsoon' (Arthapedia). 2017: Parliamentary Standing Committee on Finance recommended the calendar year (BloombergQuint; Arthapedia says 'a committee under Sankar Acharya' was also set up, not spoken). Budget moved to 1 February from 2017 (Business Standard) so Parliament can pass it by 31 March (IBEF, aim of the cabinet decision). 'Your bank closes its books': banks' year-end is 31 March; 'businesses count their profit' is general and not a percentage. The script does not say all companies must follow April-March. Left out on purpose: film and blender blocks (nothing physical to build: dates, laws and a calendar; Dec 29, 30 and 31 shipped the same way), so the route is old. Better scene kinds if built: a calendar flip animation with two year-starts side by side, and a ledger-book prop. Judged, not measured: hook strength, flow colour change, cover appeal.",
+  "length": "long"
+}
