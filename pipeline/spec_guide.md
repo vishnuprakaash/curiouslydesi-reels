@@ -562,3 +562,11 @@ Write as a retention editor and a reach expert. The gate (`pipeline/gate.py`) bl
 - **Not measurable, so judged by you and Vishnu:** whether the hook is emotionally strong, whether the curiosity gap is worth the wait, humour,
   whether a visual is the best picture, whether the cover is irresistible, whether the topic is interesting. Say in `_fact_check_notes` what
   you judged and why.
+
+
+### C++ cutaways (Vishnu, Dec 31)
+Where a line describes something a library shot literally shows, make that scene a **C++ cutaway** (`studio.kind: "cpp"`, library and
+rules in `cpp3d/README.md`, shots in `cpp3d/shots.json`). It is a fit decision per line, never a quota: do not force one in, and when
+several joints of one script match, use several. Every cutaway needs `shot`, `why` (what the line says that the shot shows), `cues` bound to
+spoken words, and a `fallback` studio block. Check the subject, era and any signs against the story (no anachronisms; signs in the place's
+own script). The compositor dissolves between a cutaway and its neighbours. The gate blocks a cutaway missing any of those.

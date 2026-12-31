@@ -240,6 +240,24 @@ def test_voice_and_cost_settings_are_pinned():
                 fail(f"{name} uses secret {sec}: free tools only, so a new paid-service key needs Vishnu's OK (add it to the allow-list in tests/test_gate.py)")
 
 
+def test_cpp_cutaways_must_be_relevant_and_safe():
+    """Dec 31: a C++ cutaway needs a library shot, a `why`, cues bound to spoken words and a fallback, or the spec is blocked."""
+    spec = json.load(open(os.path.join(ROOT, "specs", "cpp-test", "cpp-test-election-ink.json"), encoding="utf-8"))
+    if gate.cutaway_problems(spec):
+        fail("the election-ink cutaway test spec must pass the cutaway rules: " + "; ".join(gate.cutaway_problems(spec)))
+    cut = next(sc for sc in spec["scenes"] if (sc.get("studio") or {}).get("kind") == "cpp")
+    for key, label in (("why", "no why"), ("fallback", "no fallback"), ("cues", "no cues")):
+        s = copy.deepcopy(spec)
+        c = next(sc for sc in s["scenes"] if sc["from_line"] == cut["from_line"])
+        c["studio"].pop(key)
+        if not gate.cutaway_problems(s):
+            fail(f"a cutaway with {label} must be blocked")
+    s = copy.deepcopy(spec)
+    next(sc for sc in s["scenes"] if sc["from_line"] == cut["from_line"])["studio"]["shot"] = "tram_in_rain"
+    if not any("unknown C++ shot" in e for e in gate.cutaway_problems(s)):
+        fail("an unknown cutaway shot must be blocked")
+
+
 def test_docs_state_the_rules_route_agnostically():
     for f in ("pipeline/DAILY_TASK.md", "pipeline/spec_guide.md"):
         if "<!-- standing-rules -->" not in open(os.path.join(ROOT, f), encoding="utf-8").read():

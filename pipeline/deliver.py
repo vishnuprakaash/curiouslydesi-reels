@@ -93,7 +93,7 @@ def main(work):
         except (ValueError, IndexError, TypeError):
             ans = str(q.get("answer", ""))
         extra.append("📌 Pinned comment:\n" + f"Answer: {ans} ✅\n" + "Practise more questions like this every day, free, at DailyQuiz.in")
-    if os.environ.get("IG_AUTOPOST") == "1":
+    if os.environ.get("IG_AUTOPOST") == "1" and not os.path.basename(os.path.abspath(sys.argv[1])).startswith(("cpp-test", "test-")):
         extra.append("⏰ This reel posts to Instagram automatically at 7:05 PM IST. "
                      "Reply \"skip\" here before then to stop it.")
     if extra:

@@ -35,6 +35,7 @@ A newer correction replaces an older one: edit the line, do not add a second one
 - Amounts of things are pictograms of those things, not bare graphs.
 - Per-reel visual analysis (Vishnu, Dec 26): for every story ask what the viewer cannot picture yet (where, how big/long, when, compared with what, how it works, what changes) and add that visual, e.g. a zoomed-out locator with both states and the border highlighted for a border-area topic. Feedback is specific to each reel, so the analysis is too (`_visual_brief`, DAILY_TASK).
 - No overlapping text. Look at the stills yourself before sending anything.
+- C++ cutaways (`cpp3d/`) only where a shot literally shows what the line says, never to use the tool or fill a quota (Vishnu, Dec 31); several joints in one script get several cutaways; dissolve in and out, never a hard cut; subject, era and signs match the story; never re-render an already posted topic to try one.
 
 ## Painted or AI-made scenes
 - Illustrated, never photo-real (no Instagram AI label needed, and no fake "real" footage).

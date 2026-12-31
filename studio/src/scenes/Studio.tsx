@@ -14,6 +14,8 @@ import { Cutout } from "./Cutout";
 // Film-style clips (3D / shader looks) are rendered before Remotion by pipeline/anim_clips.py into
 // public/clips/s<scene index>.mp4 and simply played full-frame here; they carry their own text.
 export const CLIP_KINDS = ["horizon", "vox", "breakdown3d", "route", "game"];
+// C++ cutaways (cpp3d/, pipeline/cpp_clips.py) are the same kind of clip but they always DISSOLVE in and out (never the circle reveal)
+// and play from their first frame, because their action is timed to spoken words inside the scene.
 import type { Chunk, Scene } from "../Reel";
 
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -93,6 +95,26 @@ export const Studio = ({ scene, dur, enter, exit, dissolve = 0, chunks }: { scen
   const op = (exit ? interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1)
     * (dissolve ? interpolate(f, [0, dissolve], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1);
   const st = scene.studio || {};
+  if (st.kind === "cpp") {
+    const fin = enter ? interpolate(f, [0, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+    const t = f / 30;
+    return (
+      <AbsoluteFill style={{ opacity: op * fin, backgroundColor: "#050a18" }}>
+        <OffthreadVideo src={staticFile(`clips/s${scene.i}.mp4`)} muted />
+        <div style={{ position: "absolute", left: 60, top: 150, fontFamily: XBOLD, fontSize: 32, color: "rgba(255,255,255,0.85)", textShadow: shadow }}>@curiouslydesi</div>
+        {(st.labels || []).map((lb: any, k: number) => {
+          const t0 = at(lb.at, 0.3), p = spring({ frame: f - Math.round(t0 * 30), fps: 30, config: { damping: 14, stiffness: 170 } });
+          if (t < t0) return null;
+          return (
+            <div key={k} style={{ position: "absolute", top: lb.y ?? 600, left: lb.side === "r" ? 540 : 0, width: 540, textAlign: "center", transform: `scale(${0.8 + 0.2 * p})`, opacity: p }}>
+              <span style={{ display: "inline-block", padding: "8px 26px", borderRadius: 16, background: "rgba(5,10,24,0.78)", border: `3px solid ${col(lb.color || "saffron")}`,
+                fontFamily: XBOLD, fontSize: 40, color: col(lb.color || "saffron"), textTransform: "uppercase" }}>{lb.text}</span>
+            </div>
+          );
+        })}
+      </AbsoluteFill>
+    );
+  }
   if (CLIP_KINDS.includes(st.kind)) {
     // the clip ends on its payoff: if the scene is shorter than the clip, skip into it
     const skip = Math.max(0, Math.round(((st._clip_len ?? 0) - dur / 30) * 30));

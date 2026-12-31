@@ -204,3 +204,9 @@ Write as a retention editor and a reach expert. The gate (`pipeline/gate.py`) bl
 - **Not measurable, so judged by you and Vishnu:** whether the hook is emotionally strong, whether the curiosity gap is worth the wait, humour,
   whether a visual is the best picture, whether the cover is irresistible, whether the topic is interesting. Say in `_fact_check_notes` what
   you judged and why.
+
+
+## C++ cutaways (optional, per line)
+While planning the visuals, check each line against `cpp3d/shots.json` (`use_when`). Use a cutaway only where a shot literally shows what the
+line says (the subject, era and signs must match the story); never add one to use the tool. Several relevant lines in one script get several
+cutaways. Syntax and rules: `pipeline/spec_guide.md` "C++ cutaways" and `cpp3d/README.md`. A new subject with no shot gets a normal studio scene.

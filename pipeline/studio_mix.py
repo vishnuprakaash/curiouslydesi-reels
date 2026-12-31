@@ -31,10 +31,15 @@ def composite(work):
             shutil.copy(os.path.join(ROOT, "assets", "fonts", f), os.path.join(pub, "fonts", f))
     shutil.copy(os.path.join(work, "video_noaudio.mp4"), os.path.join(pub, "map.mp4"))
     # film-style clips (anim/, HyperFrames): rendered first, played full-frame by the compositor
-    import anim_clips
+    import anim_clips, cpp_clips
     plan_path = os.path.join(work, "plan.json")
     plan = json.load(open(plan_path, encoding="utf-8"))
     shutil.rmtree(os.path.join(pub, "clips"), ignore_errors=True)
+    cpp_lens = cpp_clips.render_all(work, plan)   # C++ cutaways (cpp3d/); a failed one falls back to its `fallback` studio block
+    cpp_clips.apply(plan, cpp_lens)
+    for s in plan["scenes"]:
+        if s["i"] in cpp_lens and cpp_clips.is_cpp(s.get("studio")):
+            s["studio"]["_clip_len"] = cpp_lens[s["i"]]
     lens = anim_clips.render_all(work, plan)
     for s in plan["scenes"]:
         if anim_clips.is_clip(s.get("studio")):
