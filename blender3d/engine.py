@@ -100,6 +100,11 @@ def M(name, emit=0.0, rough=0.7, metal=0.0, kind=None):
             realism_materials.finish(bpy, m, rough, metal, emit, kind)
         except ImportError:
             pass
+        try:  # Jan 1 2027: every material gets visible surface features for its class (blender3d/detail.py); DETAIL=0 turns it off
+            import detail
+            detail.apply(bpy, m, name, rgb, rough, metal, emit, kind)
+        except ImportError:
+            pass
         _m[key] = m
     return _m[key]
 
@@ -630,6 +635,8 @@ import props_hsr2  # polish pass: organic cow, smooth person2, rounded train/via
 props_hsr2.register(globals())
 import props_world  # Jan 1 2027: real water, leafy trees, skyline, underwater section, walls built up at a word
 props_world.register(globals())
+import props_structures  # Jan 1 2027: buildings, skyline towers and stations with real facade/station features
+props_structures.register(globals())
 
 
 def walk_person(arm, t0, t1, speed_cycle=0.55):
@@ -689,6 +696,12 @@ for P in BL.get("props", []):
             walk_person(P["_arm"], t0, t1)
     if k in ("person", "person2") and P.get("point"):
         point_person(P["_arm"], when(P["point"]))
+
+try:  # the standing rule: no prop kind may render as a plain colour (detail.py names the offender and stops)
+    import detail
+    detail.require(bpy, PROPS)
+except ImportError:
+    pass
 
 # ---------------------------------------------------------------- sky, sun, camera
 SKY = BL.get("sky", "day")
