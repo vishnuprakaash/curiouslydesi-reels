@@ -624,6 +624,12 @@ KINDS["person"] = p_person
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import props_extra  # matka, vapour, rain, jug, spoon, sun
 props_extra.register(globals())
+import props_hsr  # viaduct, bullet, cow, tunnel, fields (Dec 31 fast-cut test)
+props_hsr.register(globals())
+import props_hsr2  # polish pass: organic cow, smooth person2, rounded train/viaduct/tunnel, leafy trees
+props_hsr2.register(globals())
+import props_world  # Jan 1 2027: real water, leafy trees, skyline, underwater section, walls built up at a word
+props_world.register(globals())
 
 
 def walk_person(arm, t0, t1, speed_cycle=0.55):
@@ -648,6 +654,11 @@ def point_person(arm, t):
 
 # ---------------------------------------------------------------- place props, show/hide, move
 PROPS = {}
+# rule (Jan 1 2027): a prop that is a shot's subject is already fully there when the shot starts (no empty frame while it pops in)
+_FIRST_SHOT = {}
+for _sh in BL.get("shots", []):
+    if _sh.get("subject") and "at" in _sh:
+        _FIRST_SHOT.setdefault(_sh["subject"], when(_sh["at"]))
 for P in BL.get("props", []):
     k = P["kind"]
     if k not in KINDS:
@@ -655,12 +666,16 @@ for P in BL.get("props", []):
     x, y = P.get("pos", [0, 0])[:2]
     z = P["pos"][2] if len(P.get("pos", [])) > 2 else ground_z(x, y)
     g = empty((x, y, z + float(P.get("lift", 0))), float(P.get("rot", 0)))
-    s = float(P.get("scale", 1.0)) if k != "person" else 1.0
+    s = float(P.get("scale", 1.0)) if k not in ("person", "person2") else 1.0
     g.scale = (s, s, s)
     KINDS[k](P, g)
     PROPS[P.get("id", f"{k}{len(PROPS)}")] = (P, g)
     if P.get("show") and k != "line":
-        pop(g, when(P["show"]), when(P["hide"]) if P.get("hide") else None, dur=float(P.get("pop", 0.5)))
+        _t_on = when(P["show"])
+        _fs = _FIRST_SHOT.get(P.get("id"))
+        if _fs is not None and _t_on >= _fs - 0.05:
+            _t_on = max(0.0, _fs - float(P.get("pop", 0.5)) - 0.1)
+        pop(g, _t_on, when(P["hide"]) if P.get("hide") else None, dur=float(P.get("pop", 0.5)))
     mv = P.get("move")
     if mv:
         t0, t1 = when(mv.get("from"), 0.0), when(mv.get("until"), END, end=True)
@@ -670,9 +685,9 @@ for P in BL.get("props", []):
         g.location = (b[0], b[1], b[2] if len(b) > 2 else ground_z(b[0], b[1]) + float(P.get("lift", 0)))
         g.keyframe_insert("location", frame=F(t1))
         linear(g)
-        if k == "person":
+        if k in ("person", "person2"):
             walk_person(P["_arm"], t0, t1)
-    if k == "person" and P.get("point"):
+    if k in ("person", "person2") and P.get("point"):
         point_person(P["_arm"], when(P["point"]))
 
 # ---------------------------------------------------------------- sky, sun, camera
@@ -799,6 +814,26 @@ for i, sh in enumerate(shots):
         if frac == 1.0 and i + 1 < len(shots):  # hold the end pose, then the next shot's first key is a cut
             pass
 
+
+# ---------------------------------------------------------------- pins: screen position of labelled objects per frame
+# spec blender.pins: [{"id", "prop": prop id | "point": [x,y,z], "offset": [x,y,z], "text"}]; written as pins_<start>.json
+# ({frame: {id: [u, v, in_front]}}, u/v 0..1 from the top-left) and drawn by compose.py as pill labels with a leader line.
+PIN_LOG = {}
+
+
+def pin_positions():
+    from bpy_extras.object_utils import world_to_camera_view
+    out = {}
+    for pn in BL.get("pins", []):
+        if pn.get("prop") in PROPS:
+            c = Vector(PROPS[pn["prop"]][1].matrix_world.translation)
+        else:
+            c = Vector(pn["point"])
+        c = c + Vector(pn.get("offset", [0, 0, 0]))
+        v = world_to_camera_view(S, cam, c)
+        out[pn["id"]] = [round(v.x, 4), round(1 - v.y, 4), 1 if v.z > 0 else 0]
+    return out
+
 # ---------------------------------------------------------------- render
 S.render.engine = "CYCLES"
 S.cycles.device = "CPU"
@@ -809,6 +844,8 @@ try:
 except Exception:
     pass
 S.cycles.max_bounces = 3
+S.cycles.sample_clamp_direct = 8.0     # Jan 1 2027: stray white sparkles in the sky/specular came from single very bright samples
+S.cycles.sample_clamp_indirect = 3.0
 S.cycles.use_adaptive_sampling = True
 S.cycles.adaptive_threshold = 0.05
 S.render.resolution_x = A.res
@@ -824,7 +861,11 @@ S.view_settings.exposure = float(BL.get("exposure", -2.4))
 S.render.image_settings.file_format = "PNG"
 S.render.image_settings.compression = 15
 LOOK_NAME = BL.get("look", A.look)  # spec `blender.look: "atmosphere"` opts one reel into the natural-atmosphere look (Dec 29 test); default unchanged
-if LOOK_NAME in ("realistic", "atmosphere"):  # same look preset as the Chenab scene; the spec's own sun direction is kept
+if BL.get("layers") is not None:  # ordered layer stack (Dec 31 test): wet > instancing > pbr > fog > bloom > ripples > volumetric > grade
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import realism_layers
+    realism_layers.apply(globals())
+elif LOOK_NAME in ("realistic", "atmosphere"):  # same look preset as the Chenab scene; the spec's own sun direction is kept
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import realism, realism_scene
     import realism_engine
@@ -845,6 +886,23 @@ os.makedirs(out, exist_ok=True)
 if A.still:
     for t in [float(x) for x in A.still.split(",")]:
         S.frame_set(F(t))
+        if os.environ.get("STILL_DEBUG"):   # what does the camera actually see? rays through a 5x5 grid of the frame
+            from bpy_extras.object_utils import world_to_camera_view
+            dg = bpy.context.evaluated_depsgraph_get()
+            cm = S.camera.matrix_world
+            print(f"DEBUG t={t} cam={tuple(round(c, 1) for c in cm.translation)}", flush=True)
+            hits = {}
+            for gx in (0.1, 0.3, 0.5, 0.7, 0.9):
+                for gy in (0.1, 0.3, 0.5, 0.7, 0.9):
+                    fr = S.camera.data.view_frame(scene=S)
+                    d = (cm.to_3x3() @ (fr[2].lerp(fr[0], gx).lerp(fr[3].lerp(fr[1], gx), gy))).normalized() if False else None
+                    v = [cm.to_3x3() @ c for c in fr]
+                    tl, tr, br, bl = v[1], v[0], v[3], v[2]
+                    top, bot = tl.lerp(tr, gx), bl.lerp(br, gx)
+                    d = top.lerp(bot, gy).normalized()
+                    ok, loc, nrm, idx, ob, mat = S.ray_cast(dg, cm.translation, d)
+                    hits[(gx, gy)] = (ob.name if ok else None, round((loc - cm.translation).length) if ok else None)
+            print("DEBUG hits", hits, flush=True)
         S.render.filepath = os.path.join(out, f"still_{t:06.2f}.png")
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
@@ -859,3 +917,7 @@ else:
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
         print(f"frame {f}: {time.time() - t0:.1f}s", flush=True)
+        if BL.get("pins"):
+            PIN_LOG[f] = pin_positions()
+    if BL.get("pins"):
+        json.dump(PIN_LOG, open(os.path.join(A.work, f"pins_{A.start:05d}.json"), "w"))

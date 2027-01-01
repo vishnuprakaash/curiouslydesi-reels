@@ -33,6 +33,8 @@ TEXTURES = {
     "steel": ("rusty_metal_02", 2.0, 0.5),
     "wood": ("wood_planks_grey", 2.0, 0.5),
     "rock": ("rock_boulder_cracked", 4.0, 0.6),
+    "grass": ("grass_path_2", 5.0, 0.5),   # hill / verge material in props_hsr2.py
+    "road": ("asphalt_02", 3.0, 0.6),
 }
 
 
@@ -100,6 +102,22 @@ def apply_hdri(S, bpy, L, mood, sun_rot_deg):
         nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
         nt.links.new(env.outputs["Color"], bg.inputs["Color"])
         bg.inputs["Strength"].default_value = L.get("hdri_strength", 1.0) * STRENGTH.get(mood, 5.0)
+        # Jan 1 2027: a 1k HDRI magnified to a phone frame shows its hot texels as soft white dots all over the sky (Vishnu: "white noise").
+        # The HDRI only LIGHTS the scene; camera rays see the clean procedural sky (same sun direction) instead.
+        try:
+            sky = next(n for n in nt.nodes if n.type == "TEX_SKY")
+            out = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")
+            cam_bg = nt.nodes.new("ShaderNodeBackground")
+            nt.links.new(sky.outputs["Color"], cam_bg.inputs["Color"])
+            cam_bg.inputs["Strength"].default_value = L.get("sky_strength", 1.0)
+            lp = nt.nodes.new("ShaderNodeLightPath")
+            mixw = nt.nodes.new("ShaderNodeMixShader")
+            nt.links.new(lp.outputs["Is Camera Ray"], mixw.inputs["Fac"])
+            nt.links.new(bg.outputs["Background"], mixw.inputs[1])
+            nt.links.new(cam_bg.outputs["Background"], mixw.inputs[2])
+            nt.links.new(mixw.outputs["Shader"], out.inputs["Surface"])
+        except Exception as e:
+            print("clean camera sky skipped:", e, flush=True)
         L["exposure"] = L["exposure"] + L.get("hdri_exposure", 0.3)  # realism.apply sets the view exposure after this
         print(f"hdri {slug} sun at u={x / w:.2f} rot={math.degrees(rot):.0f}", flush=True)
         return True

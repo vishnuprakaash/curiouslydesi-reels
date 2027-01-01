@@ -49,8 +49,9 @@ def _world(S, A):
 def _wet(bpy, A):
     """Step 4: damp look. Lower roughness with noise, darker puddle patches, on ground and foliage."""
     for m in bpy.data.materials:
-        if not m.use_nodes or m.name in ("tail", "head") or m.name.startswith(("water", "lantern", "foam")):
+        if not m.use_nodes or m.name in ("tail", "head") or m.name.startswith(("water", "lantern", "foam")) or m.get("wet_done"):
             continue
+        m["wet_done"] = 1  # idempotent: realism_layers.py runs this again for materials that later layers added
         nt = m.node_tree
         b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
         if b is None or b.inputs["Emission Strength"].default_value > 0.5:
@@ -182,6 +183,14 @@ def _comp(S, A):
     nt.links.new(last, mix.inputs["A"])
     mix.inputs["B"].default_value = (*A["haze_rgb"], 1)
     last = mix.outputs["Result"]
+    # Jan 1 2027: isolated hot pixels (fireflies) were blooming into soft white dots across the sky; remove them before the glare
+    try:
+        ds = nt.nodes.new("CompositorNodeDespeckle")
+        ds.threshold, ds.threshold_neighbor = 0.35, 0.35
+        nt.links.new(last, ds.inputs["Image"])
+        last = ds.outputs["Image"]
+    except Exception as e:
+        print("despeckle skipped:", e, flush=True)
     # 5 glare: low threshold so sun, lamps and bright haze glow
     gl = nt.nodes.new("CompositorNodeGlare")
     for k, v in (("Type", "Bloom"), ("Quality", "Medium"), ("Threshold", A["bloom_threshold"]), ("Strength", A["bloom_strength"]), ("Size", A["bloom_size"]), ("Smoothness", 0.6)):

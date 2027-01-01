@@ -14,6 +14,7 @@ BLACK, XBOLD, BOLD = (os.path.join(FONTS, f"Montserrat-{n}.ttf") for n in ("Blac
 W, H, FPS = 1080, 1920, 24
 COL = {"saffron": (255, 153, 51), "white": (255, 255, 255), "teal": (64, 214, 200), "green": (19, 136, 8)}
 _f = {}
+FC = {"gold": (255, 204, 40), "green": (120, 232, 60), "cyan": (70, 214, 255), "orange": (255, 146, 36), "red": (255, 82, 82), "white": (255, 255, 255)}
 
 
 def font(p, s):
@@ -177,6 +178,25 @@ def map_frame(cfg, t0, t1, t):
     return im
 
 
+FAST_SP = 32
+FAST_MARGIN = 150      # per side: outline (12 px) + the 1.1x pop + a phone's rounded corners; the text must never leave the frame
+
+
+def fit_rows(d, items):
+    """Split emphasis-caption words into 1-2 rows and shrink the fonts until the widest row fits inside the frame (Jan 1 2027: long words
+    like 'kilometres' at 142 px ran out of the display). items: [(text, font, colour)] -> (rows, items used)."""
+    limit = W - 2 * FAST_MARGIN
+    scale = 1.0
+    while True:
+        its = items if scale == 1.0 else [(a, font(f.path, max(40, int(f.size * scale))), c) for a, f, c in items]
+        tot = sum(d.textlength(a, font=f) for a, f, _ in its) + FAST_SP * (len(its) - 1)
+        rows = [its] if tot <= limit else [its[: (len(its) + 1) // 2], its[(len(its) + 1) // 2:]]
+        widest = max(sum(d.textlength(a, font=f) for a, f, _ in r) + FAST_SP * (len(r) - 1) for r in rows if r)
+        if widest <= limit or scale < 0.45:
+            return [r for r in rows if r], its
+        scale *= 0.92
+
+
 class Reel:
     def __init__(self, work):
         self.work = work
@@ -200,6 +220,10 @@ class Reel:
             c["t1"] = (nxt - 0.1) if c.get("kind") != "stat" else min(nxt + 1.2, self.T - 1.0)
         self.chunks = self._chunks()
         self.maps = map_windows(self.spec, self.L, self.T)
+        B = self.spec.get("blender", {})
+        self.fast = B.get("style") == "fastcut"
+        if self.fast:
+            self._fast_init(B)
 
     def zoom_blend(self, bl, t):
         """Blender frame `bl` (RGB 1080x1920) -> the frame for time t, replacing it with the satellite map inside a map window,
@@ -233,6 +257,146 @@ class Reel:
             if cur:
                 out.append(cur)
         return out
+
+    # ---------------------------------------------------------------- fast-cut style (Dec 31 2026 test): emphasis captions at the top,
+    # pill labels pinned to 3D objects (engine.py writes their screen positions per frame), whip-blur cuts. blender.style = "fastcut"
+    def _when(self, a, end=False):
+        if a is None:
+            return 0.0
+        if isinstance(a, (int, float)):
+            return float(a)
+        ln = self.L[max(0, min(len(self.L) - 1, int(a.get("line", 0))))]
+        t = ln["end"] if end else ln["start"]
+        if a.get("word"):
+            hit = [w for w in ln["words"] if norm(a["word"]) in norm(w["w"])]
+            if hit:
+                t = hit[0]["start"]
+        return t + float(a.get("offset", 0))
+
+    def _fast_init(self, B):
+        import glob
+        self.pins = {}
+        for fp in sorted(glob.glob(os.path.join(self.work, "chunks", "pins_*.json")) + glob.glob(os.path.join(self.work, "pins_*.json"))):
+            for k, v in json.load(open(fp)).items():
+                self.pins[int(k)] = v
+        self.pin_spec = []
+        for pn in B.get("pins", []):
+            t0 = self._when(pn.get("show"))
+            h = pn.get("hide")
+            t1 = self._when(h, end=("word" not in h)) if isinstance(h, dict) else t0 + 2.6
+            self.pin_spec.append({**pn, "t0": t0, "t1": min(max(t1, t0 + 1.5), t0 + 3.2)})
+        shots = sorted(B.get("shots", []), key=lambda x: self._when(x.get("at", {"line": x.get("line", 0)})))
+        self.cuts = []
+        for i, sh in enumerate(shots[1:], 1):
+            if sh.get("cam") == "map" or shots[i - 1].get("cam") == "map":
+                continue
+            self.cuts.append(self._when(sh.get("at", {"line": sh.get("line", 0)})) - 0.05)
+        self.emph = {k.lower(): v for k, v in (B.get("emph") or {}).items()}
+        qh = [w for w in self.L[-1]["words"] if norm(w["w"]) == "quiz"]
+        self.quiz_t = qh[0]["start"] if qh else 1e9
+
+    def whip(self, im, t):
+        """Horizontal (every 4th cut vertical) motion blur ramping up before a cut and down after it."""
+        for k, tc in enumerate(self.cuts):
+            d = (t - tc) * FPS
+            if -4.5 <= d <= 4.5:
+                x = 1 - abs(d) / 4.5
+                n = int(88 * x * x)
+                if n >= 3:
+                    a = np.asarray(im).astype(np.float32)
+                    acc = np.zeros_like(a)
+                    for j in range(7):
+                        acc += np.roll(a, int((j - 3) * n / 3.5), axis=0 if k % 4 == 3 else 1)
+                    return Image.fromarray((acc / 7).astype(np.uint8))
+        return im
+
+    def captions_fast(self, im, t):
+        if t > self.T - 0.8:
+            return
+        ch = None
+        for i, c in enumerate(self.chunks3()):
+            nxt = self._c3[i + 1][0]["start"] if i + 1 < len(self._c3) else self.T
+            if c[0]["start"] - 0.02 <= t < min(max(c[-1]["end"] + 0.5, c[0]["start"] + 0.9), nxt):
+                ch = c
+                break
+        if not ch:
+            return
+        age = t - ch[0]["start"]
+        pop_ = 1.0 if age > 0.16 else (0.82 + 0.28 * (age / 0.1) if age < 0.1 else 1.1 - 0.1 * ((age - 0.1) / 0.06))
+        items = []
+        for w in ch:
+            clean = re.sub(r"[^\w.]", "", w["w"].lower()).strip(".")
+            if re.search(r"\d", w["w"]):
+                items.append((w["w"], font(BLACK, 142), FC["gold"]))
+            elif clean in self.emph:
+                items.append((w["w"], font(BLACK, 128), FC[self.emph[clean]]))
+            else:
+                items.append((w["w"], font(XBOLD, 108), FC["white"]))
+        layer = Image.new("RGBA", (W, 400), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        rows, items = fit_rows(d, items)
+        y = 200 - (len(rows) - 1) * 78
+        for row in rows:
+            rw = sum(d.textlength(a, font=f) for a, f, _ in row) + FAST_SP * (len(row) - 1)
+            x = (W - rw) / 2
+            for a, f, c in row:
+                d.text((x + 6, y + 9), a, font=f, fill=(0, 0, 0, 150), anchor="lm", stroke_width=13, stroke_fill=(0, 0, 0, 150))
+                d.text((x, y), a, font=f, fill=c, anchor="lm", stroke_width=12, stroke_fill=(14, 20, 30, 255))
+                x += d.textlength(a, font=f) + FAST_SP
+            y += 156
+        if pop_ != 1.0:
+            layer = layer.resize((int(W * pop_), int(400 * pop_)), Image.BICUBIC)
+        im.alpha_composite(layer, (int((W - layer.width) / 2), int(330 - layer.height / 2)))
+
+    def chunks3(self):
+        if not hasattr(self, "_c3"):
+            out = []
+            for ln in self.L:
+                cur = []
+                for w in ln["words"]:
+                    if cur and (len(cur) >= 3 or sum(len(x["w"]) for x in cur) + len(w["w"]) > 17 or re.search(r"[.?,:]$", cur[-1]["w"])):
+                        out.append(cur)
+                        cur = []
+                    cur.append(w)
+                if cur:
+                    out.append(cur)
+            self._c3 = out
+        return self._c3
+
+    def pins_fast(self, im, t, f):
+        fr = self.pins.get(f)
+        if not fr:
+            return
+        for pn in self.pin_spec:
+            if not (pn["t0"] <= t < pn["t1"]) or pn["id"] not in fr:
+                continue
+            u, v, front = fr[pn["id"]]
+            if not front or not (0.06 < u < 0.94 and 0.22 < v < 0.84):
+                continue
+            tx, ty = u * W, v * H
+            age = t - pn["t0"]
+            e = ease(min(age / 0.25, (pn["t1"] - t) / 0.2))
+            if e <= 0:
+                continue
+            ft = font(XBOLD, 54)
+            layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            d = ImageDraw.Draw(layer)
+            tsz = 54
+            while d.textlength(pn["text"], font=ft) + 80 > W - 100 and tsz > 30:   # a pill is never wider than the frame
+                tsz -= 3
+                ft = font(XBOLD, tsz)
+            tw = d.textlength(pn["text"], font=ft)
+            pw, ph = tw + 80, 104
+            px = min(max(tx - pw / 2, 30), W - pw - 30)
+            below = ty < H * 0.5
+            py = ty + 230 if below else ty - 230 - ph
+            py = min(max(py, 480), H - 330 - ph)
+            ay = py if below else py + ph
+            d.line([(tx, ty), (px + pw / 2, ay)], fill=(255, 255, 255, int(235 * e)), width=5)
+            d.ellipse([tx - 15, ty - 15, tx + 15, ty + 15], fill=(255, 255, 255, int(255 * e)), outline=(20, 20, 20, int(255 * e)), width=5)
+            d.rounded_rectangle([px, py, px + pw, py + ph], radius=52, fill=(18, 22, 30, int(228 * e)), outline=(255, 255, 255, int(80 * e)), width=3)
+            d.text((px + pw / 2, py + ph / 2 + 2), pn["text"], font=ft, fill=(255, 255, 255, int(255 * e)), anchor="mm")
+            im.alpha_composite(layer)
 
     def overlay(self, t):
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -311,7 +475,10 @@ class Reel:
                 text(dr, (x1, y + 90), c["to"], 44, COL["white"], BLACK, "mm", a)
                 text(dr, (W / 2, y - 95), "THROUGH TRAIN", 38, COL["saffron"], XBOLD, "mm", a)
         self.quiz(dr, t)
-        self.captions(dr, t)
+        if self.fast and t < self.quiz_t - 0.05:
+            self.captions_fast(im, t)
+        else:
+            self.captions(dr, t)
         return im
 
     def quiz(self, dr, t):
@@ -476,8 +643,12 @@ def main(work, limit=None):
         if f == hero:
             cover(im, work, r.spec)
         im = r.zoom_blend(im, f / FPS)
-        arr = (np.asarray(im, dtype=np.float32) * shade).astype(np.uint8)
-        base = Image.fromarray(arr).convert("RGBA")
+        if r.fast:
+            base = r.whip(im, f / FPS).convert("RGBA")
+            r.pins_fast(base, f / FPS, f)
+        else:
+            arr = (np.asarray(im, dtype=np.float32) * shade).astype(np.uint8)
+            base = Image.fromarray(arr).convert("RGBA")
         base.alpha_composite(r.overlay(f / FPS))
         enc.stdin.write(base.convert("RGB").tobytes())
     enc.stdin.close()

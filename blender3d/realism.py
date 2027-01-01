@@ -63,7 +63,7 @@ def _out(n):
 
 def upgrade_material(m, L):
     """Steps 1, 2, 3 on one material that has a Principled BSDF."""
-    if not m.use_nodes or m.name in EMISSIVE or m.name.startswith("depth"):
+    if not m.use_nodes or m.name in EMISSIVE or m.name.startswith(("depth", "riverwater", "seawater", "seasurf", "seacut", "facade", "leafmat", "bark")):
         return
     nt = m.node_tree
     bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
