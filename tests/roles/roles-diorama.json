@@ -1,0 +1,846 @@
+{
+ "topic": "Election ink: why it won't wash off, and the one Mysuru factory that makes it",
+ "title": "Why election ink won't wash off",
+ "hook": {
+  "style": "question",
+  "kicker": "ELECTION INK",
+  "big": "WON'T WASH",
+  "small": "WHY NOT?",
+  "alternates": [
+   {
+    "style": "you",
+    "line": "Your finger's ink was bottled in Mysuru.",
+    "cover": "MADE IN MYSURU"
+   },
+   {
+    "style": "number",
+    "line": "One factory inks millions of Indian fingers.",
+    "cover": "ONE FACTORY"
+   }
+  ]
+ },
+ "cover": {
+  "text": "THE INK THAT WON'T COME OFF",
+  "highlight": "WON'T",
+  "scene_line": 6,
+  "at": 0.95
+ },
+ "music": "docu-pluck",
+ "say": {
+  "Mysuru": "ಮೈಸೂರು",
+  "Uttar Pradesh": "उत्तर प्रदेश",
+  "Lakshadweep": "ലക്ഷദ്വീപ്",
+  "Lok Sabha": "लोक सभा",
+  "lakh": "लाख",
+  "Mysore": "ಮೈಸೂರು"
+ },
+ "lines": [
+  "Why can't you scrub off election ink?",
+  "It comes from one factory in Mysuru, and here's why it works nothing like normal ink.",
+  "It exists because India needed a way to spot anyone trying to vote twice.",
+  "So in the {1950s|nineteen fifties}, scientists at the National Physical Laboratory in Delhi went to work on a special ink.",
+  "In {1962|nineteen sixty-two}, a state-owned company, Mysore Paints and Varnish, was chosen to make it.",
+  "The exact recipe is secret, but the key ingredient is silver nitrate.",
+  "On your nail, it reacts, and light turns the mark dark.",
+  "So it doesn't sit on top like paint. It stains the nail itself, and soap can't lift it.",
+  "Your skin and nail have to renew themselves before the mark can leave.",
+  "That takes a few days on skin, and a few weeks on the nail.",
+  "Each {10 ml|ten millilitre} vial can mark about {700|seven hundred} voters.",
+  "For the {2024|twenty twenty-four} Lok Sabha polls, the factory made over {26 lakh|twenty-six lakh} vials.",
+  "Uttar Pradesh needed about {3.5 lakh|three and a half lakh} vials. Lakshadweep needed just {125|one hundred and twenty-five}.",
+  "This ink has even travelled to more than {25|twenty-five} countries.",
+  "So that stubborn mark on your finger isn't paint. It's chemistry, bottled in Mysuru.",
+  "Quick quiz: which city makes India's election ink? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 80,
+    "lat": 22,
+    "width": 34
+   },
+   "show": [
+    {
+     "icon": "☝️",
+     "label": "INKED FINGER",
+     "at": "ink"
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "place",
+     "name": "INDIA'S POLLS",
+     "lon": 78.5,
+     "lat": 22.5,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "scrub"
+    }
+   ]
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 76.6394,
+    "lat": 12.2958,
+    "width": 2.5
+   },
+   "headline": {
+    "text": "ONE FACTORY",
+    "sub": "MYSURU, KARNATAKA",
+    "color": "saffron",
+    "at": "factory"
+   },
+   "show": [
+    {
+     "icon": "🏭",
+     "label": "ONE FACTORY",
+     "at": "factory"
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "region",
+     "name": "Karnataka",
+     "color": "teal",
+     "label": "KARNATAKA",
+     "at": "comes"
+    },
+    {
+     "type": "place",
+     "name": "MYSURU",
+     "lon": 76.6394,
+     "lat": 12.2958,
+     "color": "saffron",
+     "side": "r",
+     "pulse": true,
+     "at": "Mysuru"
+    }
+   ]
+  },
+  {
+   "from_line": 2,
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      20
+     ],
+     [
+      100,
+      20
+     ]
+    ],
+    "elements": [
+     {
+      "type": "house",
+      "x": 78,
+      "label": "POLLING BOOTH",
+      "at": "India"
+     },
+     {
+      "type": "person",
+      "kind": "farmer",
+      "x": 12,
+      "count": 1,
+      "to_x": 66,
+      "secs": 2.5,
+      "at": "needed",
+      "label": "VOTER"
+     },
+     {
+      "type": "person",
+      "kind": "doctor",
+      "x": 12,
+      "count": 1,
+      "to_x": 66,
+      "secs": 2.5,
+      "at": "twice",
+      "label": "AGAIN?"
+     },
+     {
+      "type": "person",
+      "kind": "mughal",
+      "x": 34,
+      "count": 1,
+      "pose": "talk",
+      "at": "needed",
+      "label": "EMPEROR"
+     },
+     {
+      "type": "person",
+      "kind": "british_king",
+      "x": 50,
+      "count": 1,
+      "pose": "stand",
+      "at": "twice",
+      "label": "KING"
+     }
+    ],
+    "frame": {
+     "x": 50,
+     "y": 24,
+     "zoom": 1.1
+    }
+   }
+  },
+  {
+   "from_line": 3,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "1950S",
+      "label": "CSIR LAB WORK BEGINS",
+      "icon": "🔬",
+      "at": "scientists",
+      "color": "teal"
+     },
+     {
+      "year": "1962",
+      "label": "MYSORE PAINTS MAKES IT",
+      "icon": "🏭",
+      "at": "chosen",
+      "color": "saffron"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 5,
+   "studio": {
+    "kind": "layers",
+    "shape": "slab",
+    "explode_at": "secret",
+    "layers": [
+     {
+      "name": "SECRET RECIPE",
+      "note": "NOT PUBLIC",
+      "color": "water",
+      "look": "water",
+      "at": "recipe"
+     },
+     {
+      "name": "SILVER NITRATE",
+      "note": "THE KEY INGREDIENT",
+      "color": "gold",
+      "look": "glow",
+      "at": "silver"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "flow",
+    "from_color": "#8e44ad",
+    "to_color": "#2a2a2a",
+    "stages": [
+     {
+      "icon": "☝️",
+      "label": "INK ON NAIL",
+      "at": "nail"
+     },
+     {
+      "icon": "⚗️",
+      "label": "IT REACTS",
+      "at": "reacts"
+     },
+     {
+      "icon": "☀️",
+      "label": "LIGHT DARKENS IT",
+      "at": "light"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 7,
+   "studio": {
+    "kind": "wipe",
+    "at": "stains",
+    "before_label": "PAINT",
+    "after_label": "THIS INK",
+    "before": {
+     "kind": "layers",
+     "shape": "slab",
+     "layers": [
+      {
+       "name": "PAINT",
+       "note": "SITS ON TOP",
+       "color": "chili",
+       "look": "plain",
+       "at": "paint"
+      },
+      {
+       "name": "NAIL",
+       "note": "UNTOUCHED",
+       "color": "paper",
+       "look": "plain",
+       "at": "top"
+      }
+     ]
+    },
+    "after": {
+     "kind": "layers",
+     "shape": "slab",
+     "layers": [
+      {
+       "name": "NAIL",
+       "note": "STAINED THROUGH",
+       "color": "#3a2a24",
+       "look": "dots",
+       "at": "stains"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "from_line": 8,
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "A FEW DAYS",
+      "label": "SKIN CLEARS",
+      "icon": "🖐️",
+      "at": "skin",
+      "color": "teal"
+     },
+     {
+      "year": "A FEW WEEKS",
+      "label": "NAIL CLEARS",
+      "icon": "☝️",
+      "at": "weeks",
+      "color": "saffron"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "chart",
+    "type": "count",
+    "value": 700,
+    "display": "700",
+    "prefix": "",
+    "suffix": "",
+    "label": "VOTERS PER 10 ML VIAL",
+    "count_at": "seven"
+   },
+   "show": [
+    {
+     "icon": "🧪",
+     "label": "ONE 10 ML VIAL",
+     "at": "vial"
+    },
+    {
+     "icon": "🏭",
+     "label": "26 LAKH VIALS, 2024",
+     "at": "factory",
+     "y": 1000
+    }
+   ],
+   "show_y": 820
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 78,
+    "lat": 19.5,
+    "width": 30
+   },
+   "show": [
+    {
+     "icon": "🧪",
+     "label": "≈ 3.5 LAKH VIALS",
+     "at": "lakh",
+     "y": 560
+    },
+    {
+     "icon": "🧪",
+     "label": "125 VIALS",
+     "at": "hundred"
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "region",
+     "name": "Uttar Pradesh",
+     "color": "saffron",
+     "label": "UTTAR PRADESH",
+     "at": "Uttar"
+    },
+    {
+     "type": "place",
+     "name": "LAKSHADWEEP",
+     "lon": 72.64,
+     "lat": 10.57,
+     "color": "teal",
+     "side": "r",
+     "sub": "JUST 125",
+     "pulse": true,
+     "at": "Lakshadweep"
+    }
+   ]
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 88,
+    "lat": 24,
+    "width": 90
+   },
+   "show": [
+    {
+     "icon": "🌍",
+     "label": "25+ COUNTRIES",
+     "at": "more"
+    }
+   ],
+   "show_y": 900,
+   "map": [
+    {
+     "type": "place",
+     "name": "MYSURU",
+     "lon": 76.6394,
+     "lat": 12.2958,
+     "color": "saffron",
+     "side": "b",
+     "at": "ink"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       76.6394,
+       12.2958
+      ],
+      [
+       101.7,
+       3.14
+      ]
+     ],
+     "color": "gold",
+     "curved": true,
+     "label": "MALAYSIA",
+     "at": "travelled"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       76.6394,
+       12.2958
+      ],
+      [
+       100.5,
+       13.75
+      ]
+     ],
+     "color": "gold",
+     "curved": true,
+     "label": "THAILAND",
+     "at": "more"
+    },
+    {
+     "type": "route",
+     "points": [
+      [
+       76.6394,
+       12.2958
+      ],
+      [
+       106.9,
+       47.9
+      ]
+     ],
+     "color": "gold",
+     "curved": true,
+     "label": "MONGOLIA",
+     "at": "countries"
+    }
+   ]
+  },
+  {
+   "from_line": 14,
+   "studio": {
+    "kind": "cutout",
+    "time": "dusk",
+    "backdrop": "hills",
+    "props": [
+     {
+      "kind": "factory",
+      "x": 76,
+      "scale": 1.1,
+      "at": "mark",
+      "label": "BOTTLED IN MYSURU"
+     }
+    ],
+    "people": [
+     {
+      "pose": "point",
+      "x": 30,
+      "scale": 1.2,
+      "at": "So",
+      "label": "YOUR FINGER"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 15,
+   "camera": {
+    "lon": 76.6394,
+    "lat": 12.2958,
+    "width": 6
+   },
+   "graphic": {
+    "type": "quiz"
+   }
+  }
+ ],
+ "quiz": {
+  "question": "Which city makes India's election ink?",
+  "options": [
+   "Nashik",
+   "Mysuru",
+   "Delhi"
+  ],
+  "answer": 1
+ },
+ "caption": "Why can't you scrub off election ink? It's a silver nitrate stain that reacts with your nail, made only by Mysore Paints and Varnish in Mysuru since 1962. One 10 ml vial marks about 700 voters. Did you know where your ink came from?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#ElectionInk",
+  "#Mysuru",
+  "#IndianElections",
+  "#DesiFacts"
+ ],
+ "relevance": {
+  "kind": "seasonal",
+  "off_season_reason": "Posted 31 December, about two months before the expected February-March 2027 state polls; poll dates are likely to be announced in January, so interest is already building",
+  "why": "Five state assembly elections (Punjab, Goa, Manipur, Uttarakhand, Uttar Pradesh) are expected around February-March 2027, so voters will soon see the ink again",
+  "months": [
+   "January",
+   "February",
+   "March"
+  ]
+ },
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "election ink",
+    "finger"
+   ],
+   "shows": "satellite map of India with a pulsing dot and an inked-finger pictogram on the word ink",
+   "why": "the opening is a place-and-idea frame: the whole country votes with this ink"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "factory",
+    "Mysuru"
+   ],
+   "shows": "satellite map zoomed to Mysuru in Karnataka (teal), pulsing MYSURU dot, headline ONE FACTORY and a factory pictogram",
+   "why": "the point is a place: the one city that makes it, shown on our map"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "India",
+    "voter",
+    "twice"
+   ],
+   "shows": "paper-cutout city scene: one voter standing, then a second figure walking in labelled VOTING AGAIN?",
+   "why": "an anecdote about people, which a cutout shows better than a map"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "scientists",
+    "laboratory",
+    "Delhi",
+    "ink"
+   ],
+   "shows": "timeline with a lab icon for the 1950s work and a ballot icon for 1962, plus a MYSORE PAINTS factory pictogram on line 4",
+   "why": "the claim is about when things happened, so a timeline"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "Karnataka government company",
+    "Mysore Paints and Varnish",
+    "factory"
+   ],
+   "shows": "same timeline lands its 1962 item on 'chosen' with the MYSORE PAINTS factory pictogram",
+   "why": "continues the timeline: who was chosen and when"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "recipe",
+    "silver nitrate",
+    "ingredient"
+   ],
+   "shows": "exploded slabs: SECRET RECIPE (water look) and SILVER NITRATE glowing gold as the key ingredient",
+   "why": "what something is made of, so layers",
+   "mechanism": "what is inside: slabs lift apart to show the secret mix and the silver nitrate layer inside it"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "nail",
+    "reaction",
+    "light",
+    "mark"
+   ],
+   "shows": "three-step flow whose particles change colour from violet to near black: ink on nail, it reacts, light darkens it",
+   "why": "a process in steps with a colour change that IS the darkening",
+   "mechanism": "particles start violet on the INK ON NAIL stage and turn near-black through IT REACTS and LIGHT DARKENS IT"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "paint",
+    "nail",
+    "soap"
+   ],
+   "shows": "wipe: before, a PAINT slab sitting on top of an untouched NAIL slab; after, the NAIL slab stained dark through",
+   "why": "contrast between sitting on top and soaking in",
+   "mechanism": "the divider sweeps from paint resting on the nail's surface to a nail slab dark all the way through, so soap would have nothing on top to lift"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "old skin",
+    "nail",
+    "new growth"
+   ],
+   "shows": "bars compare how long the mark lasts: a few days on skin against 2-4 weeks on the nail",
+   "why": "a comparison of two durations, so bars",
+   "mechanism": "the longer bar for the nail shows new nail growing out before the mark is gone"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "days",
+    "skin",
+    "weeks",
+    "nail"
+   ],
+   "shows": "same bars scene: skin bar fills on 'skin', nail bar on 'weeks'",
+   "why": "a number comparison"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "vial",
+    "voters"
+   ],
+   "shows": "flow: a 10 ML vial icon leads to a ballot icon labelled ABOUT 700 VOTERS",
+   "why": "one thing producing many, a chain"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "Lok Sabha polls",
+    "factory",
+    "vials"
+   ],
+   "shows": "flow's third stage: factory icon labelled 26 LAKH VIALS IN 2024",
+   "why": "same scene continues with the big number"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "Uttar Pradesh",
+    "vials",
+    "Lakshadweep"
+   ],
+   "shows": "satellite map: Uttar Pradesh filled saffron with a 3.5 lakh vials pictogram, Lakshadweep dot with a 125 vials pictogram",
+   "why": "the point is where: the biggest and smallest share, on our map"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "ink",
+    "countries"
+   ],
+   "shows": "world map: gold routes curve from Mysuru to Nigeria, South Africa, Malaysia and Canada, with a 25+ countries pictogram",
+   "why": "exports are about places across the world, so the map"
+  },
+  {
+   "line": 14,
+   "nouns": [
+    "finger",
+    "Mysuru",
+    "chemistry"
+   ],
+   "shows": "cutout: a person pointing at their own finger, labelled YOUR FINGER, and a factory labelled MYSURU",
+   "why": "echoes the hook: the viewer's own finger back to the factory"
+  },
+  {
+   "line": 15,
+   "nouns": [
+    "quiz"
+   ],
+   "shows": "quiz card over the Mysuru map",
+   "why": "ends with the quiz"
+  }
+ ],
+ "_visual_brief": [
+  {
+   "line": 0,
+   "question": "what is election ink and where is it used?",
+   "visual": "India map with an inked-finger pictogram",
+   "done": true
+  },
+  {
+   "line": 1,
+   "question": "where is the factory?",
+   "visual": "satellite zoom to Mysuru in Karnataka",
+   "done": true
+  },
+  {
+   "line": 2,
+   "question": "what problem was it solving?",
+   "visual": "cutout of one voter and a second figure walking back in",
+   "done": true
+  },
+  {
+   "line": 3,
+   "question": "when did this happen?",
+   "visual": "timeline: 1950s lab work, 1962 first use",
+   "done": true
+  },
+  {
+   "line": 4,
+   "question": "who makes it?",
+   "visual": "factory pictogram on the timeline",
+   "done": true
+  },
+  {
+   "line": 5,
+   "question": "what is in it?",
+   "visual": "exploded slabs: secret recipe and silver nitrate",
+   "done": true
+  },
+  {
+   "line": 6,
+   "question": "how does it darken?",
+   "visual": "flow with a violet-to-dark colour change",
+   "done": true
+  },
+  {
+   "line": 7,
+   "question": "why can't soap lift it?",
+   "visual": "wipe: paint on top versus stain through the nail",
+   "done": true
+  },
+  {
+   "line": 8,
+   "question": "when does it go?",
+   "visual": "bars: skin against nail",
+   "done": true
+  },
+  {
+   "line": 9,
+   "question": "how long exactly?",
+   "visual": "same bars: days against weeks",
+   "done": true
+  },
+  {
+   "line": 10,
+   "question": "how far does one bottle go?",
+   "visual": "flow: one vial to about 700 voters",
+   "done": true
+  },
+  {
+   "line": 11,
+   "question": "how big is the order?",
+   "visual": "flow stage: 26 lakh vials",
+   "done": true
+  },
+  {
+   "line": 12,
+   "question": "how unevenly is it shared?",
+   "visual": "map: Uttar Pradesh against Lakshadweep",
+   "done": true
+  },
+  {
+   "line": 13,
+   "question": "how far has it travelled?",
+   "visual": "world map with routes from Mysuru",
+   "done": true
+  },
+  {
+   "line": 14,
+   "question": "what is the take-away?",
+   "visual": "cutout echo of finger and factory",
+   "done": true
+  },
+  {
+   "line": 15,
+   "question": "quiz",
+   "visual": "quiz card",
+   "done": true
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Election ink: first used in the 1962 general election, made by Mysore Paints and Varnish, silver nitrate stains skin on exposure to light, stays 72-96 hours on skin and weeks on the nail",
+   "title": "Election ink, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Election_ink"
+  },
+  {
+   "claim": "CSIR research began in the 1950s to prevent fraudulent voting; NRDC patent; silver nitrate darkens on reaction with the nail and light; wears off only as skin cells are replaced; exact composition not disclosed",
+   "title": "The Wire Science: indelible ink and CSIR",
+   "url": "https://science.thewire.in/politics/government/assembly-elections-indelible-ink-science-csir"
+  },
+  {
+   "claim": "CSIR-NPL origin, water-based with alcohol, exported to more than 25 countries",
+   "title": "MyGov blog: CSIR's memorable mark with indelible ink",
+   "url": "https://blog.mygov.in/csirs-memorable-mark-with-indelible-ink/"
+  },
+  {
+   "claim": "26 lakh 10 ml vials for the Lok Sabha polls; MPVL the only authorised maker since 1962, a Karnataka government undertaking",
+   "title": "Deccan Herald: EC orders 26 lakh bottles of indelible ink",
+   "url": "https://www.deccanherald.com/elections/ec-orders-26-lakh-bottles-of-indelible-ink-for-ls-polls-724879.html"
+  },
+  {
+   "claim": "About 26.5 lakh vials of 10 ml for 2024, roughly 700 voters per vial, Uttar Pradesh the largest share, Lakshadweep the smallest",
+   "title": "Udayavani: MPVL to provide over 26 lakh vials (2024) and The Hindu report via inkl",
+   "url": "https://udayavani.com/english-news/mysore-paints-to-provide-over-26-lakh-vials-of-indelible-ink-for-lok-sabha-polls"
+  },
+  {
+   "claim": "Mysore Paints and Varnish: state-owned, founded 1937, selected in 1962 for election ink",
+   "title": "Mysore Paints and Varnish, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mysore_Paints_and_Varnish"
+  },
+  {
+   "claim": "Silver nitrate stains keratin in the left index fingernail",
+   "title": "Cosmoderma: nail anatomy and electoral ink marking",
+   "url": "https://cosmoderma.org/decoding-nail-anatomy-dermoscopic-insights-from-electoral-ink-marking/"
+  },
+  {
+   "claim": "Punjab, Goa, Manipur, Uttarakhand and Uttar Pradesh assembly elections expected February-March 2027",
+   "title": "2027 elections in India, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2027_elections_in_India"
+  }
+ ],
+ "_fact_check_notes": "Sources: Wikipedia (Election ink, MPVL, 2027 elections), The Wire Science, MyGov/CSIR blog, Deccan Herald (2019 order), Udayavani (Feb 2024), The Hindu via inkl (2024 order), Cosmoderma. Scores: uncommon 4, curiosity 4, touches your life 5 (every voter has worn it), visual 3 (silver chemistry has no prop, so flow/wipe/layers stand in), verifiable 4, shareable 4 (counts double). Picked from the queue: KNOW, differs from the last reel (HISTGEO); no railway/bridge/toll/kitchen/PIN overlap; queued as OFFBEAT (only 1 of the last 6 reels was). No scouting run (time). Softened: the exact composition is secret (The Wire), so only 'silver nitrate' is said, no percentage. Dev credit varies: The Wire says CSIR's chemical division began work in the 1950s, MyGov/Udayavani/Wikipedia say CSIR-NPL, so the line says NPL in Delhi and 'in the 1950s'. 'More than 25 countries' is the smaller of '25+' (MyGov, Udayavani) and '30+' (Wikipedia, Deccan Herald). Vial figures: 'over 26 lakh' (Udayavani 26 lakh, The Hindu 26.5 lakh); about 700 voters per 10 ml vial (Udayavani, The Hindu); Uttar Pradesh about 3.58 lakh, Lakshadweep 125 vials (The Hindu, 2024). Durability: skin 72-96 h and nail 2-4 weeks (Wikipedia), at least 2 days up to a month (CSIR), so 'a few days' and 'a few weeks'. 'Reacts' on the nail is the keratin reaction (Cosmoderma); 'light turns it dark' is The Wire and Wikipedia. The ink going on violet is not spoken. Mysuru dot is the city centre, not the factory's exact coordinates. Left forefinger not spoken. Left out on purpose: `film` and `blender` blocks (nothing physical to build: the story is chemistry on a nail and a factory, and the Dec 29 and 30 reels shipped the same way), so the route is `old`. Better scene kinds if built: a close-up fingertip where the ink stain darkens, and a vial-filling production line. Judged, not measured: hook strength, the flow's violet-to-dark colour change, cover appeal.",
+ "length": "long"
+}

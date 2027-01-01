@@ -15,7 +15,8 @@ import soundfile as sf
 API = "https://generativelanguage.googleapis.com/v1beta"
 MODEL = os.environ.get("GEMINI_TTS_MODEL") or "gemini-3.8-flash-tts"
 STYLE = os.environ.get("GEMINI_STYLE") or (
-    "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal")
+    "deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal. "
+    "Speak with a natural Indian English accent, and pronounce Indian place names exactly as local people do.")
 
 
 def key():

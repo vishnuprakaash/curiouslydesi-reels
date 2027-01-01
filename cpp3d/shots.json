@@ -1,0 +1,13 @@
+{
+  "_doc": "Library of C++ cutaway shots (cpp3d/*.cpp). A spec scene {\"studio\": {\"kind\": \"cpp\", \"shot\": <name>, ...}} plays one of these full-frame. Add a shot = add <name>.cpp, a line here and build.sh picks it up. `cues` are the names the shot understands; the spec binds each to a spoken word.",
+  "nail_ink": {
+    "shows": "macro of a fingertip: a brush paints the violet election-ink stripe from the free edge of the nail down to the cuticle, then low sun turns the stripe near black",
+    "use_when": "the narration says ink/dye/silver nitrate is applied to a nail or finger and darkens in light",
+    "cues": ["brush", "react", "light"]
+  },
+  "nail_wash": {
+    "shows": "two fingertips under soap lather: enamel paint on the left finger washes away, the election-ink stripe on the right stays",
+    "use_when": "the narration contrasts a surface coating (paint) with a stain, or says soap/washing cannot remove the mark",
+    "cues": ["paint", "soap", "lift"]
+  }
+}

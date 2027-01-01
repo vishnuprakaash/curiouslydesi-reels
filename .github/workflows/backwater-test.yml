@@ -17,7 +17,7 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,15 +31,15 @@ jobs:
           retry pip install -q bpy numpy pillow
       - name: Render the three looks
         run: |
-          for L in old new night; do
+          for L in old new night rain; do
             python blender3d/backwater_test.py --out out/$L --look $L --res 720 --samples 32 --frames 0,1,2 2>&1 | grep -E "^frame|^done|skipped|Error|Traceback"
           done
           python - <<'PY'
           from PIL import Image
-          r = [[Image.open(f"out/{l}/f_{i}.png").convert("RGB") for i in range(3)] for l in ("old", "new", "night")]
+          r = [[Image.open(f"out/{l}/f_{i}.png").convert("RGB") for i in range(3)] for l in ("old", "new", "night", "rain")]
           w, h = r[0][0].size
-          s = Image.new("RGB", (w * 3 + 16, h * 3 + 16), "white")
-          for y in range(3):
+          s = Image.new("RGB", (w * 3 + 16, h * 4 + 24), "white")
+          for y in range(4):
               for x in range(3):
                   s.paste(r[y][x], (x * (w + 8), y * (h + 8)))
           s = s.resize((s.width // 2, s.height // 2))
@@ -56,5 +56,5 @@ jobs:
         run: |
           CID=$(python -c "import sys; sys.path.insert(0, 'pipeline'); import os, deliver; print(deliver.chat_id(os.environ['TELEGRAM_BOT_TOKEN'].strip()))")
           curl -s -m 120 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendPhoto" -F chat_id="$CID" \
-            -F caption="Kerala backwater test, three frames per row. Row 1: our current look (flat water, 30 palms). Row 2: geometry-nodes instancing (about 450 palms, 1,000 bushes, 4,000 grass clumps, random size/lean/tint), layered-ripple water, boat wake, atmosphere look. Row 3: night with moon, warm lanterns and glare. Test only, nothing posted." \
+            -F caption="Kerala backwater test, three frames per row. Row 1: our current look (flat water, 30 palms). Row 2: geometry-nodes instancing (about 450 palms, 1,000 bushes, 4,000 grass clumps, random size/lean/tint), layered-ripple water, boat wake, atmosphere look. Row 3: night with moon, warm lanterns and glare. Row 4 (new this round): grey dusk with rain streaks, ripple rings on the water, lit lanterns. All new rows also have the proper houseboat model (curved hull, windows, barrel thatch roof), a wake that is real displaced water with foam on the crests, and less grain in the fog. Test only, nothing posted." \
             -F photo=@out/sheet.jpg | head -c 200

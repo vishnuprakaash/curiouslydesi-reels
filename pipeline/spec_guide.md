@@ -306,8 +306,11 @@ widest water), `bubbles` (oxygen rising, label), `solar` (a solar panel). Use th
 that lives, grows or breathes in water; never a `boat` for fish.
 People and goods (Dec 20): `hedge` (a living green thorn hedge from `x0` to `x1`, `height`, grows
 up on `at`; `cactus: false` drops the prickly-pear paddles; NEVER draw a hedge as a mud `wall`),
-`person` (`kind`: guard (turban + lathi) / traveller (head bundle) / villager, `count` 1-8 in a row,
-`spacing`, `to_x` + `secs` to walk), `cart` (bullock cart rolling from `x` to `to_x` over `secs`;
+`person` (`kind`: guard (turban + lathi) / traveller (head bundle) / villager, or a **role character**
+(Dec 31): `mughal` (Mughal emperor), `british_king` (Georgian king), `farmer`, `doctor`; `pose`: stand / talk / point,
+walking when `to_x` is set; `count` 1-8 in a row, `spacing`, `to_x` + `secs` to walk). **Whoever is on screen must look like
+their role**: a king gets a crown, a farmer a pagri and hoe, a doctor a white coat; never a generic villager for a named person
+(new roles: add them to `studio/src/scenes/Roles.tsx`), `cart` (bullock cart rolling from `x` to `to_x` over `secs`;
 `load`: "salt" or "sacks"), `salt` (`kind`: "pile" (white sparkling heap) or "sacks" with `count`).
 Points may go below the ground line (y below the lowest ground): the picture fits them in. Every element takes `at` (appears on that spoken word) and most take `label`
 and `color`. Ground and water are drawn in cross-section, so underground things (aquifers, tunnels,
@@ -562,3 +565,11 @@ Write as a retention editor and a reach expert. The gate (`pipeline/gate.py`) bl
 - **Not measurable, so judged by you and Vishnu:** whether the hook is emotionally strong, whether the curiosity gap is worth the wait, humour,
   whether a visual is the best picture, whether the cover is irresistible, whether the topic is interesting. Say in `_fact_check_notes` what
   you judged and why.
+
+
+### C++ cutaways (Vishnu, Dec 31)
+Where a line describes something a library shot literally shows, make that scene a **C++ cutaway** (`studio.kind: "cpp"`, library and
+rules in `cpp3d/README.md`, shots in `cpp3d/shots.json`). It is a fit decision per line, never a quota: do not force one in, and when
+several joints of one script match, use several. Every cutaway needs `shot`, `why` (what the line says that the shot shows), `cues` bound to
+spoken words, and a `fallback` studio block. Check the subject, era and any signs against the story (no anachronisms; signs in the place's
+own script). The compositor dissolves between a cutaway and its neighbours. The gate blocks a cutaway missing any of those.
