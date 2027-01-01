@@ -186,10 +186,9 @@ def register(G):
 
     def p_jug(P, parent):
         h = float(P.get("h", 8.0))
-        gl = bpy.data.materials.new("jugglass")
-        gl.use_nodes = True
+        gl = M((0.8, 0.9, 0.95), rough=0.05, kind="glass").copy()     # own copy (alpha differs); keeps the glass detail class (reflection gradient, frames)
+        gl.name = "jugglass"
         b = gl.node_tree.nodes["Principled BSDF"]
-        b.inputs["Base Color"].default_value = (0.8, 0.9, 0.95, 1)
         b.inputs["Alpha"].default_value = 0.18
         b.inputs["Roughness"].default_value = 0.05
         cyl((0, 0, h / 2), 2.4, h, gl, verts=32, parent=parent)

@@ -100,6 +100,11 @@ def M(name, emit=0.0, rough=0.7, metal=0.0, kind=None):
             realism_materials.finish(bpy, m, rough, metal, emit, kind)
         except ImportError:
             pass
+        try:  # Jan 1 2027: every material gets visible surface features for its class (blender3d/detail.py); DETAIL=0 turns it off
+            import detail
+            detail.apply(bpy, m, name, rgb, rough, metal, emit, kind)
+        except ImportError:
+            pass
         _m[key] = m
     return _m[key]
 
@@ -216,6 +221,8 @@ GK, GS = G.get("kind", "plain"), float(G.get("size", 400))
 
 def height(x, y):
     k = GK
+    if G.get("flat"):  # `"flat": true`: level ground for scenes with long straight tracks (the mesh is flat too); `kind` still names the setting
+        return 0.0
     if k == "plain":
         return 0.8 * noise(x, y) * smooth(math.hypot(x, y), 60, 120)
     if k == "city":
@@ -630,6 +637,8 @@ import props_hsr2  # polish pass: organic cow, smooth person2, rounded train/via
 props_hsr2.register(globals())
 import props_world  # Jan 1 2027: real water, leafy trees, skyline, underwater section, walls built up at a word
 props_world.register(globals())
+import props_structures  # Jan 1 2027: buildings, skyline towers and stations with real facade/station features
+props_structures.register(globals())
 
 
 def walk_person(arm, t0, t1, speed_cycle=0.55):
@@ -654,6 +663,21 @@ def point_person(arm, t):
 
 # ---------------------------------------------------------------- place props, show/hide, move
 PROPS = {}
+if os.environ.get("KIND_AUDIT"):  # CI (tests/detail_audit.sh): build every prop kind once with default settings and fail if any is a flat colour
+    import detail
+    _built, _skipped = {}, []
+    for _k in sorted(KINDS):
+        _g = empty((0, 0, 0))
+        try:
+            KINDS[_k]({"kind": _k}, _g)
+            _built[_k] = ({"kind": _k}, _g)
+        except Exception as _e:
+            _skipped.append((_k, repr(_e)[:80]))
+    print("KIND_AUDIT built", len(_built), "kinds; could not build with defaults (not audited):", _skipped, flush=True)
+    _bad = detail.audit(bpy, _built)
+    for _k, _i, _n in _bad:
+        print(f"FLAT: prop kind {_k!r} material {_n!r}", flush=True)
+    sys.exit(1 if _bad else 0)
 # rule (Jan 1 2027): a prop that is a shot's subject is already fully there when the shot starts (no empty frame while it pops in)
 _FIRST_SHOT = {}
 for _sh in BL.get("shots", []):
@@ -689,6 +713,12 @@ for P in BL.get("props", []):
             walk_person(P["_arm"], t0, t1)
     if k in ("person", "person2") and P.get("point"):
         point_person(P["_arm"], when(P["point"]))
+
+try:  # the standing rule: no prop kind may render as a plain colour (detail.py names the offender and stops)
+    import detail
+    detail.require(bpy, PROPS)
+except ImportError:
+    pass
 
 # ---------------------------------------------------------------- sky, sun, camera
 SKY = BL.get("sky", "day")
@@ -881,6 +911,11 @@ for _id in [x for x in A.hide.split(",") if x]:
     if _id in PROPS:
         for _o in [PROPS[_id][1], *PROPS[_id][1].children_recursive]:
             _o.hide_render = True
+try:  # scene-wide: ground, far hills, clouds... any mesh left as a bare colour stops the render (detail.py)
+    import detail
+    detail.require_scene(bpy)
+except ImportError:
+    pass
 out = os.path.join(A.work, A.outname)
 os.makedirs(out, exist_ok=True)
 if A.still:
