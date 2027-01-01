@@ -135,7 +135,8 @@ def _volume(S, bpy, A):
     o.data.materials.append(m)
     o.visible_shadow = False
     S.collection.objects.link(o)
-    S.cycles.volume_bounces = 1
+    S.cycles.volume_bounces = 0  # single scattering is what makes the shafts; more bounces only add fireflies
+    S.cycles.sample_clamp_indirect = 3.0  # cap isolated bright samples from the fog (the grain in the first test)
     S.cycles.volume_step_rate = 2.0
     S.cycles.volume_preview_step_rate = 2.0
     return o

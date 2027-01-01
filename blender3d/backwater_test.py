@@ -1,8 +1,9 @@
 """Dec 29 2026 test (NOT in the daily pipeline): Kerala backwater scene with a houseboat, to try the Three.js checklist items in Blender.
-  python backwater_test.py --out DIR --look old|new|night [--res 540] [--samples 32] [--frames 0,1,2]
+  python backwater_test.py --out DIR --look old|new|night|rain [--res 540] [--samples 32] [--frames 0,1,2]
 old   = current main look: flat water, 30 palms, no grass, realism.py preset
 new   = realism_atmosphere.py + dense geometry-nodes instancing (palms, bushes, grass: size, lean, tint) + layered-ripple water + wake
 night = new + moon, warm lanterns with point lights, stronger glare
+rain  = new at dusk + rain streaks, ripple rings on the water, lit lanterns (round 2: real boat model, displaced wake with foam, cleaner fog)
 """
 import argparse, math, os, random, sys, time
 
@@ -15,7 +16,7 @@ ap.add_argument("--samples", type=int, default=32)
 ap.add_argument("--frames", default="0,1,2")
 A = ap.parse_args()
 os.makedirs(A.out, exist_ok=True)
-OLD, NIGHT = A.look == "old", A.look == "night"
+OLD, NIGHT, RAIN = A.look == "old", A.look == "night", A.look == "rain"
 
 import bpy, bmesh
 from mathutils import Matrix, Vector
@@ -145,17 +146,117 @@ if not OLD:
         wn.links.new(acc, ad.inputs[0])
         wn.links.new(h, ad.inputs[1])
         acc = ad.outputs[0]
+    if RAIN:  # rain ripple rings: Voronoi distance to the nearest drop centre, a sine of it gives concentric rings that fade out
+        cxyz = wn.nodes.new("ShaderNodeCombineXYZ")
+        sx = wn.nodes.new("ShaderNodeSeparateXYZ")
+        wn.links.new(geo.outputs["Position"], sx.inputs[0])
+        for axis in ("X", "Y"):
+            m_ = wn.nodes.new("ShaderNodeMath")
+            m_.operation = "MULTIPLY"
+            wn.links.new(sx.outputs[axis], m_.inputs[0])
+            m_.inputs[1].default_value = 2.2
+            wn.links.new(m_.outputs[0], cxyz.inputs[axis])
+        wn.links.new(WSHIFT.outputs[0], cxyz.inputs["Z"])
+        vor = wn.nodes.new("ShaderNodeTexVoronoi")
+        vor.voronoi_dimensions, vor.feature = "3D", "F1"
+        vor.inputs["Scale"].default_value = 1.0
+        wn.links.new(cxyz.outputs[0], vor.inputs["Vector"])
+        ds = wn.nodes.new("ShaderNodeMath")
+        ds.operation = "MULTIPLY"
+        wn.links.new(vor.outputs["Distance"], ds.inputs[0])
+        ds.inputs[1].default_value = 38.0
+        sn = wn.nodes.new("ShaderNodeMath")
+        sn.operation = "SINE"
+        wn.links.new(ds.outputs[0], sn.inputs[0])
+        fadeo = wn.nodes.new("ShaderNodeMapRange")
+        wn.links.new(vor.outputs["Distance"], fadeo.inputs["Value"])
+        fadeo.inputs["From Min"].default_value, fadeo.inputs["From Max"].default_value = 0.0, 0.33
+        fadeo.inputs["To Min"].default_value, fadeo.inputs["To Max"].default_value = 1.0, 0.0
+        rg = wn.nodes.new("ShaderNodeMath")
+        rg.operation = "MULTIPLY"
+        wn.links.new(sn.outputs[0], rg.inputs[0])
+        wn.links.new(fadeo.outputs["Result"], rg.inputs[1])
+        rg2 = wn.nodes.new("ShaderNodeMath")
+        rg2.operation = "MULTIPLY"
+        wn.links.new(rg.outputs[0], rg2.inputs[0])
+        rg2.inputs[1].default_value = 0.09
+        ad = wn.nodes.new("ShaderNodeMath")
+        ad.operation = "ADD"
+        wn.links.new(acc, ad.inputs[0])
+        wn.links.new(rg2.outputs[0], ad.inputs[1])
+        acc = ad.outputs[0]
     bump = wn.nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = 0.55
     bump.inputs["Distance"].default_value = 0.1
     wn.links.new(acc, bump.inputs["Height"])
     wn.links.new(bump.outputs["Normal"], wb.inputs["Normal"])
+    # foam from the wake: the water mesh stores a per-vertex "foam" value; broken up by noise, it whitens the surface
+    fa = wn.nodes.new("ShaderNodeAttribute")
+    fa.attribute_name = "foam"
+    fn = wn.nodes.new("ShaderNodeTexNoise")
+    fn.inputs["Scale"].default_value, fn.inputs["Detail"].default_value = 9.0, 6
+    wn.links.new(geo.outputs["Position"], fn.inputs["Vector"])
+    fr = wn.nodes.new("ShaderNodeValToRGB")
+    fr.color_ramp.elements[0].position, fr.color_ramp.elements[1].position = 0.5, 0.7
+    wn.links.new(fn.outputs["Fac"], fr.inputs["Fac"])
+    fm_ = wn.nodes.new("ShaderNodeMath")
+    fm_.operation, fm_.use_clamp = "MULTIPLY", True
+    wn.links.new(fa.outputs["Fac"], fm_.inputs[0])
+    wn.links.new(fr.outputs["Color"], fm_.inputs[1])
+    fmix = wn.nodes.new("ShaderNodeMix")
+    fmix.data_type = "RGBA"
+    fmix.inputs["A"].default_value, fmix.inputs["B"].default_value = (0.015, 0.05, 0.035, 1), (0.85, 0.9, 0.86, 1)
+    wn.links.new(fm_.outputs[0], fmix.inputs["Factor"])
+    wn.links.new(fmix.outputs["Result"], wb.inputs["Base Color"])
+    rmix = wn.nodes.new("ShaderNodeMath")
+    rmix.operation = "MAXIMUM"
+    rmix.inputs[0].default_value = 0.03
+    fm2 = wn.nodes.new("ShaderNodeMath")
+    fm2.operation = "MULTIPLY"
+    wn.links.new(fm_.outputs[0], fm2.inputs[0])
+    fm2.inputs[1].default_value = 0.8
+    wn.links.new(fm2.outputs[0], rmix.inputs[1])
+    wn.links.new(rmix.outputs[0], wb.inputs["Roughness"])
+
+# water mesh: fine rows around the boat so the wake can be real displacement, coarse rows elsewhere (topology fixed, heights updated per frame)
+XS = [-13, -10, -8.0] + [-7 + 0.35 * i for i in range(41)] + [8.0, 10, 13]
+YS = [-40 + 5 * i for i in range(7)] + [-5 + 0.35 * i for i in range(86)] + [27 + 5 * i for i in range(48)]
 wme = bpy.data.meshes.new("water")
-bm = bmesh.new()
-bmesh.ops.create_grid(bm, x_segments=2, y_segments=2, size=1.0)
-bm.to_mesh(wme)
-bm.free()
-obj("water", wme, wm, (0, LEN / 2 - 40, 0), (HALF + 4, LEN / 2, 1))
+_bm = bmesh.new()
+_g = [[_bm.verts.new((x, y, 0)) for x in XS] for y in YS]
+for j in range(len(YS) - 1):
+    for i in range(len(XS) - 1):
+        _bm.faces.new((_g[j][i], _g[j][i + 1], _g[j + 1][i + 1], _g[j + 1][i]))
+_bm.to_mesh(wme)
+_bm.free()
+for p in wme.polygons:
+    p.use_smooth = True
+wme.attributes.new("foam", "FLOAT", "POINT")
+obj("water", wme, wm)
+
+
+def update_water(sy):
+    """Kelvin-style wake behind a stern at y = sy: two diverging wave arms, a churned centre trail, a little bow wave. Also fills the foam mask."""
+    co, fo = [], []
+    for v in wme.vertices:
+        x, y = v.co.x, v.co.y
+        d = sy - y
+        h = foam = 0.0
+        if not OLD:
+            if d > 0:
+                arm = 1.3 + 0.36 * d
+                env = math.exp(-((abs(x) - arm) / (0.55 + 0.06 * d)) ** 2) * math.exp(-d / 8.0) * min(1.0, d / 2.0)
+                wash = math.exp(-(x / (0.7 + 0.05 * d)) ** 2) * math.exp(-d / 5.0) * min(1.0, d / 1.5)
+                h = 0.15 * env * math.cos(2 * math.pi * d / 1.9 + abs(x) * 0.5) + 0.05 * wash * math.cos(2 * math.pi * d / 0.8)
+                foam = min(1.0, 1.1 * env + 0.8 * wash)
+            else:
+                h = 0.06 * math.exp(-((d + 5.8) / 0.9) ** 2) * math.exp(-(x / 1.6) ** 2)  # bow wave
+                foam = 0.4 * math.exp(-((d + 5.8) / 0.7) ** 2) * math.exp(-(x / 1.4) ** 2)
+        co += [x, y, h]
+        fo.append(foam)
+    wme.vertices.foreach_set("co", co)
+    wme.attributes["foam"].data.foreach_set("value", fo)
+    wme.update()
 
 # ---------------- vegetation templates (kept hidden; geometry nodes instance them) ----------------
 def tint_mat(name, a, b, rough=0.75, sss=0.2):
@@ -328,7 +429,7 @@ else:
     instancer("bushes", "bushes", 9.8, 28, 0.085, 0.6, 1.6, 0.0, seed=13)
     instancer("grass", "grass", 9.2, 22, 0.55, 0.5, 1.5, 0.18, seed=23)
 
-# ---------------- houseboat (kettuvallam style): hull, bamboo walls, curved thatch roof, lanterns ----------------
+# ---------------- houseboat (kettuvallam style): lofted hull with raised bow and stern, bamboo walls with windows, barrel thatch roof ----------------
 BOAT = []
 
 
@@ -341,11 +442,25 @@ def cube(name, loc, size, m, rot=(0, 0, 0)):
     return bpart(obj(name, mesh(name, lambda b: bmesh.ops.create_cube(b, size=1.0), smooth=False), m, loc, size, rot))
 
 
+def loft(name, rings, m, close=True, smooth=True, loc=(0, 0, 0)):
+    """rings: list of lists of (x, y, z); consecutive rings are bridged, the two ends capped."""
+    def b(bm):
+        vs = [[bm.verts.new(p) for p in r] for r in rings]
+        n = len(rings[0])
+        for a in range(len(vs) - 1):
+            for k in range(n if close else n - 1):
+                bm.faces.new((vs[a][k], vs[a][(k + 1) % n], vs[a + 1][(k + 1) % n], vs[a + 1][k]))
+        if close:
+            bm.faces.new(vs[0][::-1])
+            bm.faces.new(vs[-1])
+    return bpart(obj(name, mesh(name, b, smooth), m, loc))
+
+
 hull_m = mat("hullwood", (0.20, 0.09, 0.04), 0.55)
 bamboo_m = mat("bamboo", (0.55, 0.40, 0.16), 0.6)
 thatch_m = mat("thatch", (0.33, 0.24, 0.10), 0.95)
-# bump + colour variation for the wood/thatch/bamboo
-for m, sc, st in ((bamboo_m, 60, 0.5), (thatch_m, 90, 0.8), (hull_m, 25, 0.3)):
+dark_m = mat("interior", (0.02, 0.015, 0.01), 0.9)
+for m, sc, st in ((bamboo_m, 60, 0.5), (thatch_m, 90, 0.8), (hull_m, 25, 0.3)):  # wave-texture bump: bamboo canes, thatch strands, planks
     n = m.node_tree
     bs = n.nodes["Principled BSDF"]
     nz = n.nodes.new("ShaderNodeTexWave")
@@ -356,87 +471,81 @@ for m, sc, st in ((bamboo_m, 60, 0.5), (thatch_m, 90, 0.8), (hull_m, 25, 0.3)):
     n.links.new(nz.outputs["Fac"], bp.inputs["Height"])
     n.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
 BY = 4.0
-cube("hull", (0, BY, 0.25), (3.0, 11.0, 0.9), hull_m)
-cube("deck", (0, BY, 0.75), (2.8, 10.6, 0.1), bamboo_m)
-cube("walls", (0, BY - 0.3, 1.5), (2.4, 7.4, 1.5), bamboo_m)
-roof = mesh("roof", lambda b: bmesh.ops.create_cone(b, cap_ends=True, segments=16, radius1=1.0, radius2=1.0, depth=1.0))
-bpart(obj("roof", roof, thatch_m, (0, BY - 0.3, 2.0), (1.6, 0.7, 8.2), (math.pi / 2, 0, 0)))
-roof.transform(Matrix.Identity(4))
-for sy in (-3.0, 3.0):
-    cube("post", (1.1, BY + sy, 1.5), (0.1, 0.1, 1.6), bamboo_m)
-lant = mat("lantern", (1, .55, .2), 0.3, emit=(1.0, 0.5, 0.15, 1.5 if not NIGHT else 40.0))
-for sy in (-5.2, -3.4, 0.5, 4.2):
-    me = mesh("lan", lambda b: bmesh.ops.create_icosphere(b, subdivisions=2, radius=0.14))
-    o = bpart(obj("lantern", me, lant, (1.25 if sy != -5.2 else 0.0, BY + sy, 1.75 if sy != -5.2 else 1.3)))
-    if NIGHT:
+HL = 11.0
+rings = []
+for k in range(25):  # hull: pointed, upswept bow and stern
+    t = k / 24
+    u = abs(2 * t - 1)
+    w = 1.5 * (1 - 0.55 * u ** 3) * (1 - 0.0 * u)
+    top = 0.85 + 0.55 * u ** 3
+    y = BY - HL / 2 + HL * t
+    rings.append([(-0.6 * w, y, -0.25), (-w, y, 0.25), (-w * 0.97, y, top), (w * 0.97, y, top), (w, y, 0.25), (0.6 * w, y, -0.25)])
+loft("hull", rings, hull_m)
+cube("deck", (0, BY, 0.8), (2.7, 9.6, 0.08), bamboo_m)
+WY0, WY1 = BY - 3.5, BY + 3.3  # cabin walls run from WY0 to WY1
+for sx in (-1.18, 1.18):
+    for i in range(3):  # three panels per side, each with a window gap between the sill and the upper strip
+        yc = WY0 + (i + 0.5) * (WY1 - WY0) / 3
+        cube("sill", (sx, yc, 1.1), (0.08, 2.05, 0.55), bamboo_m)
+        cube("strip", (sx, yc, 1.95), (0.08, 2.05, 0.3), bamboo_m)
+    for i in range(4):
+        cube("post", (sx, WY0 + i * (WY1 - WY0) / 3, 1.5), (0.1, 0.1, 1.5), hull_m)
+cube("back_l", (-0.78, WY0, 1.5), (0.85, 0.08, 1.4), bamboo_m)  # stern wall with a doorway
+cube("back_r", (0.78, WY0, 1.5), (0.85, 0.08, 1.4), bamboo_m)
+cube("back_top", (0, WY0, 2.0), (0.8, 0.08, 0.4), bamboo_m)
+cube("front", (0, WY1, 1.5), (2.4, 0.08, 1.4), bamboo_m)
+cube("inner_floor", (0, (WY0 + WY1) / 2, 0.86), (2.2, WY1 - WY0, 0.02), dark_m)
+arch = []
+for k in range(11):  # barrel roof: outer and inner shell, overhanging the walls
+    a = math.pi * k / 10
+    arch.append((1.8 * math.cos(a), 0.95 * math.sin(a)))
+roof = []
+for y in (BY - 4.4, BY + 4.2):
+    roof.append([(x, y, 2.25 + z) for x, z in arch] + [(x * 0.93, y, 2.25 + z * 0.9 - 0.08) for x, z in arch][::-1])
+loft("roof", roof, thatch_m, smooth=True)
+lant = mat("lantern", (1, .55, .2), 0.3, emit=(1.0, 0.5, 0.15, 1.5 if not (NIGHT or RAIN) else 40.0))
+LAN = ((1.5, BY - 4.2, 1.9), (-1.5, BY - 4.2, 1.9), (1.5, BY + 0.3, 1.9), (-1.5, BY + 0.3, 1.9), (0.0, BY + 4.1, 1.7), (0.0, BY - 0.2, 1.4))
+for lx, ly, lz in LAN:
+    me = mesh("lan", lambda b: bmesh.ops.create_icosphere(b, subdivisions=2, radius=0.13))
+    bpart(obj("lantern", me, lant, (lx, ly, lz)))
+    if NIGHT or RAIN:
         L = bpy.data.lights.new("lamp", "POINT")
-        L.energy, L.color, L.shadow_soft_size = 450.0, (1.0, 0.6, 0.28), 0.14
+        L.energy, L.color, L.shadow_soft_size = 380.0 if lz > 1.5 else 120.0, (1.0, 0.6, 0.28), 0.14
         lo = bpy.data.objects.new("lamp", L)
-        lo.location = (1.25 if sy != -5.2 else 0.0, BY + sy, 1.75 if sy != -5.2 else 1.3)
+        lo.location = (lx, ly, lz)
         S.collection.objects.link(lo)
         bpart(lo)
 
-# ---------------- wake: V of foam streaks plus a churned trail, drawn on the water behind the boat ----------------
-WAKE = None
-if not OLD:
-    fm = bpy.data.materials.new("foam")
-    fm.use_nodes = True
-    n = fm.node_tree
+# ---------------- rain: thin translucent streaks in front of the camera (re-scattered each frame) ----------------
+RAINDROPS = []
+if RAIN:
+    rm = bpy.data.materials.new("rainstreak")
+    rm.use_nodes = True
+    n = rm.node_tree
     n.nodes.clear()
-    geo = n.nodes.new("ShaderNodeNewGeometry")
-    sp = n.nodes.new("ShaderNodeSeparateXYZ")
-    n.links.new(geo.outputs["Position"], sp.inputs[0])
-    nz = n.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 6.0, 6
-    n.links.new(geo.outputs["Position"], nz.inputs["Vector"])
-    tc = n.nodes.new("ShaderNodeTexCoord")  # fade along the wake from its object-space Y (0 at the stern, -26 at the far end)
-    sy = n.nodes.new("ShaderNodeSeparateXYZ")
-    n.links.new(tc.outputs["Object"], sy.inputs[0])
-    fd = n.nodes.new("ShaderNodeMapRange")
-    fd.clamp = True
-    n.links.new(sy.outputs["Y"], fd.inputs["Value"])
-    fd.inputs["From Min"].default_value, fd.inputs["From Max"].default_value = -15.0, 0.0
-    fd.inputs["To Min"].default_value, fd.inputs["To Max"].default_value = 0.0, 1.0
-    mulf = n.nodes.new("ShaderNodeMath")
-    mulf.operation = "MULTIPLY"
-    n.links.new(fd.outputs["Result"], mulf.inputs[0])
-    rp = n.nodes.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].position, rp.color_ramp.elements[1].position = 0.5, 0.68
-    n.links.new(nz.outputs["Fac"], rp.inputs["Fac"])
-    n.links.new(rp.outputs["Color"], mulf.inputs[1])
-    mulb = n.nodes.new("ShaderNodeMath")
-    mulb.operation = "MULTIPLY"
-    n.links.new(mulf.outputs[0], mulb.inputs[0])
-    mulb.inputs[1].default_value = 0.45
-    tr, df, mxs, out = n.nodes.new("ShaderNodeBsdfTransparent"), n.nodes.new("ShaderNodeBsdfDiffuse"), n.nodes.new("ShaderNodeMixShader"), n.nodes.new("ShaderNodeOutputMaterial")
-    df.inputs["Color"].default_value = (0.8, 0.85, 0.82, 1)
-    n.links.new(mulb.outputs[0], mxs.inputs[0])
-    n.links.new(tr.outputs[0], mxs.inputs[1])
-    n.links.new(df.outputs[0], mxs.inputs[2])
-    n.links.new(mxs.outputs[0], out.inputs[0])
-    bm = bmesh.new()
-    fade = bm.verts.layers.float.new("fade")
-    rows = 40
-    for arm in (-1, 0, 1):
-        prev = None
-        for i in range(rows + 1):
-            t = i / rows
-            dist = t * 15.0
-            cx = arm * (1.4 + 0.30 * dist) if arm else 0.0
-            wd = (0.12 + 0.3 * t) if arm else (0.5 + 0.6 * t)
-            vs = [bm.verts.new((cx + s * wd, -dist - 0.3, 0.03)) for s in (-1, 1)]
-            for v in vs:
-                v[fade] = (1.0 - t) ** 1.3 * (1.0 if arm else 0.8)
-            if prev:
-                bm.faces.new((prev[0], prev[1], vs[1], vs[0]))
-            prev = vs
-    wme2 = bpy.data.meshes.new("wake")
-    bm.to_mesh(wme2)
-    bm.free()
-    at = wme2.attributes.get("fade")
-    WAKE = obj("wake", wme2, fm, (0, BY - 5.4, 0))
-    WAKE.visible_shadow = False
-    BOAT.append((WAKE, WAKE.location.y))
+    em, tr, mx_, ot = n.nodes.new("ShaderNodeEmission"), n.nodes.new("ShaderNodeBsdfTransparent"), n.nodes.new("ShaderNodeMixShader"), n.nodes.new("ShaderNodeOutputMaterial")
+    em.inputs["Color"].default_value, em.inputs["Strength"].default_value = (0.8, 0.9, 1.0, 1), 2.0
+    mx_.inputs[0].default_value = 0.35
+    n.links.new(tr.outputs[0], mx_.inputs[1])
+    n.links.new(em.outputs[0], mx_.inputs[2])
+    n.links.new(mx_.outputs[0], ot.inputs[0])
+    streak = mesh("streak", lambda b: bmesh.ops.create_cube(b, size=1.0), smooth=False)
+    streak.materials.append(rm)
+    for _ in range(2600):
+        o = bpy.data.objects.new("drop", streak)
+        o.scale = (0.006, 0.006, 0.55)
+        o.rotation_euler = (0.0, 0.12, 0.0)
+        o.visible_shadow = False
+        S.collection.objects.link(o)
+        RAINDROPS.append(o)
+
+
+def scatter_rain(f, cam_y):
+    r = random.Random(100 + f)
+    for o in RAINDROPS:
+        o.location = (r.uniform(-9, 9), cam_y + r.uniform(1.5, 38) ** 1.0, r.uniform(0.3, 9))
+        o.scale[2] = r.uniform(0.35, 0.8)
+
 
 # ---------------- camera ----------------
 cd = bpy.data.cameras.new("cam")
@@ -459,6 +568,9 @@ if OLD:
 else:
     import realism_atmosphere
     look = dict(vol_y0=-15 + STEP * max(FR) + 3.0, sun_rot=200.0, sun_elev=20.0, vol_density=0.004, exposure=-1.2, sky_strength=0.5, haze_rgb=(0.30, 0.44, 0.40), haze_max=0.55, contrast=0.4, saturation=1.1)
+    if RAIN:  # grey dusk
+        look.update(sun_intensity=0.3, sky_strength=0.35, sun_elev=6.0, exposure=-0.3, haze_rgb=(0.22, 0.28, 0.30), haze_max=0.7, haze_k=2.2, vol_density=0.007,
+                    bloom_threshold=1.0, bloom_strength=0.45, lift=(0.95, 1.0, 1.04), gain=(1.08, 1.0, 0.92), saturation=0.9, contrast=0.35)
     if NIGHT:
         look.update(sun_intensity=0.0, sky_strength=0.03, exposure=0.5, haze_rgb=(0.03, 0.05, 0.09), haze_max=0.8, haze_k=1.3,
                     vol_density=0.008, bloom_threshold=0.6, bloom_strength=0.7, bloom_size=0.6,
@@ -470,6 +582,9 @@ for f in FR:
     for o, y0 in BOAT:
         o.location.y = y0 + d
     WSHIFT.outputs[0].default_value = f * 0.6
+    update_water(BY - HL / 2 + d)
+    if RAIN:
+        scatter_rain(f, -15.0 + d)
     cam.location = (0.8, -15.0 + d, 2.6)
     tgt = Vector((0.2, 8.0 + d, 1.5))
     cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
