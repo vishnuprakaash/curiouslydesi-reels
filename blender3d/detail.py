@@ -26,6 +26,7 @@ CLASSES = {
     "glass": ("world", "glazing"),     # sky reflection gradient and mullion grid
     "vehicle": ("object", "mottle"),   # two-tone dirt, streaks (no grid lines: it moves)
     "organic": ("object", "hide"),     # fur/skin mottling
+    "hill": ("world", "hillside"),     # far hills/mountains: forest cover, bare rock above a ragged line, gullies, ridge shading
     "emissive": ("object", "none"),    # lamps, screens: the glow is the feature
 }
 
@@ -304,6 +305,21 @@ def glazing(B):
     B.finish(0.2, 0.02)
 
 
+def hillside(B):
+    """Large-scale features that survive distance (tens of metres): altitude bands (forest -> scrub -> bare rock), gullies running
+    down the slope, ridge light/dark, tree-cover speckle."""
+    z = B.z(0.045)                                                        # altitude, 22 m per unit
+    rocky = B.math("ADD", z, B.math("MULTIPLY", B.noise(0, 4, 0.6, 0.02), 0.6))
+    B.tint(B.ramp(rocky, 0, 1, 0.55, 0.85), (0.50, 0.44, 0.38), 0.9)        # bare rock above a ragged treeline
+    B.tint(B.ramp(rocky, 0, 1, 1.05, 1.3), (0.78, 0.80, 0.84), 0.8)         # high cold rock / late snow
+    gul = B.noise(0, 3, 0.55, 0.03, 0.03, 0.006)                          # gullies stretched down the slope
+    B.shade(gul, 0.55, 1.2)
+    B.shade(B.noise(0, 2, 0.7, 0.35), 0.82, 1.15)                         # tree crowns
+    B.shade(B.noise(0, 4, 0.6, 0.012), 0.75, 1.2)                         # broad light/shadow ridges
+    B.height(gul, 1.0)
+    B.finish(1.5, 1.0)
+
+
 def mottle(B):
     B.shade(B.noise(0, 5, 0.65, 3.0), 0.82, 1.14)
     B.tint(B.ramp(B.noise(0, 3, 0.5, 0.5, 0.5, 4.0), 0, 1, 0.6, 0.75), (0.25, 0.24, 0.22), 0.5)
@@ -317,7 +333,7 @@ def hide(B):
     B.finish(0.3, 0.01)
 
 
-RECIPES = {"turf": turf, "earth": earth, "strata": strata, "panels": panels, "paint": paint, "brushed": brushed,
+RECIPES = {"hillside": hillside, "turf": turf, "earth": earth, "strata": strata, "panels": panels, "paint": paint, "brushed": brushed,
            "grain": grain, "aggregate": aggregate, "glazing": glazing, "mottle": mottle, "hide": hide}
 
 
@@ -368,6 +384,37 @@ def audit(bpy, prop_roots):
                 if not material_is_detailed(m):
                     bad.append((kind, pid, m.name))
     return bad
+
+
+def audit_scene(bpy):
+    """Everything that renders and was not a prop (ground, far hills, clouds, birds...): a mesh whose material is a bare Principled
+    colour with nothing driving it is a plain shade. Returns [(object name, material name)]."""
+    bad, seen = [], set()
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o.hide_render:
+            continue
+        for slot in o.material_slots:
+            m = slot.material
+            if m is None or m.name in seen:
+                continue
+            seen.add(m.name)
+            if not material_is_detailed(m) and not _has_own_tree(m):
+                bad.append((o.name, m.name))
+    return bad
+
+
+def _has_own_tree(m):
+    """A hand-built node tree (water, sky, facade...) is the prop's own detail: more than the default Principled + Output pair."""
+    return m.use_nodes and len(m.node_tree.nodes) > 2 and not m.get("detail_class")
+
+
+def require_scene(bpy):
+    if not enabled():
+        return
+    bad = audit_scene(bpy)
+    if bad:
+        raise SystemExit("DETAIL GATE: plain colour shades in the scene (every physical item needs visible features):\n"
+                         + "\n".join(f"  object {o!r}: material {n!r}" for o, n in bad))
 
 
 def require(bpy, prop_roots):

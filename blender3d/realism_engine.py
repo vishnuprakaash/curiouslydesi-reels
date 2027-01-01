@@ -173,11 +173,7 @@ def hills(g):
     _, world_r, _ = _world(g)
     R0 = max(520.0, world_r + 480.0)          # ring radius follows the world, never closer than 480 m to anything placed in it
     sc = R0 / 650.0
-    m = bpy.data.materials.new("far_hills")
-    m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.16, 0.24, 0.14, 1)
-    b.inputs["Roughness"].default_value = 1.0
+    m = g["M"]((0.16, 0.24, 0.14), rough=1.0, kind="hill")     # detail.py "hill": treeline, bare rock, gullies, ridges (not one green)
     for i in range(26):
         a = rnd.uniform(0, 6.28)
         d = rnd.uniform(R0, R0 * 1.5)

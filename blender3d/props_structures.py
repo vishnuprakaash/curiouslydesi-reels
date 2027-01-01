@@ -48,7 +48,7 @@ def register(G):
 
     # ------------------------------------------------------------------ materials
     def win_mat(lit=False):
-        return glow((1.0, 0.78, 0.45), 1.6) if lit else M((0.07, 0.11, 0.15), rough=0.05, kind="glass")
+        return glow((1.0, 0.78, 0.45), 0.9) if lit else M((0.07, 0.11, 0.15), rough=0.05, kind="glass")
 
     TINTS = {
         "residential": [(0.80, 0.72, 0.58), (0.70, 0.58, 0.50), (0.85, 0.82, 0.74), (0.62, 0.66, 0.60), (0.78, 0.60, 0.48)],
@@ -58,7 +58,7 @@ def register(G):
     }
 
     # ------------------------------------------------------------------ one building
-    def building(parent, x, y, w, d, h, style, rnd, fh=3.4, lit=0.14, tint=None, z0=0.0):
+    def building(parent, x, y, w, d, h, style, rnd, fh=3.4, lit=0.07, tint=None, z0=0.0):
         B = Batch(parent)
         tint = tint or rnd.choice(TINTS.get(style, TINTS["office"]))
         wall = M(tint, rough=0.85, kind="masonry")
