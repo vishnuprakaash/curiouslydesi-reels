@@ -1,6 +1,7 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { BLACK, C, XBOLD, clamp, col, easeOut } from "../theme";
+import { RoleFigure, ROLE_NAMES } from "./Roles";
 
 // A side-view, cut-away illustrated landscape that the daily script builds from JSON: ground profile,
 // sea/lake/river/canal, rice or wheat fields, mud walls, pumps moving water, sluice gates, palms,
@@ -430,8 +431,16 @@ export const Diorama = (p: DioramaProps & { at: (w?: string, fallback?: number) 
                 const n = Math.max(1, Math.min(8, e.count ?? 1)), gap = e.spacing ?? 6, s = (e.size ?? 1) * (0.7 + 0.3 * o);
                 const walking = e.to_x != null, u = walking ? clamp((t - t0) / Math.max(1, e.secs ?? 4)) : 0;
                 const xs = Array.from({ length: n }).map((_, i) => (e.x ?? 50) + (i - (n - 1) / 2) * gap + (walking ? (e.to_x - (e.x ?? 50)) * u : 0));
-                if (e.label) labels.push(<Label key={`pe${k}`} x={px(xs.reduce((a, b) => a + b, 0) / n)} y={gx(xs[0]) - 175 * s} text={e.label} color={col(e.color, C.saffron)} o={o} />);
-                const kind = e.kind || "villager", cloth = kind === "guard" ? "#c0392b" : kind === "traveller" ? "#d9a441" : "#f2efe8";
+                if (e.label) labels.push(<Label key={`pe${k}`} x={px(xs.reduce((a, b) => a + b, 0) / n)} y={gx(xs[0]) - (ROLE_NAMES.includes(e.kind || "") ? 215 : 175) * s} text={e.label} color={col(e.color, C.saffron)} o={o} />);
+                const kind = e.kind || "villager";
+                if (ROLE_NAMES.includes(kind)) {  // role characters (Dec 31): mughal, british_king, farmer, doctor; `pose` walk|talk|point|stand
+                  const pose = walking && u < 1 ? "walk" : (e.pose ?? "stand");
+                  return <g key={k} opacity={o}>{xs.map((x, i) => {
+                    const X = px(x), Y = gx(x), dir = walking && e.to_x < (e.x ?? 50) ? -1 : 1;
+                    return <g key={i} transform={`translate(${X} ${Y}) scale(${dir * s * 0.26} ${s * 0.26})`}><RoleFigure role={kind} t={t - t0 + i * 0.3} pose={pose} /></g>;
+                  })}</g>;
+                }
+                const cloth = kind === "guard" ? "#c0392b" : kind === "traveller" ? "#d9a441" : "#f2efe8";
                 return <g key={k} opacity={o}>{xs.map((x, i) => {
                   const X = px(x), Y = gx(x), leg = walking && u < 1 ? Math.sin((t - t0) * 8 + i) * 10 : 0, dir = walking && e.to_x < (e.x ?? 50) ? -1 : 1;
                   return <g key={i} transform={`translate(${X} ${Y}) scale(${dir * s} ${s})`}>
