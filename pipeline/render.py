@@ -983,13 +983,13 @@ def render_frame(plan, f, bg=None):
     if L.dim > 0:
         arr = arr * (1 - L.dim)
     arr = arr * VIGNETTE
-    if not (bg is not None and blender_scene_at(plan, t)):
-        arr = arr * CAPSHADE
     gl = L.glow.filter(ImageFilter.GaussianBlur(14)).resize((W, H), Image.BILINEAR)
     g = np.asarray(gl, dtype=np.float32)
     arr = arr + g[..., :3] * (g[..., 3:4] / 255.0) * 0.95
     sh = np.asarray(L.shadow.filter(ImageFilter.GaussianBlur(7)).resize((W, H), Image.BILINEAR), dtype=np.float32)[..., None] / 255.0
     arr = arr * (1 - 0.75 * sh)
+    if not (bg is not None and blender_scene_at(plan, t)):
+        arr = arr * CAPSHADE
     base = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
     base.alpha_composite(L.sharp)
     if detail:  # licence credit for the close-up imagery
