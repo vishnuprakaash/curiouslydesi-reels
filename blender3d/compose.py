@@ -178,6 +178,25 @@ def map_frame(cfg, t0, t1, t):
     return im
 
 
+FAST_SP = 32
+FAST_MARGIN = 150      # per side: outline (12 px) + the 1.1x pop + a phone's rounded corners; the text must never leave the frame
+
+
+def fit_rows(d, items):
+    """Split emphasis-caption words into 1-2 rows and shrink the fonts until the widest row fits inside the frame (Jan 1 2027: long words
+    like 'kilometres' at 142 px ran out of the display). items: [(text, font, colour)] -> (rows, items used)."""
+    limit = W - 2 * FAST_MARGIN
+    scale = 1.0
+    while True:
+        its = items if scale == 1.0 else [(a, font(f.path, max(40, int(f.size * scale))), c) for a, f, c in items]
+        tot = sum(d.textlength(a, font=f) for a, f, _ in its) + FAST_SP * (len(its) - 1)
+        rows = [its] if tot <= limit else [its[: (len(its) + 1) // 2], its[(len(its) + 1) // 2:]]
+        widest = max(sum(d.textlength(a, font=f) for a, f, _ in r) + FAST_SP * (len(r) - 1) for r in rows if r)
+        if widest <= limit or scale < 0.45:
+            return [r for r in rows if r], its
+        scale *= 0.92
+
+
 class Reel:
     def __init__(self, work):
         self.work = work
@@ -315,17 +334,15 @@ class Reel:
                 items.append((w["w"], font(XBOLD, 108), FC["white"]))
         layer = Image.new("RGBA", (W, 400), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
-        sp = 32
-        tot = sum(d.textlength(a, font=f) for a, f, _ in items) + sp * (len(items) - 1)
-        rows = [items] if tot <= W - 90 else [items[: (len(items) + 1) // 2], items[(len(items) + 1) // 2:]]
+        rows, items = fit_rows(d, items)
         y = 200 - (len(rows) - 1) * 78
         for row in rows:
-            rw = sum(d.textlength(a, font=f) for a, f, _ in row) + sp * (len(row) - 1)
+            rw = sum(d.textlength(a, font=f) for a, f, _ in row) + FAST_SP * (len(row) - 1)
             x = (W - rw) / 2
             for a, f, c in row:
                 d.text((x + 6, y + 9), a, font=f, fill=(0, 0, 0, 150), anchor="lm", stroke_width=13, stroke_fill=(0, 0, 0, 150))
                 d.text((x, y), a, font=f, fill=c, anchor="lm", stroke_width=12, stroke_fill=(14, 20, 30, 255))
-                x += d.textlength(a, font=f) + sp
+                x += d.textlength(a, font=f) + FAST_SP
             y += 156
         if pop_ != 1.0:
             layer = layer.resize((int(W * pop_), int(400 * pop_)), Image.BICUBIC)
@@ -364,6 +381,10 @@ class Reel:
             ft = font(XBOLD, 54)
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             d = ImageDraw.Draw(layer)
+            tsz = 54
+            while d.textlength(pn["text"], font=ft) + 80 > W - 100 and tsz > 30:   # a pill is never wider than the frame
+                tsz -= 3
+                ft = font(XBOLD, tsz)
             tw = d.textlength(pn["text"], font=ft)
             pw, ph = tw + 80, 104
             px = min(max(tx - pw / 2, 30), W - pw - 30)
