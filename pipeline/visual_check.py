@@ -78,7 +78,7 @@ def _shot(st):
         return ("wipe", _shot(st.get("before") or {}), _shot(st.get("after") or {}))
     els = sorted(json.dumps({k: v for k, v in e.items() if k not in ("at", "label", "color")}, sort_keys=True)
                  for e in st.get("elements") or [] if e.get("type") not in ("label", "arrow", "level", "measure"))
-    return (st.get("kind"), json.dumps(st.get("frame"), sort_keys=True), st.get("sky"), bool(st.get("rain")),
+    return (st.get("kind"), st.get("shot"), json.dumps(st.get("frame"), sort_keys=True), st.get("sky"), bool(st.get("rain")),
             tuple(els), json.dumps(st.get("grid")), json.dumps(st.get("items")))
 
 
@@ -148,7 +148,7 @@ def check(spec, timing=None):
     prev = None
     for s, li, *_ in spans:
         st = s.get("studio")
-        if st and prev and prev.get("kind") == st.get("kind") and (prev.get("frame") == st.get("frame")) and st.get("kind") != "wipe":
+        if st and prev and prev.get("kind") == st.get("kind") and (prev.get("frame") == st.get("frame")) and prev.get("shot") == st.get("shot") and st.get("kind") != "wipe":
             errors.append(f"line {li}: same studio kind and framing as the scene right before it")
         prev = st
     cards = [x for x in spans if (x[0].get("graphic") or {}).get("type") in ICON_CARDS]

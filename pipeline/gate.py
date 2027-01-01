@@ -97,6 +97,7 @@ def common_problems(spec, treatments):
             m = str((audit.get(b.get("line")) or {}).get("mechanism", "")).strip()
             if len(m) < 20:
                 errors.append(f"mechanism check: line {b.get('line')} asks \"{b.get('question')}\" but `_visual_audit` has no `mechanism` (what visibly happens, 20+ characters)")
+    errors += cutaway_problems(spec)
     errors += overlap_problems(spec) + reveal_problems(spec) + count_problems(spec) + reach_problems(spec, _date_of(spec))   # animation vs hook / headline / caption zones, for every renderer
     # fit, not a quota: every line says WHY its treatment explains it (a chart where there is a number to compare, a map where the point
     # is a place, 3D where it is a physical thing happening). A line best told in pure Blender is fine; nothing forces a style.
@@ -108,6 +109,38 @@ def common_problems(spec, treatments):
     return errors
 
 
+
+
+def cutaway_problems(spec):
+    """C++ cutaways (`studio.kind == "cpp"`, cpp3d/): a cutaway is only for a line whose narration the shot literally shows (Vishnu, Dec 31:
+    "don't keep in your mind that something from C++ should be added, it should be relevant"). So each one must name a library shot, say WHY
+    it fits (`why`), bind the shot's cues to spoken words (checked by reveal_problems like any `at`), and carry a `fallback` studio block so the
+    reel still ships if the C++ build or render fails."""
+    import cpp_clips
+    lib = cpp_clips.library()
+    errs = []
+    for sc in spec.get("scenes", []):
+        st = sc.get("studio") or {}
+        if st.get("kind") != "cpp":
+            continue
+        a = sc.get("from_line", 0)
+        if st.get("shot") not in lib:
+            errs.append(f"cutaway check: line {a} uses unknown C++ shot {st.get('shot')!r}; library: {sorted(lib)}")
+            continue
+        if len(str(st.get("why", "")).strip()) < 40:
+            errs.append(f"cutaway check: line {a} needs `why` (40+ characters): what the narration says that this shot literally shows")
+        fb = st.get("fallback") or {}
+        if not fb.get("kind") or fb.get("kind") == "cpp":
+            errs.append(f"cutaway check: line {a} needs a `fallback` studio block (a normal kind) for when the C++ render fails")
+        names = {c.get("name") for c in st.get("cues") or []}
+        bad = sorted(n for n in names if n not in lib[st["shot"]]["cues"])
+        if bad:
+            errs.append(f"cutaway check: line {a} binds unknown cue(s) {bad} for shot {st['shot']!r}; it understands {lib[st['shot']]['cues']}")
+        if not names:
+            errs.append(f"cutaway check: line {a} binds no cue to a spoken word, so the shot's action cannot land on the narration")
+        if a == 0:
+            errs.append("cutaway check: line 0 is the satellite map; open a cutaway later")
+    return errs
 
 
 REVEAL_MAX_S = 2.0   # a studio scene must show something this soon after it starts (Vishnu, Dec 27: empty blue gaps before the picture appears)
