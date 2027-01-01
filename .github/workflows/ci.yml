@@ -22,3 +22,21 @@ jobs:
           python tests/test_shotcheck.py
           python tests/test_grounding.py
           python tests/test_text_fit.py
+          python tests/test_detail.py
+  detail-audit:
+    # every prop kind is built once in Blender and must show surface features (blender3d/detail.py): a flat-colour kind fails the PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Blender (bpy wheel)
+        run: |
+          retry() { for w in 20 60 180; do "$@" && return 0; echo "failed: $*; again in ${w}s"; sleep $w; done; "$@"; }
+          retry sudo apt-get update -qq
+          retry sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 > /dev/null
+          retry pip install -q bpy numpy pillow pyyaml
+      - name: Build every prop kind and audit its materials
+        run: sh tests/detail_audit.sh
