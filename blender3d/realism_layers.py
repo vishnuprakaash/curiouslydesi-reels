@@ -30,17 +30,17 @@ DEFAULTS = {
     "instancing": {},
     "pbr": {"textures": True},
     "fog": {"preset": "haze"},
-    "bloom": {"bloom_threshold": 1.2, "bloom_strength": 0.22, "bloom_size": 0.5},
+    "bloom": {"bloom_threshold": 2.2, "bloom_strength": 0.22, "bloom_size": 0.5},
     "ripples": {"scale": 2.6, "strength": 0.35, "speed": 5.0, "rain": False, "rain_n": 90, "targets": ["groundmat", "road", "concrete"]},
     "volumetric": {"vol_density": 0.006, "vol_aniso": 0.5, "near": 6.0, "length": 150.0, "width": 140.0, "height": 70.0},
     "grade": {"preset": "aces", "exposure": -0.2},
 }
 FOG_PRESETS = {
     "haze": {"haze_max": 0.45, "haze_k": 2.6, "haze_rgb": (0.80, 0.87, 0.95), "mist_start": 6.0, "mist_depth": 170.0},
-    "monsoon": {"haze_max": 0.62, "haze_k": 2.4, "haze_rgb": (0.66, 0.72, 0.77), "mist_start": 4.0, "mist_depth": 130.0, "sun_dim": 0.55},
+    "monsoon": {"haze_max": 0.34, "haze_k": 2.4, "haze_rgb": (0.66, 0.72, 0.77), "mist_start": 4.0, "mist_depth": 130.0, "sun_dim": 0.55},
 }
 GRADE_PRESETS = {
-    "aces": {"lift": (0.97, 0.99, 1.0), "gamma": (0.98, 1.0, 1.0), "gain": (1.06, 1.02, 0.95), "saturation": 1.08, "contrast": 0.1},
+    "aces": {"lift": (0.93, 0.95, 0.97), "gamma": (0.95, 0.97, 0.98), "gain": (1.10, 1.05, 0.97), "saturation": 1.18, "contrast": 0.2},
     "monsoon": {"lift": (0.95, 0.99, 1.0), "gamma": (0.97, 1.0, 1.01), "gain": (1.0, 1.02, 1.04), "saturation": 0.95, "contrast": 0.12},
 }
 
@@ -111,7 +111,11 @@ def apply(g):
         elif lid == "ripples":
             _ripples(g, p)
         elif lid == "volumetric":
-            _volumetric(g, A, p)
+            if int(g["A"].samples) < 64 and not p.get("force"):
+                # a camera-following volume is grainy below ~64 samples (Jan 1 2027: the grain Vishnu saw); skipped, not rendered noisy
+                print("volumetric skipped: needs >= 64 samples, got", g["A"].samples, "(set force:true to override)", flush=True)
+            else:
+                _volumetric(g, A, p)
         elif lid == "grade":
             gp = dict(GRADE_PRESETS.get(p.get("preset", "aces"), GRADE_PRESETS["aces"]))
             gp.update({k: v for k, v in p.items() if k in gp})

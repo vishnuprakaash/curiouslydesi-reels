@@ -20,3 +20,4 @@ jobs:
         run: |
           python tests/test_gate.py
           python tests/test_shotcheck.py
+          python tests/test_grounding.py

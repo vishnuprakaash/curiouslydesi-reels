@@ -182,6 +182,14 @@ def _comp(S, A):
     nt.links.new(last, mix.inputs["A"])
     mix.inputs["B"].default_value = (*A["haze_rgb"], 1)
     last = mix.outputs["Result"]
+    # Jan 1 2027: isolated hot pixels (fireflies) were blooming into soft white dots across the sky; remove them before the glare
+    try:
+        ds = nt.nodes.new("CompositorNodeDespeckle")
+        ds.threshold, ds.threshold_neighbor = 0.35, 0.35
+        nt.links.new(last, ds.inputs["Image"])
+        last = ds.outputs["Image"]
+    except Exception as e:
+        print("despeckle skipped:", e, flush=True)
     # 5 glare: low threshold so sun, lamps and bright haze glow
     gl = nt.nodes.new("CompositorNodeGlare")
     for k, v in (("Type", "Bloom"), ("Quality", "Medium"), ("Threshold", A["bloom_threshold"]), ("Strength", A["bloom_strength"]), ("Size", A["bloom_size"]), ("Smoothness", 0.6)):

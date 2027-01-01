@@ -23,9 +23,9 @@
   "Quick quiz: how long is the tunnel under Thane Creek? Comment your answer, and take today's quiz on {DailyQuiz.in|Daily Quiz dot in}."
  ],
  "say": {
-  "Mumbai": "मुंबई",
-  "Ahmedabad": "અમદાવાદ",
-  "Thane": "ठाणे"
+  "Mumbai": "\u092e\u0941\u0902\u092c\u0908",
+  "Ahmedabad": "\u0a85\u0aae\u0aa6\u0abe\u0ab5\u0abe\u0aa6",
+  "Thane": "\u0920\u093e\u0923\u0947"
  },
  "caption": "India's Mumbai to Ahmedabad bullet train runs about 90% on elevated track. The 508 km line has 12 stations, a 21 km tunnel with 7 km under Thane Creek, and noise barriers on both sides. Comment your answer: how long is the tunnel under Thane Creek?",
  "hashtags": [
@@ -270,7 +270,7 @@
    {
     "id": "fog",
     "preset": "monsoon",
-    "haze_max": 0.5
+    "haze_max": 0.28
    },
    "bloom",
    {
@@ -279,7 +279,7 @@
    },
    {
     "id": "volumetric",
-    "vol_density": 0.0025
+    "skip": true
    },
    {
     "id": "grade",
@@ -323,7 +323,11 @@
      0
     ],
     "length": 700,
-    "height": 9
+    "height": 9,
+    "walls_at": {
+     "line": 5,
+     "word": "Tall"
+    }
    },
    {
     "id": "t1",
@@ -419,7 +423,7 @@
     "id": "t4",
     "kind": "bullet",
     "pos": [
-     640,
+     700,
      0
     ],
     "cars": 4,
@@ -432,7 +436,7 @@
     },
     "move": {
      "to": [
-      985,
+      1060,
       0
      ],
      "from": {
@@ -691,7 +695,71 @@
      -230
     ],
     "w": 520,
-    "d": 300
+    "d": 300,
+    "sea": true
+   },
+   {
+    "id": "mumbai",
+    "kind": "skyline",
+    "pos": [
+     900,
+     190
+    ],
+    "w": 300,
+    "n": 30,
+    "seabridge": false,
+    "seed": 7
+   },
+   {
+    "id": "mumbai_sign",
+    "kind": "sign",
+    "text": "MUMBAI",
+    "pos": [
+     905,
+     60
+    ],
+    "board": "blue",
+    "size": 1.3,
+    "height": 8
+   },
+   {
+    "id": "cut",
+    "kind": "section",
+    "pos": [
+     880,
+     -700,
+     50
+    ],
+    "length": 90,
+    "depth": 24,
+    "water": 30,
+    "soil": 30,
+    "fish": 14
+   },
+   {
+    "id": "thane_sign",
+    "kind": "sign",
+    "text": "THANE CREEK",
+    "pos": [
+     915,
+     -716,
+     60
+    ],
+    "board": "blue",
+    "size": 0.9,
+    "height": 0
+   },
+   {
+    "id": "ahmedabad_sign",
+    "kind": "sign",
+    "text": "AHMEDABAD",
+    "pos": [
+     -1030,
+     -30
+    ],
+    "board": "green",
+    "size": 1.1,
+    "height": 7
    },
    {
     "id": "creek",
@@ -761,8 +829,30 @@
      0,
      500
     ],
-    "w": 130,
-    "d": 50
+    "w": 46,
+    "d": 260
+   },
+   {
+    "id": "via2a",
+    "kind": "viaduct",
+    "pos": [
+     -175,
+     500
+    ],
+    "length": 260,
+    "height": 14.5,
+    "barriers": false
+   },
+   {
+    "id": "via2b",
+    "kind": "viaduct",
+    "pos": [
+     175,
+     500
+    ],
+    "length": 260,
+    "height": 14.5,
+    "barriers": false
    },
    {
     "id": "money",
@@ -1196,7 +1286,7 @@
     ],
     "dist": 70,
     "height": 5,
-    "angle": 180,
+    "angle": 200,
     "plan": {
      "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject tunnel complete in frame",
      "camera": "static camera on tunnel from a new angle than the previous shot, to keep the cut rhythm",
@@ -1233,30 +1323,21 @@
      "line": 8,
      "word": "beneath"
     },
-    "cam": "fly",
-    "subject": "tunnel",
+    "cam": "dolly",
+    "subject": "cut",
     "target": [
-     1000,
-     0,
-     3
+     880,
+     -700,
+     50
     ],
-    "points": [
-     [
-      940,
-      -120,
-      40
-     ],
-     [
-      995,
-      -20,
-      9
-     ]
-    ],
+    "dist": 140,
+    "height": 0,
+    "angle": 270,
     "plan": {
-     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject tunnel complete in frame",
-     "camera": "fly camera on tunnel from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "tunnel is fully built before the shot and sits inside the frame"
+     "scene": "underwater cutaway: sea above with fish, seabed layers, the tunnel bore cut open with a train inside; subject cut complete in frame",
+     "camera": "dolly camera straight at the cut face, slowly closing in",
+     "change": "fish swim, bubbles rise, the train runs through the bore",
+     "complete": "cut is fully built before the shot and fills the frame"
     }
    },
    {
@@ -1321,17 +1402,24 @@
     "at": {
      "line": 11
     },
-    "cam": "dolly",
-    "subject": "cow",
-    "target": "cow",
-    "dist": 22,
-    "height": 2.2,
-    "angle": 205,
+    "cam": "orbit",
+    "subject": "tunnel",
+    "target": [
+     1000,
+     0,
+     3
+    ],
+    "dist": 120,
+    "height": 30,
+    "angle": [
+     200,
+     240
+    ],
     "plan": {
-     "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject cow complete in frame",
-     "camera": "dolly camera on cow from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "cow is fully built before the shot and sits inside the frame"
+     "scene": "the tunnel portal in its hill with the THANE CREEK board and the Mumbai skyline behind; subject tunnel complete in frame",
+     "camera": "orbit around the portal, slow",
+     "change": "the camera moves round the portal while the question is asked",
+     "complete": "tunnel and hill are fully built before the shot and sit inside the frame"
     }
    },
    {
@@ -1340,17 +1428,13 @@
      "word": "answer"
     },
     "cam": "orbit",
-    "subject": "via",
-    "target": [
-     0,
-     0,
-     10
-    ],
-    "dist": 170,
-    "height": 40,
+    "subject": "creek",
+    "target": "creek",
+    "dist": 60,
+    "height": 10,
     "angle": [
-     250,
-     230
+     170,
+     215
     ],
     "plan": {
      "scene": "shared bullet-train world: viaduct, trains, cow, fields, road, river, bridge, tunnel and station placed once; subject via complete in frame",

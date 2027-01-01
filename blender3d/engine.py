@@ -628,6 +628,8 @@ import props_hsr  # viaduct, bullet, cow, tunnel, fields (Dec 31 fast-cut test)
 props_hsr.register(globals())
 import props_hsr2  # polish pass: organic cow, smooth person2, rounded train/viaduct/tunnel, leafy trees
 props_hsr2.register(globals())
+import props_world  # Jan 1 2027: real water, leafy trees, skyline, underwater section, walls built up at a word
+props_world.register(globals())
 
 
 def walk_person(arm, t0, t1, speed_cycle=0.55):
@@ -652,6 +654,11 @@ def point_person(arm, t):
 
 # ---------------------------------------------------------------- place props, show/hide, move
 PROPS = {}
+# rule (Jan 1 2027): a prop that is a shot's subject is already fully there when the shot starts (no empty frame while it pops in)
+_FIRST_SHOT = {}
+for _sh in BL.get("shots", []):
+    if _sh.get("subject") and "at" in _sh:
+        _FIRST_SHOT.setdefault(_sh["subject"], when(_sh["at"]))
 for P in BL.get("props", []):
     k = P["kind"]
     if k not in KINDS:
@@ -664,7 +671,11 @@ for P in BL.get("props", []):
     KINDS[k](P, g)
     PROPS[P.get("id", f"{k}{len(PROPS)}")] = (P, g)
     if P.get("show") and k != "line":
-        pop(g, when(P["show"]), when(P["hide"]) if P.get("hide") else None, dur=float(P.get("pop", 0.5)))
+        _t_on = when(P["show"])
+        _fs = _FIRST_SHOT.get(P.get("id"))
+        if _fs is not None and _t_on >= _fs - 0.05:
+            _t_on = max(0.0, _fs - float(P.get("pop", 0.5)) - 0.1)
+        pop(g, _t_on, when(P["hide"]) if P.get("hide") else None, dur=float(P.get("pop", 0.5)))
     mv = P.get("move")
     if mv:
         t0, t1 = when(mv.get("from"), 0.0), when(mv.get("until"), END, end=True)
@@ -833,6 +844,8 @@ try:
 except Exception:
     pass
 S.cycles.max_bounces = 3
+S.cycles.sample_clamp_direct = 8.0     # Jan 1 2027: stray white sparkles in the sky/specular came from single very bright samples
+S.cycles.sample_clamp_indirect = 3.0
 S.cycles.use_adaptive_sampling = True
 S.cycles.adaptive_threshold = 0.05
 S.render.resolution_x = A.res
@@ -873,6 +886,23 @@ os.makedirs(out, exist_ok=True)
 if A.still:
     for t in [float(x) for x in A.still.split(",")]:
         S.frame_set(F(t))
+        if os.environ.get("STILL_DEBUG"):   # what does the camera actually see? rays through a 5x5 grid of the frame
+            from bpy_extras.object_utils import world_to_camera_view
+            dg = bpy.context.evaluated_depsgraph_get()
+            cm = S.camera.matrix_world
+            print(f"DEBUG t={t} cam={tuple(round(c, 1) for c in cm.translation)}", flush=True)
+            hits = {}
+            for gx in (0.1, 0.3, 0.5, 0.7, 0.9):
+                for gy in (0.1, 0.3, 0.5, 0.7, 0.9):
+                    fr = S.camera.data.view_frame(scene=S)
+                    d = (cm.to_3x3() @ (fr[2].lerp(fr[0], gx).lerp(fr[3].lerp(fr[1], gx), gy))).normalized() if False else None
+                    v = [cm.to_3x3() @ c for c in fr]
+                    tl, tr, br, bl = v[1], v[0], v[3], v[2]
+                    top, bot = tl.lerp(tr, gx), bl.lerp(br, gx)
+                    d = top.lerp(bot, gy).normalized()
+                    ok, loc, nrm, idx, ob, mat = S.ray_cast(dg, cm.translation, d)
+                    hits[(gx, gy)] = (ob.name if ok else None, round((loc - cm.translation).length) if ok else None)
+            print("DEBUG hits", hits, flush=True)
         S.render.filepath = os.path.join(out, f"still_{t:06.2f}.png")
         t0 = time.time()
         bpy.ops.render.render(write_still=True)

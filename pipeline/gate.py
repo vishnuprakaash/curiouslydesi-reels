@@ -451,6 +451,49 @@ def motion_problems(gray, rate, label="video", t0=0.0):
     return errs
 
 
+LOOK_P5 = 80.0         # washed-out = no dark tones (5th-percentile luma above this, 0-255) AND pale colours (median saturation below LOOK_SAT)
+LOOK_SAT = 0.20
+LOOK_FLAT = 0.60       # share of the frame within LOOK_FLAT_TOL of its median colour above this = one-colour frame
+LOOK_FLAT_TOL = 24
+LOOK_NOISE = 1.05      # mean speckle (pixel minus its 3x3 average, on flat areas, 0-255, at 270x480) above this = visible grain
+# calibrated Jan 1 2027 on the train reel: Vishnu's phone frame 1.2 (ground 2.3), clean renders 0.2-0.8; first grey-green renders p5 94-111, sat 0.14-0.16
+
+
+def look_metrics(rgb):
+    """rgb: HxWx3 uint8 at about 270x480. -> (p5 luma, median saturation, flat share, grain)."""
+    import numpy as np
+    a = rgb.astype(np.float32)
+    luma = a @ np.array([0.299, 0.587, 0.114], np.float32)
+    mx, mn = a.max(2), a.min(2)
+    sat = float(np.median(np.where(mx > 0, (mx - mn) / np.maximum(mx, 1), 0)))
+    med = np.median(a.reshape(-1, 3), axis=0)
+    flat = float((np.abs(a - med).max(2) < LOOK_FLAT_TOL).mean())
+    k = np.ones(3, np.float32) / 3
+    blur = np.apply_along_axis(lambda r: np.convolve(r, k, "same"), 1, luma)
+    blur = np.apply_along_axis(lambda c: np.convolve(c, k, "same"), 0, blur)
+    gy, gx = np.gradient(blur)
+    calm = (np.abs(gx) + np.abs(gy)) < 1.2
+    calm[:2], calm[-2:], calm[:, :2], calm[:, -2:] = False, False, False, False
+    noise = float(np.abs(luma - blur)[calm].mean()) if calm.sum() > 400 else 0.0
+    return float(np.percentile(luma, 5)), sat, flat, noise
+
+
+def look_problems(frames, rate, label="video", t0=0.0):
+    """frames: list of HxWx3 uint8 sampled `rate` per second from the Blender footage. A run of 1.5 s that is washed-out, one flat colour
+    or visibly grainy is a fail (Jan 1 2027, train reel: pale colours, pixel noise, almost-all-green frames)."""
+    errs, runs = [], {"washed": 0, "flat": 0, "noise": 0}
+    need = max(2, int(1.5 * rate))
+    names = {"washed": "washed out (no dark tones, pale colours)", "flat": "one flat colour (nearly the whole frame is the same green/blue/grey)",
+             "noise": "grainy (visible pixel noise)"}
+    for k, fr in enumerate(frames):
+        p5, sat, flat, noise = look_metrics(fr)
+        for key, bad in (("washed", p5 > LOOK_P5 and sat < LOOK_SAT), ("flat", flat > LOOK_FLAT), ("noise", noise > LOOK_NOISE)):
+            runs[key] = runs[key] + 1 if bad else 0
+            if runs[key] == need:
+                errs.append(f"qa look: {label} is {names[key]} from {t0 + (k - need + 1) / rate:.1f} s (dark tones p5 {p5:.0f}, saturation {sat:.2f}, flat {flat:.0%}, grain {noise:.2f})")
+    return errs
+
+
 def blender_video_problems(work, spec, timing):
     """Video-level motion and detail pass on the assembled Blender footage (bl_base.mp4), only on the seconds that are actually shown."""
     import subprocess, numpy as np
@@ -464,6 +507,11 @@ def blender_video_problems(work, spec, timing):
     if not n:
         return []
     fr = np.frombuffer(raw[: n * w * h], np.uint8).reshape(n, h, w).astype(np.float32)
+    cw, ch = 270, 480
+    craw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={rate},scale={cw}:{ch}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                          capture_output=True).stdout
+    cn = len(craw) // (cw * ch * 3)
+    cfr = np.frombuffer(craw[: cn * cw * ch * 3], np.uint8).reshape(cn, ch, cw, 3) if cn else []
     import check as bcheck
     shown = sorted(bcheck.mixed_scenes(spec)) if not (spec.get("blender") or {}).get("pure") else list(range(len(timing["lines"])))
     errs, run = [], []
@@ -473,6 +521,8 @@ def blender_video_problems(work, spec, timing):
             seg = [fr[k] for k in range(int(a * rate), min(n, int(b * rate) + 1))]
             if len(seg) > 1:
                 errs += motion_problems(seg, rate, f"the 3D footage of lines {run[0]}-{run[-1]}", a)
+                errs += look_problems([cfr[k] for k in range(int(a * rate), min(cn, int(b * rate) + 1))], rate,
+                                      f"the 3D footage of lines {run[0]}-{run[-1]}", a)
             run = []
         if ln is not None:
             run.append(ln)
@@ -573,7 +623,7 @@ ADAPTERS = {"old": adapter_old, "film": adapter_film, "mixed": adapter_blender, 
 def engine_kinds():
     src = open(os.path.join(ROOT, "blender3d", "engine.py"), encoding="utf-8").read()
     kinds = set(re.findall(r'"(\w+)":\s*p_\w+', src)) | set(re.findall(r'KINDS\["(\w+)"\]\s*=', src))
-    for fn in ("props_extra.py", "props_hsr.py", "props_hsr2.py"):
+    for fn in ("props_extra.py", "props_hsr.py", "props_hsr2.py", "props_world.py"):
         extra = os.path.join(ROOT, "blender3d", fn)
         if os.path.exists(extra):
             m = re.search(r"KINDS\.update\(\{(.*?)\}\)", open(extra, encoding="utf-8").read(), re.S)

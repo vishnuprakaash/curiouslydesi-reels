@@ -6,7 +6,7 @@ name: Fast-cut 3D reel test
 # Run from the Actions tab, or push a change to blender3d/fastcut_spec.txt on this branch.
 on:
   push:
-    branches: ["claude/project-thread-14kqfe"]
+    branches: ["claude/project-thread-14kqfe", "claude/project-thread-m7n07p"]
     paths: ["blender3d/fastcut_spec.txt"]
   workflow_dispatch:
     inputs:

@@ -42,12 +42,52 @@ def ground(g):
     dis.texture, dis.strength, dis.mid_level = tex, 0.35, 0.5
 
 
+def _world(g):
+    """(anchors, r, blocked): where the props are (so trees and hills follow the WORLD, not a fixed 190 m box around the origin),
+    the radius of that world, and rectangles to keep clear (water, viaduct, tracks, road, cutaway, tunnel hill). Jan 1 2027: a far-hill
+    ring built for a 190 m scene sat 40 m from the camera in a 2 km world and filled the frame with one flat colour."""
+    props = g["BL"].get("props", [])
+    pts = [(float(p["pos"][0]), float(p["pos"][1])) for p in props if p.get("pos") and p.get("kind") not in ("section", "sign", "line")]
+    if len(pts) < 2:
+        return [(0.0, 0.0)], 190.0, []
+    r = max(math.hypot(x, y) for x, y in pts)
+    blocked = []
+    for p in props:
+        k, pos = p.get("kind"), p.get("pos") or [0, 0]
+        x, y = float(pos[0]), float(pos[1])
+        if k == "water":
+            blocked.append((x, y, float(p.get("w", 80)) / 2 + 10, float(p.get("d", 80)) / 2 + 10))
+        elif k in ("viaduct", "tracks"):
+            blocked.append((x, y, float(p.get("length", 300)) / 2 + 5, 14.0))
+        elif k == "road":
+            blocked.append((x, y, 14.0, float(p.get("length", 100)) / 2 + 5) if abs(float(p.get("rot", 0))) % 180 == 90 else (x, y, float(p.get("length", 100)) / 2 + 5, 14.0))
+        elif k == "tunnel":
+            blocked.append((x + 40, y, 75.0, 60.0))
+        elif k in ("station", "skyline"):
+            blocked.append((x, y, float(p.get("length", p.get("w", 100))) / 2 + 10, 50.0))
+    return pts, r, blocked
+
+
 def scatter(g):
     """Trees, shrubs and grass tufts on the plain, kept clear of the station, tracks and platform (|y| < 24)."""
     bpy, S = g["bpy"], g["S"]
     import bmesh
+    import foliage
     from mathutils import Matrix
     rnd = random.Random(31)
+    anchors, world_r, blocked = _world(g)
+    multi = len(anchors) > 1
+
+    def spot():
+        if not multi:
+            return rnd.uniform(-190, 190), rnd.uniform(-190, 190)
+        ax, ay = rnd.choice(anchors)
+        return ax + rnd.gauss(0, 80), ay + rnd.gauss(0, 80)
+
+    def clear(x, y):
+        if not multi:
+            return abs(y) >= 24
+        return not any(abs(x - bx) < hw and abs(y - by) < hd for bx, by, hw, hd in blocked)
 
     def mesh(name, build):
         me = bpy.data.meshes.new(name)
@@ -81,11 +121,25 @@ def scatter(g):
             bmesh.ops.translate(bm, verts=r["verts"], vec=(0.08 * math.cos(k * 1.3), 0.08 * math.sin(k * 1.3), 0.25))
 
     kinds = (
-        ("tree", mesh("tree_m", tree), (0.07, 0.20, 0.05), 0.0, 220, (1.2, 2.6)),
+        ("tree", [foliage.crown_mesh(bpy, 100 + i, ("broad", "round", "broad", "conifer")[i % 4], 1100) for i in range(5)], (0.07, 0.20, 0.05), 0.0, 160, (0.7, 1.5)),
         ("shrub", mesh("shrub_m", shrub), (0.10, 0.22, 0.06), 0.0, 400, (0.9, 1.8)),
         ("tuft", mesh("tuft_m", tuft), (0.32, 0.36, 0.12), 0.0, 1800, (1.0, 2.4)),
     )
     for name, me, rgb, _, count, (k0, k1) in kinds:
+        if isinstance(me, list):   # trees: real leaf crowns (foliage.py), own bark + leaf materials
+            placed = 0
+            while placed < count:
+                x, y = spot()
+                if not clear(x, y):
+                    continue
+                o = bpy.data.objects.new(name, rnd.choice(me))
+                o.location = (x, y, g["ground_z"](x, y) - 0.05)
+                k = rnd.uniform(k0, k1)
+                o.scale = (k, k, k * rnd.uniform(0.9, 1.25))
+                o.rotation_euler[2] = rnd.uniform(0, 6.28)
+                S.collection.objects.link(o)
+                placed += 1
+            continue
         m = bpy.data.materials.new(name + "_mat")
         m.use_nodes = True
         nt = m.node_tree
@@ -100,8 +154,8 @@ def scatter(g):
         me.materials.append(m)
         placed = 0
         while placed < count:
-            x, y = rnd.uniform(-190, 190), rnd.uniform(-190, 190)
-            if abs(y) < 24 or (name != "tree" and abs(y) < 30):
+            x, y = spot()
+            if not clear(x, y) or (not multi and name != "tree" and abs(y) < 30):
                 continue
             o = bpy.data.objects.new(name, me)
             o.location = (x, y, g["ground_z"](x, y) - 0.05)
@@ -116,6 +170,9 @@ def hills(g):
     """Soft blue-green ridges on the horizon (the haze pass does the rest)."""
     bpy, S = g["bpy"], g["S"]
     rnd = random.Random(8)
+    _, world_r, _ = _world(g)
+    R0 = max(520.0, world_r + 480.0)          # ring radius follows the world, never closer than 480 m to anything placed in it
+    sc = R0 / 650.0
     m = bpy.data.materials.new("far_hills")
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
@@ -123,10 +180,10 @@ def hills(g):
     b.inputs["Roughness"].default_value = 1.0
     for i in range(26):
         a = rnd.uniform(0, 6.28)
-        d = rnd.uniform(520, 800)
+        d = rnd.uniform(R0, R0 * 1.5)
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0, location=(d * math.cos(a), d * math.sin(a), -10))
         o = bpy.context.object
-        o.scale = (rnd.uniform(140, 260), rnd.uniform(90, 160), rnd.uniform(14, 34))
+        o.scale = (rnd.uniform(140, 260) * sc, rnd.uniform(90, 160) * sc, rnd.uniform(14, 34) * sc)
         for p in o.data.polygons:
             p.use_smooth = True
         o.data.materials.append(m)

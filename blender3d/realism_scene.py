@@ -7,6 +7,7 @@ It reads what scene.py already built (S, bpy, segs, key_vis, box, mat, cam, cam_
 only runs in the realistic look and never touches the flat look. Everything is procedural, CPU, no downloads.
 """
 import math
+import os
 import random
 
 
@@ -311,7 +312,7 @@ def camera(g):
             md = fc.modifiers.new("NOISE")
             md.scale, md.strength, md.phase = scale, strength, 7.0 * i + 1
             md.depth = 1
-    cam_d.dof.use_dof = True
+    cam_d.dof.use_dof = os.environ.get("NODOF") != "1"
     cam_d.dof.focus_object = tgt
     cam_d.dof.aperture_fstop = 9.0  # gentle: close shots soften their background, wide shots stay crisp
 

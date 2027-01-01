@@ -23,7 +23,7 @@ SIZE = {"matka": (3.0, 3.2), "vapour": (3.5, 4.0), "jug": (4.0, 3.0), "spoon": (
         "coin": (3.0, 3.2), "person": (2.5, 2.2), "car": (1.2, 3.0), "boat": (1.0, 4.0), "building": (6.0, 8.0), "sign": (5.0, 4.0),
         "bars": (4.0, 6.0), "stall": (2.5, 4.0), "vault": (1.5, 2.5), "bags": (0.8, 2.5), "bench": (0.8, 2.5), "arrow": (2.0, 5.0),
         "person2": (2.5, 2.2), "tree2": (4.0, 4.0), "viaduct": (10.0, 40.0), "bullet": (3.0, 25.0), "cow": (1.2, 1.8), "tunnel": (5.0, 25.0), "fields": (1.0, 60.0),
-        "line": (1.0, 6.0), "rain": (10.0, 14.0), "road": (0.1, 20.0), "water": (0.2, 20.0)}
+        "skyline": (30.0, 120.0), "section": (25.0, 60.0), "line": (1.0, 6.0), "rain": (10.0, 14.0), "road": (0.1, 20.0), "water": (0.2, 20.0)}
 FRAC_SAMPLES = (0.04, 0.3, 0.55, 0.8, 0.96)
 WALL_KINDS = ("wall", "hedge", "fence")  # props with `length`, `rot`, optional `closed`
 
@@ -258,7 +258,7 @@ def plan_problems(spec, path="", timing=None):
         for i, P in props.items():
             if math.hypot(P.get("pos", [0, 0])[0] - look_mid[0], P.get("pos", [0, 0])[1] - look_mid[1]) > 45 and i not in ids:
                 continue  # too far from what the camera looks at to be seen in this shot
-            for key in ("show", "hide", "crack", "pop", "point"):
+            for key in ("show", "hide", "crack", "pop", "point", "walls_at"):
                 v = P.get(key)
                 if isinstance(v, dict) and t0 - 0.2 <= _when(timing, v) <= t1:
                     events = True
@@ -314,7 +314,74 @@ def plan_problems(spec, path="", timing=None):
                 if seen:
                     msgs.append(f"shot at line {line_of(sh)}: an open end of {P['kind']} {i} is in frame at {int(f * 100)}%: it reads as unfinished. Move the camera so both ends are out of frame, or set `closed: true` on a ring")
                     break
+
+    msgs += grounding_problems(spec, props, timing)
     return (msgs, []) if strict else ([], msgs)
+
+
+# ---------------------------------------------------------------- grounding rules (Jan 1 2027, from the bullet-train test reel)
+# Vishnu: "no geographical intelligence", "walls should be built up in order", "beneath the sea lacks visual perfection". Rules, not fixes:
+#   place   a line that names a place must be drawn with something that says that place near what the camera looks at
+#   order   a feature the narration introduces ("tall walls on both sides") must not already be on screen before that line
+#   under   "beneath / under the sea / underground" is drawn as a cutaway (kind `section`), never the surface
+FEATURES = [  # (narration words, prop kind, the param that times its build-up, what it is)
+    (("wall", "walls", "barrier", "barriers"), "viaduct", "walls_at", "noise walls"),
+]
+UNDER_WORDS = ("beneath the sea", "under the sea", "beneath the water", "under the water", "underwater", "under the river", "beneath the river",
+               "under the creek", "beneath the creek", "under the ground", "beneath the ground", "underground")
+CUE_KINDS = ("skyline", "sign", "station", "building", "house", "tower")
+
+
+def _say(spec, i):
+    import re
+    L = spec.get("lines") or []
+    t = L[i] if i < len(L) else ""
+    t = t if isinstance(t, str) else (t.get("say") or t.get("text") or "")
+    return re.sub(r"\{([^|}]*)\|[^}]*\}", r"\1", t)
+
+
+def grounding_problems(spec, props, timing):
+    import re
+    B = spec.get("blender") or {}
+    out = []
+    shots = [(sh, t0, t1) for sh, t0, t1 in shot_spans(spec, timing) if sh.get("cam") not in ("map", "painted")]
+    places = [k for k in (B.get("emph") or {}) if k[:1].isupper() and k.lower() not in ("quiz",) and "." not in k]
+    for sh, t0, t1 in shots:
+        ln = line_of(sh)
+        text = _say(spec, ln)
+        ids = [i for i in subject_ids(sh, props, ln) if i in props]
+        _, look = cam_pose(sh, 0.5, props)
+        # place: a line that names places needs a cue prop for at least one of them near the look point (id or sign text carries the name)
+        named = [pl for pl in places if re.search(r"\b" + re.escape(pl) + r"\b", text)]
+        if named:
+            def cue(i, P, pl):
+                name = (str(P.get("id", i)) + " " + str(P.get("text", ""))).lower()
+                return pl.lower() in name and P.get("kind") in CUE_KINDS + ("tunnel", "water", "section")
+            near = [i for i, P in props.items() for pl in named if cue(i, P, pl)
+                    and math.hypot(P.get("pos", [0, 0])[0] - look[0], P.get("pos", [0, 0])[1] - look[1]) < 260]
+            if not near:
+                out.append(f"shot at line {ln}: the line names {', '.join(named)} but nothing in or near the frame says so (no prop whose id/sign text contains "
+                           f"{' or '.join(repr(n.lower()) for n in named)} within 260 units of what the camera looks at). Add a skyline/sign/landmark prop for the place so the viewer knows where this is")
+        # under: underwater / underground claims need the cutaway
+    for ln in sorted({line_of(sh) for sh, _, _ in shots}):
+        text = _say(spec, ln).lower()
+        if any(w in text for w in UNDER_WORDS) and not any(props[i]["kind"] == "section" for sh, _, _ in shots if line_of(sh) == ln
+                                                           for i in subject_ids(sh, props, ln) if i in props):
+            out.append(f"line {ln} says '{text[:60]}...': going under the sea/water/ground must be drawn as a cutaway (a shot whose subject is a `section` prop: water above, seabed layers, the bore cut open), not a view of the surface")
+    # order: a feature introduced by the narration at line N must not be on screen before line N
+    for words, kind, param, label in FEATURES:
+        first = next((k for k in range(len(timing["lines"])) if any(re.search(r"\b" + w + r"\b", _say(spec, k).lower()) for w in words)), None)
+        if first is None:
+            continue
+        for i, P in props.items():
+            if P.get("kind") != kind:
+                continue
+            at = P.get(param)
+            if not at and P.get("barriers", True) and first > 0:
+                out.append(f"{label} are introduced at line {first} but {kind} {i} shows them from the first frame: set `{param}` to the word that introduces them so the viewer sees the open {kind} first and the {label} added as they are named")
+            elif at and _when(timing, at) < _when(timing, {"line": first}) - 0.5:
+                out.append(f"{label} on {kind} {i} are built at {_when(timing, at):.1f} s, before the line that introduces them (line {first}); build them at the spoken word")
+    return out
 
 
 def mixed_scenes(spec):

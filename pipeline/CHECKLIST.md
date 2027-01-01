@@ -63,3 +63,11 @@ A newer correction replaces an older one: edit the line, do not add a second one
 - [CI] every renderer workflow gated; voice Charon + tempo; free-only secrets allow-list.
 - [judgement] emotional strength of the hook, curiosity gap, humour, best picture per line, cover appeal, topic interest, palette and style harmony, emoji meaning, prop mismatch (boat for fish), illustrated not photo-real, explanations that depict the mechanism.
 - [process, not code] no unrequested renders, no post.yml dispatch without OK, merge fixes without asking, save new corrections here.
+- [gate+qa] Jan 1 2027 (Vishnu, train reel: "not the same issues appear in every reel, understand the principle"): 
+  - place: a line that names a place needs a cue prop (skyline / sign / station / landmark whose id or text carries the name) near what the camera looks at [gate, blender3d/check.py grounding_problems];
+  - order: a feature the narration introduces (noise walls) must not be on screen before that line; build it at the spoken word (`walls_at`) [gate];
+  - under: "beneath the sea / underground / underwater" is a cutaway shot (`section` prop), never the surface [gate];
+  - a shot's subject is fully visible when its shot starts (engine moves a subject's `show` earlier; no pop-in on an empty frame);
+  - backdrops (hills, trees) follow the size of the world, never closer than 480 m to anything placed, and keep clear of water/tracks;
+  - water has reflection, moving ripples, depth colour, bank foam (props_world.py); trees are leaves on limbs (foliage.py), not blobs;
+  - look: no camera-following fog volume below 64 samples (grain), sample clamp, despeckle before bloom, contrast grade; [qa] washed-out / grainy / one-flat-colour runs of 1.5 s or more fail the reel (`gate.look_problems`, thresholds LOOK_*).
