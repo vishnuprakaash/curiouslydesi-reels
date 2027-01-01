@@ -1,0 +1,18 @@
+# One-off: send the fast-cut style test reel to Telegram (test only, nothing is posted anywhere).
+name: fastcut-send
+on:
+  push:
+    paths: ["fastcut-test/send.txt"]
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -sS --fail -X POST "https://api.telegram.org/bot$TOKEN/sendVideo" -F chat_id="$CHAT" \
+            -F video=@fastcut-test/everest-fastcut.mp4 -F supports_streaming=true \
+            --form-string caption="STYLE TEST (not posted): Everest film re-cut in the bullet-train reference style: word-by-word emphasis captions, pill labels with leader lines, 26 shots, whip-blur cuts. Same 7 paintings and voice as the Dec 22 sample." | head -c 200

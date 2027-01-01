@@ -49,8 +49,9 @@ def _world(S, A):
 def _wet(bpy, A):
     """Step 4: damp look. Lower roughness with noise, darker puddle patches, on ground and foliage."""
     for m in bpy.data.materials:
-        if not m.use_nodes or m.name in ("tail", "head") or m.name.startswith(("water", "lantern", "foam")):
+        if not m.use_nodes or m.name in ("tail", "head") or m.name.startswith(("water", "lantern", "foam")) or m.get("wet_done"):
             continue
+        m["wet_done"] = 1  # idempotent: realism_layers.py runs this again for materials that later layers added
         nt = m.node_tree
         b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
         if b is None or b.inputs["Emission Strength"].default_value > 0.5:

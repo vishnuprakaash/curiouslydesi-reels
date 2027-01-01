@@ -22,6 +22,7 @@ SIZE = {"matka": (3.0, 3.2), "vapour": (3.5, 4.0), "jug": (4.0, 3.0), "spoon": (
         "station": (4.0, 30.0), "train": (3.0, 14.0), "tracks": (0.5, 30.0), "tree": (4.0, 4.0), "tower": (10.0, 8.0), "bridge": (10.0, 30.0),
         "coin": (3.0, 3.2), "person": (2.5, 2.2), "car": (1.2, 3.0), "boat": (1.0, 4.0), "building": (6.0, 8.0), "sign": (5.0, 4.0),
         "bars": (4.0, 6.0), "stall": (2.5, 4.0), "vault": (1.5, 2.5), "bags": (0.8, 2.5), "bench": (0.8, 2.5), "arrow": (2.0, 5.0),
+        "person2": (2.5, 2.2), "tree2": (4.0, 4.0), "viaduct": (10.0, 40.0), "bullet": (3.0, 25.0), "cow": (1.2, 1.8), "tunnel": (5.0, 25.0), "fields": (1.0, 60.0),
         "line": (1.0, 6.0), "rain": (10.0, 14.0), "road": (0.1, 20.0), "water": (0.2, 20.0)}
 FRAC_SAMPLES = (0.04, 0.3, 0.55, 0.8, 0.96)
 WALL_KINDS = ("wall", "hedge", "fence")  # props with `length`, `rot`, optional `closed`
@@ -143,6 +144,8 @@ def framing(spec, errs):
                 sc = float(P.get("scale", 1.0))
                 pos = P.get("pos", [0, 0])
                 z = pos[2] if len(pos) > 2 else 0.0
+                if sh.get("cam") == "follow" and sh.get("target") == i and P.get("move"):
+                    pos = [look[0], look[1]]  # a follow camera keeps the moving subject centred (the static pos would be wrong mid-move)
                 if P["kind"] == "vapour":
                     z += float(P.get("rise", 5.0)) / 2
                     rad = float(P.get("rad", 3.0)) + 1.0

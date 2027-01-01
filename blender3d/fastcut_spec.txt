@@ -1,0 +1,3 @@
+blender3d/hsr_fastcut.json
+52964729651
+layers stack

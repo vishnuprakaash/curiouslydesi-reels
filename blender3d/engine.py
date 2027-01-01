@@ -624,6 +624,10 @@ KINDS["person"] = p_person
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import props_extra  # matka, vapour, rain, jug, spoon, sun
 props_extra.register(globals())
+import props_hsr  # viaduct, bullet, cow, tunnel, fields (Dec 31 fast-cut test)
+props_hsr.register(globals())
+import props_hsr2  # polish pass: organic cow, smooth person2, rounded train/viaduct/tunnel, leafy trees
+props_hsr2.register(globals())
 
 
 def walk_person(arm, t0, t1, speed_cycle=0.55):
@@ -655,7 +659,7 @@ for P in BL.get("props", []):
     x, y = P.get("pos", [0, 0])[:2]
     z = P["pos"][2] if len(P.get("pos", [])) > 2 else ground_z(x, y)
     g = empty((x, y, z + float(P.get("lift", 0))), float(P.get("rot", 0)))
-    s = float(P.get("scale", 1.0)) if k != "person" else 1.0
+    s = float(P.get("scale", 1.0)) if k not in ("person", "person2") else 1.0
     g.scale = (s, s, s)
     KINDS[k](P, g)
     PROPS[P.get("id", f"{k}{len(PROPS)}")] = (P, g)
@@ -670,9 +674,9 @@ for P in BL.get("props", []):
         g.location = (b[0], b[1], b[2] if len(b) > 2 else ground_z(b[0], b[1]) + float(P.get("lift", 0)))
         g.keyframe_insert("location", frame=F(t1))
         linear(g)
-        if k == "person":
+        if k in ("person", "person2"):
             walk_person(P["_arm"], t0, t1)
-    if k == "person" and P.get("point"):
+    if k in ("person", "person2") and P.get("point"):
         point_person(P["_arm"], when(P["point"]))
 
 # ---------------------------------------------------------------- sky, sun, camera
@@ -799,6 +803,26 @@ for i, sh in enumerate(shots):
         if frac == 1.0 and i + 1 < len(shots):  # hold the end pose, then the next shot's first key is a cut
             pass
 
+
+# ---------------------------------------------------------------- pins: screen position of labelled objects per frame
+# spec blender.pins: [{"id", "prop": prop id | "point": [x,y,z], "offset": [x,y,z], "text"}]; written as pins_<start>.json
+# ({frame: {id: [u, v, in_front]}}, u/v 0..1 from the top-left) and drawn by compose.py as pill labels with a leader line.
+PIN_LOG = {}
+
+
+def pin_positions():
+    from bpy_extras.object_utils import world_to_camera_view
+    out = {}
+    for pn in BL.get("pins", []):
+        if pn.get("prop") in PROPS:
+            c = Vector(PROPS[pn["prop"]][1].matrix_world.translation)
+        else:
+            c = Vector(pn["point"])
+        c = c + Vector(pn.get("offset", [0, 0, 0]))
+        v = world_to_camera_view(S, cam, c)
+        out[pn["id"]] = [round(v.x, 4), round(1 - v.y, 4), 1 if v.z > 0 else 0]
+    return out
+
 # ---------------------------------------------------------------- render
 S.render.engine = "CYCLES"
 S.cycles.device = "CPU"
@@ -824,7 +848,11 @@ S.view_settings.exposure = float(BL.get("exposure", -2.4))
 S.render.image_settings.file_format = "PNG"
 S.render.image_settings.compression = 15
 LOOK_NAME = BL.get("look", A.look)  # spec `blender.look: "atmosphere"` opts one reel into the natural-atmosphere look (Dec 29 test); default unchanged
-if LOOK_NAME in ("realistic", "atmosphere"):  # same look preset as the Chenab scene; the spec's own sun direction is kept
+if BL.get("layers") is not None:  # ordered layer stack (Dec 31 test): wet > instancing > pbr > fog > bloom > ripples > volumetric > grade
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import realism_layers
+    realism_layers.apply(globals())
+elif LOOK_NAME in ("realistic", "atmosphere"):  # same look preset as the Chenab scene; the spec's own sun direction is kept
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import realism, realism_scene
     import realism_engine
@@ -859,3 +887,7 @@ else:
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
         print(f"frame {f}: {time.time() - t0:.1f}s", flush=True)
+        if BL.get("pins"):
+            PIN_LOG[f] = pin_positions()
+    if BL.get("pins"):
+        json.dump(PIN_LOG, open(os.path.join(A.work, f"pins_{A.start:05d}.json"), "w"))

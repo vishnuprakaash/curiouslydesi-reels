@@ -33,6 +33,8 @@ TEXTURES = {
     "steel": ("rusty_metal_02", 2.0, 0.5),
     "wood": ("wood_planks_grey", 2.0, 0.5),
     "rock": ("rock_boulder_cracked", 4.0, 0.6),
+    "grass": ("grass_path_2", 5.0, 0.5),   # hill / verge material in props_hsr2.py
+    "road": ("asphalt_02", 3.0, 0.6),
 }
 
 
