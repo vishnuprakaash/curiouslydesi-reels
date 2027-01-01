@@ -19,7 +19,7 @@
   "Some guides call it the world's highest railway station. It is not: Chicla station in Peru is higher.",
   "Still, in {1999|nineteen ninety nine}, UNESCO made this railway a World Heritage Site.",
   "And small steam engines of the B class still pull tourist trains up the hill.",
-  "Quick quiz: in which year did UNESCO list this railway? Comment your answer, and take today's quiz on {DailyQuiz.in|Daily Quiz dot in}."
+  "Quick quiz: in which year did UNESCO list this railway? Comment your answer, and see you tomorrow."
  ],
  "say": {
   "Darjeeling": "दार्जिलिङ",
@@ -278,7 +278,6 @@
    "UNESCO": "cyan",
    "steam": "cyan",
    "quiz": "green",
-   "DailyQuiz.in": "gold",
    "Darjeeling": "orange"
   },
   "sky": "day",
