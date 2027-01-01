@@ -27,7 +27,7 @@ COLORS = {"gold": (255, 204, 40), "green": (120, 232, 60), "cyan": (70, 214, 255
 
 # keyword -> colour (lowercase, punctuation stripped). Numbers are always gold and bigger.
 KEYWORDS = {"everest": "white", "telescope": "orange", "brass": "orange", "peak": "green", "satellites": "cyan",
-            "highest": "red", "kolkata": "orange", "computers": "cyan", "quiz": "green", "dailyquiz.in": "gold",
+            "highest": "red", "kolkata": "orange", "computers": "cyan", "quiz": "green",
             "different": "cyan", "average": "green", "school": "orange", "plains": "green"}
 
 # Pill labels: (trigger word, source letter, target point in the source (fx, fy), text). Only shown while the

@@ -20,7 +20,7 @@
   "{Seven|Seven} kilometres of it run under Thane Creek, beneath the sea.",
   "With limited stops, the trip should take about {2 hours 7 minutes|two hours seven minutes}.",
   "The whole project is budgeted at {1.08 lakh crore|one point zero eight lakh crore} rupees.",
-  "Quick quiz: how long is the tunnel under Thane Creek? Comment your answer, and take today's quiz on {DailyQuiz.in|Daily Quiz dot in}."
+  "Quick quiz: how long is the tunnel under Thane Creek? Comment your answer."
  ],
  "say": {
   "Mumbai": "\u092e\u0941\u0902\u092c\u0908",
@@ -302,7 +302,6 @@
    "Thane": "green",
    "quiz": "green",
    "limited": "orange",
-   "DailyQuiz.in": "gold",
    "Mumbai": "orange",
    "Ahmedabad": "orange",
    "stations": "green"

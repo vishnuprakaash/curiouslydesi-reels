@@ -165,7 +165,7 @@ def main(work):
     if q.get("options"):
         try:
             ans = q["options"][int(q.get("answer", 0))]
-            graph("POST", f"{media_id}/comments", {"message": f"Answer: {ans} ✅ Practise questions like this every day, free, at DailyQuiz.in"}, auth)
+            graph("POST", f"{media_id}/comments", {"message": f"Answer: {ans} ✅"}, auth)
         except Exception as e:  # a missing comment must not undo the post
             print("comment failed:", e)
 
