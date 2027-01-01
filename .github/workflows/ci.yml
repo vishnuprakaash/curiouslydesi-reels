@@ -23,6 +23,7 @@ jobs:
           python tests/test_grounding.py
           python tests/test_text_fit.py
           python tests/test_detail.py
+          python tests/test_claims.py
   detail-audit:
     # every prop kind is built once in Blender and must show surface features (blender3d/detail.py): a flat-colour kind fails the PR
     runs-on: ubuntu-latest

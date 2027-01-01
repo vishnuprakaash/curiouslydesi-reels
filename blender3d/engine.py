@@ -217,11 +217,16 @@ def noise(x, y):
 
 G = BL.get("ground", {"kind": "plain"})
 GK, GS = G.get("kind", "plain"), float(G.get("size", 400))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import terrain
+TERR = terrain.Terrain(G, BL.get("props", []))  # real hillsides and track paths (ground kind "mountains", prop kind "railpath")
 
 
 def height(x, y):
     k = GK
-    if G.get("flat"):  # `"flat": true`: level ground for scenes with long straight tracks (the mesh is flat too); `kind` still names the setting
+    if k == "mountains":
+        return TERR.height(x, y)
+    if G.get("flat"):  # `"flat": true`: level ground for scenes with long straight tracks; pipeline/claims.py does not count it as hills
         return 0.0
     if k == "plain":
         return 0.8 * noise(x, y) * smooth(math.hypot(x, y), 60, 120)
@@ -246,10 +251,26 @@ if PLACE:
     height = PLACE.wrap_ground(height, near=float(BL["place"].get("near_m", 60)) / 10, far=float(BL["place"].get("far_m", 250)) / 10)
 
 
+def _axis(near, far, step=3.0, grow=1.09):
+    """Grid lines: every `step` near the action, wider and wider towards `far`."""
+    v, s = [0.0], step
+    while v[-1] < far:
+        v.append(v[-1] + s)
+        if v[-1] > near:
+            s *= grow
+    return [-a for a in v[:0:-1]] + v
+
+
 def build_ground():
     n = 110
     half = GS / 2
     verts, faces = [], []
+    if GK == "mountains":
+        xs, ys = _axis(210, GS / 2), _axis(190, 1100)
+        verts = [(x, y, height(x, y)) for y in ys for x in xs]
+        w = len(xs)
+        faces = [(j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i) for j in range(len(ys) - 1) for i in range(w - 1)]
+        n = -1
     for j in range(n + 1):
         for i in range(n + 1):
             x, y = -half + GS * i / n, -half + GS * j / n
@@ -267,7 +288,14 @@ def build_ground():
         x = sum(verts[v][0] for v in p.vertices) / 4
         y = sum(verts[v][1] for v in p.vertices) / 4
         r = random.uniform(-0.04, 0.04)
-        if GK == "city":
+        if GK == "mountains":   # meadow and forest floor; bare earth where it is steep or freshly cut for the line
+            nz = p.normal.z
+            k = 0.5 + 0.5 * math.sin(x * 0.05 + 2 * math.sin(y * 0.04))
+            c = tuple(a + (b - a) * k for a, b in zip((0.085, 0.15, 0.045), (0.16, 0.22, 0.07)))
+            if nz < 0.74:
+                f = min(1.0, (0.74 - nz) / 0.12)
+                c = tuple(a + (b - a) * f for a, b in zip(c, (0.27, 0.20, 0.13)))
+        elif GK == "city":
             c = (0.36, 0.36, 0.35)
         elif GK == "coast":
             c = (0.78, 0.68, 0.46) if z < 1.2 else (0.30, 0.42, 0.16)
@@ -280,7 +308,7 @@ def build_ground():
         ca.data[p.index].color = (c[0] + r, c[1] + r, c[2] + r, 1)
     o = bpy.data.objects.new("ground", me)
     S.collection.objects.link(o)
-    m = bpy.data.materials.new({"concrete": "concrete", "flat": "kitchenmat"}.get(G.get("surface"), "groundmat"))  # concrete = a worktop/floor texture instead of grass
+    m = bpy.data.materials.new({"concrete": "concrete", "flat": "kitchenmat"}.get(G.get("surface"), "hillmat" if GK == "mountains" else "groundmat"))  # concrete = a worktop/floor texture instead of grass
     m.use_nodes = True
     cn = m.node_tree.nodes.new("ShaderNodeVertexColor")
     cn.layer_name = "Col"
@@ -639,6 +667,10 @@ import props_world  # Jan 1 2027: real water, leafy trees, skyline, underwater s
 props_world.register(globals())
 import props_structures  # Jan 1 2027: buildings, skyline towers and stations with real facade/station features
 props_structures.register(globals())
+import props_hill  # Jan 1 2027: mountain railway, steam engine, hill town, tea, cloud layer
+props_hill.register(globals())
+if GK == "mountains" and G.get("snow", True):
+    props_hill.snow_wall(globals())
 
 
 def walk_person(arm, t0, t1, speed_cycle=0.55):
@@ -667,10 +699,14 @@ if os.environ.get("KIND_AUDIT"):  # CI (tests/detail_audit.sh): build every prop
     import detail
     _built, _skipped = {}, []
     for _k in sorted(KINDS):
+        if _k in ("railpath", "steamtrain", "gauge"):   # need a path
+            TERR.paths["_a"] = terrain.build_path({"pos": [0, 0], "shape": "loop"}, lambda x, y: 0.0)
         _g = empty((0, 0, 0))
         try:
-            KINDS[_k]({"kind": _k}, _g)
+            KINDS[_k]({"kind": _k, "id": "_a", "path": "_a", "run": {}, "pos": [0, 0], **({"w": 24, "d": 12} if _k == "teagarden" else {})}, _g)   # a full garden is thousands of bushes: slow here
             _built[_k] = ({"kind": _k}, _g)
+            for _o in _g.children_recursive:   # out of the live scene: every later bpy.ops call re-evaluates what is visible
+                _o.hide_viewport = True
         except Exception as _e:
             _skipped.append((_k, repr(_e)[:80]))
     print("KIND_AUDIT built", len(_built), "kinds; could not build with defaults (not audited):", _skipped, flush=True)
@@ -682,7 +718,8 @@ if os.environ.get("KIND_AUDIT"):  # CI (tests/detail_audit.sh): build every prop
 _FIRST_SHOT = {}
 for _sh in BL.get("shots", []):
     if _sh.get("subject") and "at" in _sh:
-        _FIRST_SHOT.setdefault(_sh["subject"], when(_sh["at"]))
+        for _id in ([_sh["subject"]] if isinstance(_sh["subject"], str) else _sh["subject"]):
+            _FIRST_SHOT.setdefault(_id, when(_sh["at"]))
 for P in BL.get("props", []):
     k = P["kind"]
     if k not in KINDS:
@@ -692,9 +729,20 @@ for P in BL.get("props", []):
     g = empty((x, y, z + float(P.get("lift", 0))), float(P.get("rot", 0)))
     s = float(P.get("scale", 1.0)) if k not in ("person", "person2") else 1.0
     g.scale = (s, s, s)
+    _tb = time.time()
     KINDS[k](P, g)
+    if time.time() - _tb > 2:
+        print(f"built {P.get('id', k)} ({k}) in {time.time() - _tb:.1f} s", flush=True)
     PROPS[P.get("id", f"{k}{len(PROPS)}")] = (P, g)
-    if P.get("show") and k != "line":
+    if P.get("run") and (P.get("show") or P.get("hide")):   # a train on a path is cut in and out whole (scaling it in would slide it across the scene)
+        for _o in g.children_recursive:
+            if _o.type != "MESH":
+                continue
+            for _t, _h in ((0.0, bool(P.get("show"))), (when(P["show"]) - 0.1 if P.get("show") else None, False), (when(P["hide"]) if P.get("hide") else None, True)):
+                if _t is not None and (_t > 0 or not P.get("show") or _h):
+                    _o.hide_render = _h
+                    _o.keyframe_insert("hide_render", frame=F(max(0.0, _t)))
+    elif P.get("show") and k != "line":
         _t_on = when(P["show"])
         _fs = _FIRST_SHOT.get(P.get("id"))
         if _fs is not None and _t_on >= _fs - 0.05:
@@ -744,6 +792,7 @@ nt.nodes["Background"].inputs["Strength"].default_value = 0.55 if SKY != "night"
 
 cam_d = bpy.data.cameras.new("cam")
 cam_d.lens = float(BL.get("lens", 30))
+cam_d.clip_end = 9000.0  # far ranges (the default 100-1000 m cut the snow peaks off)
 cam = bpy.data.objects.new("cam", cam_d)
 S.collection.objects.link(cam)
 S.camera = cam
@@ -759,7 +808,8 @@ def tpos(t):
     """A shot's target: a prop id (its centre) or a point."""
     if isinstance(t, str):
         P, g = PROPS[t]
-        mv = P.get("move")
+        if P.get("kind") == "railpath":
+            return Vector(TERR.paths[t]["centre"])
         return Vector(g.location) + Vector((0, 0, float(P.get("look_h", 3))))
     return Vector(t if len(t) == 3 else (t[0], t[1], ground_z(t[0], t[1]) + 2))
 
@@ -768,6 +818,10 @@ def prop_at(t_id, t):
     """Where a moving prop is at time t (for follow shots)."""
     P, g = PROPS[t_id]
     mv = P.get("move")
+    if P.get("run"):   # a train on a railpath
+        R = P["run"]
+        r0, r1 = when(R.get("from"), 0.0), when(R.get("until"), END, end=True)
+        return Vector(terrain.train_pos(P, TERR.paths[P["path"]], (t - r0) / max(0.01, r1 - r0)))
     a = Vector((P.get("pos", [0, 0])[0], P.get("pos", [0, 0])[1], 0))
     if not mv:
         return a
@@ -781,7 +835,11 @@ LAST = [None]
 EASE = bool(BL.get("ease")) or os.environ.get("CAM_EASE") == "1"
 
 
+SIGHT = []  # (camera, target) ground positions of every shot, so scattered trees never stand in the view
+
+
 def ck(t, loc, look):
+    SIGHT.append(((loc[0], loc[1]), (look[0], look[1])))
     LAST[0] = (Vector(loc), Vector(look))
     cam.location = loc
     cam.keyframe_insert("location", frame=F(t))
@@ -874,6 +932,7 @@ try:
 except Exception:
     pass
 S.cycles.max_bounces = 3
+S.cycles.transparent_max_bounces = 48   # overlapping steam puffs turned into black holes at the default 8
 S.cycles.sample_clamp_direct = 8.0     # Jan 1 2027: stray white sparkles in the sky/specular came from single very bright samples
 S.cycles.sample_clamp_indirect = 3.0
 S.cycles.use_adaptive_sampling = True

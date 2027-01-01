@@ -66,67 +66,67 @@
   {
    "line": 0,
    "question": "what does climbing look like",
-   "visual": "small blue train on a hill railway with trees and a hill town",
+   "visual": "steam train on the ridge line above a layer of cloud, snow peaks behind",
    "done": true
   },
   {
    "line": 1,
    "question": "how narrow",
-   "visual": "close view of the narrow rails with the train",
+   "visual": "the hill town and railway under the snow range, then the two foot track with a bar across it",
    "done": true
   },
   {
    "line": 2,
    "question": "what is linked",
-   "visual": "the station building and the tracks",
+   "visual": "satellite map from the plains at Siliguri up to Darjeeling",
    "done": true
   },
   {
    "line": 3,
    "question": "where and how long",
-   "visual": "satellite map Siliguri to Darjeeling",
+   "visual": "the three legs of a zigzag cut into a steep hillside, train climbing",
    "done": true
   },
   {
    "line": 4,
    "question": "how a zigzag works",
-   "visual": "tracks zigzagging up the slope with the train",
+   "visual": "the train reversing at a switchback, then a loop seen from above",
    "done": true
   },
   {
    "line": 5,
    "question": "what is a loop",
-   "visual": "the Batasia loop board and the track curve",
+   "visual": "the full circle of Batasia Loop with tin-roofed houses below",
    "done": true
   },
   {
    "line": 6,
    "question": "what is Ghum",
-   "visual": "Ghum station with its name board and height sign",
+   "visual": "Ghum hill station with its name board, train drawing in",
    "done": true
   },
   {
    "line": 7,
    "question": "what is higher",
-   "visual": "a sign for Chicla, Peru next to the station",
+   "visual": "Ghum station, then a satellite map zooming to Chicla",
    "done": true
   },
   {
    "line": 8,
    "question": "what is UNESCO listing",
-   "visual": "a UNESCO 1999 plaque by the station",
+   "visual": "the steam train on the loop with the UNESCO 1999 label",
    "done": true
   },
   {
    "line": 9,
    "question": "steam engines",
-   "visual": "train with steam puffing",
+   "visual": "close on the small steam engine pulling coaches along the ridge",
    "done": true
   },
   {
    "line": 10,
    "question": "quiz",
-   "visual": "station at dusk with the quiz",
+   "visual": "the train leaving Ghum station under the quiz card",
    "done": true
   }
  ],
@@ -137,35 +137,54 @@
     "train",
     "clouds"
    ],
-   "shows": "small blue train on the hill railway",
-   "why": "3D shows the tiny train on the hill"
+   "shows": "steam train on the ridge line above a layer of cloud, snow peaks behind",
+   "why": "3D shows the tiny train on the hill",
+   "draws": {
+    "train": "toy",
+    "clouds": "clouds_back"
+   }
   },
   {
    "line": 1,
    "nouns": [
     "railway",
+    "himalayan",
     "tracks"
    ],
-   "shows": "the narrow tracks with a two feet sign",
-   "why": "the narrow gauge is the point"
+   "shows": "the hill town and railway under the snow range, then the two foot track with a bar across it",
+   "why": "the narrow gauge is the point",
+   "draws": {
+    "railway": "batasia",
+    "himalayan": "terrain",
+    "tracks": "gauge",
+    "darjeeling": "darjeeling_town"
+   }
   },
   {
    "line": 2,
    "nouns": [
-    "Darjeeling",
-    "plains"
+    "plains",
+    "darjeeling"
    ],
-   "shows": "station and tracks",
-   "why": "what the line links"
+   "shows": "satellite map from the plains at Siliguri up to Darjeeling",
+   "why": "what the line links",
+   "draws": {
+    "plains": "map",
+    "darjeeling": "map"
+   }
   },
   {
    "line": 3,
    "nouns": [
-    "Darjeeling",
-    "hill"
+    "hill",
+    "zigzag"
    ],
-   "shows": "satellite map of the route then a zigzag track",
-   "why": "the point is a place, so the map"
+   "shows": "the three legs of a zigzag cut into a steep hillside, train climbing",
+   "why": "the point is a place, so the map",
+   "draws": {
+    "hill": "terrain",
+    "zigzag": "zig"
+   }
   },
   {
    "line": 4,
@@ -173,69 +192,105 @@
     "zigzags",
     "loops"
    ],
-   "shows": "zigzagging tracks with a train climbing",
-   "why": "3D shows the zigzag"
+   "shows": "the train reversing at a switchback, then a loop seen from above",
+   "why": "3D shows the zigzag",
+   "draws": {
+    "zigzags": "zig",
+    "loops": "batasia"
+   }
   },
   {
    "line": 5,
    "nouns": [
-    "Batasia",
+    "loop",
+    "batasia",
     "town"
    ],
-   "shows": "Batasia loop sign with the town behind",
-   "why": "a sign names the loop and the town is in view"
+   "shows": "the full circle of Batasia Loop with tin-roofed houses below",
+   "why": "a sign names the loop and the town is in view",
+   "draws": {
+    "loop": "batasia",
+    "batasia": "batasia",
+    "town": "darjeeling_town"
+   }
   },
   {
    "line": 6,
    "nouns": [
-    "Ghum",
+    "ghum",
     "station"
    ],
-   "shows": "Ghum station with its height sign",
-   "why": "the station is the subject"
+   "shows": "Ghum hill station with its name board, train drawing in",
+   "why": "the station is the subject",
+   "draws": {
+    "ghum": "ghum",
+    "station": "ghum"
+   }
   },
   {
    "line": 7,
    "nouns": [
-    "railway station",
-    "Chicla"
+    "station",
+    "chicla"
    ],
-   "shows": "Chicla sign next to the station",
-   "why": "a sign shows the higher station"
+   "shows": "Ghum station, then a satellite map zooming to Chicla",
+   "why": "a sign shows the higher station",
+   "draws": {
+    "station": "ghum",
+    "chicla": "map",
+    "peru": "map"
+   }
   },
   {
    "line": 8,
    "nouns": [
-    "UNESCO",
     "railway"
    ],
-   "shows": "UNESCO 1999 sign at the station",
-   "why": "the plaque shows the listing"
+   "shows": "the steam train on the loop with the UNESCO 1999 label",
+   "why": "the plaque shows the listing",
+   "draws": {
+    "railway": "loop8"
+   },
+   "not_drawn": {
+    "unesco": "an organisation and its listing have no physical form; the railway it listed is on screen with a label",
+    "world heritage site": "an organisation and its listing have no physical form; the railway it listed is on screen with a label"
+   }
   },
   {
    "line": 9,
    "nouns": [
     "steam engines",
-    "tourist trains"
+    "trains",
+    "hill"
    ],
-   "shows": "train moving up the hill",
+   "shows": "close on the small steam engine pulling coaches along the ridge",
    "why": "3D shows the train climbing",
-   "figurative": false
+   "draws": {
+    "steam engines": "steam",
+    "trains": "steam",
+    "hill": "terrain"
+   }
   },
   {
    "line": 10,
    "nouns": [
-    "quiz"
+    "railway"
    ],
-   "shows": "station orbit with the quiz",
-   "why": "the quiz line shows the station again as the answer's place"
+   "shows": "the train leaving Ghum station under the quiz card",
+   "why": "the quiz line shows the station again as the answer's place",
+   "draws": {
+    "railway": "steam"
+   },
+   "not_drawn": {
+    "unesco": "an organisation and its listing have no physical form; the railway it listed is on screen with a label"
+   }
   }
  ],
  "_fact_check_notes": "Wikipedia DHR (fetched Jan 1 2027): gauge 610 mm (2 ft), opened 1881 (Siliguri-Darjeeling 4 Jul 1881), about 88 km, UNESCO 1999, Batasia Loop built 1919, six zig zags and three loops, all steam locomotives in use are B-class. Wikipedia Ghum station: 2,258 m; calls the 'world's highest' claim false; Chicla, Peru is 3,724 m. Style test: the 3D world is stylised, not to scale (props scaled down for a narrow-gauge feel).",
  "trim_after_word": "answer,",
  "blender": {
   "pure": true,
-  "pure_reason": "style test: a persistent 3D world with many camera angles, like the reference",
+  "pure_reason": "a railway climbing a mountainside: the slope, the zigzag and the loop are shapes only 3D can show",
   "style": "fastcut",
   "layers": [
    "wet",
@@ -281,397 +336,324 @@
    "Darjeeling": "orange"
   },
   "sky": "day",
-  "sun_rot": 215,
+  "sun_rot": 212,
   "ground": {
-   "kind": "hills",
-   "size": 2400,
-   "flat": true
+   "kind": "mountains",
+   "size": 3600,
+   "crest": 150,
+   "snow": true
   },
   "ease": true,
   "props": [
    {
-    "id": "trk",
-    "kind": "tracks",
+    "id": "zig",
+    "kind": "railpath",
+    "shape": "zigzag",
     "pos": [
      0,
-     0
+     -20
     ],
-    "length": 520,
-    "tracks": 1,
-    "scale": 0.6
+    "w": 90,
+    "rise_y": 26,
+    "legs": 3
+   },
+   {
+    "id": "ridge",
+    "kind": "railpath",
+    "shape": "line",
+    "pos": [
+     115,
+     156
+    ],
+    "length": 190
+   },
+   {
+    "id": "batasia",
+    "kind": "railpath",
+    "shape": "loop",
+    "pos": [
+     -120,
+     105
+    ],
+    "r": 24
+   },
+   {
+    "id": "ghum",
+    "kind": "hillstation",
+    "pos": [
+     125,
+     156
+    ],
+    "pad": 30,
+    "name": "GHUM",
+    "sub": "2258 M",
+    "length": 46
+   },
+   {
+    "id": "darjeeling_town",
+    "kind": "hilltown",
+    "pos": [
+     -118,
+     38
+    ],
+    "w": 150,
+    "d": 50,
+    "n": 40,
+    "seed": 3
+   },
+   {
+    "id": "ghum_town",
+    "kind": "hilltown",
+    "pos": [
+     120,
+     62
+    ],
+    "w": 130,
+    "d": 36,
+    "n": 22,
+    "seed": 9
+   },
+   {
+    "id": "tea",
+    "kind": "teagarden",
+    "pos": [
+     0,
+     -92
+    ],
+    "w": 130,
+    "d": 46
+   },
+   {
+    "id": "clouds_back",
+    "kind": "cloudsea",
+    "pos": [
+     0,
+     720,
+     70
+    ],
+    "w": 2600,
+    "d": 900
+   },
+   {
+    "id": "clouds_front",
+    "kind": "cloudsea",
+    "pos": [
+     0,
+     -640,
+     14
+    ],
+    "w": 2600,
+    "d": 800
    },
    {
     "id": "toy",
-    "kind": "train",
-    "pos": [
-     -150,
-     0
-    ],
+    "kind": "steamtrain",
+    "path": "ridge",
     "cars": 3,
-    "color": "blue",
-    "scale": 0.32,
-    "move": {
-     "to": [
-      -40,
-      0
-     ],
+    "run": {
      "from": {
       "line": 0
      },
      "until": {
-      "line": 1
-     }
-    },
-    "show": {
-     "line": 0
+      "line": 0
+     },
+     "s": [
+      0.18,
+      0.42
+     ]
     },
     "hide": {
-     "line": 2
+     "line": 1
     }
    },
    {
-    "id": "toy2",
-    "kind": "train",
-    "pos": [
-     -140,
-     0
-    ],
-    "cars": 3,
-    "color": "blue",
-    "scale": 0.32,
-    "move": {
-     "to": [
-      60,
-      0
-     ],
+    "id": "climber",
+    "kind": "steamtrain",
+    "path": "zig",
+    "cars": 2,
+    "run": {
      "from": {
+      "line": 1
+     },
+     "until": {
+      "line": 2
+     },
+     "s": [
+      0.24,
+      0.58
+     ],
+     "leg": 0
+    },
+    "show": {
+     "line": 1
+    },
+    "hide": {
+     "line": 3
+    }
+   },
+   {
+    "id": "zigtrain",
+    "kind": "steamtrain",
+    "path": "zig",
+    "cars": 2,
+    "run": {
+     "from": {
+      "line": 3
+     },
+     "until": {
       "line": 4
+     },
+     "legs": [
+      {
+       "leg": 0,
+       "s": [
+        0.35,
+        1.0
+       ]
+      },
+      {
+       "leg": 1,
+       "s": [
+        0.0,
+        0.72
+       ],
+       "reverse": true
+      }
+     ]
+    },
+    "show": {
+     "line": 3
+    },
+    "hide": {
+     "line": 5
+    }
+   },
+   {
+    "id": "looptrain",
+    "kind": "steamtrain",
+    "path": "batasia",
+    "cars": 3,
+    "run": {
+     "from": {
+      "line": 5
      },
      "until": {
       "line": 5
-     }
+     },
+     "s": [
+      0.36,
+      0.72
+     ]
     },
     "show": {
-     "line": 4
+     "line": 5
     },
     "hide": {
      "line": 6
     }
    },
    {
-    "id": "toy3",
-    "kind": "train",
-    "pos": [
-     -100,
-     0
-    ],
+    "id": "halt",
+    "kind": "steamtrain",
+    "path": "ridge",
     "cars": 3,
-    "color": "blue",
-    "scale": 0.32,
-    "move": {
-     "to": [
-      -20,
-      0
-     ],
+    "run": {
+     "from": {
+      "line": 6
+     },
+     "until": {
+      "line": 7
+     },
+     "s": [
+      0.56,
+      0.76
+     ]
+    },
+    "show": {
+     "line": 6
+    },
+    "hide": {
+     "line": 8
+    }
+   },
+   {
+    "id": "loop8",
+    "kind": "steamtrain",
+    "path": "batasia",
+    "cars": 3,
+    "run": {
+     "from": {
+      "line": 8
+     },
+     "until": {
+      "line": 8
+     },
+     "s": [
+      0.55,
+      0.9
+     ]
+    },
+    "show": {
+     "line": 8
+    },
+    "hide": {
+     "line": 9
+    }
+   },
+   {
+    "id": "steam",
+    "kind": "steamtrain",
+    "path": "ridge",
+    "cars": 3,
+    "run": {
      "from": {
       "line": 9
      },
      "until": {
       "line": 10
-     }
+     },
+     "s": [
+      0.14,
+      0.8
+     ]
     },
     "show": {
      "line": 9
     }
    },
    {
-    "id": "station",
-    "kind": "station",
-    "pos": [
-     80,
-     0
-    ],
-    "length": 100,
-    "scale": 0.5,
-    "name": "GHUM",
-    "seed": 4
-   },
-   {
-    "id": "ghum_sign",
-    "kind": "sign",
-    "text": "GHUM 2,258 M",
-    "pos": [
-     60,
-     -6
-    ],
-    "board": "blue",
-    "size": 0.8,
-    "height": 4,
-    "show": {
-     "line": 6,
-     "word": "Ghum"
-    }
-   },
-   {
-    "id": "chicla_sign",
-    "kind": "sign",
-    "text": "CHICLA, PERU: HIGHER",
-    "pos": [
-     104,
-     -6
-    ],
-    "board": "red",
-    "size": 0.8,
-    "height": 4,
-    "show": {
-     "line": 7,
-     "word": "Chicla"
-    }
-   },
-   {
-    "id": "unesco",
-    "kind": "sign",
-    "text": "UNESCO 1999",
-    "pos": [
-     82,
-     -6
-    ],
-    "board": "green",
-    "size": 0.8,
-    "height": 4,
-    "show": {
-     "line": 8,
-     "word": "UNESCO"
-    }
-   },
-   {
-    "id": "batasia",
-    "kind": "sign",
-    "text": "BATASIA LOOP 1919",
-    "pos": [
-     -60,
-     -10
-    ],
-    "board": "blue",
-    "size": 0.8,
-    "height": 4,
-    "show": {
-     "line": 5,
-     "word": "Batasia"
-    }
-   },
-   {
     "id": "gauge",
-    "kind": "sign",
-    "text": "2 FT GAUGE",
-    "pos": [
-     -95,
-     -8
-    ],
-    "board": "green",
-    "size": 0.8,
-    "height": 3.5,
+    "kind": "gauge",
+    "path": "zig",
+    "leg": 0,
+    "d": 92
+   },
+   {
+    "id": "loop4",
+    "kind": "steamtrain",
+    "path": "batasia",
+    "cars": 3,
+    "run": {
+     "from": {
+      "line": 4,
+      "word": "three"
+     },
+     "until": {
+      "line": 4
+     },
+     "s": [
+      0.3,
+      0.5
+     ]
+    },
     "show": {
-     "line": 1,
-     "word": "two"
+     "line": 4,
+     "word": "three",
+     "offset": -0.2
+    },
+    "hide": {
+     "line": 5
     }
-   },
-   {
-    "id": "zig1",
-    "kind": "tracks",
-    "pos": [
-     -230,
-     30
-    ],
-    "rot": 25,
-    "length": 240,
-    "tracks": 1,
-    "scale": 0.6
-   },
-   {
-    "id": "zig2",
-    "kind": "tracks",
-    "pos": [
-     -300,
-     70
-    ],
-    "rot": -20,
-    "length": 240,
-    "tracks": 1,
-    "scale": 0.6
-   },
-   {
-    "id": "town",
-    "kind": "skyline",
-    "pos": [
-     60,
-     90
-    ],
-    "w": 200,
-    "n": 14,
-    "seed": 12,
-    "scale": 0.5
-   },
-   {
-    "id": "h0",
-    "kind": "house",
-    "pos": [
-     -40,
-     20
-    ],
-    "rot": 0,
-    "color": "sand",
-    "scale": 0.8
-   },
-   {
-    "id": "h1",
-    "kind": "house",
-    "pos": [
-     0,
-     30
-    ],
-    "rot": 20,
-    "color": "white",
-    "scale": 0.8
-   },
-   {
-    "id": "h2",
-    "kind": "house",
-    "pos": [
-     30,
-     22
-    ],
-    "rot": -10,
-    "color": "saffron",
-    "scale": 0.8
-   },
-   {
-    "id": "h3",
-    "kind": "house",
-    "pos": [
-     120,
-     26
-    ],
-    "rot": 5,
-    "color": "sand",
-    "scale": 0.8
-   },
-   {
-    "id": "h4",
-    "kind": "house",
-    "pos": [
-     150,
-     40
-    ],
-    "rot": 0,
-    "color": "blue",
-    "scale": 0.8
-   },
-   {
-    "id": "h5",
-    "kind": "house",
-    "pos": [
-     -90,
-     26
-    ],
-    "rot": 15,
-    "color": "white",
-    "scale": 0.8
-   },
-   {
-    "id": "tea",
-    "kind": "fields",
-    "pos": [
-     -60,
-     -50
-    ],
-    "w": 300,
-    "d": 60,
-    "n": 8,
-    "seed": 3
-   },
-   {
-    "id": "tea2",
-    "kind": "fields",
-    "pos": [
-     -60,
-     60
-    ],
-    "w": 300,
-    "d": 40,
-    "n": 6,
-    "seed": 8
-   },
-   {
-    "id": "tr0",
-    "kind": "tree2",
-    "pos": [
-     -130,
-     -28
-    ],
-    "n": 7,
-    "seed": 3
-   },
-   {
-    "id": "tr1",
-    "kind": "tree2",
-    "pos": [
-     -20,
-     -30
-    ],
-    "n": 6,
-    "seed": 4
-   },
-   {
-    "id": "tr2",
-    "kind": "tree2",
-    "pos": [
-     100,
-     -30
-    ],
-    "n": 5,
-    "seed": 5
-   },
-   {
-    "id": "tr3",
-    "kind": "tree2",
-    "pos": [
-     -180,
-     14
-    ],
-    "n": 6,
-    "seed": 6
-   },
-   {
-    "id": "tr4",
-    "kind": "tree2",
-    "pos": [
-     170,
-     20
-    ],
-    "n": 6,
-    "seed": 7
-   },
-   {
-    "id": "tr5",
-    "kind": "tree2",
-    "pos": [
-     10,
-     50
-    ],
-    "n": 7,
-    "seed": 8
-   },
-   {
-    "id": "road",
-    "kind": "road",
-    "pos": [
-     0,
-     -20
-    ],
-    "rot": 0,
-    "length": 420,
-    "w": 6
    }
   ],
   "shots": [
@@ -680,70 +662,92 @@
      "line": 0
     },
     "cam": "follow",
-    "subject": "toy",
+    "subject": [
+     "toy"
+    ],
     "target": "toy",
-    "dist": 40,
-    "height": 6,
+    "dist": 30,
+    "height": 7,
     "angle": [
-     250
+     236
     ],
     "plan": {
-     "scene": "shared hill-railway world: tracks, trains, Ghum station, signs, town and tea fields placed once; subject toy complete in frame",
-     "camera": "follow camera on toy from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "toy is fully built before the shot and sits inside the frame"
+     "scene": "steam train `toy` on the ridge line, cloud layer and snow range behind the crest",
+     "camera": "follows the engine from below its track",
+     "change": "the train runs, smoke rises, clouds lie below",
+     "complete": "whole train built before the shot",
+     "reads_as": "a small steam train high on a ridge with clouds beneath and snow peaks behind"
     }
    },
    {
+    "_new": 1,
     "at": {
      "line": 1
     },
-    "cam": "dolly",
-    "subject": "toy",
-    "target": "toy",
-    "dist": 16,
-    "height": 2.5,
-    "angle": 270,
-    "plan": {
-     "scene": "shared hill-railway world: tracks, trains, Ghum station, signs, town and tea fields placed once; subject toy complete in frame",
-     "camera": "dolly camera on toy from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "toy is fully built before the shot and sits inside the frame"
-    }
-   },
-   {
-    "at": {
-     "line": 2
-    },
     "cam": "orbit",
-    "subject": "station",
-    "target": "station",
-    "dist": 60,
-    "height": 9,
+    "subject": [
+     "darjeeling_town",
+     "batasia"
+    ],
+    "target": [
+     -118,
+     70,
+     152
+    ],
+    "dist": 165,
+    "height": 46,
     "angle": [
-     215,
-     245
+     250,
+     277
     ],
     "plan": {
-     "scene": "shared hill-railway world: tracks, trains, Ghum station, signs, town and tea fields placed once; subject station complete in frame",
-     "camera": "orbit camera on station from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "station is fully built before the shot and sits inside the frame"
+     "scene": "the hill town with the railway above it and the snow range behind",
+     "camera": "slow arc below the town",
+     "change": "clouds and light shift as the camera drifts",
+     "complete": "town, line and snow peaks are all in frame",
+     "reads_as": "a Himalayan hill town under snow peaks, with its little railway"
     }
    },
    {
     "at": {
-     "line": 3,
-     "offset": -0.15
+     "line": 1,
+     "word": "tracks",
+     "offset": -0.2
+    },
+    "cam": "dolly",
+    "subject": [
+     "gauge",
+     "climber"
+    ],
+    "target": [
+     17.9,
+     -41.0,
+     102.5
+    ],
+    "dist": 9,
+    "height": 2.3,
+    "angle": 9,
+    "plan": {
+     "scene": "rails of zigzag leg 0 with the yellow gauge bar laid across them, `climber` coming up the same track",
+     "camera": "pushes in low along the rails",
+     "change": "the engine approaches, label appears at 'two feet'",
+     "complete": "rails, bar and engine are complete",
+     "reads_as": "two rails very close together with a bar measuring the gap"
+    }
+   },
+   {
+    "at": {
+     "line": 2,
+     "offset": -0.1
     },
     "cam": "map",
     "map": {
      "lon": 88.32,
-     "lat": 26.85,
-     "from_lon": 85.5,
-     "from_lat": 25.5,
-     "from_width": 14,
-     "to_width": 1.6,
+     "lat": 26.87,
+     "from_lon": 86.5,
+     "from_lat": 25.9,
+     "from_width": 9,
+     "to_width": 1.3,
      "label": "Siliguri to Darjeeling",
      "color": "saffron",
      "zoom_s": 1.6
@@ -751,22 +755,81 @@
    },
    {
     "at": {
+     "line": 3
+    },
+    "cam": "orbit",
+    "subject": [
+     "zig",
+     "zigtrain"
+    ],
+    "target": "zig",
+    "dist": 150,
+    "height": 46,
+    "angle": [
+     262,
+     280
+    ],
+    "plan": {
+     "scene": "the three zigzag legs cut into the hillside, tea below, forest above, snow range behind",
+     "camera": "slow arc in front of the slope",
+     "change": "the train climbs the first leg",
+     "complete": "all legs in frame at once",
+     "reads_as": "a Z drawn by the railway on a steep hillside"
+    }
+   },
+   {
+    "at": {
      "line": 4
     },
     "cam": "orbit",
-    "subject": "toy2",
-    "target": "toy2",
-    "dist": 45,
-    "height": 20,
+    "subject": [
+     "zig",
+     "zigtrain"
+    ],
+    "target": [
+     13,
+     -16,
+     117.32368921317438
+    ],
+    "dist": 74,
+    "height": 24,
     "angle": [
-     200,
-     245
+     286,
+     258
     ],
     "plan": {
-     "scene": "shared hill-railway world: tracks, trains, Ghum station, signs, town and tea fields placed once; subject toy2 complete in frame",
-     "camera": "orbit camera on toy2 from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "toy2 is fully built before the shot and sits inside the frame"
+     "scene": "closer on the right-hand switchback of the zigzag",
+     "camera": "arc the other way, nearer",
+     "change": "the train runs into the tail, stops, then backs up the next leg",
+     "complete": "legs and train complete",
+     "reads_as": "a train reversing direction to climb the next leg"
+    }
+   },
+   {
+    "_new": 1,
+    "at": {
+     "line": 4,
+     "word": "three",
+     "offset": -0.1
+    },
+    "cam": "orbit",
+    "subject": [
+     "batasia",
+     "loop4"
+    ],
+    "target": "batasia",
+    "dist": 74,
+    "height": 74,
+    "angle": [
+     200,
+     222
+    ],
+    "plan": {
+     "scene": "the loop from high above, train on the ring",
+     "camera": "steep arc looking down",
+     "change": "the train goes round",
+     "complete": "whole ring in frame",
+     "reads_as": "the track curls round in a full circle and crosses itself"
     }
    },
    {
@@ -774,19 +837,24 @@
      "line": 5
     },
     "cam": "orbit",
-    "subject": "batasia",
+    "subject": [
+     "batasia",
+     "looptrain",
+     "darjeeling_town"
+    ],
     "target": "batasia",
-    "dist": 34,
-    "height": 6,
+    "dist": 128,
+    "height": 44,
     "angle": [
-     225,
-     260
+     246,
+     272
     ],
     "plan": {
-     "scene": "shared hill-railway world: tracks, trains, Ghum station, signs, town and tea fields placed once; subject batasia complete in frame",
-     "camera": "orbit camera on batasia from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "batasia is fully built before the shot and sits inside the frame"
+     "scene": "Batasia loop on its flat knoll, hill-town houses on the slope below it, snow range behind",
+     "camera": "high arc so the full circle is visible",
+     "change": "the train goes round the circle and over the bridge",
+     "complete": "full ring and town in frame",
+     "reads_as": "the track makes a complete circle and crosses over itself, tin-roofed town below"
     }
    },
    {
@@ -794,19 +862,23 @@
      "line": 6
     },
     "cam": "orbit",
-    "subject": "station",
-    "target": "station",
+    "subject": [
+     "ghum",
+     "halt"
+    ],
+    "target": "ghum",
     "dist": 40,
-    "height": 5,
+    "height": 15,
     "angle": [
-     235,
-     262
+     242,
+     266
     ],
     "plan": {
-     "scene": "shared hill-railway world: tracks, trains, Ghum station, signs, town and tea fields placed once; subject station complete in frame",
-     "camera": "orbit camera on station from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "station is fully built before the shot and sits inside the frame"
+     "scene": "Ghum hill station: tin roof, awning, yellow GHUM board, train drawing in",
+     "camera": "arc along the platform side",
+     "change": "the train rolls in",
+     "complete": "station and train complete",
+     "reads_as": "a small hill station, name on the board"
     }
    },
    {
@@ -814,17 +886,17 @@
      "line": 7,
      "word": "Chicla"
     },
-    "cam": "static",
-    "subject": "chicla_sign",
-    "target": "chicla_sign",
-    "dist": 30,
-    "height": 4,
-    "angle": 250,
-    "plan": {
-     "scene": "shared hill-railway world: tracks, trains, Ghum station, signs, town and tea fields placed once; subject chicla_sign complete in frame",
-     "camera": "static camera on chicla_sign from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "chicla_sign is fully built before the shot and sits inside the frame"
+    "cam": "map",
+    "map": {
+     "lon": -76.27,
+     "lat": -11.71,
+     "from_lon": -72,
+     "from_lat": -9,
+     "from_width": 26,
+     "to_width": 1.3,
+     "label": "Chicla, Peru",
+     "color": "saffron",
+     "zoom_s": 1.6
     }
    },
    {
@@ -832,19 +904,23 @@
      "line": 8
     },
     "cam": "orbit",
-    "subject": "unesco",
-    "target": "unesco",
-    "dist": 30,
-    "height": 5,
+    "subject": [
+     "batasia",
+     "loop8"
+    ],
+    "target": "batasia",
+    "dist": 70,
+    "height": 30,
     "angle": [
-     215,
-     250
+     300,
+     326
     ],
     "plan": {
-     "scene": "shared hill-railway world: tracks, trains, Ghum station, signs, town and tea fields placed once; subject unesco complete in frame",
-     "camera": "orbit camera on unesco from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "unesco is fully built before the shot and sits inside the frame"
+     "scene": "the loop from the other side with the train on its upper part",
+     "camera": "arc from the south-east",
+     "change": "the train climbs over the bridge",
+     "complete": "loop and train complete",
+     "reads_as": "the heritage railway itself: steam train on its famous loop"
     }
    },
    {
@@ -852,18 +928,21 @@
      "line": 9
     },
     "cam": "follow",
-    "subject": "toy3",
-    "target": "toy3",
-    "dist": 30,
-    "height": 4,
+    "subject": [
+     "steam"
+    ],
+    "target": "steam",
+    "dist": 13,
+    "height": 2.6,
     "angle": [
-     250
+     292
     ],
     "plan": {
-     "scene": "shared hill-railway world: tracks, trains, Ghum station, signs, town and tea fields placed once; subject toy3 complete in frame",
-     "camera": "follow camera on toy3 from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "toy3 is fully built before the shot and sits inside the frame"
+     "scene": "close on the saddle-tank engine: chimney, dome, cab, rods, coaches behind",
+     "camera": "runs beside the engine",
+     "change": "smoke pours out, hillside slides past",
+     "complete": "engine complete in frame",
+     "reads_as": "an old small steam locomotive with smoke, pulling coaches"
     }
    },
    {
@@ -871,47 +950,50 @@
      "line": 10
     },
     "cam": "orbit",
-    "subject": "station",
-    "target": "station",
-    "dist": 70,
-    "height": 12,
+    "subject": [
+     "ghum",
+     "steam"
+    ],
+    "target": "ghum",
+    "dist": 62,
+    "height": 20,
     "angle": [
-     220,
-     250
+     228,
+     256
     ],
     "plan": {
-     "scene": "shared hill-railway world: tracks, trains, Ghum station, signs, town and tea fields placed once; subject station complete in frame",
-     "camera": "orbit camera on station from a new angle than the previous shot, to keep the cut rhythm",
-     "change": "the camera moves through the shot and any train in it is moving, pins appear as the line names them",
-     "complete": "station is fully built before the shot and sits inside the frame"
+     "scene": "Ghum station, train leaving, clouds and snow range behind",
+     "camera": "rising arc",
+     "change": "the train leaves the platform",
+     "complete": "station complete",
+     "reads_as": "the station the reel was about, for the quiz"
     }
    }
   ],
   "pins": [
    {
     "id": "p1",
-    "prop": "trk",
+    "prop": "gauge",
     "offset": [
-     -80,
      0,
-     2.2
+     0,
+     0.9
     ],
-    "text": "tracks only 2 feet apart",
+    "text": "2 feet",
     "show": {
      "line": 1,
      "word": "two"
     },
     "hide": {
-     "line": 1
+     "line": 2
     }
    },
    {
     "id": "p2",
-    "prop": "station",
-    "offset": [
-     0,
-     6,
-     6
+    "point": [
+     125,
+     166,
+     189.8
     ],
     "text": "Ghum: 2,258 m",
     "show": {
@@ -919,11 +1001,35 @@
      "word": "Ghum"
     },
     "hide": {
-     "line": 6,
-     "word": "metres"
+     "line": 7
+    }
+   },
+   {
+    "id": "p3",
+    "point": [
+     -120,
+     105,
+     169.5
+    ],
+    "text": "UNESCO World Heritage, 1999",
+    "show": {
+     "line": 8,
+     "word": "UNESCO"
+    },
+    "hide": {
+     "line": 9
     }
    }
   ],
+  "setting": {
+   "place": "Darjeeling hills, West Bengal",
+   "terrain": "mountains",
+   "architecture": "hill town",
+   "era": "heritage steam railway, running today",
+   "evidence": "Wikipedia (Darjeeling Himalayan Railway, Ghum railway station): a 2 ft gauge line that climbs from the plains to 2,258 m with six zigzags and three loops, worked by B class steam engines; the Batasia Loop page: the track spirals over itself round a small hill 5 km from Darjeeling. Kangchenjunga is the snow peak seen from Darjeeling (The Star, Jul 2026)"
+  },
+  "station": false,
+  "real_sun_rot": 212,
   "cards": []
  }
 }

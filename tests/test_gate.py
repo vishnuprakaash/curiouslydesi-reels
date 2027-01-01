@@ -92,7 +92,7 @@ def test_every_route_has_an_adapter_and_unknown_is_blocked():
     for r in ("old", "film", "mixed", "pure"):
         if r not in gate.ADAPTERS:
             fail(f"route {r} has no adapter in pipeline/gate.py")
-    tmp = os.path.join(ROOT, "out", ".gate_test.json")
+    tmp = os.path.join(ROOT, "out", ".gate_test-2026-12-27.json")
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
 
     def run(sp):

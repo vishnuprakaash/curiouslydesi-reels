@@ -84,6 +84,7 @@ again line by line against your spec.
    topic truly cannot be shown with the prop kinds (nothing physical to show: money flows, abstract rules), say so in `_fact_check_notes`
    and leave the block out: then the painted film path is used. Never leave a `blender` block that only draws a station and a sign
    for a topic about something else. Both blocks are still required when 3D fits (the painted block is the fallback).
+   First fill `blender.setting` (place, terrain, architecture, era, evidence) and pick props to fit it; then run `python pipeline/claims.py <spec>`: every place, terrain, landmark and vehicle a line names must be in view when it is said (README "Words must be in the picture").
    **Match check (Vishnu, Dec 25):** for every line, the painting on screen must show the things that line names (no reusing a nearby painting). Fill `_visual_audit` nouns for every line and fix every message from `film_paint.py check` (it compares the nouns with the painting prompts) before pushing.
 4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
    line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll

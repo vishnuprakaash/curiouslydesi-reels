@@ -35,7 +35,7 @@ def ground(g):
     for p in me.polygons:
         p.use_smooth = True
     sub = t.modifiers.new("fine", "SUBSURF")
-    sub.levels = sub.render_levels = 2
+    sub.levels = sub.render_levels = 1 if g.get("GK") == "mountains" else 2
     tex = bpy.data.textures.new("field", "CLOUDS")
     tex.noise_scale, tex.noise_depth = 1.1, 3
     dis = t.modifiers.new("furrows", "DISPLACE")
@@ -73,18 +73,45 @@ def scatter(g):
     bpy, S = g["bpy"], g["S"]
     import bmesh
     import foliage
+    import props_hill
     from mathutils import Matrix
     rnd = random.Random(31)
     anchors, world_r, blocked = _world(g)
     multi = len(anchors) > 1
 
+    hilly = g.get("GK") == "mountains"
+    T = g.get("TERR")
+    keep = []          # towns, stations, tea gardens: no wild trees inside
+    if hilly:
+        for p in g["BL"].get("props", []):
+            if p.get("kind") in ("hilltown", "teagarden", "hillstation"):
+                keep.append((p["pos"][0], p["pos"][1], float(p.get("w", p.get("length", 50))) / 2 + 4, float(p.get("d", 36)) / 2 + 4))
+            elif p.get("shape") == "zigzag":      # the legs are the point of the picture: no trees across them
+                keep.append((p["pos"][0], p["pos"][1], float(p.get("w", 90)) / 2 + 28, float(p.get("rise_y", 22)) * int(p.get("legs", 3)) / 2 + 14))
+            elif p.get("shape") == "loop":
+                keep.append((p["pos"][0], p["pos"][1], float(p.get("r", 24)) + 5, float(p.get("r", 24)) + 5))
+    sight = g.get("SIGHT") or []
+
+    def open_view(x, y):
+        """Nothing wild grows between a shot's camera and what it looks at."""
+        for (ax, ay), (bx, by) in sight:
+            dx, dy = bx - ax, by - ay
+            u = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy or 1.0)
+            if -0.1 < u < 1.05 and math.hypot(x - ax - dx * u, y - ay - dy * u) < 5.0 + 16.0 * max(0.0, u):
+                return False
+        return True
+
     def spot():
+        if hilly:
+            return rnd.uniform(-420, 420), rnd.uniform(-230, 330)
         if not multi:
             return rnd.uniform(-190, 190), rnd.uniform(-190, 190)
         ax, ay = rnd.choice(anchors)
         return ax + rnd.gauss(0, 80), ay + rnd.gauss(0, 80)
 
     def clear(x, y):
+        if hilly:
+            return not T.near_track(x, y, 7.0) and not any(abs(x - a) < w and abs(y - b) < d for a, b, w, d in keep) and open_view(x, y)
         if not multi:
             return abs(y) >= 24
         return not any(abs(x - bx) < hw and abs(y - by) < hd for bx, by, hw, hd in blocked)
@@ -121,8 +148,8 @@ def scatter(g):
             bmesh.ops.translate(bm, verts=r["verts"], vec=(0.08 * math.cos(k * 1.3), 0.08 * math.sin(k * 1.3), 0.25))
 
     kinds = (
-        ("tree", [foliage.crown_mesh(bpy, 100 + i, ("broad", "round", "broad", "conifer")[i % 4], 1100) for i in range(5)], (0.07, 0.20, 0.05), 0.0, 160, (0.7, 1.5)),
-        ("shrub", mesh("shrub_m", shrub), (0.10, 0.22, 0.06), 0.0, 400, (0.9, 1.8)),
+        ("tree", [props_hill.conifer(g, i) for i in range(6)] if hilly else [foliage.crown_mesh(bpy, 100 + i, (("conifer",) * 4 if hilly else ("broad", "round", "broad", "conifer"))[i % 4], 1100) for i in range(5)], (0.07, 0.20, 0.05), 0.0, 1500 if hilly else 160, (1.3, 2.9) if hilly else (0.7, 1.5)),
+        ("shrub", [foliage.crown_mesh(bpy, 200 + i, "round", 420) for i in range(4)], (0.10, 0.22, 0.06), 0.0, 260, (0.16, 0.34)) if hilly else ("shrub", mesh("shrub_m", shrub), (0.10, 0.22, 0.06), 0.0, 400, (0.9, 1.8)),
         ("tuft", mesh("tuft_m", tuft), (0.32, 0.36, 0.12), 0.0, 1800, (1.0, 2.4)),
     )
     for name, me, rgb, _, count, (k0, k1) in kinds:
@@ -204,10 +231,11 @@ def enhance(g):
     ground(g)
     if g["BL"].get("scenery", True):  # `"scenery": false` = an indoor/studio scene (a kitchen): no trees, hills, clouds or birds
         scatter(g)
-        hills(g)
+        if g.get("GK") != "mountains":   # real terrain brings its own hills and range
+            hills(g)
         g2 = dict(g)
         g2["TL"] = [g["END"]]  # realism_scene.life only needs the reel's end time
         realism_scene.life(g2)
-    if g["BL"].get("station", True):  # platform lamp posts and masts: only for station scenes
+    if g["BL"].get("station", True) and g.get("GK") != "mountains":  # platform lamp posts and masts: only for station scenes
         station(g)
     print("engine realism applied", flush=True)

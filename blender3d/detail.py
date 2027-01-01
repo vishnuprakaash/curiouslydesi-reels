@@ -27,6 +27,11 @@ CLASSES = {
     "vehicle": ("object", "mottle"),   # two-tone dirt, streaks (no grid lines: it moves)
     "organic": ("object", "hide"),     # fur/skin mottling
     "hill": ("object", "hillside"),     # far hills/mountains: forest cover, bare rock above a ragged line, gullies, ridge shading
+    "snowpeak": ("world", "snowpeak"), # high range: snow on the gentle faces, bare rock on the steep ones, a broken snow line
+    "roof": ("object", "tin"),         # corrugated tin: ribs, rust streaks, patched sheets
+    "cloud": ("world", "billow"),      # cloud tops: soft grey hollows between white crowns
+    "pane": ("object", "pane"),        # window glass: dark room behind, mirror-sharp sky reflection (clear coat)
+    "needles": ("object", "needles"),  # conifer boughs: needle speckle, lighter tips, dark inside
     "emissive": ("object", "none"),    # lamps, screens: the glow is the feature
 }
 
@@ -320,6 +325,56 @@ def hillside(B):
     B.finish(1.5, 1.0)
 
 
+def snowpeak(B):
+    geo = B.node("ShaderNodeNewGeometry")
+    sep = B.node("ShaderNodeSeparateXYZ")
+    B.L.new(geo.outputs["Normal"], sep.inputs["Vector"])
+    B.shade(B.noise(0, 5, 0.65, 0.02), 0.6, 1.4)                          # rock faces
+    line = B.math("ADD", B.z(0.0022), B.math("MULTIPLY", B.noise(0, 5, 0.6, 0.008), 0.5))     # ragged snow line
+    flat = B.math("ADD", sep.outputs["Z"], B.math("MULTIPLY", B.noise(0, 5, 0.65, 0.03), 0.35))
+    snow = B.math("MULTIPLY", B.ramp(line, 0, 1, 0.72, 0.95), B.ramp(flat, 0, 1, 0.62, 0.80))
+    B.tint(snow, (0.90, 0.93, 0.98))
+    B.tint(B.ramp(line, 1, 0, 0.45, 0.72), (0.07, 0.12, 0.08), 0.8)        # forest at the foot
+    B.height(B.noise(0, 6, 0.65, 0.02), 1.0)
+    B.finish(0.9, 9.0)
+
+
+def pane(B):
+    b = B.b
+    for k, v in (("Roughness", 0.03), ("IOR", 1.52), ("Coat Weight", 1.0), ("Coat Roughness", 0.02), ("Coat IOR", 1.9), ("Specular IOR Level", 0.8)):
+        if k in b.inputs:
+            for l in list(b.inputs[k].links):
+                B.nt.links.remove(l)
+            b.inputs[k].default_value = v
+    B.shade(B.noise(0, 2, 0.5, 0.9), 0.35, 1.5)        # curtains and dark rooms behind the glass
+    B.finish(0.02, 0.01)
+
+
+def needles(B):
+    B.shade(B.noise(0, 3, 0.8, 9.0, 9.0, 4.0), 0.35, 1.6)
+    B.tint(B.ramp(B.noise(0, 2, 0.6, 1.6), 0, 1, 0.5, 0.75), (0.13, 0.20, 0.06), 0.6)
+    B.height(B.noise(0, 3, 0.8, 9.0, 9.0, 4.0), 1.0)
+    B.finish(0.8, 0.1)
+
+
+def tin(B):
+    w = B.node("ShaderNodeTexWave", wave_type="BANDS", bands_direction="X")
+    w.inputs["Scale"].default_value = 1.0
+    B.L.new(B.map(1.6, 0.0, 0.0), w.inputs["Vector"])
+    B.shade(w.outputs["Fac"], 0.72, 1.12)                                 # corrugation ribs
+    B.tint(B.ramp(B.noise(0, 5, 0.65, 1.2, 0.25, 0.25), 0, 1, 0.55, 0.72), (0.30, 0.13, 0.05), 0.7)     # rust streaks down the sheet
+    B.shade(B.noise(0, 2, 0.5, 0.25), 0.7, 1.25)                          # faded and newer sheets
+    B.height(w.outputs["Fac"], 1.0)
+    B.finish(0.6, 0.04)
+
+
+def billow(B):
+    B.shade(B.noise(0, 5, 0.6, 0.012), 0.80, 1.06)
+    B.tint(B.ramp(B.noise(0, 4, 0.6, 0.03), 0, 1, 0.45, 0.75), (0.66, 0.71, 0.80), 0.45)
+    B.height(B.noise(0, 6, 0.6, 0.03), 1.0)
+    B.finish(0.8, 5.0)
+
+
 def mottle(B):
     B.shade(B.noise(0, 5, 0.65, 3.0), 0.82, 1.14)
     B.tint(B.ramp(B.noise(0, 3, 0.5, 0.5, 0.5, 4.0), 0, 1, 0.6, 0.75), (0.25, 0.24, 0.22), 0.5)
@@ -333,7 +388,7 @@ def hide(B):
     B.finish(0.3, 0.01)
 
 
-RECIPES = {"hillside": hillside, "turf": turf, "earth": earth, "strata": strata, "panels": panels, "paint": paint, "brushed": brushed,
+RECIPES = {"pane": pane, "needles": needles, "snowpeak": snowpeak, "tin": tin, "billow": billow, "hillside": hillside, "turf": turf, "earth": earth, "strata": strata, "panels": panels, "paint": paint, "brushed": brushed,
            "grain": grain, "aggregate": aggregate, "glazing": glazing, "mottle": mottle, "hide": hide}
 
 

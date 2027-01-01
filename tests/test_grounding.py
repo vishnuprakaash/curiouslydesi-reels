@@ -20,7 +20,7 @@ spec = json.load(open(os.path.join(ROOT, "blender3d", "hsr_fastcut.json")))
 
 
 def problems(sp):
-    m, w = check.plan_problems(sp, "x.json", visual_check.estimate_timing(sp))
+    m, w = check.plan_problems(sp, "hsr_fastcut.json", visual_check.estimate_timing(sp))
     return [x for x in m + w if "reads_as" not in x]
 
 
