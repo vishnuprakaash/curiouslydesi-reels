@@ -1,0 +1,814 @@
+{
+ "topic": "Keibul Lamjao, India's floating national park (phumdi mats, sangai deer, Ithai barrage)",
+ "title": "India's national park that floats on a lake",
+ "hook": {
+  "style": "impossible",
+  "kicker": "NATIONAL PARK THAT",
+  "big": "FLOATS",
+  "small": "IN MANIPUR",
+  "alternates": [
+   {
+    "style": "question",
+    "line": "What holds up a park on a lake?",
+    "cover": "WHAT HOLDS IT UP?"
+   },
+   {
+    "style": "number",
+    "line": "Only fourteen of these deer were left.",
+    "cover": "ONLY 14 LEFT"
+   }
+  ]
+ },
+ "cover": {
+  "text": "A PARK THAT FLOATS",
+  "highlight": "FLOATS",
+  "kicker": "MANIPUR",
+  "scene_line": 2,
+  "at": 1.0
+ },
+ "music": "docu-pluck",
+ "length": "standard",
+ "say": {
+  "Keibul Lamjao": "ꯀꯩꯕꯨꯜ ꯂꯝꯖꯥꯎ",
+  "Manipur": "ꯃꯅꯤꯄꯨꯔ",
+  "phumdi": "ꯐꯨꯝꯗꯤ",
+  "Phumdi": "ꯐꯨꯝꯗꯤ",
+  "sangai": "ꯁꯥꯡꯒꯥꯢ",
+  "Sangai": "ꯁꯥꯡꯒꯥꯢ"
+ },
+ "lines": [
+  "India has a national park that floats.",
+  "Keibul Lamjao, in Manipur, sits on a lake. So what holds it up?",
+  "It's made of rotting plants, soil and roots, packed into floating mats called phumdi.",
+  "Most of each mat hangs underwater, yet it can carry a deer.",
+  "That deer is the sangai, Manipur's state animal, and this park is its last natural refuge.",
+  "A survey in {1975|nineteen seventy-five} found just fourteen of them.",
+  "So how do the mats stay alive? In dry winter, they sink and root into the lakebed.",
+  "There they soak up nutrients, and monsoon rains lift them back up.",
+  "Then in {1983|nineteen eighty-three}, a barrage began holding the lake high all year, for a power plant.",
+  "Now the mats rarely sink to feed, and in places they have grown thin.",
+  "That same water runs a power plant, irrigates farms and feeds fishing families.",
+  "Counts of the deer disagree: an official census said {260|two hundred and sixty}, but scientists find far fewer.",
+  "A park that floats, and a deer that depends on how high we hold the water.",
+  "Quick quiz: which animal lives on India's floating park? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 88,
+    "lat": 24,
+    "width": 30
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron",
+     "label": "INDIA",
+     "at": "India"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🌳",
+     "label": "NATIONAL PARK",
+     "at": "park"
+    },
+    {
+     "icon": "🌊",
+     "label": "FLOATS",
+     "at": "floats"
+    }
+   ],
+   "show_y": 900
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 93.78,
+    "lat": 24.52,
+    "width": 0.6
+   },
+   "map": [
+    {
+     "type": "place",
+     "name": "KEIBUL LAMJAO",
+     "lon": 93.77,
+     "lat": 24.49,
+     "color": "teal",
+     "side": "r",
+     "pulse": true,
+     "at": "Keibul"
+    },
+    {
+     "type": "zone",
+     "lon": 93.79,
+     "lat": 24.56,
+     "radius_km": 12,
+     "color": "sky",
+     "label": "LAKE",
+     "at": "lake"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🌊",
+     "label": "LAKE",
+     "at": "lake"
+    }
+   ],
+   "show_y": 900
+  },
+  {
+   "from_line": 2,
+   "headline": {
+    "text": "PHUMDI",
+    "sub": "A FLOATING MAT",
+    "color": "leaf",
+    "at": "phumdi"
+   },
+   "studio": {
+    "kind": "layers",
+    "shape": "slab",
+    "explode_at": "soil",
+    "layers": [
+     {
+      "name": "GRASS",
+      "note": "THE DEER GRAZE HERE",
+      "color": "leaf",
+      "look": "leaf",
+      "at": "deer"
+     },
+     {
+      "name": "ROTTING PLANTS",
+      "note": "PACKED TOGETHER",
+      "color": "soil",
+      "look": "dots",
+      "at": "rotting"
+     },
+     {
+      "name": "SOIL AND ROOTS",
+      "note": "HELD IN A MAT",
+      "color": "soil",
+      "look": "soil",
+      "at": "soil"
+     },
+     {
+      "name": "WATER",
+      "note": "MOST OF THE MAT",
+      "color": "water",
+      "look": "water",
+      "at": "underwater"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 4,
+   "headline": {
+    "text": "SANGAI",
+    "sub": "THE DANCING DEER",
+    "color": "gold",
+    "at": "sangai"
+   },
+   "studio": {
+    "kind": "chart",
+    "type": "picto",
+    "items": [
+     {
+      "icon": "🦌",
+      "display": "1 PARK",
+      "label": "ITS LAST NATURAL REFUGE",
+      "n": 1,
+      "at": "deer",
+      "color": "saffron"
+     },
+     {
+      "icon": "🦌",
+      "display": "14",
+      "label": "LEFT IN 1975",
+      "n": 14,
+      "at": "fourteen",
+      "color": "chili"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 6,
+   "studio": {
+    "kind": "flow",
+    "from_color": "sky",
+    "to_color": "leaf",
+    "stages": [
+     {
+      "icon": "🌾",
+      "label": "THE MATS",
+      "at": "mats"
+     },
+     {
+      "icon": "❄️",
+      "label": "DRY WINTER: SINK",
+      "at": "winter"
+     },
+     {
+      "icon": "🌱",
+      "label": "ROOT IN LAKEBED",
+      "at": "root"
+     },
+     {
+      "icon": "🌿",
+      "label": "SOAK UP FOOD",
+      "at": "nutrients"
+     },
+     {
+      "icon": "🌧️",
+      "label": "MONSOON LIFTS",
+      "at": "monsoon"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 8,
+   "hero": "barrage",
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 2,
+    "ground": [
+     [
+      0,
+      34
+     ],
+     [
+      18,
+      34
+     ],
+     [
+      24,
+      4
+     ],
+     [
+      76,
+      4
+     ],
+     [
+      82,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "elements": [
+     {
+      "type": "palm",
+      "x": 8
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 20,
+      "x1": 82,
+      "level": 22,
+      "to": 31,
+      "to_at": "high",
+      "to_s": 2.5
+     },
+     {
+      "type": "wall",
+      "x": 84,
+      "height": 14,
+      "width": 3,
+      "kind": "concrete",
+      "label": "BARRAGE",
+      "at": "barrage"
+     },
+     {
+      "type": "level",
+      "y": 31,
+      "label": "HIGH ALL YEAR",
+      "at": "year"
+     },
+     {
+      "type": "label",
+      "x": 50,
+      "y": 27,
+      "text": "THIN MATS",
+      "color": "chili",
+      "at": "thin"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "⚡",
+     "label": "POWER PLANT",
+     "at": "power"
+    }
+   ],
+   "show_y": 420
+  },
+  {
+   "from_line": 10,
+   "camera": {
+    "lon": 93.85,
+    "lat": 24.75,
+    "width": 4
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Manipur",
+     "color": "gold",
+     "label": "MANIPUR",
+     "at": "water"
+    }
+   ],
+   "show": [
+    {
+     "icon": "⚡",
+     "label": "POWER",
+     "at": "power"
+    },
+    {
+     "icon": "🌾",
+     "label": "FARMS",
+     "at": "farms"
+    },
+    {
+     "icon": "🐟",
+     "label": "FISH",
+     "at": "fishing"
+    },
+    {
+     "icon": "👥",
+     "label": "FAMILIES",
+     "at": "families"
+    }
+   ],
+   "show_y": 900
+  },
+  {
+   "from_line": 11,
+   "headline": {
+    "text": "TWO COUNTS",
+    "sub": "ONE DEER",
+    "color": "chili",
+    "at": "disagree"
+   },
+   "studio": {
+    "kind": "chart",
+    "type": "bars",
+    "items": [
+     {
+      "label": "OFFICIAL CENSUS",
+      "value": 260,
+      "display": "260",
+      "icon": "🦌",
+      "color": "saffron",
+      "at": "disagree"
+     },
+     {
+      "label": "SCIENTISTS' COUNT",
+      "value": 64,
+      "display": "64",
+      "icon": "🔬",
+      "color": "teal",
+      "at": "scientists"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 12,
+   "studio": {
+    "kind": "diorama",
+    "sky": "dusk",
+    "clouds": 1,
+    "ground": [
+     [
+      0,
+      34
+     ],
+     [
+      18,
+      34
+     ],
+     [
+      24,
+      4
+     ],
+     [
+      76,
+      4
+     ],
+     [
+      82,
+      34
+     ],
+     [
+      100,
+      34
+     ]
+    ],
+    "frame": {
+     "x": 62,
+     "y": 26,
+     "zoom": 1.7
+    },
+    "elements": [
+     {
+      "type": "palm",
+      "x": 10
+     },
+     {
+      "type": "water",
+      "kind": "lake",
+      "x0": 20,
+      "x1": 82,
+      "level": 31,
+      "at": "park"
+     },
+     {
+      "type": "wall",
+      "x": 84,
+      "height": 14,
+      "width": 3,
+      "kind": "concrete",
+      "label": "BARRAGE",
+      "at": "hold"
+     },
+     {
+      "type": "level",
+      "y": 31,
+      "label": "HOW HIGH?",
+      "at": "high"
+     }
+    ]
+   },
+   "show": [
+    {
+     "icon": "🦌",
+     "label": "SANGAI",
+     "at": "deer"
+    }
+   ],
+   "show_y": 420
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 90,
+    "lat": 24,
+    "width": 20
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "Manipur",
+     "color": "saffron",
+     "label": "MANIPUR",
+     "at": "India's"
+    }
+   ],
+   "show": [
+    {
+     "icon": "❓",
+     "label": "QUICK QUIZ",
+     "at": "Quick"
+    },
+    {
+     "icon": "🦌",
+     "label": "WHICH ANIMAL?",
+     "at": "animal"
+    }
+   ],
+   "show_y": 900
+  }
+ ],
+ "quiz": {
+  "question": "Which animal lives on India's floating park?",
+  "options": [
+   "Sangai deer",
+   "Snow leopard",
+   "Red panda"
+  ],
+  "answer": 0
+ },
+ "caption": "Keibul Lamjao in Manipur is called the world's only floating national park. It sits on thick mats of plants called phumdi, and its rare sangai deer depend on them. Did you know a dam could threaten a park?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Manipur",
+  "#LoktakLake",
+  "#SangaiDeer",
+  "#DesiFacts"
+ ],
+ "relevance": {
+  "kind": "evergreen",
+  "why": "World Wetlands Day is 2 February and winter (November to March) is the best time to visit Loktak; always a shareable 'sounds fake, is true' place",
+  "months": [
+   "January",
+   "February"
+  ]
+ },
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "India",
+    "national park",
+    "floats"
+   ],
+   "shows": "satellite map of India in saffron; a tree pictogram NATIONAL PARK on the word park and a wave pictogram FLOATS on the word floats",
+   "why": "opening frame: a place-and-idea hook, so the map"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "Keibul Lamjao",
+    "Manipur",
+    "lake",
+    "holds it up"
+   ],
+   "shows": "camera dives to the satellite view of the lake; pulsing KEIBUL LAMJAO dot, a soft LAKE zone over the water and a wave pictogram LAKE",
+   "why": "the point of this line is WHERE the park is, so the satellite map",
+   "mechanism": "the question is posed over the lake; the answer is drawn next as the exploded floating mat"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "rotting plants",
+    "soil",
+    "roots",
+    "mats",
+    "phumdi"
+   ],
+   "shows": "exploded cut-away of a phumdi: slabs labelled ROTTING PLANTS (dotted), SOIL AND ROOTS, lifting apart, with the headline PHUMDI",
+   "why": "what something is made of is a layers picture, and it answers 'what holds it up'",
+   "mechanism": "the mat is drawn as stacked slabs of rotting plants and soil and roots that lift apart, sitting on a WATER slab, so the viewer sees a mat of plant matter lying in water"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "mat",
+    "underwater",
+    "deer"
+   ],
+   "shows": "the WATER slab (MOST OF THE MAT HANGS IN IT) is drawn under the mat on 'underwater' and a GRASS slab 'THE DEER GRAZE HERE' tops it on 'deer'",
+   "why": "same cut-away continues: it shows the mat hanging in the water and carrying the grazing surface"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "deer",
+    "sangai",
+    "Manipur state animal",
+    "park",
+    "refuge"
+   ],
+   "shows": "deer pictogram ITS LAST NATURAL REFUGE on the word deer, under the headline SANGAI THE DANCING DEER",
+   "why": "a single animal pictogram says 'only here' better than a map label"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "survey",
+    "fourteen deer"
+   ],
+   "shows": "a row of fourteen deer pictograms LEFT IN 1975 on the word fourteen",
+   "why": "an amount of things is a pictogram row of those things, so the tiny number lands"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "mats",
+    "dry winter",
+    "sink",
+    "lakebed",
+    "roots"
+   ],
+   "shows": "five-step flow: THE MATS, DRY WINTER: SINK, ROOT IN LAKEBED, SOAK UP FOOD, MONSOON LIFTS, lighting on their spoken words",
+   "why": "a process in steps, so flow",
+   "mechanism": "the flow shows the yearly cycle: the mats sink in dry winter and root in the lakebed, take up food, then monsoon lifts them"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "nutrients",
+    "monsoon rains",
+    "lift"
+   ],
+   "shows": "the flow's SOAK UP FOOD and MONSOON LIFTS stages light on 'nutrients' and 'monsoon', the particles changing colour as they go",
+   "why": "the cycle finishes on the same flow so the steps stay connected"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "barrage",
+    "lake",
+    "high",
+    "all year",
+    "power plant"
+   ],
+   "shows": "cut-away lake with a concrete BARRAGE wall rising on 'barrage', the water climbing to a dashed HIGH ALL YEAR line, and a lightning pictogram POWER PLANT",
+   "why": "what a barrage does to a water level is drawn as water rising behind a wall",
+   "mechanism": "a concrete wall rises at the lake's edge and the water level climbs to a dashed line marked HIGH ALL YEAR, so the mats above the bed cannot settle"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "mats",
+    "feed",
+    "thin"
+   ],
+   "shows": "the lake stays at the HIGH ALL YEAR line and a label THIN MATS appears on 'thin'",
+   "why": "same picture: the consequence sits in the same lake"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "water",
+    "power plant",
+    "farms",
+    "fishing",
+    "families"
+   ],
+   "shows": "satellite map of Manipur in gold with pictograms POWER, FARMS, FISH and FAMILIES on their words",
+   "why": "who benefits from the water is where (Manipur), so the map"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "census",
+    "deer",
+    "scientists",
+    "two hundred and sixty"
+   ],
+   "shows": "two bars: OFFICIAL CENSUS 260 and SCIENTISTS' COUNT 64, each on its spoken word, under the headline TWO COUNTS",
+   "why": "two numbers to compare is a bars chart"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "park",
+    "floats",
+    "deer",
+    "water"
+   ],
+   "shows": "the lake cut-away again at dusk, framed close: a barrage wall on 'hold', a dashed HOW HIGH? line on 'high', a SANGAI deer pictogram on 'deer'",
+   "why": "the payoff returns to the mechanism that decides the deer's future, so the same cut-away in a close shot"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "animal",
+    "floating park"
+   ],
+   "shows": "map of India with Manipur highlighted, a QUICK QUIZ pictogram on 'Quick' and a deer pictogram WHICH ANIMAL? on 'animal'",
+   "why": "quiz line: keep the place on screen"
+  }
+ ],
+ "_visual_brief": [
+  {
+   "line": 0,
+   "question": "where is this?",
+   "visual": "India map with park and float pictograms",
+   "done": true
+  },
+  {
+   "line": 1,
+   "question": "where exactly, and what is it on?",
+   "visual": "zoom to the lake with the park dot",
+   "done": true
+  },
+  {
+   "line": 2,
+   "question": "what is the floating ground made of?",
+   "visual": "exploded layers cut-away of a phumdi",
+   "done": true
+  },
+  {
+   "line": 3,
+   "question": "how much of it is under water, and what does it carry?",
+   "visual": "water slab under the mat, grass slab on top",
+   "done": true
+  },
+  {
+   "line": 4,
+   "question": "what is the deer and how rare?",
+   "visual": "deer pictogram with SANGAI headline",
+   "done": true
+  },
+  {
+   "line": 5,
+   "question": "how few is fourteen?",
+   "visual": "a row of fourteen deer",
+   "done": true
+  },
+  {
+   "line": 6,
+   "question": "how do the mats live?",
+   "visual": "yearly cycle flow",
+   "done": true
+  },
+  {
+   "line": 7,
+   "question": "what does the cycle give them?",
+   "visual": "same flow, food and monsoon stages",
+   "done": true
+  },
+  {
+   "line": 8,
+   "question": "what changed in 1983?",
+   "visual": "barrage wall and the lake rising to a high line",
+   "done": true
+  },
+  {
+   "line": 9,
+   "question": "what did that do to the mats?",
+   "visual": "thin mats label in the high lake",
+   "done": true
+  },
+  {
+   "line": 10,
+   "question": "who uses that water?",
+   "visual": "Manipur map with power, farms, fishing pictograms",
+   "done": true
+  },
+  {
+   "line": 11,
+   "question": "how different are the counts?",
+   "visual": "260 against 64 bars",
+   "done": true
+  },
+  {
+   "line": 12,
+   "question": "back to the place",
+   "visual": "close satellite view with deer and water pictograms",
+   "done": true
+  },
+  {
+   "line": 13,
+   "question": "quiz",
+   "visual": "India map, Manipur highlighted",
+   "done": true
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Keibul Lamjao is about 40 sq km, made of floating phumdi (decayed plants, soil, organic matter), became a national park in 1977; sangai is Manipur's state animal; Ithai barrage (1983) disrupts the phumdi cycle",
+   "title": "Keibul Lamjao National Park, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Keibul_Lamjao_National_Park"
+  },
+  {
+   "claim": "Phumdis are heterogeneous masses of vegetation, soil and organic matter in different stages of decay",
+   "title": "Phumdi, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Phumdi"
+  },
+  {
+   "claim": "Phumdis sink and root into the lakebed in dry winter and float again when the monsoon arrives; the Ithai barrage, part of the Loktak hydropower project, keeps water high so phumdis do not sink and regenerate",
+   "title": "Outlook Traveller: Keibul Lamjao National Park",
+   "url": "https://www.outlooktraveller.com/experiences/places-of-interest/this-national-park-floats-on-water-and-you-can-walk-on-it-inside-manipurs-keibul-lamjao"
+  },
+  {
+   "claim": "Loktak project and barrage commissioned 1983 (105 MW, irrigation); raised minimum water level so phumdis stay afloat year-round and cannot ground on the lakebed to take up nutrients; Keibul Lamjao phumdi is thinning, threatening the sangai",
+   "title": "ORF: The Ithai barrage of Manipur, to decommission or not",
+   "url": "https://www.orfonline.org/research/the-ithai-barrage-of-manipur-to-decommission-or-not-66917"
+  },
+  {
+   "claim": "Permanent flooding from the barrage thins the phumdis; fishing is a livelihood for about 200,000 people; calls Keibul Lamjao the only known floating national park in the world",
+   "title": "Mongabay: India's dancing deer and their unique floating home are under threat",
+   "url": "https://news.mongabay.com/2018/07/indias-dancing-deer-and-their-unique-floating-home-are-under-threat/"
+  },
+  {
+   "claim": "Sangai was listed in the Red Data Book with only 14 individuals in 1975; count rose to 260 in a March 2016 census; state animal of Manipur",
+   "title": "Sangai, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sangai"
+  },
+  {
+   "claim": "1975 aerial survey recorded 14 deer; 260 in 2016; Ithai barrage commissioned 1983",
+   "title": "NE Now: Manipur's endangered Sangai population stands at 172",
+   "url": "https://nenow.in/north-east-news/manipur/manipur-endangered-sangai-population-stands-at-172-faces-habitat-threats.html"
+  },
+  {
+   "claim": "Two counts disagree: 260 (2016 census, repeated in official material) versus WII-led monitoring of 91 (2006), 76 (2019), 64 (2023); sections of park phumdi too thin to support deer reliably",
+   "title": "India Wildlife News: The Sangai, two counts that don't agree",
+   "url": "https://indiawildlifenews.com/2026/06/14/sangai-manipur-eld-deer-keibul-lamjao-antlers-antelopes-part-9/"
+  },
+  {
+   "claim": "Loktak hydropower station 105 MW, 1983, power and irrigation; reservoir created from Loktak Lake",
+   "title": "NE Now: Loktak Project marks 51st year",
+   "url": "https://nenow.in/north-east-news/loktak-project-marks-51st-year-of-serving-clean-energy-and-national-development-in-manipur.html"
+  },
+  {
+   "claim": "Loktak Lake: fishing is a livelihood for rural fishers around the lake; 105 MW Loktak project built 1983; lift irrigation",
+   "title": "Loktak Lake, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Loktak_Lake"
+  }
+ ],
+ "_fact_check_notes": "Topic: Loktak/Keibul Lamjao floating national park (FAKE pillar, OFFBEAT, hook style impossible; last reel DECODED/you; no lake or wetland reel in the last 14). Scores: uncommon 4, curiosity 5, touches your life 3 (honest link is the dam trade-off: power, irrigation and fish against a park; no daily-life object), visual 4, verifiable 4, shareable 5 (counts double) = 30. Queue line 'Loktak Lake's floating islands' (runner-up last reel at 28). No scouting today (queue already has 80+ unticked lines). Relevance: World Wetlands Day is 2 Feb; winter is the best visiting season. Checked against 2+ sources each: park about 40 sq km (Wikipedia, Mongabay, Outlook); phumdi = rotting plants, soil and organic matter (Wikipedia x2, Outlook, Atlas Obscura); mats sink and root in dry winter and rise with monsoon (Outlook, Atlas Obscura); barrage/Loktak project commissioned 1983 (ORF, NE Now, Wikipedia) and keeps water high so phumdis cannot ground and feed (ORF, Outlook, India Wildlife News, Mongabay); thin mats (ORF, Mongabay, India Wildlife News); 14 deer in 1975 (Wikipedia Sangai, NE Now); 260 in the 2016 census (Wikipedia, NE Now, India Wildlife News); sangai is Manipur's state animal (Wikipedia). Softened: (1) 'world's only floating national park' is in the caption only as 'is called', because it is widely repeated but no source proves it; (2) Mongabay and Wikipedia say about 20% of a mat floats above water, but both trace to one Wikipedia line, so the script says only 'most of each mat hangs underwater'; (3) no mat thickness, Ramsar or lake-area numbers used (sources differ); (4) 'its last natural refuge' follows Outlook and Mongabay ('only floating home'); captive/reintroduced herds exist so the script does not say 'only place it lives'; (5) the 64 bar is the WII-led 2023 count reported by India Wildlife News (single source; Mongabay's 'fewer than 100 adult breeding' agrees in direction), shown as SCIENTISTS' COUNT and the voice says only 'far fewer'; the two counts use different methods, which the script says by 'disagree', not 'wrong'; (6) the water-level line says 'a power plant, irrigates farms, feeds fishing families' without naming states (Wikipedia lists seven NE states, nenow does not). NOT VERIFIED: Meitei Mayek spellings in `say` for Keibul Lamjao, phumdi and sangai are standard spellings from memory, not copied from a page (Loktak, Imphal and Manipuri were found on Wikipedia, Manipur = Manipuri minus the ending); Vishnu should listen for the names. Route: old (map + studio), no film or blender block: the 3D props cannot draw a floating mat, a deer or a barrage yet (kinds to build: phumdi mat cross-section that floats and sinks with the water level, deer, barrage). Better scene kind if built: a diorama element for a floating mat whose bottom follows the water level. Judged, not measured: hook strength, whether 'dancing deer' is worth adding (not explained in sources, so left out), cover appeal."
+}
