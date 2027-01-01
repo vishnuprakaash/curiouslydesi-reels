@@ -1,0 +1,23 @@
+name: Pronounce test
+# Dec 31 test only: 2 Gemini requests (free quota 10/day), sends audio to Telegram. Edit tests/pronounce_test.txt and push to re-run.
+on:
+  push:
+    branches: [claude/project-thread-8vhi9i]
+    paths: ["tests/pronounce_test.txt"]
+  workflow_dispatch:
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy soundfile
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_VOICE: Charon
+        run: python pipeline/pronounce_test.py

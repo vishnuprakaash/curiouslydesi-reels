@@ -119,3 +119,4 @@ The queue refills itself, so it never runs out. Lines you add by hand are scored
 - [ ] [DECODED] Amul and Operation Flood: how milk made India the world's largest producer (NDDB data) | "How did India become the world's biggest milk producer?"
 - [ ] [KNOW] [OFFBEAT] Raised marks on Indian banknotes for blind users (RBI; needs 2 sources) | "Your banknote has a secret only fingers can read."
 
+- [x] 2027-01-01 [DECODED] Why India's financial year starts on April 1 (British decision, 1867; before that 1 May) | "Your tax year didn't start today."

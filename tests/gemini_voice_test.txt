@@ -2,7 +2,7 @@
 # SPEC: which script to read (blank = newest in specs/)
 SPEC:
 # STYLE: delivery note sent with the script (keep it short; long notes make the voice drift)
-STYLE: deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal
+STYLE: deep, confident storyteller with a hint of intrigue; brisk, energetic social-media pace, no dragging; only a quick beat before a reveal. Speak with a natural Indian English accent, and pronounce Indian place names exactly as local people do.
 # FULL = run the real reel voice step (GEMINI_VOICE from the workflow) instead of the voice list.
 FULL
 # One voice per line: a prebuilt Gemini name or an Extended Voice Library id.

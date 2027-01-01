@@ -1,0 +1,20 @@
+# One-off: send the role costume test clip to Telegram (test only, nothing is posted anywhere).
+name: roles-send
+on:
+  push:
+    branches: ["claude/project-thread-yvfz4x"]
+    paths: ["blender3d/roles/send.txt"]
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          CHAT_ID="$CHAT"; [ -z "$CHAT_ID" ] && CHAT_ID=$(cat topics/telegram_chat.txt)
+          curl -sS --fail -X POST "https://api.telegram.org/bot$TOKEN/sendVideo" -F chat_id="$CHAT_ID" \
+            -F video=@blender3d/roles/flat2d/chars2d-v2.mp4 -F supports_streaming=true \
+            --form-string caption="2D character test 2 (5.6 s): flat cut-out doctor pointing and farmer talking, placed small under the captions on our existing Kolkata map reel. Placement checked against the gate text zones. Tech test, not posted anywhere." | head -c 200
