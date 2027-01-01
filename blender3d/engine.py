@@ -221,6 +221,8 @@ GK, GS = G.get("kind", "plain"), float(G.get("size", 400))
 
 def height(x, y):
     k = GK
+    if G.get("flat"):  # `"flat": true`: level ground for scenes with long straight tracks (the mesh is flat too); `kind` still names the setting
+        return 0.0
     if k == "plain":
         return 0.8 * noise(x, y) * smooth(math.hypot(x, y), 60, 120)
     if k == "city":

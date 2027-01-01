@@ -26,7 +26,7 @@ CLASSES = {
     "glass": ("world", "glazing"),     # sky reflection gradient and mullion grid
     "vehicle": ("object", "mottle"),   # two-tone dirt, streaks (no grid lines: it moves)
     "organic": ("object", "hide"),     # fur/skin mottling
-    "hill": ("world", "hillside"),     # far hills/mountains: forest cover, bare rock above a ragged line, gullies, ridge shading
+    "hill": ("object", "hillside"),     # far hills/mountains: forest cover, bare rock above a ragged line, gullies, ridge shading
     "emissive": ("object", "none"),    # lamps, screens: the glow is the feature
 }
 
@@ -306,16 +306,16 @@ def glazing(B):
 
 
 def hillside(B):
-    """Large-scale features that survive distance (tens of metres): altitude bands (forest -> scrub -> bare rock), gullies running
-    down the slope, ridge light/dark, tree-cover speckle."""
-    z = B.z(0.045)                                                        # altitude, 22 m per unit
-    rocky = B.math("ADD", z, B.math("MULTIPLY", B.noise(0, 4, 0.6, 0.02), 0.6))
-    B.tint(B.ramp(rocky, 0, 1, 0.55, 0.85), (0.50, 0.44, 0.38), 0.9)        # bare rock above a ragged treeline
-    B.tint(B.ramp(rocky, 0, 1, 1.05, 1.3), (0.78, 0.80, 0.84), 0.8)         # high cold rock / late snow
-    gul = B.noise(0, 3, 0.55, 0.03, 0.03, 0.006)                          # gullies stretched down the slope
-    B.shade(gul, 0.55, 1.2)
-    B.shade(B.noise(0, 2, 0.7, 0.35), 0.82, 1.15)                         # tree crowns
-    B.shade(B.noise(0, 4, 0.6, 0.012), 0.75, 1.2)                         # broad light/shadow ridges
+    """Far hills seen from hundreds of metres. Object space (each hill is a scaled sphere, z runs 0 at the foot to 1 at the crest), so the
+    features keep their proportion at any size: forest cover up to a ragged treeline, bare rock above it, gullies running down the
+    slope, crown speckle and broad light/shadow ridges."""
+    z = B.z(1.0)
+    rocky = B.math("ADD", z, B.math("MULTIPLY", B.noise(0, 4, 0.6, 7.0), 0.35))
+    B.tint(B.ramp(rocky, 0, 1, 0.32, 0.6), (0.50, 0.42, 0.34), 0.95)        # bare rock above a ragged treeline
+    gul = B.noise(0, 3, 0.55, 14.0, 14.0, 2.0)                             # gullies stretched down the slope
+    B.shade(gul, 0.35, 1.3)
+    B.shade(B.noise(0, 2, 0.7, 70.0), 0.7, 1.25)                          # tree crowns
+    B.shade(B.noise(0, 4, 0.6, 4.0), 0.55, 1.3)                            # broad light/shadow ridges
     B.height(gul, 1.0)
     B.finish(1.5, 1.0)
 
