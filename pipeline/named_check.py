@@ -46,6 +46,10 @@ SUBJECTS = {
     "money":    (r"tax\w*|rupees?|money|coins?|paid|pays?|wages?|price\w*", {"💰", "💸", "🪙", "💵", "💴", "₹", "rupee"}),
     "kitchen":  (r"kitchens?|cooking|cook|pots?|dal", {"pot", "🍳", "🥘", "🍲"}),
     "book":     (r"books?|memoirs?|diar(y|ies)|manuscripts?", {"📖", "📚", "📜", "📕", "✉️"}),
+    "zigzag track": (r"zig-?zags?|switchbacks?", {"zigzag"}),
+    "rail loop": (r"(?:rail|railway|track|batasia) loops?|spirals?", {"rail_loop"}),
+    "steam engine": (r"steam (?:engines?|locomotives?|trains?)", {"steam_engine", "🚂"}),
+    "skyscraper": (r"skyscrapers?|high-rises?", {"skyline", "🏙️"}),
     "bones":    (r"skeletons?|bones?|skulls?", {"💀", "🦴", "☠️"}),
     "ice":      (r"ice|snow\w*|glaciers?|hail", {"❄️", "🧊", "🌨️", "snow"}),
     "fire":     (r"fire|flames?|burn\w*", {"🔥", "flame", "plume"}),
@@ -152,7 +156,8 @@ BLENDER_TOKENS = {
     "building": {"house"}, "tree": {"tree"}, "tower": {"tower"}, "bridge": {"wall", "road", "water"}, "water": {"water", "river", "lake", "sea"},
     "road": {"road"}, "car": {"road"}, "boat": {"boat", "ship", "water"}, "person": {"person", "people"}, "coin": {"money", "💰"},
     "person2": {"person", "people"}, "tree2": {"tree"}, "viaduct": {"road", "wall"}, "bullet": {"🚂", "🚆", "🚃", "🚞"}, "cow": {"cow"}, "tunnel": {"hills"}, "fields": {"field", "farm"},
-    "bars": set(), "stall": {"person", "house"}, "bags": {"salt"}, "bench": set(), "sign": set(), "line": set(), "arrow": set(),
+    "railpath": {"🚂"}, "steamtrain": {"🚂", "🚆", "🚃", "🚞"}, "hilltown": {"house"}, "hillstation": {"house", "🚂"}, "teagarden": {"field", "farm"},
+    "cloudsea": set(), "gauge": set(), "bars": set(), "stall": {"person", "house"}, "bags": {"salt"}, "bench": set(), "sign": set(), "line": set(), "arrow": set(),
 }
 
 
@@ -165,7 +170,9 @@ def blender_tokens(spec, i):
         off = (P.get("hide") or {}).get("line", 10 ** 6) if isinstance(P.get("hide"), dict) else 10 ** 6
         if on <= i < off:
             out |= BLENDER_TOKENS.get(P.get("kind"), set())
-    if (B.get("ground") or {}).get("kind") in ("hills", "gorge"):
+            out |= {"railpath": {{"zigzag": "zigzag", "loop": "rail_loop"}.get(P.get("shape"), "track")}, "steamtrain": {"steam_engine"}, "skyline": {"skyline"}}.get(P.get("kind"), set())
+    gr = B.get("ground") or {}
+    if gr.get("kind") in ("hills", "gorge", "mountains") and not gr.get("flat"):   # a flat ground called "hills" draws no hill
         out.add("mountain")
     return out
 

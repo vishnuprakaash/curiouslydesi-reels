@@ -517,6 +517,10 @@ every shot. Details in DAILY_TASK "Visual opportunity analysis". Blender specs: 
 
 <!-- standing-rules -->
 ## Standing rules (apply to EVERY renderer and route, now and in future)
+
+- **The words must be in the picture (Vishnu, Jan 1 2027).** Every place, terrain, landmark, track shape and vehicle (with its era) that a line names is on screen while it is said. Decide what the
+  real place looks like first (`blender.setting`, with evidence), then choose ground, buildings and vehicles to fit: hills for a hill railway, tin-roofed houses for a hill town, a steam engine for a steam line.
+  Never reuse another reel's kit (city towers, bullet train) because it exists. `pipeline/claims.py` blocks Blender specs that break this; details in blender3d/README.md "Words must be in the picture".
 These are enforced by ONE gate, `pipeline/gate.py`, run by `reel.yml` before any render and again inside every renderer
 (`make_reel.py`, `blender3d/engine.py`, `blender3d/compose.py`). It fails closed: a rule broken, a route with no adapter, or a crash
 all mean `blocked` (nothing renders; Telegram says why). Run `python pipeline/gate.py specs/<date>.json` before pushing: it must print

@@ -23,7 +23,9 @@ SIZE = {"matka": (3.0, 3.2), "vapour": (3.5, 4.0), "jug": (4.0, 3.0), "spoon": (
         "coin": (3.0, 3.2), "person": (2.5, 2.2), "car": (1.2, 3.0), "boat": (1.0, 4.0), "building": (6.0, 8.0), "sign": (5.0, 4.0),
         "bars": (4.0, 6.0), "stall": (2.5, 4.0), "vault": (1.5, 2.5), "bags": (0.8, 2.5), "bench": (0.8, 2.5), "arrow": (2.0, 5.0),
         "person2": (2.5, 2.2), "tree2": (4.0, 4.0), "viaduct": (10.0, 40.0), "bullet": (3.0, 25.0), "cow": (1.2, 1.8), "tunnel": (5.0, 25.0), "fields": (1.0, 60.0),
-        "skyline": (30.0, 120.0), "section": (25.0, 60.0), "line": (1.0, 6.0), "rain": (10.0, 14.0), "road": (0.1, 20.0), "water": (0.2, 20.0)}
+        "skyline": (30.0, 120.0), "section": (25.0, 60.0), "line": (1.0, 6.0), "rain": (10.0, 14.0), "road": (0.1, 20.0), "water": (0.2, 20.0),
+        "railpath": (1.0, 30.0), "steamtrain": (1.6, 6.0), "hilltown": (5.0, 30.0), "hillstation": (4.0, 14.0), "teagarden": (1.0, 25.0),
+        "cloudsea": (0.0, 200.0), "gauge": (0.4, 0.6)}
 FRAC_SAMPLES = (0.04, 0.3, 0.55, 0.8, 0.96)
 WALL_KINDS = ("wall", "hedge", "fence")  # props with `length`, `rot`, optional `closed`
 
@@ -51,7 +53,28 @@ def line_of(s):
 
 
 def prop_map(B):
-    return {P.get("id", f"{P['kind']}{i}"): P for i, P in enumerate(B.get("props", []))}
+    """Props by id. On mountain ground every prop also gets its real height, and trains on a path their start and end points."""
+    props = {P.get("id", f"{P['kind']}{i}"): P for i, P in enumerate(B.get("props", []))}
+    if (B.get("ground") or {}).get("kind") != "mountains" and not any(P.get("kind") == "railpath" for P in props.values()):
+        return props
+    import terrain
+    T = terrain.Terrain(B.get("ground"), B.get("props", []))
+    out = {}
+    for i, P in props.items():
+        P = dict(P)
+        if P["kind"] == "railpath" and i in T.paths:
+            P["pos"], P["look_h"] = list(T.paths[i]["centre"]), 0.0
+        elif P.get("path") in T.paths:
+            path = T.paths[P["path"]]
+            if P.get("run"):
+                P["pos"], P["move"] = list(terrain.train_pos(P, path, 0)), {"to": list(terrain.train_pos(P, path, 1)), "from": P["run"].get("from"), "until": P["run"].get("until")}
+            else:
+                P["pos"] = list(terrain.at(path["legs"][int(P.get("leg", 0))], float(P.get("d", 40)))[0])
+        elif len(P.get("pos", [0, 0])) < 3:
+            x, y = P.get("pos", [0, 0])
+            P["pos"] = [x, y, T.height(x, y) if T.on else 0.0]
+        out[i] = P
+    return out
 
 
 def cam_pose(sh, f, props):
@@ -65,8 +88,8 @@ def cam_pose(sh, f, props):
         mv = P.get("move")
         if mv and kind == "follow":
             to = mv["to"]
-            pos = [pos[0] + (to[0] - pos[0]) * f, pos[1] + (to[1] - pos[1]) * f]
-        look = [pos[0], pos[1], float(P.get("look_h", 3))]
+            pos = [a + (b - a) * f for a, b in zip(pos, to)]
+        look = [pos[0], pos[1], (pos[2] if len(pos) > 2 else 0.0) + float(P.get("look_h", 3))]
     else:
         look = list(t if t is not None else [0, 0, 3])
         if len(look) == 2:
@@ -145,7 +168,8 @@ def framing(spec, errs):
                 pos = P.get("pos", [0, 0])
                 z = pos[2] if len(pos) > 2 else 0.0
                 if sh.get("cam") == "follow" and sh.get("target") == i and P.get("move"):
-                    pos = [look[0], look[1]]  # a follow camera keeps the moving subject centred (the static pos would be wrong mid-move)
+                    pos = [look[0], look[1]]
+                    z = look[2] - float(P.get("look_h", 3))  # a follow camera keeps the moving subject centred (the static pos would be wrong mid-move)
                 if P["kind"] == "vapour":
                     z += float(P.get("rise", 5.0)) / 2
                     rad = float(P.get("rad", 3.0)) + 1.0
@@ -214,7 +238,9 @@ def plan_problems(spec, path="", timing=None):
     Returns (errors, warnings); older specs only get warnings."""
     import re
     m = re.search(r"(20\d\d-\d\d-\d\d)", str(path))
-    strict = bool(m and m.group(1) >= PLAN_FROM)
+    import claims
+    # an undated file is a new reel, not an old one: until Jan 1 2027 it only got warnings, which is how the first Ghum reel got through
+    strict = (m.group(1) >= PLAN_FROM) if m else not any(k in str(path) for k in claims.LEGACY)
     B = spec.get("blender") or {}
     if B.get("legacy_scene"):
         return [], []
@@ -315,7 +341,7 @@ def plan_problems(spec, path="", timing=None):
                     msgs.append(f"shot at line {line_of(sh)}: an open end of {P['kind']} {i} is in frame at {int(f * 100)}%: it reads as unfinished. Move the camera so both ends are out of frame, or set `closed: true` on a ring")
                     break
 
-    msgs += grounding_problems(spec, props, timing)
+    msgs += grounding_problems(spec, props, timing, path)
     return (msgs, []) if strict else ([], msgs)
 
 
@@ -340,11 +366,13 @@ def _say(spec, i):
     return re.sub(r"\{([^|}]*)\|[^}]*\}", r"\1", t)
 
 
-def grounding_problems(spec, props, timing):
+def grounding_problems(spec, props, timing, path=""):
     import re
     B = spec.get("blender") or {}
     out = []
     shots = [(sh, t0, t1) for sh, t0, t1 in shot_spans(spec, timing) if sh.get("cam") not in ("map", "painted")]
+    import claims
+    by_claims = claims.applies(spec, path)   # newer specs: claims.py checks that each name is really in view (a sign near by is not enough)
     places = [k for k in (B.get("emph") or {}) if k[:1].isupper() and k.lower() not in ("quiz",) and "." not in k]
     for sh, t0, t1 in shots:
         ln = line_of(sh)
@@ -352,7 +380,7 @@ def grounding_problems(spec, props, timing):
         ids = [i for i in subject_ids(sh, props, ln) if i in props]
         _, look = cam_pose(sh, 0.5, props)
         # place: a line that names places needs a cue prop for at least one of them near the look point (id or sign text carries the name)
-        named = [pl for pl in places if re.search(r"\b" + re.escape(pl) + r"\b", text)]
+        named = [] if by_claims else [pl for pl in places if re.search(r"\b" + re.escape(pl) + r"\b", text)]
         if named:
             def cue(i, P, pl):
                 name = (str(P.get("id", i)) + " " + str(P.get("text", ""))).lower()
@@ -457,6 +485,8 @@ def run(path, date_path=None):
         pe, pw = plan_problems(d, date_path or path)
         errs += pe
         warns += pw
+        import claims
+        errs += claims.problems(d, date_path or path)
     for c in B.get("cards", []):
         if c.get("kind") not in ("title", "stat", "route", "none", None):
             warns.append(f"unknown card kind {c.get('kind')}")

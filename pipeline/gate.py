@@ -728,7 +728,7 @@ ADAPTERS = {"old": adapter_old, "film": adapter_film, "mixed": adapter_blender, 
 def engine_kinds():
     src = open(os.path.join(ROOT, "blender3d", "engine.py"), encoding="utf-8").read()
     kinds = set(re.findall(r'"(\w+)":\s*p_\w+', src)) | set(re.findall(r'KINDS\["(\w+)"\]\s*=', src))
-    for fn in ("props_extra.py", "props_hsr.py", "props_hsr2.py", "props_world.py"):
+    for fn in ("props_extra.py", "props_hsr.py", "props_hsr2.py", "props_world.py", "props_structures.py", "props_hill.py"):
         extra = os.path.join(ROOT, "blender3d", fn)
         if os.path.exists(extra):
             m = re.search(r"KINDS\.update\(\{(.*?)\}\)", open(extra, encoding="utf-8").read(), re.S)

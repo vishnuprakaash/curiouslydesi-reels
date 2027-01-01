@@ -7,7 +7,10 @@ runners (voice, about 15 parallel render jobs, compose, Telegram). To run a spec
 
 ## The `blender` block
 - `sky`: day | dusk | night. `sun_rot`: sun direction in degrees (200 = sun behind the camera). `exposure`: default -2.4.
-- `ground`: `{"kind": "plain|hills|gorge|coast|city", "size": 400}`.
+- `ground`: `{"kind": "plain|hills|gorge|coast|city|mountains", "size": 400}`. `mountains` = a steep hillside up to a ridge with a valley either side and
+  (`"snow": true`) a snow range behind (`terrain.py`; size about 3600, crest 150). Use it for any Himalayan, Ghats or hill-station place.
+- `setting` (required, decided BEFORE the scene): `{"place", "terrain": "mountains|hills|plains|coast|city|desert|indoor", "architecture": "hill town|town|village|city", "era", "evidence"}`.
+  `evidence` = what sources say the real place looks like. Ground, buildings and vehicles must fit it. See "Words must be in the picture".
 - `props`: list of `{"id", "kind", "pos": [x, y], "rot": degrees, "scale", "lift": z offset, "show": T, "hide": T, "move": {...}}`.
   Units are metres. Time `T` = `{"line": n, "word": "spoken word", "offset": seconds}`; the prop pops in when it is spoken.
   `move`: `{"to": [x, y], "from": T, "until": T}` moves a prop (train, person, car, boat) linearly; a `person` also walks.
@@ -19,6 +22,21 @@ runners (voice, about 15 parallel render jobs, compose, Telegram). To run a spec
 station, tracks, train (cars, color), sign (text, board, ink), building (w, d, h, color), house, tree (n), tower (h), coin
 (symbol, r), bars (values, labels), arrow (from, to), line (points: glowing line that draws itself), bench, road, car, boat,
 water, bridge (span, rise), person (vest, pants, helmet, point).
+
+### Hill and railway kinds (`props_hill.py`, Jan 1 2027)
+`railpath` {shape: `zigzag` (w, rise_y, legs) | `loop` (r) | `line` (length), pos}: the track, cut into the terrain. `steamtrain` {path, cars, run: {from, until, s: [0.2, 0.7], leg} or
+`legs: [{leg, s, reverse}]}`: small steam engine and coaches with smoke. `hilltown` {w, d, n}: tin-roofed houses on a slope. `hillstation` {name, sub, pad}. `teagarden` {w, d}.
+`cloudsea` {pos: [x, y, z], w, d}: cloud lying in the valley. `gauge` {path, leg, d}: a bar across the rails. Worked example: `ghum_fastcut.json`.
+
+## Words must be in the picture (`pipeline/claims.py`, Jan 1 2027, blocks the render)
+For each line on a Blender scene the gate works out the camera and the props at the moment a word is spoken. What the word names must be in frame, large enough and not
+behind a hill. Labels, signs, ids and audit sentences never count as showing a thing.
+- Words in `claims.LEXICON` (Himalaya, hill, zigzag, loop, steam engine, train, station, town, clouds, river...) need a matching prop in view. Add a word there when one slips through.
+- Every other proper name needs `_visual_audit[i].draws: {"Batasia": "<prop id>" | "map" | "terrain"}` or `not_drawn: {"UNESCO": "<reason, 20+ characters>"}`.
+- `setting` must fit the script (`claims.GAZETTEER`), the ground, the buildings and the vehicles: no city towers outside a named big city, no modern train on a steam line, no flat "hills".
+- Layers `instancing, pbr, fog, bloom, grade` must be on (`layers_skip: {"fog": "<reason>"}` to leave one out); a scene with `water` also needs `wet` or `ripples`.
+Check early: `python pipeline/claims.py specs/<date>.json`. To fix a block, cut a shot to the thing at the word that names it (`"at": {"line": 4, "word": "loops"}`), use a map shot,
+or change the words. Never fix it by relabelling.
 
 ## What a new topic still needs
 Anything not in the list above (a specific machine, a food, an animal, a temple) is missing: add a `p_<kind>` function in

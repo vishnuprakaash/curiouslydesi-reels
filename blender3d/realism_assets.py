@@ -28,6 +28,7 @@ STRENGTH = {"day": 5.0, "golden": 5.0, "dusk": 6.0, "dawn": 5.0, "overcast": 3.0
 
 # material name in engine.py/scene.py -> Poly Haven texture slug, uv scale in metres per tile, strength of the colour mix
 TEXTURES = {
+    "hillmat": ("aerial_grass_rock", 17.0, 0.55),
     "groundmat": ("grass_path_2", 5.0, 0.55),
     "concrete": ("concrete_wall_008", 3.0, 0.6),
     "steel": ("rusty_metal_02", 2.0, 0.5),
@@ -35,6 +36,16 @@ TEXTURES = {
     "rock": ("rock_boulder_cracked", 4.0, 0.6),
     "grass": ("grass_path_2", 5.0, 0.5),   # hill / verge material in props_hsr2.py
     "road": ("asphalt_02", 3.0, 0.6),
+}
+
+
+# Scanned (photographed) surfaces by DETAIL CLASS (Jan 1 2027, Vishnu: use scanned textures wherever applicable). Matching by material name
+# alone reached only the handful of palette names above: every custom colour (walls, roofs, ballast, peaks) had no scan at all.
+# class -> (Poly Haven CC0 slug, metres per tile, how strongly the scan shows)
+CLASS_TEXTURES = {
+    "masonry": ("painted_plaster_wall", 3.0, 0.7), "roof": ("corrugated_iron", 2.4, 0.6), "soil": ("gravel_floor", 1.6, 0.9),
+    "rock": ("rock_face", 9.0, 0.8), "snowpeak": ("rock_face", 150.0, 0.35), "timber": ("wood_planks_grey", 2.0, 0.6),
+    "grass": ("leafy_grass", 2.5, 0.7),
 }
 
 
@@ -82,7 +93,7 @@ def apply_hdri(S, bpy, L, mood, sun_rot_deg):
     if not path:
         return False
     try:
-        im = bpy.data.images.load(path)
+        im = bpy.data.images.load(path, check_existing=True)
         w, h = im.size
         a = np.empty(w * h * 4, dtype=np.float32)
         im.pixels.foreach_get(a)
@@ -127,27 +138,36 @@ def apply_hdri(S, bpy, L, mood, sun_rot_deg):
 
 
 def _load(bpy, path, data):
-    im = bpy.data.images.load(path)
+    im = bpy.data.images.load(path, check_existing=True)
     if data:
         im.colorspace_settings.name = "Non-Color"
     return im
 
 
+_MEANS = {}
+
+
 def _mean(im):
     import numpy as np
+    if im.name in _MEANS:
+        return _MEANS[im.name]
     n = im.size[0] * im.size[1] * 4
     a = np.empty(n, dtype=np.float32)
     im.pixels.foreach_get(a)
-    return float(a.reshape(-1, 4)[:, :3].mean()) or 0.5
+    _MEANS[im.name] = float(a.reshape(-1, 4)[:, :3].mean()) or 0.5
+    return _MEANS[im.name]
 
 
 def apply_textures(S, bpy, L):
     """Mix CC0 PBR textures (colour, roughness, normal) into the matching materials. Returns how many were done."""
     done = 0
-    for name, (slug, metres, mix_) in TEXTURES.items():
-        m = bpy.data.materials.get(name)
-        if m is None or not m.use_nodes:
+    jobs = [(bpy.data.materials.get(name), t) for name, t in TEXTURES.items()]
+    named = {m.name for m, _ in jobs if m is not None}
+    jobs += [(m, CLASS_TEXTURES[m["detail_class"]]) for m in bpy.data.materials if m.get("detail_class") in CLASS_TEXTURES and m.name not in named]
+    for m, (slug, metres, mix_) in jobs:
+        if m is None or not m.use_nodes or m.get("scanned"):
             continue
+        name = m.name
         nt = m.node_tree
         bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
         if bsdf is None or bsdf.inputs["Emission Strength"].default_value > 0.5:
@@ -213,6 +233,7 @@ def apply_textures(S, bpy, L):
                     nt.links.new(nm.outputs["Normal"], bump.inputs["Normal"])
                 else:
                     nt.links.new(nm.outputs["Normal"], nin)
+            m["scanned"] = slug
             done += 1
         except Exception as e:
             print("texture skipped:", name, e, flush=True)
