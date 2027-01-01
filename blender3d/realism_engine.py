@@ -84,7 +84,11 @@ def scatter(g):
         ax, ay = rnd.choice(anchors)
         return ax + rnd.gauss(0, 80), ay + rnd.gauss(0, 80)
 
+    keep_clear = g["BL"].get("keep_clear", [])  # [[x, y, r], ...] no trees/shrubs/grass inside (a cover still's camera corridor)
+
     def clear(x, y):
+        if any((x - kx) ** 2 + (y - ky) ** 2 < kr * kr for kx, ky, kr in keep_clear):
+            return False
         if not multi:
             return abs(y) >= 24
         return not any(abs(x - bx) < hw and abs(y - by) < hd for bx, by, hw, hd in blocked)

@@ -1,0 +1,19 @@
+# One-off: send the bullet-train cover options to Telegram (test only, nothing is posted anywhere).
+name: cover-send
+on:
+  push:
+    paths: ["covertest/send.txt"]
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          for c in A B C; do
+            curl -sS --fail -X POST "https://api.telegram.org/bot$TOKEN/sendPhoto" -F chat_id="$CHAT" \
+              -F photo=@covertest/cover_$c.jpg --form-string caption="COVER OPTION $c (test, not posted): bullet-train reel cover, purpose-made 3D still" | head -c 100; echo
+          done
