@@ -471,14 +471,16 @@ reel in three, never two in a row; every other rule in this guide still applies.
   source states them. Give each actor accurate credit, including earlier institutions or
   governments when the history requires it (e.g. NPCI was set up in 2008, UPI launched in 2016).
 
-### quiz (ends every reel, feeds DailyQuiz.in)
+### quiz (ends every reel)
 ```json
 "quiz": {"question": "At what temperature does water boil in Leh?", "options": ["100°C", "88°C", "120°C"], "answer": 1}
 ```
 The last spoken line asks it ("Quick quiz: ... Comment your answer."). Give the last scene a
 `{"type": "quiz"}` graphic: it shows the question and the three options (the answer is NOT shown).
-The answer goes into the pinned comment Vishnu posts, with the DailyQuiz.in link. The question must
+The answer goes into the pinned comment, as the answer only. The question must
 be answerable from the reel, and one wrong option should be tempting.
+
+**NO PLUGS (permanent, Vishnu, Jan 1 2027):** never say or write DailyQuiz.in, "Daily Quiz dot in", any other website, URL or "link in bio" in `lines`, `caption`, `title`, `hashtags` (no #DailyQuiz), `cover`, overlays, keyword colours or posted comments. The quiz is a question, nothing more. The gate fails any spec that does (`gate.plug_problems`).
 
 ### sources
 3 to 6 sources, reliable ones first (government, PIB, RBI, Census, ISRO, IMD, Britannica, major

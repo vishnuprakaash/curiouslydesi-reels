@@ -70,7 +70,7 @@ def main(work):
     title = spec.get("title", "Curiously Desi")[:90] + " #Shorts"
     tags = " ".join(spec.get("hashtags", [])[:5])
     src = "\n".join(f"• {s.get('title', '')}" for s in spec.get("sources", []))
-    desc = f"{spec.get('caption', '')}\n\nSources:\n{src}\n\nDaily practice questions, free: https://dailyquiz.in\n\n{tags}"[:4900]
+    desc = f"{spec.get('caption', '')}\n\nSources:\n{src}\n\n{tags}"[:4900]
     privacy = os.environ.get("YT_PRIVACY", "public").strip() or "public"
     meta = {"snippet": {"title": title, "description": desc, "categoryId": "27",  # Education
                         "tags": [t.lstrip("#") for t in spec.get("hashtags", [])], "defaultLanguage": "en"},
@@ -100,7 +100,7 @@ def main(work):
             ans = q["options"][int(q.get("answer", 0))]
             http("POST", "https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
                  json.dumps({"snippet": {"videoId": vid_id, "topLevelComment": {"snippet": {
-                     "textOriginal": f"Answer: {ans} ✅ Practise questions like this every day, free, at DailyQuiz.in"}}}}).encode(),
+                     "textOriginal": f"Answer: {ans} ✅"}}}}).encode(),
                  {**auth, "Content-Type": "application/json"})
         except Exception as e:  # a missing comment must not undo the post
             print("comment failed:", e)

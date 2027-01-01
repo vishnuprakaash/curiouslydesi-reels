@@ -88,7 +88,7 @@ again line by line against your spec.
 4. **Viewer check.** Read the script as a 22-year-old in Patna or a parent in Pune would. Is
    line 0 at most 8 words, in a different hook style from the last reel, impossible to scroll
    past? If line 0 is a statement, does line 1 raise the "why"? Is there an open loop that the twist
-   pays off, flowing naturally from the line before it? Is there a quiz at the end?
+   pays off, flowing naturally from the line before it? Is there a quiz question at the end (never naming DailyQuiz.in or any website: permanent rule)?
    **Reveal style:** if the topic has a natural mystery and none of the last 2 reels used hook
    style `mystery`, write it as a slow reveal (spec_guide "Reveal narration"); aim for about one
    reel in three.
@@ -204,6 +204,7 @@ Write as a retention editor and a reach expert. The gate (`pipeline/gate.py`) bl
 - **Timing:** every spec has `"relevance": {"kind": "evergreen|seasonal|news", "why": "...", "months": [...], "off_season_reason": "..."}`. Prefer
   topics people want NOW (monsoon in June, matka in summer). A seasonal topic out of season needs a stated reason, and is a reach risk.
 - **Cover:** at most 6 words, true click-bait, a frame of the actual subject (for a 3D scene the cover is a frame of that footage).
+- **No plugs (permanent, Vishnu Jan 1 2027):** no DailyQuiz.in, website, URL or link-in-bio anywhere in lines, captions, cover, hashtags, on-screen text or comments; gate fails it.
 - **Ending:** last line prompts a comment/quiz; `quiz` has 3+ options and a valid answer; the final line should echo the hook to invite a replay.
 - **Not measurable, so judged by you and Vishnu:** whether the hook is emotionally strong, whether the curiosity gap is worth the wait, humour,
   whether a visual is the best picture, whether the cover is irresistible, whether the topic is interesting. Say in `_fact_check_notes` what

@@ -251,7 +251,7 @@ def is_longform(spec):
 def longform_problems(spec):
     """YouTube long-form replaces the reel rules on length, hook, caption/description, hashtags and cover; every other rule still applies."""
     import visual_check
-    errs = []
+    errs = plug_problems(spec)
     sp = [visual_check._spoken(x) for x in spec["lines"]]
     if spec.get("_dir") != "longform":
         errs.append("longform: `format: landscape|longform` is only allowed for specs under specs/longform/; a reel must meet the reel rules (120-260 words, 6-word cover, comment-question caption)")
@@ -275,6 +275,31 @@ def longform_problems(spec):
     tot = sum(len(x.split()) for x in sp)
     if not 1000 <= tot <= 1600:
         errs.append(f"length: {tot} spoken words (long form 1,000-1,600: about 7-12 minutes at the house pace)")
+    return errs
+
+
+PLUG = re.compile(r"daily\s*-?quiz|https?://|\bwww\.|\b[a-z0-9-]{2,}\.(?:in|com|org|net|io|co|app|gov|edu|ly|me|tv|xyz)\b|\bdot\s+(?:in|com|org|net|io|co)\b|\blink in (?:the )?bio\b", re.I)
+
+
+def plug_problems(spec):
+    """Standing rule (Vishnu, repeated Jan 1 2027): NEVER name DailyQuiz.in or any website / plug in spoken lines, captions, cover, hashtags,
+    on-screen text or the comments we post. Scans every string in the spec except `sources` (citations may carry URLs) and `_` notes."""
+    errs = []
+
+    def walk(o, path):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == "sources" or str(k).startswith("_"):
+                    continue
+                walk(v, f"{path}.{k}" if path else str(k))
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                walk(v, f"{path}[{i}]")
+        elif isinstance(o, str):
+            m = PLUG.search(o)
+            if m:
+                errs.append(f"no website / plug: {path} contains {m.group(0)!r}; never name DailyQuiz.in or any site, URL or link-in-bio in lines, captions, cover or on-screen text")
+    walk(spec, "")
     return errs
 
 
@@ -318,7 +343,7 @@ def reach_problems(spec, date=None):
         errs.append(f"length: {tot} spoken words (120-260: flow over length, but not a stub or a lecture)")
     q = spec.get("quiz") or {}
     if not (q.get("question") and len(q.get("options") or []) >= 3 and isinstance(q.get("answer"), int) and 0 <= q["answer"] < len(q["options"])):
-        errs.append("ending: `quiz` needs a question, 3+ options and a valid answer index (it feeds DailyQuiz.in)")
+        errs.append("ending: `quiz` needs a question, 3+ options and a valid answer index (a question only; it never names a website)")
     if not re.search(r"comment|quiz|answer|subscribe|next episode|part two|next time", sp[-1].lower()) if lf else not re.search(r"comment|quiz|answer", sp[-1].lower()):
         errs.append("ending: the last line must prompt a comment or the quiz")
     cap = str(spec.get("caption", ""))

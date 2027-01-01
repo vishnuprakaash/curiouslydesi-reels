@@ -286,6 +286,28 @@ def test_docs_state_the_rules_route_agnostically():
             fail(f"{f} lost its route-agnostic standing-rules section (<!-- standing-rules -->)")
 
 
+def test_no_website_or_plug_anywhere():
+    """Vishnu's permanent rule: no DailyQuiz.in / website / URL in lines, caption, cover, hashtags or overlays (sources may carry URLs)."""
+    base = {"lines": ["Quick quiz: how long is it? Comment your answer."], "caption": "Why? Tell us?", "hashtags": ["#CuriouslyDesi"],
+            "hook": {"big": "x"}, "sources": [{"title": "PIB", "url": "https://pib.gov.in/x"}], "_fact_check_notes": "see dailyquiz.in"}
+    if gate.plug_problems(base):
+        fail("plug check flagged a clean spec (sources URL and _notes must be ignored)")
+    for key, val in (("lines", ["Take today's quiz on {DailyQuiz.in|Daily Quiz dot in}."]), ("caption", "Practise at dailyquiz.in"),
+                     ("hashtags", ["#CuriouslyDesi", "#DailyQuiz"]), ("hook", {"small": "visit example.com"}),
+                     ("cover", {"text": "www.site"}), ("lines", ["Link in bio."])):
+        s = copy.deepcopy(base)
+        s[key] = val
+        if not gate.plug_problems(s):
+            fail(f"plug in {key} must be blocked: {val!r}")
+    for f in sorted(glob.glob(os.path.join(ROOT, "blender3d", "*fastcut*.json")) + glob.glob(os.path.join(ROOT, "specs", "*.json"))):
+        sp = json.load(open(f, encoding="utf-8"))
+        if isinstance(sp, dict) and gate.plug_problems(sp):
+            fail(f"{os.path.relpath(f, ROOT)} names a website: {gate.plug_problems(sp)[0]}")
+    for f in ("pipeline/post_instagram.py", "pipeline/post_youtube.py", "pipeline/deliver.py", "blender3d/fastcut_spec.txt"):
+        if re.search(r"dailyquiz", open(os.path.join(ROOT, f), encoding="utf-8").read(), re.I):
+            fail(f"{f} still names DailyQuiz")
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

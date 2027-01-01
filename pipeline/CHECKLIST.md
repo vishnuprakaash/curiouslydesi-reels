@@ -13,7 +13,7 @@ A newer correction replaces an older one: edit the line, do not add a second one
 - Quiet pride where it fits; sourced impact of national programmes where relevant. No party politics, religion or caste.
 - Uncommon topics, never repeated, pillars rotate. A slow-reveal story about 1 reel in 3, never twice running.
 - Check every claim in 2 reliable sources. If the queued hook is shaky, change the angle and say so.
-- Ends with a quiz question, comment prompt and the DailyQuiz.in tie-in. Sources go with every reel.
+- Ends with a quiz question, comment prompt. **Never name DailyQuiz.in or any website, URL or plug** in spoken lines, captions, cover, hashtags, on-screen text or posted comments (Vishnu, asked repeatedly; [auto] gate `plug_problems`). Sources go with every reel.
 
 ## Voice and sound
 - Gemini **Charon**, brisk Instagram pace (tempo 0.95). No slow suspense delivery.
