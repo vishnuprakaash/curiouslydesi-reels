@@ -323,6 +323,7 @@ VIGNETTE = TOPSHADE * (1 - 0.42 * (((_xx - W / 2) / (W * 0.75)) ** 2 + ((_yy - H
 # (qa overlap) and made the captions harder to read. Map scenes get a dark band behind the caption zone: fade in 1090-1180, hold to 1440.
 _g = np.arange(H, dtype=np.float32)
 CAPSHADE = (1 - 0.72 * np.clip((_g - 1090) / 90, 0, 1) * np.clip((1560 - _g) / 120, 0, 1))[:, None, None]
+CAPFADE = (1 - 0.97 * np.clip((_g - 1150) / 40, 0, 1) * np.clip((1560 - _g) / 120, 0, 1))[:, None]   # region fills/outlines must not run into the captions either
 del _g
 XCOL = np.arange(W, dtype=np.float32)[None, :, None]
 del _yy, _xx
@@ -991,7 +992,12 @@ def render_frame(plan, f, bg=None):
     if not (bg is not None and blender_scene_at(plan, t)):
         arr = arr * CAPSHADE
     base = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
-    base.alpha_composite(L.sharp)
+    sharp = L.sharp
+    if not (bg is not None and blender_scene_at(plan, t)):
+        sa = np.asarray(sharp, dtype=np.float32).copy()
+        sa[..., 3] *= CAPFADE
+        sharp = Image.fromarray(sa.astype(np.uint8), "RGBA")
+    base.alpha_composite(sharp)
     if detail:  # licence credit for the close-up imagery
         ImageDraw.Draw(base).text((W - 24, H - 40), DETAIL_CREDIT, font=font(F_BOLD, 18), fill=(255, 255, 255, 150), anchor="rs")
     return base.convert("RGB")
