@@ -147,12 +147,14 @@ def scatter(g):
             bmesh.ops.rotate(bm, verts=r["verts"], cent=(0, 0, 0), matrix=Matrix.Rotation(k * 0.7, 3, "Z"))
             bmesh.ops.translate(bm, verts=r["verts"], vec=(0.08 * math.cos(k * 1.3), 0.08 * math.sin(k * 1.3), 0.25))
 
+    dens = float(g.get("DENSITY", 1.0))   # layers.instancing.density: x the number of trees, shrubs and tufts (Jan 2 2027)
     kinds = (
         ("tree", [props_hill.conifer(g, i) for i in range(6)] if hilly else [foliage.crown_mesh(bpy, 100 + i, (("conifer",) * 4 if hilly else ("broad", "round", "broad", "conifer"))[i % 4], 1100) for i in range(5)], (0.07, 0.20, 0.05), 0.0, 1500 if hilly else 160, (1.3, 2.9) if hilly else (0.7, 1.5)),
         ("shrub", [foliage.crown_mesh(bpy, 200 + i, "round", 420) for i in range(4)], (0.10, 0.22, 0.06), 0.0, 260, (0.16, 0.34)) if hilly else ("shrub", mesh("shrub_m", shrub), (0.10, 0.22, 0.06), 0.0, 400, (0.9, 1.8)),
         ("tuft", mesh("tuft_m", tuft), (0.32, 0.36, 0.12), 0.0, 1800, (1.0, 2.4)),
     )
     for name, me, rgb, _, count, (k0, k1) in kinds:
+        count = int(count * dens)
         if isinstance(me, list):   # trees: real leaf crowns (foliage.py), own bark + leaf materials
             placed = 0
             while placed < count:
@@ -163,7 +165,9 @@ def scatter(g):
                 o.location = (x, y, g["ground_z"](x, y) - 0.05)
                 k = rnd.uniform(k0, k1)
                 o.scale = (k, k, k * rnd.uniform(0.9, 1.25))
-                o.rotation_euler[2] = rnd.uniform(0, 6.28)
+                o.rotation_euler = (rnd.uniform(-0.05, 0.05), rnd.uniform(-0.05, 0.05), rnd.uniform(0, 6.28))
+                v = rnd.uniform(0.82, 1.18)
+                o.color = (v * rnd.uniform(0.92, 1.05), v, v * rnd.uniform(0.88, 1.02), 1.0)   # per-tree tint: leaf material multiplies by Object Color
                 S.collection.objects.link(o)
                 placed += 1
             continue
@@ -220,6 +224,8 @@ def station(g):
         x = i * 9.0
         box((x, 9.3, 2.6), (0.18, 0.18, 4.0), "dark")
         box((x, 9.0, 4.6), (0.9, 0.5, 0.15), "steel")
+        if g.get("glow"):
+            box((x, 9.0, 4.48), (0.6, 0.3, 0.08), g["glow"]((1.0, 0.93, 0.78), 5.0))   # the lamp itself: emits, and the lights layer adds its light
     for i in range(-5, 6):
         x = i * 10.0
         box((x, -3.2, 4.6), (0.22, 0.22, 9.2), "steel")
@@ -233,9 +239,10 @@ def enhance(g):
         scatter(g)
         if g.get("GK") != "mountains":   # real terrain brings its own hills and range
             hills(g)
-        g2 = dict(g)
-        g2["TL"] = [g["END"]]  # realism_scene.life only needs the reel's end time
-        realism_scene.life(g2)
+        if str(g["BL"].get("mood") or g["BL"].get("sky") or "").lower() != "night":   # clouds and birds are a day sky: none at night (Jan 2 2027)
+            g2 = dict(g)
+            g2["TL"] = [g["END"]]  # realism_scene.life only needs the reel's end time
+            realism_scene.life(g2)
     if g["BL"].get("station", True) and g.get("GK") != "mountains":  # platform lamp posts and masts: only for station scenes
         station(g)
     print("engine realism applied", flush=True)

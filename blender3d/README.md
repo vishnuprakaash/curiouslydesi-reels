@@ -38,6 +38,14 @@ behind a hill. Labels, signs, ids and audit sentences never count as showing a t
 Check early: `python pipeline/claims.py specs/<date>.json`. To fix a block, cut a shot to the thing at the word that names it (`"at": {"line": 4, "word": "loops"}`), use a map shot,
 or change the words. Never fix it by relabelling.
 
+## Cinematic finish (Jan 2 2027, `blender3d/cinema.py`, gate: `pipeline/cinema_rules.py`)
+Every 3D reel: layers `instancing, pbr, lights, fog, bloom, volumetric, grade` (`layers_skip.<id>` = reason).
+- `instancing.density` (default 1.8, minimum 1.5): x the trees, shrubs and tufts; they share mesh data so Cycles instances them; each gets its own scale, tilt, rotation and tint.
+- `pbr`: CC0 scans by detail class + ambient occlusion in the creases + story wear: `blender.wear` = list from `mud` (low on things), `dust` (upward faces), `rust` (metal, roofs), `moss` (stone, timber, roofs); or `wear_skip` = reason.
+- `lights`: every material that emits (lamp heads, headlights, lit windows, signs, flames) gets a warm core-to-edge gradient (never a flat white disc) and a real light, clustered when many, parented when it moves. Prop `lamp` {pos, n, spacing, h, color} is a row of street lamps. Fog follows the mood (`night` = dark haze).
+- `volumetric`: light shafts are rendered in shots flagged `"hero": true` (1 to 3 per reel) at 64+ samples; every other frame is unchanged. `{"id": "volumetric", "hero": false}` restores the old whole-reel behaviour (needs 64+ samples).
+Test frames (`shotcheck.py`) also check the bloom halo, texture on the subject, reflections, a hero frame at 32 samples, and one grade across shots.
+
 ## What a new topic still needs
 Anything not in the list above (a specific machine, a food, an animal, a temple) is missing: add a `p_<kind>` function in
 engine.py (15 to 60 minutes each, built from boxes and cylinders), or show the idea with a sign, coin, bars or arrow.

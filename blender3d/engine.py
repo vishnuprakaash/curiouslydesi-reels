@@ -566,6 +566,9 @@ def p_car(P, parent):
     for x in (-1.3, 1.3):
         for y in (-0.9, 0.9):
             cyl((x, y, 0.4), 0.4, 0.3, "dark", rot=(math.pi / 2, 0, 0), parent=parent, verts=10)
+    for y in (-0.62, 0.62):   # Jan 2 2027: headlights and tail lights emit (the `lights` layer makes them glow and light the road)
+        box((2.12, y, 0.95), (0.08, 0.36, 0.2), glow((1.0, 0.93, 0.78), 9.0), parent=parent)
+        box((-2.12, y, 1.0), (0.08, 0.32, 0.14), glow((1.0, 0.12, 0.05), 4.0), parent=parent)
 
 
 def p_boat(P, parent):
@@ -835,6 +838,11 @@ LAST = [None]
 EASE = bool(BL.get("ease")) or os.environ.get("CAM_EASE") == "1"
 
 
+HERO_SPANS = []   # (t0, t1) of every shot flagged `hero: true`: cinema.hero_volumetric renders light shafts there only
+T_START = time.time()
+BUDGET_S = float(os.environ.get("RENDER_BUDGET_MIN", "92")) * 60   # the chunk job limit is 120 min; install and packing need the rest
+DEGRADE = {}  # set when the time budget runs short: hero fog box stays off, samples stay lowered
+FRAME_HOOKS = []  # called with the frame number before each render (per-shot settings such as the hero samples)
 SIGHT = []  # (camera, target) ground positions of every shot, so scattered trees never stand in the view
 
 
@@ -853,6 +861,8 @@ for i, sh in enumerate(shots):
     # 3 frames before the next shot's first key: 0.08 s rounded onto the same frame, so the next shot's pose overwrote this shot's last key
     t1 = (when(shots[i + 1].get("at", {"line": shots[i + 1].get("line", 0)})) - 0.125) if i + 1 < len(shots) else END
     kind = sh.get("cam", "orbit")
+    if sh.get("hero") and kind != "map":
+        HERO_SPANS.append((t0, t1))
     if kind == "map":  # drawn by compose.py (satellite map); the 3D camera just holds still under it
         if LAST[0]:
             ck(t0 + 0.8, *LAST[0])
@@ -980,6 +990,8 @@ os.makedirs(out, exist_ok=True)
 if A.still:
     for t in [float(x) for x in A.still.split(",")]:
         S.frame_set(F(t))
+        for _h in FRAME_HOOKS:
+            _h(S.frame_current)
         if os.environ.get("STILL_DEBUG"):   # what does the camera actually see? rays through a 5x5 grid of the frame
             from bpy_extras.object_utils import world_to_camera_view
             dg = bpy.context.evaluated_depsgraph_get()
@@ -1007,10 +1019,22 @@ else:
         if os.path.exists(fp):
             continue
         S.frame_set(f + 1)
+        for _h in FRAME_HOOKS:
+            _h(S.frame_current)
         S.render.filepath = fp
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
         print(f"frame {f}: {time.time() - t0:.1f}s", flush=True)
+        # Time budget (Jan 2 2027 proof render: two fog-heavy chunks ran past the 120 min job limit and the whole reel fell
+        # back to the painted route). If the rest of this chunk cannot finish in time, drop the fog box and lower samples.
+        _dt = time.time() - t0
+        _avg = _dt if "_avg" not in globals() else 0.7 * _avg + 0.3 * _dt
+        _left = (A.end or F(END) - 1) - f - 1
+        if _left > 0 and time.time() - T_START + _left * _avg > BUDGET_S and S.cycles.samples > 8:
+            DEGRADE["on"] = True
+            S.cycles.samples = max(8, int(S.cycles.samples * 0.6))
+            _avg *= 0.6
+            print(f"budget: {_left} frames left would pass {BUDGET_S / 60:.0f} min; fog box off, samples now {S.cycles.samples}", flush=True)
         if BL.get("pins"):
             PIN_LOG[f] = pin_positions()
     if BL.get("pins"):

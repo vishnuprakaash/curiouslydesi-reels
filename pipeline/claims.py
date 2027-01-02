@@ -61,7 +61,7 @@ BUILDINGS = {"skyline": ("city",), "station": ("city", "town", "village"), "buil
              "hilltown": ("hill town",), "hillstation": ("hill town",), "house": ("town", "village", "hill town", "city")}
 STEAM = re.compile(r"\bsteam\b|\bheritage\b|toy train|\b18\d\d\b|\b19[0-4]\d\b", re.I)
 FAST = re.compile(r"bullet|high.speed|shinkansen|vande bharat|maglev", re.I)
-LAYERS = ("instancing", "pbr", "fog", "bloom", "grade")
+LAYERS = ("instancing", "pbr", "lights", "fog", "bloom", "volumetric", "grade")   # lights, volumetric added Jan 2 2027 (pipeline/cinema.py)
 # reels finished before this rule; everything else, dated or not, is held to it
 LEGACY = ("hsr_fastcut", "navapur", "chenab", "coin", "place_test_spec", "mini-3d-test")
 FROM = "2027-01-02"
@@ -361,7 +361,8 @@ def problems(spec, path="", timing=None):
         return []
     if (spec.get("blender") or {}).get("legacy_scene"):
         return ["claims: a hand-built `legacy_scene` cannot be checked against the words; build it from props"]
-    return setting_problems(spec) + finish_problems(spec) + line_problems(spec, timing)
+    import cinema_rules
+    return setting_problems(spec) + finish_problems(spec) + cinema_rules.blender_problems(spec) + line_problems(spec, timing)
 
 
 if __name__ == "__main__":

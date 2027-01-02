@@ -7,7 +7,7 @@
   "big": "ABOVE THE CLOUDS",
   "small": ""
  },
- "music": "docu-pluck",
+ "music": "explainer",
  "lines": [
   "A tiny train climbs above the clouds.",
   "Why so small? On the Darjeeling Himalayan Railway, the tracks are only {two feet|two feet} apart.",
@@ -292,10 +292,16 @@
   "pure": true,
   "pure_reason": "a railway climbing a mountainside: the slope, the zigzag and the loop are shapes only 3D can show",
   "style": "fastcut",
+  "wear": [
+   "dust",
+   "rust",
+   "moss"
+  ],
   "layers": [
    "wet",
    "instancing",
    "pbr",
+   "lights",
    {
     "id": "fog",
     "preset": "monsoon",
@@ -308,7 +314,7 @@
    },
    {
     "id": "volumetric",
-    "skip": true
+    "hero": true
    },
    {
     "id": "grade",
@@ -677,7 +683,8 @@
      "change": "the train runs, smoke rises, clouds lie below",
      "complete": "whole train built before the shot",
      "reads_as": "a small steam train high on a ridge with clouds beneath and snow peaks behind"
-    }
+    },
+    "hero": true
    },
    {
     "_new": 1,
@@ -1031,5 +1038,6 @@
   "station": false,
   "real_sun_rot": 212,
   "cards": []
- }
+ },
+ "music_why": "steady documentary bed suits a fact-led heritage railway explainer"
 }

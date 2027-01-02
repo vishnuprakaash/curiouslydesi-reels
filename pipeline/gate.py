@@ -98,6 +98,8 @@ def common_problems(spec, treatments):
             if len(m) < 20:
                 errors.append(f"mechanism check: line {b.get('line')} asks \"{b.get('question')}\" but `_visual_audit` has no `mechanism` (what visibly happens, 20+ characters)")
     errors += cutaway_problems(spec)
+    import cinema_rules
+    errors += cinema_rules.general_problems(spec, _date_of(spec))    # sound matched to the picture and words, music for the topic (every route)
     errors += overlap_problems(spec) + reveal_problems(spec) + count_problems(spec) + reach_problems(spec, _date_of(spec))   # animation vs hook / headline / caption zones, for every renderer
     # fit, not a quota: every line says WHY its treatment explains it (a chart where there is a number to compare, a map where the point
     # is a place, 3D where it is a physical thing happening). A line best told in pure Blender is fine; nothing forces a style.
