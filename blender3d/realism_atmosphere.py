@@ -63,7 +63,7 @@ def _wet(bpy, A):
         ramp = nt.nodes.new("ShaderNodeValToRGB")
         ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.42, 0.58
         nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
-        ground = m.name == "groundmat"
+        ground = m.name in ("groundmat", "road") or m.get("detail_class") in ("asphalt", "soil")   # paved or bare ground: mirror-smooth puddles, darker when wet
         base = b.inputs["Roughness"].default_value
         # puddles: roughness falls to 0.06 where the ramp is high (ground), a milder sheen on everything else
         mr = nt.nodes.new("ShaderNodeMapRange")
@@ -74,13 +74,15 @@ def _wet(bpy, A):
         if ground:  # wet mud is darker too
             col = b.inputs["Base Color"]
             src = col.links[0].from_socket if col.links else None
+            dk = nt.nodes.new("ShaderNodeMix")
+            dk.data_type, dk.blend_type = "RGBA", "MULTIPLY"
+            nt.links.new(ramp.outputs["Color"], dk.inputs["Factor"])
+            dk.inputs["B"].default_value = (0.45, 0.45, 0.45, 1)
             if src is not None:
-                dk = nt.nodes.new("ShaderNodeMix")
-                dk.data_type, dk.blend_type = "RGBA", "MULTIPLY"
-                nt.links.new(ramp.outputs["Color"], dk.inputs["Factor"])
-                dk.inputs["B"].default_value = (0.45, 0.45, 0.45, 1)
                 nt.links.new(src, dk.inputs["A"])
-                nt.links.new(dk.outputs["Result"], col)
+            else:
+                dk.inputs["A"].default_value = tuple(col.default_value)
+            nt.links.new(dk.outputs["Result"], col)
         else:
             try:
                 b.inputs["Coat Weight"].default_value = 0.25 * A["wet"]

@@ -301,7 +301,8 @@
    },
    {
     "id": "volumetric",
-    "hero": true
+    "hero": true,
+    "hero_samples": 48
    },
    {
     "id": "grade",
@@ -526,12 +527,12 @@
      "street"
     ],
     "target": [
-     4,
-     -8,
-     5
+     6,
+     -10,
+     6
     ],
-    "dist": 34,
-    "height": 4,
+    "dist": 48,
+    "height": 5,
     "angle": [
      330,
      355

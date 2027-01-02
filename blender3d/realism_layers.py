@@ -39,6 +39,7 @@ DEFAULTS = {
                    "hero": True, "hero_samples": 64},   # hero: shafts only in shots flagged `hero: true`, rendered at hero_samples
     "grade": {"preset": "aces", "exposure": -0.2},
 }
+BLOOM_NIGHT = {"bloom_threshold": 1.0, "bloom_strength": 0.6, "bloom_size": 0.7}   # lamps and headlights are the picture at night: a wider, stronger glow
 FOG_PRESETS = {
     "night": {"haze_max": 0.5, "haze_k": 2.2, "haze_rgb": (0.035, 0.05, 0.09), "mist_start": 4.0, "mist_depth": 140.0, "sun_dim": 0.3, "world_dim": 1.0, "exposure_add": 1.6},   # dark haze: a night sky is not white-blue
     "haze": {"haze_max": 0.45, "haze_k": 2.6, "haze_rgb": (0.80, 0.87, 0.95), "mist_start": 6.0, "mist_depth": 170.0},
@@ -62,6 +63,8 @@ def parse(layers, mood=None):
             continue
         p = dict(DEFAULTS[lid])
         p.update({k: v for k, v in d.items() if k not in ("id", "skip")})
+        if lid == "bloom" and str(mood).lower() == "night":
+            p.update({k: v for k, v in BLOOM_NIGHT.items() if k not in d})      # unless the spec set that knob itself
         if lid == "fog" and p.get("preset", "auto") == "auto":
             p["preset"] = "night" if str(mood).lower() == "night" else "haze"
         got[lid] = p

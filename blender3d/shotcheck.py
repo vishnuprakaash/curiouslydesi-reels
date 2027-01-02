@@ -6,8 +6,8 @@ For each shot: stills at 15%, 50%, 85% of the shot (270 px, 4 samples, about 2 s
 The pixels that change when the subject is hidden are the subject; so we know, without any model, how much of the frame it fills.
 Jan 2 2027 (cinematic checklist): the same frames also get the look checks in `look_checks` (bloom halo, flat subject texture, reflections
 of lights on wet ground, atmosphere in hero shots) and the reel-wide `continuity` check (one grade, one mood). A hero shot also gets a
-32-sample frame so the light shafts can be judged. Only the measurable ones block (flat texture, flat white discs, a day shot in a night
-reel); reflections and shafts are warnings because 270 px at 4 samples cannot prove them.
+32-sample frame so the light shafts can be judged. Only the measurable ones block (flat texture in the lit part of the subject, a day shot in a night
+reel); bloom halo, reflections and shafts are warnings because 270 px at 4 samples cannot prove them.
 Flags (ERRORS block the render, like pipeline/gate.py):
   - subject barely visible (under 4% of the frame in 2+ of 3 frames): orbit around nothing, or subject too small / off screen
   - frame is empty (no detail in the middle of the frame)
@@ -92,7 +92,7 @@ def _lum(im):
 HOT = 232          # a pixel this bright is a light source (or its core)
 MIN_HOT = 6        # fewer hot pixels than this: nothing to judge
 MIN_HALO = 7.0     # luminance (0-255) the ring around a hot blob must be brighter than the far field, or it is a flat disc
-FLAT_STD, FLAT_SHARE = 1.4, 0.80
+FLAT_STD, FLAT_SHARE, LIT = 1.4, 0.80, 25.0
 FLOOR = 12.0       # median luminance floor for the continuity check
 
 
@@ -118,6 +118,9 @@ def flat_share(im, mask):
     """Share of the masked pixels with almost no local detail (std over 5x5 under FLAT_STD): a flat-colour surface."""
     import numpy as np
     L = _lum(im)
+    mask = mask & (L >= LIT)          # texture cannot be judged in the dark: only the lit part of the subject counts
+    if mask.sum() < 200:
+        return None
     var = np.maximum(_box(L * L, 2) - _box(L, 2) ** 2, 0)
     flat = (np.sqrt(var) < FLAT_STD) & mask
     return float(flat.sum() / max(1, mask.sum()))
@@ -156,7 +159,9 @@ def look_checks(a_imgs, b_imgs, ctx, hero=None):
         A, B = np.asarray(a, dtype=np.int16), np.asarray(b, dtype=np.int16)
         sub = np.abs(A - B).max(axis=2) > 14
         if sub.mean() > 0.04:
-            flats.append(flat_share(a, sub))
+            fs = flat_share(a, sub)
+            if fs is not None:
+                flats.append(fs)
         n, halo = bloom_halo(a)
         if halo is not None:
             halos.append(halo)
@@ -166,7 +171,8 @@ def look_checks(a_imgs, b_imgs, ctx, hero=None):
     if len(flats) >= 2 and sum(f > FLAT_SHARE for f in flats) >= 2:
         errs.append(f"the subject is a flat colour ({max(flats) * 100:.0f}% of its pixels have no texture detail): add surface detail, wear or a texture")
     if ctx.get("emitters") and halos and sum(h < MIN_HALO for h in halos) >= max(2, len(halos) // 2 + 1):
-        errs.append(f"lights are flat white discs (halo {max(halos):.1f} luminance over the background, needs {MIN_HALO}): they must bloom softly (lights layer, bloom layer)")
+        # a warning, not a block: lamp heads are 2-5 px in a 270 px, 4-sample test frame, too small to measure a bloom reliably (the synthetic-frame test pins the metric)
+        warns.append(f"lights may be flat white discs (halo {max(halos):.1f} luminance over the background, wants {MIN_HALO}): they must bloom softly (lights layer, bloom layer); check the full-size frames")
     if ctx.get("wet") and refl and max(refl) < 0.10:
         warns.append(f"lights do not reflect on the ground (correlation {max(refl):.2f}): check the wet layer")
     if hero is not None:
