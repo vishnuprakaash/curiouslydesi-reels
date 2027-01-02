@@ -28,18 +28,22 @@ WEARS = ("mud", "dust", "rust", "moss")
 MAX_HERO = 3
 
 
-def _strict(date):
-    return date is None or date >= FROM
+def _strict(date, path=""):
+    """Dated specs: by date. Undated ones (tests, samples) are new unless they are one of the finished reels claims.LEGACY names."""
+    if date:
+        return date >= FROM
+    import claims
+    return not any(k in str(path) for k in claims.LEGACY)
 
 
-def music_problems(spec, date=None):
+def music_problems(spec, date=None, path=""):
     import mix
     have = {os.path.splitext(f)[0] for f in os.listdir(mix.MUS)} | set(mix.MOODS)
     m = spec.get("music")
     errs = []
     if m and m not in have:
         errs.append(f"music: {m!r} is not a track or mood; known: {sorted(have)}")
-    if _strict(date):
+    if _strict(date, path):
         if not m:
             errs.append(f"music: set `music` to a mood {sorted(mix.MOODS)} (or a track in assets/music) that fits the topic")
         elif len(str(spec.get("music_why", "")).strip()) < 15:
@@ -50,7 +54,7 @@ def music_problems(spec, date=None):
 def general_problems(spec, date=None):
     import sfx_plan
     errs = sfx_plan.problems(spec, date)
-    errs += music_problems(spec, date)
+    errs += music_problems(spec, date, spec.get("_path", ""))
     return errs
 
 

@@ -78,6 +78,7 @@ expect("every mood has a track on disk", all(os.path.exists(os.path.join(mix.MUS
 # ---------------------------------------------------------------- music rule
 expect("a new reel without music or a reason is blocked", has(cinema_rules.music_problems({}, None), "music") and has(cinema_rules.music_problems({"music": "calm"}, None), "music_why"))
 expect("a finished (older) reel is left alone", not cinema_rules.music_problems({}, "2026-12-30"))
+expect("a finished reel (claims.LEGACY name, no date) is left alone", not cinema_rules.music_problems({"music": "docu-pluck"}, None, "hsr_fastcut.json"))
 expect("a reel with mood and reason passes", not cinema_rules.music_problems({"music": "epic", "music_why": "a war story needs weight"}, "2027-01-05"))
 
 # ---------------------------------------------------------------- 3D picture rules
