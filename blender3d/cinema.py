@@ -315,7 +315,7 @@ def hero_volumetric(g, A, p, make_box):
     box = make_box()
     box.hide_render = True
     base = int(S.cycles.samples)
-    want = int(p.get("hero_samples", 64))
+    want = int(p.get("hero_samples", 32))
     fps = float(g["FPS"])
     still = bool(getattr(g["A"], "still", ""))
 

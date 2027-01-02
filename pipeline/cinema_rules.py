@@ -89,8 +89,11 @@ def blender_problems(spec):
         heroes = [s for s in B.get("shots", []) if s.get("hero") and s.get("cam") != "map"]
         if by_id["volumetric"].get("hero", True) and not heroes:
             errs.append("cinema: layer `volumetric` is on but no shot has `hero: true`: flag the most dramatic 3D shot (light shafts are rendered there only)")
+        hs = int(by_id["volumetric"].get("hero_samples", 32))
+        if hs > 32:
+            errs.append(f"cinema: volumetric hero_samples {hs} is too slow (proof render: 48 samples with fog ran over the 120 min job limit per 48 frames); use 32 or less")
         if len(heroes) > MAX_HERO:
-            errs.append(f"cinema: {len(heroes)} hero shots; at most {MAX_HERO} (each renders at 64+ samples)")
+            errs.append(f"cinema: {len(heroes)} hero shots; at most {MAX_HERO} (each renders at extra samples with fog)")
     return errs
 
 

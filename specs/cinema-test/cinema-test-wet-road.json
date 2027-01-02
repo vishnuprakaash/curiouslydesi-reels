@@ -302,7 +302,7 @@
    {
     "id": "volumetric",
     "hero": true,
-    "hero_samples": 48
+    "hero_samples": 32
    },
    {
     "id": "grade",

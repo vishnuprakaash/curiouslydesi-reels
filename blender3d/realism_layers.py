@@ -36,7 +36,7 @@ DEFAULTS = {
     "bloom": {"bloom_threshold": 2.2, "bloom_strength": 0.22, "bloom_size": 0.5},
     "ripples": {"scale": 2.6, "strength": 0.35, "speed": 5.0, "rain": False, "rain_n": 90, "targets": ["groundmat", "road", "concrete"]},
     "volumetric": {"vol_density": 0.006, "vol_aniso": 0.5, "near": 6.0, "length": 150.0, "width": 140.0, "height": 70.0,
-                   "hero": True, "hero_samples": 64},   # hero: shafts only in shots flagged `hero: true`, rendered at hero_samples
+                   "hero": True, "hero_samples": 32},   # hero: shafts only in shots flagged `hero: true`, rendered at hero_samples
     "grade": {"preset": "aces", "exposure": -0.2},
 }
 BLOOM_NIGHT = {"bloom_threshold": 1.0, "bloom_strength": 0.6, "bloom_size": 0.7}   # lamps and headlights are the picture at night: a wider, stronger glow
