@@ -1,0 +1,743 @@
+{
+ "topic": "Why mehendi (henna) darkens after the paste is removed: lawsone dye bonds to keratin in the top skin layer, air deepens it",
+ "title": "Why mehendi gets darker after you remove it",
+ "hook": {
+  "style": "question",
+  "kicker": "WHY MEHENDI",
+  "big": "DARKENS",
+  "small": "AFTER REMOVAL",
+  "alternates": [
+   {
+    "style": "you",
+    "line": "Your mehendi keeps working after it's gone.",
+    "cover": "STILL WORKING"
+   },
+   {
+    "style": "myth",
+    "line": "Mehendi isn't paint. It's chemistry.",
+    "cover": "NOT PAINT"
+   }
+  ]
+ },
+ "cover": {
+  "text": "MEHENDI'S HIDDEN CHEMISTRY",
+  "highlight": "CHEMISTRY",
+  "kicker": "ON YOUR HANDS",
+  "scene_line": 4,
+  "at": 0.9
+ },
+ "music": "docu-pluck",
+ "length": "standard",
+ "say": {
+  "mehendi": "मेहंदी",
+  "Mehendi": "मेहंदी",
+  "aunty": "आंटी"
+ },
+ "lines": [
+  "Why does mehendi darken after it's removed?",
+  "You scrape the paste off, and the design is bright orange. A day later, it's deep brown. So what changed?",
+  "Every wedding season, hands across India go through this. So what's happening on your skin?",
+  "Dried henna leaves hold a dye called lawsone. It's locked inside, so the leaves are crushed into a paste.",
+  "Leave that paste on for hours, and the dye seeps into the top layer of your skin.",
+  "There it bonds with keratin, the same protein in your hair and nails.",
+  "That's why mehendi doesn't wipe off like paint. It's bonded in.",
+  "Once the paste is off, air keeps working on the stain. Slowly, orange deepens to reddish brown.",
+  "That's why aunties say: dab lemon and sugar on the paste, and keep it dry for a day.",
+  "Hands and feet go darkest, because the skin there is thickest.",
+  "It fades when that top layer sheds, in {1 to 3 weeks|one to three weeks}.",
+  "One warning: \"black mehendi\" that stains in under half an hour may hide PPD, a hair-dye chemical that harms skin.",
+  "So your mehendi is a leaf's dye, bonded to your skin, and darkened by air.",
+  "Quick quiz: what makes mehendi stay on your skin? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0,
+   "camera": {
+    "lon": 78,
+    "lat": 24,
+    "width": 30
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron",
+     "label": "INDIA",
+     "at": "mehendi"
+    }
+   ],
+   "show": [
+    {
+     "icon": "✋",
+     "label": "MEHENDI",
+     "at": "mehendi"
+    },
+    {
+     "icon": "⬛",
+     "label": "DARKER",
+     "at": "darken"
+    }
+   ],
+   "show_y": 900
+  },
+  {
+   "from_line": 1,
+   "camera": {
+    "lon": 78,
+    "lat": 23,
+    "width": 32
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🟠",
+     "title": "PASTE JUST OFF",
+     "value": "ORANGE"
+    },
+    "right": {
+     "icon": "🟤",
+     "title": "A DAY LATER",
+     "value": "DEEP BROWN"
+    },
+    "at_right": "later"
+   },
+   "headline": {
+    "text": "ORANGE TO BROWN",
+    "sub": "WHY?",
+    "color": "saffron",
+    "at": "orange"
+   }
+  },
+  {
+   "from_line": 2,
+   "camera": {
+    "lon": 78,
+    "lat": 23,
+    "width": 30
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "gold",
+     "label": "INDIA",
+     "at": "India"
+    }
+   ],
+   "show": [
+    {
+     "icon": "💍",
+     "label": "WEDDING SEASON",
+     "at": "wedding"
+    },
+    {
+     "icon": "✋",
+     "label": "YOUR SKIN",
+     "at": "skin"
+    }
+   ],
+   "show_y": 900
+  },
+  {
+   "from_line": 3,
+   "headline": {
+    "text": "LAWSONE",
+    "sub": "THE DYE IN THE LEAF",
+    "color": "leaf",
+    "at": "lawsone"
+   },
+   "studio": {
+    "kind": "flow",
+    "from_color": "leaf",
+    "to_color": "saffron",
+    "stages": [
+     {
+      "icon": "🌿",
+      "label": "HENNA LEAVES",
+      "at": "leaves"
+     },
+     {
+      "icon": "🔒",
+      "label": "DYE LOCKED IN",
+      "at": "locked"
+     },
+     {
+      "icon": "🥣",
+      "label": "CRUSHED PASTE",
+      "at": "crushed"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 4,
+   "headline": {
+    "text": "KERATIN",
+    "sub": "THE DYE BONDS IN",
+    "color": "saffron",
+    "at": "bonds"
+   },
+   "studio": {
+    "kind": "layers",
+    "shape": "slab",
+    "explode_at": "seeps",
+    "layers": [
+     {
+      "name": "HENNA PASTE",
+      "note": "STAYS FOR HOURS",
+      "color": "leaf",
+      "look": "leaf",
+      "at": "paste"
+     },
+     {
+      "name": "TOP SKIN",
+      "note": "DYE BONDS TO KERATIN",
+      "color": "saffron",
+      "look": "dots",
+      "at": "keratin"
+     },
+     {
+      "name": "DEEPER SKIN",
+      "note": "NO DYE HERE",
+      "color": "soil",
+      "look": "soil",
+      "at": "hair"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 7,
+   "headline": {
+    "text": "AIR DEEPENS IT",
+    "sub": "SLOW OXIDATION",
+    "color": "saffron",
+    "at": "air"
+   },
+   "studio": {
+    "kind": "timeline",
+    "items": [
+     {
+      "year": "PASTE OFF",
+      "label": "BRIGHT ORANGE",
+      "icon": "🟠",
+      "at": "off",
+      "color": "saffron"
+     },
+     {
+      "year": "A DAY LATER",
+      "label": "DARKER BROWN",
+      "icon": "🟤",
+      "at": "slowly",
+      "color": "gold"
+     },
+     {
+      "year": "DAY 3",
+      "label": "DEEP REDDISH BROWN",
+      "icon": "🟫",
+      "at": "brown",
+      "color": "chili"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 8,
+   "headline": {
+    "text": "DAB, DON'T WASH",
+    "sub": "THE AUNTY RULE",
+    "color": "gold",
+    "at": "aunties"
+   },
+   "studio": {
+    "kind": "chart",
+    "type": "picto",
+    "items": [
+     {
+      "icon": "🍋",
+      "display": "LEMON",
+      "label": "DABBED ON THE PASTE",
+      "n": 1,
+      "at": "lemon",
+      "color": "gold"
+     },
+     {
+      "icon": "🍬",
+      "display": "SUGAR",
+      "label": "KEEPS THE PASTE STUCK",
+      "n": 1,
+      "at": "sugar",
+      "color": "saffron"
+     },
+     {
+      "icon": "💧",
+      "display": "NO WATER",
+      "label": "FOR A DAY",
+      "n": 1,
+      "at": "dry",
+      "color": "teal"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 9,
+   "headline": {
+    "text": "THICK SKIN",
+    "sub": "DARKEST STAIN",
+    "color": "saffron",
+    "at": "thickest"
+   },
+   "studio": {
+    "kind": "diorama",
+    "sky": "day",
+    "clouds": 1,
+    "soil": "rock",
+    "ground": [
+     [
+      0,
+      40
+     ],
+     [
+      48,
+      40
+     ],
+     [
+      52,
+      18
+     ],
+     [
+      100,
+      18
+     ]
+    ],
+    "elements": [
+     {
+      "type": "label",
+      "x": 24,
+      "y": 48,
+      "text": "PALMS AND SOLES",
+      "color": "saffron",
+      "at": "Hands"
+     },
+     {
+      "type": "measure",
+      "x": 24,
+      "y0": 18,
+      "y1": 40,
+      "label": "THICK",
+      "at": "thickest"
+     },
+     {
+      "type": "label",
+      "x": 76,
+      "y": 26,
+      "text": "THINNER SKIN",
+      "color": "teal",
+      "at": "skin"
+     }
+    ]
+   }
+  },
+  {
+   "from_line": 10,
+   "studio": {
+    "kind": "chart",
+    "type": "count",
+    "value": 3,
+    "display": "1-3",
+    "suffix": "",
+    "label": "WEEKS UNTIL IT FADES",
+    "count_at": "weeks"
+   }
+  },
+  {
+   "from_line": 11,
+   "camera": {
+    "lon": 78,
+    "lat": 23,
+    "width": 30
+   },
+   "graphic": {
+    "type": "compare",
+    "left": {
+     "icon": "🌿",
+     "title": "REAL HENNA",
+     "value": "ORANGE TO BROWN"
+    },
+    "right": {
+     "icon": "⚠️",
+     "title": "BLACK IN MINUTES",
+     "value": "MAY HAVE PPD"
+    },
+    "at_right": "black"
+   },
+   "headline": {
+    "text": "WARNING",
+    "sub": "BLACK MEHENDI",
+    "color": "chili",
+    "at": "warning"
+   }
+  },
+  {
+   "from_line": 12,
+   "camera": {
+    "lon": 78,
+    "lat": 24,
+    "width": 30
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron",
+     "label": "INDIA",
+     "at": "mehendi"
+    }
+   ],
+   "show": [
+    {
+     "icon": "🌿",
+     "label": "LEAF DYE",
+     "at": "leaf's"
+    },
+    {
+     "icon": "✋",
+     "label": "YOUR SKIN",
+     "at": "skin"
+    }
+   ],
+   "show_y": 900
+  },
+  {
+   "from_line": 13,
+   "camera": {
+    "lon": 78,
+    "lat": 23,
+    "width": 28
+   },
+   "map": [
+    {
+     "type": "region",
+     "name": "India",
+     "color": "saffron",
+     "label": "INDIA",
+     "at": "quiz"
+    }
+   ],
+   "show": [
+    {
+     "icon": "❓",
+     "label": "QUICK QUIZ",
+     "at": "Quick"
+    },
+    {
+     "icon": "✋",
+     "label": "WHAT MAKES IT STAY?",
+     "at": "stay"
+    }
+   ],
+   "show_y": 900
+  }
+ ],
+ "quiz": {
+  "question": "What makes mehendi stay on your skin?",
+  "options": [
+   "It dries like paint",
+   "Its dye bonds to skin protein",
+   "It sinks into muscle"
+  ],
+  "answer": 1
+ },
+ "caption": "Why does mehendi get darker after you scrape it off? The dye in henna leaves bonds to keratin in your skin, and air deepens the colour over a day or two. Which hand are you putting it on next?",
+ "hashtags": [
+  "#CuriouslyDesi",
+  "#Mehendi",
+  "#Henna",
+  "#WeddingSeason",
+  "#DesiFacts"
+ ],
+ "relevance": {
+  "kind": "seasonal",
+  "why": "January to February is peak Indian wedding season, when mehendi is on everyone's hands and feeds",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ]
+ },
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "mehendi",
+    "darken"
+   ],
+   "shows": "satellite map of India with a hand pictogram MEHENDI and a DARKER block on the spoken words",
+   "why": "the opening frame is the hook, India first, so the map"
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "paste",
+    "design",
+    "orange",
+    "brown"
+   ],
+   "shows": "two colour cards: ORANGE paste just off, then DEEP BROWN a day later on 'later', with the headline ORANGE TO BROWN",
+   "why": "the point is a before and after colour, so a side by side compare"
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "wedding",
+    "hands",
+    "India",
+    "skin"
+   ],
+   "shows": "India on the satellite map with a ring pictogram WEDDING SEASON and a hand pictogram YOUR SKIN",
+   "why": "the line is about hands across India, so the map carries it and keeps the viewer in the country"
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "henna leaves",
+    "dye",
+    "lawsone",
+    "paste"
+   ],
+   "shows": "a flow of leaf, a lock on the dye, then a crushed-paste bowl, colour changing from green to orange as the dye is freed",
+   "why": "a process in steps is a flow",
+   "mechanism": "leaves are drawn, the dye is shown locked inside, then the leaves become paste, so the viewer sees why it must be crushed"
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "paste",
+    "hours",
+    "dye",
+    "top layer",
+    "skin"
+   ],
+   "shows": "exploded skin cut-away: a henna paste slab on top, the top skin layer with dye dots, deeper skin with no dye",
+   "why": "what something is made of, and where the dye goes, is a layers picture",
+   "mechanism": "the dye dots sit only in the top skin slab under the paste while the deeper slab stays clear, so the viewer sees the dye stops at the top layer"
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "keratin",
+    "hair",
+    "nails"
+   ],
+   "shows": "same layers picture: the dots in the top skin slab labelled DYE BONDS TO KERATIN on 'keratin'",
+   "why": "keeps the same cut-away while the bond is named",
+   "mechanism": "the dye dots stay locked inside the top-skin slab at the word keratin"
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "paint",
+    "mehendi"
+   ],
+   "shows": "same layers picture stays while the line says it is bonded in, not sitting on top",
+   "why": "the bond explains why it does not wipe off",
+   "mechanism": "paste slab lifts away yet the dye dots remain in the skin slab, showing it is in the skin, not on it"
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "paste",
+    "air",
+    "stain",
+    "orange",
+    "brown"
+   ],
+   "shows": "a three-step timeline: PASTE OFF bright orange, a day later darker brown, day three deep reddish brown, headline AIR DEEPENS IT",
+   "why": "a claim about colour changing over time is a timeline",
+   "mechanism": "colour chips step from orange to brown along the timeline as the words orange and brown are spoken"
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "lemon",
+    "sugar",
+    "paste",
+    "water"
+   ],
+   "shows": "picto row: one lemon, one sugar, one NO WATER drop, headline DAB, DON'T WASH",
+   "why": "a short list of three things to do, shown as the things themselves"
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "hands",
+    "feet",
+    "skin",
+    "thick"
+   ],
+   "shows": "cross-section of skin: thick ground under HANDS AND FEET labelled thick, thin ground on the right labelled THINNER SKIN, a measure bar THICK",
+   "why": "thickness is a cut-away comparison",
+   "mechanism": "thick skin drawn as a tall block of ground next to a thin one, with a measure bar on the thick part"
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "top layer",
+    "weeks"
+   ],
+   "shows": "a big counter reading 1 TO 3 WEEKS UNTIL IT FADES",
+   "why": "one number that should land is a count chart"
+  },
+  {
+   "line": 11,
+   "nouns": [
+    "black mehendi",
+    "hair-dye chemical",
+    "skin"
+   ],
+   "shows": "two cards: REAL HENNA orange to brown against BLACK IN MINUTES may have PPD with a warning icon, headline WARNING",
+   "why": "a safety contrast between two things is a compare"
+  },
+  {
+   "line": 12,
+   "nouns": [
+    "leaf",
+    "dye",
+    "skin",
+    "air"
+   ],
+   "shows": "India map with a LEAF DYE pictogram and a YOUR SKIN hand pictogram on their words",
+   "why": "payoff echoes the hook, so it returns to the opening map"
+  },
+  {
+   "line": 13,
+   "nouns": [
+    "mehendi",
+    "skin"
+   ],
+   "shows": "India map with a QUICK QUIZ pictogram on 'Quick' and a hand pictogram WHAT MAKES IT STAY? on 'stay'",
+   "why": "quiz line keeps the opening frame"
+  }
+ ],
+ "_visual_brief": [
+  {
+   "line": 0,
+   "question": "where and what is this?",
+   "visual": "India map, hand and darker pictograms",
+   "done": true
+  },
+  {
+   "line": 1,
+   "question": "how different are the two colours?",
+   "visual": "orange and deep brown cards side by side",
+   "done": true
+  },
+  {
+   "line": 2,
+   "question": "who is this for?",
+   "visual": "India map, wedding and skin pictograms",
+   "done": true
+  },
+  {
+   "line": 3,
+   "question": "where does the dye come from?",
+   "visual": "flow: leaf, locked dye, crushed paste",
+   "done": true
+  },
+  {
+   "line": 4,
+   "question": "where does the dye go?",
+   "visual": "exploded skin layers with dye dots in the top layer",
+   "done": true
+  },
+  {
+   "line": 5,
+   "question": "what does it stick to?",
+   "visual": "keratin label on the dye dots",
+   "done": true
+  },
+  {
+   "line": 6,
+   "question": "why does it not wipe off?",
+   "visual": "paste lifts away, dye stays in the skin",
+   "done": true
+  },
+  {
+   "line": 7,
+   "question": "what changes over the days?",
+   "visual": "timeline of colour chips",
+   "done": true
+  },
+  {
+   "line": 8,
+   "question": "what do you actually do?",
+   "visual": "lemon, sugar, no-water pictograms",
+   "done": true
+  },
+  {
+   "line": 9,
+   "question": "why are some parts darker?",
+   "visual": "thick against thin skin cross-section",
+   "done": true
+  },
+  {
+   "line": 10,
+   "question": "how long does it last?",
+   "visual": "1 to 3 weeks counter",
+   "done": true
+  },
+  {
+   "line": 11,
+   "question": "what should I watch for?",
+   "visual": "real henna against black henna compare",
+   "done": true
+  },
+  {
+   "line": 12,
+   "question": "what is the takeaway?",
+   "visual": "map with leaf dye and skin",
+   "done": true
+  },
+  {
+   "line": 13,
+   "question": "quiz",
+   "visual": "map with quiz pictograms",
+   "done": true
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Lawsone in crushed leaves stains the outer skin layer; paste left at least 4 to 6 hours; stain is orange when removed and darkens over about three days by oxidation; thickest palms and soles stain darkest; fades in 1 to 3 weeks; avoid water; sugar and lemon; black henna may contain PPD (stains black in under half an hour)",
+   "title": "Henna, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Henna"
+  },
+  {
+   "claim": "Lawsone reacts with the protein keratin in skin and hair by Michael addition, a permanent stain until the skin sheds",
+   "title": "Lawsone, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lawsone"
+  },
+  {
+   "claim": "Henna leaf glycosides hydrolyse to an aglycone that binds to keratin in hair and skin; acid such as lemon juice helps the colour",
+   "title": "Lawsone, HBCSE TIFR (chemistry note)",
+   "url": "https://chem.hbcse.tifr.res.in/wp-content/uploads/2024/08/Lawsone-English.pdf"
+  },
+  {
+   "claim": "Lawsone binds keratin by Michael addition; about six hours of contact is enough; initial red-orange stain oxidises toward brown and matures over days; PPD black henna risk",
+   "title": "Cartwright-Jones, Journal of Cosmetic Science 68(1)",
+   "url": "https://library.scconline.org/v068n01/49"
+  },
+  {
+   "claim": "Lawsone-coloured products are bound within the stratum corneum; no coloration found below it",
+   "title": "Lawsone and DHA skin study, AAPS PharmSciTech",
+   "url": "https://dx.doi.org/10.1208/s12249-015-0335-8"
+  },
+  {
+   "claim": "Stain orange at removal, darkens over 24 to 48 hours, peaks at 2 to 3 days; palms and soles darkest (thickest skin); water in the first day slows it; lemon and sugar seal the paste",
+   "title": "How to use henna on skin, Science Insights",
+   "url": "https://scienceinsights.org/how-to-use-henna-on-skin-apply-remove-and-care/"
+  }
+ ],
+ "_fact_check_notes": "Topic: why mehendi darkens after the paste is removed (SCIENCE pillar, not offbeat; last reel FAKE; hook style question; no henna, skin or kitchen-science reel in the last 14 except the tadka reel on Dec 28, a different idea). Scores: uncommon 3, curiosity 4, touches your life 5, visual 4, verifiable 4, shareable 5 (counts double) = 30; it also fits the Jan to Feb wedding season. No fresh scouting today: the queue has 80+ unticked lines, as on Jan 2. Checked: lawsone is in dried leaves and the leaves must be crushed to release it (Wikipedia Henna); it reacts with keratin in skin by Michael addition (Wikipedia Lawsone, HBCSE TIFR, Cartwright-Jones JCS); dye stays in the outer skin layer, none below the stratum corneum (AAPS PharmSciTech); paste left hours (4-6 h Wikipedia, 6 h Cartwright-Jones); orange at removal then darker over a day or two, peak about 2-3 days (Wikipedia, Science Insights); thickest skin on palms and soles stains darkest (Wikipedia, Science Insights); fades as skin sheds, 1 to 3 weeks (Wikipedia; hands up to 2 weeks per Science Insights); sugar and lemon over the paste and no water for the first day (Wikipedia, Science Insights); black henna with PPD stains black in under half an hour and can harm skin (Wikipedia, Cartwright-Jones). Softened: sources disagree on the exact chemistry of the darkening (Wikipedia and Science Insights say oxidation deepens it; TIFR says oxidation of the bound dye later makes it fade), so the reel only says air keeps working on the stain and gives no mechanism beyond that; no percent of lawsone or exact hours are spoken; line 8 is the 'what aunties say' folk practice, backed by the sources on sugar, lemon and water. Could not verify: a single authoritative number for how many hands are hennaed in a wedding season, so none is used. Old-style map + studio route (no blender or film block), as in the recent reels; a hand or skin 3D shot was not available in the prop kit."
+}
