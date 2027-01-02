@@ -89,10 +89,8 @@ def map_windows(spec, L, T):
 XT = 0.8  # seconds of zoom transition between the map and the 3D shot
 
 
-def map_frame(cfg, t0, t1, t):
-    """The old pipeline's satellite map (NASA Blue Marble, Sentinel-2 close-up), zooming from a wide view to the place."""
-    import render as R
-    R.load_levels()
+def map_cam(cfg, t0, t1, t):
+    """(lon, lat, width) of a map shot at time t, and how far its locator pull-back has come (0..1)."""
     zs = float(cfg.get("zoom_s", 2.4))                   # the zoom is short and ends on the place (Vishnu, Dec 24)
     zs = min(zs, max(0.8, (t1 - t0) - XT - 0.3))
     f = ease((t - t0) / zs)
@@ -118,7 +116,16 @@ def map_frame(cfg, t0, t1, t):
             width = math.exp(math.log(wA) + (math.log(wL) - math.log(wA)) * a_loc) * math.exp(-0.03 * max(0.0, t - tL0 - out_s))
             lon = cfg["lon"] + (float(loc.get("lon", cfg["lon"])) - cfg["lon"]) * a_loc
             lat = cfg["lat"] + (float(loc.get("lat", cfg["lat"])) - cfg["lat"]) * a_loc
-    pr = R.Proj((lon, lat, max(R.MIN_WIDTH, width)))
+    return (lon, lat, width), a_loc
+
+
+def map_frame(cfg, t0, t1, t):
+    """The old pipeline's satellite map (NASA Blue Marble, Sentinel-2 close-up), zooming from a wide view to the place."""
+    import render as R
+    R.load_levels()
+    (lon, lat, width), a_loc = map_cam(cfg, t0, t1, t)
+    loc = cfg.get("locator")
+    pr = R.Proj(R.sharp_cam((lon, lat, max(R.MIN_WIDTH, width))))
     img = R.base_map(pr)
     arr = (np.asarray(img, dtype=np.float32) * R.VIGNETTE).clip(0, 255).astype(np.uint8)
     im = Image.fromarray(arr).convert("RGBA")
@@ -220,6 +227,9 @@ class Reel:
             c["t1"] = (nxt - 0.1) if c.get("kind") != "stat" else min(nxt + 1.2, self.T - 1.0)
         self.chunks = self._chunks()
         self.maps = map_windows(self.spec, self.L, self.T)
+        if self.maps:   # load the close-up tiles first; if they cannot be had, every map stops zooming before it blurs
+            import render as R
+            R.check_detail([map_cam(c, a, b, a + (b - a) * k / 24)[0] for a, b, c in self.maps for k in range(25)])
         B = self.spec.get("blender", {})
         self.fast = B.get("style") == "fastcut"
         if self.fast:
