@@ -43,7 +43,8 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    # Room for YouTube, the wait until 7:05 PM, and Instagram's link route plus direct-upload retries.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -96,6 +97,19 @@ jobs:
         with:
           python-version: "3.12"
 
+      # YouTube goes first so Instagram retries can never hold it up.
+      - name: Post to YouTube Shorts
+        if: always() && steps.find.outputs.go == 'yes' && steps.find.outputs.yt == 'true' && github.event.inputs.test_upload != 'true'
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FORCE_POST: ${{ github.event.inputs.force == 'true' && '1' || '0' }}
+        run: python pipeline/post_youtube.py "out/${{ steps.find.outputs.date }}"
+
       - name: Post to Instagram
         if: steps.find.outputs.go == 'yes' && steps.find.outputs.ig == 'true'
         continue-on-error: true
@@ -109,18 +123,6 @@ jobs:
           TEST_UPLOAD: ${{ github.event.inputs.test_upload == 'true' && '1' || '0' }}
           RESUME_CID: ${{ github.event.inputs.container }}
         run: python pipeline/post_instagram.py "out/${{ steps.find.outputs.date }}"
-
-      - name: Post to YouTube Shorts
-        if: always() && steps.find.outputs.go == 'yes' && steps.find.outputs.yt == 'true' && github.event.inputs.test_upload != 'true'
-        continue-on-error: true
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          FORCE_POST: ${{ github.event.inputs.force == 'true' && '1' || '0' }}
-        run: python pipeline/post_youtube.py "out/${{ steps.find.outputs.date }}"
 
       - name: Record it
         if: always() && steps.find.outputs.go == 'yes'
