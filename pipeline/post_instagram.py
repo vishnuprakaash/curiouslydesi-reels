@@ -75,6 +75,53 @@ def check():
     print("IG_USER_ID secret usable:", os.environ.get("IG_USER_ID", "").strip().isdigit())
 
 
+def rupload(ig, token, auth, caption, video, errs):
+    """Resumable upload straight to Meta. Returns the container id once all bytes are in."""
+    size = os.path.getsize(video)
+    blob = open(video, "rb").read()
+    # Dec 9-10 worked with the uri Meta returns + Bearer; on Dec 11 our hand-built v25 uri got
+    # FILE_NOT_FOUND every time and only Meta's uri ever received the bytes. So Meta's uri first.
+    for attempt in range(4):
+        c = graph("POST", f"{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
+                                          "share_to_feed": "true", "thumb_offset": "0"}, auth)
+        cid = c["id"]
+        mine = f"https://rupload.facebook.com/ig-api-upload/{V}/{cid}"
+        u = (c.get("uri") or mine) if attempt % 2 == 0 else mine
+        kind = "Bearer" if attempt < 2 else "OAuth"
+        print(f"attempt {attempt + 1}: container {cid} {kind} {u}")
+        try:
+            print("upload:", graph("POST", u, data=blob, headers={"Authorization": f"{kind} {token}", "offset": "0",
+                               "file_size": str(size), "Content-Type": "application/octet-stream"}))
+            return cid
+        except RuntimeError as e:
+            errs.append(f"{kind} {u.split('/')[-2]}: {str(e)[:200]}")
+            print("upload attempt failed:", e)
+            try:
+                st = graph("GET", cid, {"fields": "status_code,status,video_status"}, auth)
+                print("container status:", st)
+                # Dec 11: rupload answered 400 although all bytes arrived; trust the container
+                if (st.get("video_status", {}).get("uploading_phase", {}).get("status") == "complete"
+                        and st.get("status_code") != "ERROR"):
+                    print("upload actually complete; continuing")
+                    return cid
+            except Exception as e2:
+                print("status check failed:", e2)
+    raise RuntimeError("direct upload failed: " + " | ".join(errs[-4:]))
+
+
+def wait_ready(cid, auth, tries):
+    """Poll the container every 10 s until Instagram has processed it."""
+    for n in range(tries):
+        st = graph("GET", cid, {"fields": "status_code,status" + (",video_status" if n % 12 == 0 else "")}, auth)
+        print("status:", st)
+        if st.get("status_code") == "FINISHED":
+            return
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram could not process container {cid}: {st}")
+        time.sleep(10)
+    raise RuntimeError(f"Instagram still processing container {cid} after {tries * 10 // 60} min")
+
+
 def main(work):
     tg = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     token = os.environ["IG_ACCESS_TOKEN"].strip()
@@ -96,56 +143,29 @@ def main(work):
     caption = f"{spec.get('caption', '')}\n\nSources:\n{src}\n\n{tags}"[:2150]
 
     video = os.path.join(work, "reel.mp4")
-    size = os.path.getsize(video)
     auth = {"Authorization": f"OAuth {token}"}
-    blob = open(video, "rb").read()
-    up, errs, cid = None, [], None
-    # Dec 11: the upload uri Meta returned (v27) failed with FILE_NOT_FOUND; try our API version
-    # first, then Meta's uri, each on a fresh container (a failed upload poisons its container).
+    cid, how, errs = None, "", []
     resume = os.environ.get("RESUME_CID", "").strip()
     if resume:  # publish a container that an earlier run already uploaded
-        cid, up = resume, {"resumed": resume}
-    for attempt in range(0 if resume else 4):
-        c = graph("POST", f"{ig}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-                                          "share_to_feed": "true", "thumb_offset": "0"}, auth)
-        cid = c["id"]
-        mine = f"https://rupload.facebook.com/ig-api-upload/{V}/{cid}"
-        u = mine if attempt % 2 == 0 else (c.get("uri") or mine)
-        kind = "Bearer" if attempt < 2 else "OAuth"
-        print(f"attempt {attempt + 1}: container {cid} {kind} {u}")
+        cid, how = resume, "resumed container"
+        wait_ready(cid, auth, 150)
+    # Dec 11: bytes arrived but processing never finished. Give each container 12 min, then
+    # start over on a fresh one (a stuck container never recovers), up to 2 rounds.
+    for rnd in range(0 if resume else 2):
         try:
-            up = graph("POST", u, data=blob, headers={"Authorization": f"{kind} {token}", "offset": "0",
-                                                      "file_size": str(size), "Content-Type": "application/octet-stream"})
+            cid = rupload(ig, token, auth, caption, video, errs)
+            wait_ready(cid, auth, 72)
+            how = f"direct upload, round {rnd + 1}"
             break
         except RuntimeError as e:
-            errs.append(f"{kind} {u.split('/')[-2]}: {str(e)[:200]}")
-            print("upload attempt failed:", e)
-            try:
-                st = graph("GET", cid, {"fields": "status_code,status,video_status"}, auth)
-                print("container status:", st)
-                # Dec 11: rupload answered 400 although all bytes arrived; trust the container
-                if (st.get("video_status", {}).get("uploading_phase", {}).get("status") == "complete"
-                        and st.get("status_code") != "ERROR"):
-                    print("upload actually complete; continuing")
-                    up = {"success": True, "note": "400 from rupload but bytes received"}
-                    break
-            except Exception as e2:
-                print("status check failed:", e2)
-    if up is None:
-        raise RuntimeError("Upload to Instagram failed: " + " | ".join(errs))
-    print("upload:", up)
-    for n in range(150):  # Instagram processes the video; wait up to ~25 min
-        st = graph("GET", cid, {"fields": "status_code,status" + (",video_status" if n % 12 == 0 else "")}, auth)
-        print("status:", st)
-        if st.get("status_code") == "FINISHED":
-            break
-        if st.get("status_code") in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Instagram could not process the video: {st}")
-        time.sleep(10)
-    else:
-        raise RuntimeError("Timed out waiting for Instagram to process the video")
+            errs.append(str(e)[:300])
+            print(f"round {rnd + 1} failed:", e)
+            cid = None
+    if not cid:
+        raise RuntimeError("Instagram upload failed: " + " | ".join(errs[-3:]))
+    print(f"ready via {how}: container {cid}")
     if os.environ.get("TEST_UPLOAD") == "1":
-        tell(f"🧪 Instagram test upload OK: {spec.get('title', '')} processed and ready (not published).")
+        tell(f"🧪 Instagram test upload OK via {how}: {spec.get('title', '')} processed and ready (not published).")
         sys.exit(3)  # stops the job so nothing is recorded as posted
     at = os.environ.get("POST_AT", "").strip()  # e.g. "19:05": upload early, publish on the minute
     if at:
