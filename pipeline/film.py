@@ -346,6 +346,10 @@ if __name__ == "__main__":
         N = int(round(T * FPS))
         n = 8
         jobs = [(i, i * N // n, (i + 1) * N // n) for i in range(n)]
+        R.load_levels()
+        _p = R.Plan(WORK)
+        if any(s[1] == "map" for s in SEG):   # close-up map tiles are settled before the workers start
+            R.check_detail([_p.camera(k / 4) for k in range(int(T * 4)) if SEG[seg_at(k / 4)][1] == "map"])
         with Pool(max(2, min(4, os.cpu_count() or 2))) as pool:
             pool.map(job, jobs)
         open(f"{WORK}/list.txt", "w").write("".join(f"file 'seg{i}.mp4'\n" for i in range(n)))
