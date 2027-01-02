@@ -839,6 +839,9 @@ EASE = bool(BL.get("ease")) or os.environ.get("CAM_EASE") == "1"
 
 
 HERO_SPANS = []   # (t0, t1) of every shot flagged `hero: true`: cinema.hero_volumetric renders light shafts there only
+T_START = time.time()
+BUDGET_S = float(os.environ.get("RENDER_BUDGET_MIN", "92")) * 60   # the chunk job limit is 120 min; install and packing need the rest
+DEGRADE = {}  # set when the time budget runs short: hero fog box stays off, samples stay lowered
 FRAME_HOOKS = []  # called with the frame number before each render (per-shot settings such as the hero samples)
 SIGHT = []  # (camera, target) ground positions of every shot, so scattered trees never stand in the view
 
@@ -1022,6 +1025,16 @@ else:
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
         print(f"frame {f}: {time.time() - t0:.1f}s", flush=True)
+        # Time budget (Jan 2 2027 proof render: two fog-heavy chunks ran past the 120 min job limit and the whole reel fell
+        # back to the painted route). If the rest of this chunk cannot finish in time, drop the fog box and lower samples.
+        _dt = time.time() - t0
+        _avg = _dt if "_avg" not in globals() else 0.7 * _avg + 0.3 * _dt
+        _left = (A.end or F(END) - 1) - f - 1
+        if _left > 0 and time.time() - T_START + _left * _avg > BUDGET_S and S.cycles.samples > 8:
+            DEGRADE["on"] = True
+            S.cycles.samples = max(8, int(S.cycles.samples * 0.6))
+            _avg *= 0.6
+            print(f"budget: {_left} frames left would pass {BUDGET_S / 60:.0f} min; fog box off, samples now {S.cycles.samples}", flush=True)
         if BL.get("pins"):
             PIN_LOG[f] = pin_positions()
     if BL.get("pins"):

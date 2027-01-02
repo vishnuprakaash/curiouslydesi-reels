@@ -321,6 +321,9 @@ def hero_volumetric(g, A, p, make_box):
 
     def hook(frame):
         t = (frame - 1) / fps
+        if g.get("DEGRADE"):  # time budget ran short: no fog box, samples stay as the budget set them
+            box.hide_render = True
+            return
         inside = any(a - 0.05 <= t <= b + 0.05 for a, b in spans)
         box.hide_render = not inside
         S.cycles.samples = max(base, 16 if still else want) if inside else base
