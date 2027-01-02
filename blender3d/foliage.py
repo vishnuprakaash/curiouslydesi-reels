@@ -32,7 +32,13 @@ def leaf_material(bpy, name="leafmat", base=(0.16, 0.36, 0.09)):
     mul.inputs["Factor"].default_value = 1.0
     mul.inputs["B"].default_value = (*base, 1)
     nt.links.new(ca.outputs["Color"], mul.inputs["A"])
-    nt.links.new(mul.outputs["Result"], b.inputs["Base Color"])
+    oc = nt.nodes.new("ShaderNodeObjectInfo")      # per-object tint (o.color): trees of one species are not one green (Jan 2 2027)
+    tint = nt.nodes.new("ShaderNodeMix")
+    tint.data_type, tint.blend_type = "RGBA", "MULTIPLY"
+    tint.inputs["Factor"].default_value = 1.0
+    nt.links.new(mul.outputs["Result"], tint.inputs["A"])
+    nt.links.new(oc.outputs["Color"], tint.inputs["B"])
+    nt.links.new(tint.outputs["Result"], b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.55
     try:
         b.inputs["Subsurface Weight"].default_value = 0.15

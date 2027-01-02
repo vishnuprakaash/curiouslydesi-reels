@@ -1,0 +1,549 @@
+{
+ "topic": "Why a wet road glows at night (cinematic-rules proof test)",
+ "title": "Why a wet road glows at night",
+ "hook": {
+  "style": "question",
+  "kicker": "WET ROAD",
+  "big": "AT NIGHT",
+  "small": "WHY IT GLOWS"
+ },
+ "music": "calm",
+ "music_why": "slow night-rain wonder: a gentle pad under a physics explainer",
+ "lines": [
+  "Why does a wet road glow at night?",
+  "Because after rain, the road turns into a mirror.",
+  "Dry tarmac is rough, so it scatters light in every direction and looks dark.",
+  "Rain fills those tiny dips and makes the surface smooth.",
+  "A smooth surface bounces light in one direction, like a mirror.",
+  "So each streetlight becomes a long bright streak on the road.",
+  "It stretches towards you, because light bounces off flat water best at a low angle.",
+  "A puddle does the same, with an even sharper mirror image.",
+  "That is also why driving in rain at night is hard: the glare hides the lane.",
+  "So the road is not glowing. It is reflecting the lights above it.",
+  "Quick quiz: does a wet road glow, or reflect? Comment your answer."
+ ],
+ "scenes": [
+  {
+   "from_line": 0
+  }
+ ],
+ "quiz": {
+  "question": "What makes a wet road shine at night?",
+  "options": [
+   "It glows by itself",
+   "It reflects the lights",
+   "Rain heats it"
+  ],
+  "answer": 1
+ },
+ "caption": "A wet road does not glow. Rain fills the tiny dips in rough tarmac and turns it into a smooth surface that reflects streetlights like a mirror. Comment your answer: does a wet road glow, or reflect?",
+ "hashtags": [
+  "#Physics",
+  "#Rain",
+  "#NightDrive",
+  "#CuriouslyDesi"
+ ],
+ "relevance": {
+  "kind": "seasonal",
+  "why": "Monsoon and winter rain nights, when wet roads glare for every driver."
+ },
+ "sources": [
+  {
+   "title": "The Physics Classroom: Specular vs diffuse reflection",
+   "url": "https://www.physicsclassroom.com/Class/refln/u13l1d.html"
+  },
+  {
+   "title": "Jensen et al.: Rendering of wet materials",
+   "url": "https://groups.csail.mit.edu/graphics/pubs/wet_materials_egwr99.pdf"
+  },
+  {
+   "title": "Skulls in the Stars: Optics, rain, and car headlights",
+   "url": "https://skullsinthestars.com/2022/12/14/optics-rain-and-car-headlights/"
+  }
+ ],
+ "cover": {
+  "text": "WET ROAD: GLOW OR MIRROR",
+  "highlight": "MIRROR",
+  "scene_line": 0,
+  "at": 0.6
+ },
+ "_fact_check_notes": "Physics Classroom (regular vs diffuse reflection): a smooth surface reflects light in one direction, a rough one scatters it. Jensen et al. (EGWR 1999, wet materials): water in a porous rough surface makes it darker and more specular. Skulls in the Stars: reflections of lights on wet roads and headlight glare in rain. Low-angle reflection: Fresnel equations (reflectance rises towards grazing incidence). Softened: the script says rain 'fills tiny dips and makes the surface smooth' (general explanation, two sources agree), and does not give any percentage. Relevance: rain nights. TEST reel for the cinematic-rules work, not to be posted.",
+ "_visual_brief": [
+  {
+   "line": 0,
+   "question": "what does a wet night road look like",
+   "visual": "a rain-soaked night street, lamps in a row, a car coming",
+   "done": true
+  },
+  {
+   "line": 1,
+   "question": "a mirror road",
+   "visual": "the wet road at eye level with lamp streaks",
+   "done": true
+  },
+  {
+   "line": 2,
+   "question": "why dry tarmac is dark",
+   "visual": "close on rough tarmac with lamp light across it",
+   "done": true
+  },
+  {
+   "line": 3,
+   "question": "what rain does",
+   "visual": "rain falling on the road",
+   "done": true
+  },
+  {
+   "line": 4,
+   "question": "mirror vs scatter",
+   "visual": "the road from low down with lamp reflections",
+   "done": true
+  },
+  {
+   "line": 5,
+   "question": "streak of a streetlight",
+   "visual": "lamp streaks on the road",
+   "done": true
+  },
+  {
+   "line": 6,
+   "question": "why the streak stretches",
+   "visual": "low camera along the road",
+   "done": true
+  },
+  {
+   "line": 7,
+   "question": "a puddle",
+   "visual": "reflective road surface under the lamps",
+   "done": true
+  },
+  {
+   "line": 8,
+   "question": "night rain glare",
+   "visual": "the car with headlights on the wet road",
+   "done": true
+  },
+  {
+   "line": 9,
+   "question": "reflecting not glowing",
+   "visual": "the street from the far end",
+   "done": true
+  },
+  {
+   "line": 10,
+   "question": "quiz",
+   "visual": "the street at night",
+   "done": true
+  }
+ ],
+ "_visual_audit": [
+  {
+   "line": 0,
+   "nouns": [
+    "road"
+   ],
+   "shows": "a rain-soaked night street with lamps and a car",
+   "why": "the whole physical effect is light on a wet surface, which only 3D shows",
+   "draws": {
+    "road": "street"
+   }
+  },
+  {
+   "line": 1,
+   "nouns": [
+    "road"
+   ],
+   "shows": "the wet road at eye level with lamp streaks",
+   "why": "the mirror look is the point",
+   "draws": {
+    "road": "street"
+   }
+  },
+  {
+   "line": 2,
+   "nouns": [
+    "tarmac",
+    "road"
+   ],
+   "shows": "close on the rough tarmac",
+   "why": "shows the rough surface that scatters light",
+   "draws": {
+    "road": "street",
+    "tarmac": "street"
+   }
+  },
+  {
+   "line": 3,
+   "nouns": [
+    "rain"
+   ],
+   "shows": "rain falling over the street",
+   "why": "rain is visible falling",
+   "draws": {
+    "rain": "rain"
+   }
+  },
+  {
+   "line": 4,
+   "nouns": [
+    "surface"
+   ],
+   "shows": "the road seen low with lamp reflections",
+   "why": "mirror reflections of the lamps",
+   "draws": {}
+  },
+  {
+   "line": 5,
+   "nouns": [
+    "streetlight",
+    "road"
+   ],
+   "shows": "lamp streaks on the road",
+   "why": "the streak is the mechanism",
+   "draws": {
+    "road": "street"
+   }
+  },
+  {
+   "line": 6,
+   "nouns": [
+    "road"
+   ],
+   "shows": "low camera along the road so the streaks stretch",
+   "why": "the low-angle stretch needs a low camera",
+   "draws": {
+    "road": "street"
+   }
+  },
+  {
+   "line": 7,
+   "nouns": [
+    "puddle"
+   ],
+   "shows": "the shining wet surface under the lamps",
+   "why": "a mirror surface",
+   "draws": {
+    "puddle": "street"
+   }
+  },
+  {
+   "line": 8,
+   "nouns": [
+    "lane",
+    "road"
+   ],
+   "shows": "the car with headlights on the wet road",
+   "why": "glare and headlights",
+   "draws": {
+    "road": "street"
+   }
+  },
+  {
+   "line": 9,
+   "nouns": [
+    "road"
+   ],
+   "shows": "the street from the far end, lamps reflected",
+   "why": "closing view of the whole physical scene",
+   "draws": {
+    "road": "street"
+   }
+  },
+  {
+   "line": 10,
+   "nouns": [
+    "road"
+   ],
+   "shows": "the street at night",
+   "why": "quiz card over the street",
+   "draws": {
+    "road": "street"
+   }
+  }
+ ],
+ "blender": {
+  "pure": true,
+  "pure_reason": "a wet road, lamp light and a passing car are physical light effects that only a 3D scene can show",
+  "style": "fastcut",
+  "sky": "night",
+  "mood": "night",
+  "sun_rot": 200,
+  "ground": {
+   "kind": "plain",
+   "size": 500
+  },
+  "setting": {
+   "place": "a generic city street in the rain, not a named place",
+   "terrain": "city",
+   "architecture": "city",
+   "era": "today",
+   "evidence": "Physics Classroom (specular vs diffuse reflection), Jensen et al. wet materials paper: a wet surface is smoother and more specular"
+  },
+  "wear": [
+   "mud"
+  ],
+  "layers": [
+   {
+    "id": "wet",
+    "wet": 0.95
+   },
+   "instancing",
+   "pbr",
+   "lights",
+   {
+    "id": "fog",
+    "preset": "auto"
+   },
+   "bloom",
+   {
+    "id": "ripples",
+    "rain": false
+   },
+   {
+    "id": "volumetric",
+    "hero": true
+   },
+   {
+    "id": "grade",
+    "preset": "aces"
+   }
+  ],
+  "props": [
+   {
+    "id": "street",
+    "kind": "road",
+    "pos": [
+     -8,
+     0
+    ],
+    "length": 200,
+    "w": 12
+   },
+   {
+    "id": "lamps_n",
+    "kind": "lamp",
+    "pos": [
+     -8,
+     -7.5
+    ],
+    "n": 8,
+    "spacing": 22,
+    "h": 6.5,
+    "color": [
+     1.0,
+     0.82,
+     0.5
+    ]
+   },
+   {
+    "id": "lamps_s",
+    "kind": "lamp",
+    "pos": [
+     -8,
+     7.5
+    ],
+    "rot": 180,
+    "n": 8,
+    "spacing": 22,
+    "h": 6.5,
+    "color": [
+     1.0,
+     0.82,
+     0.5
+    ]
+   },
+   {
+    "id": "car",
+    "kind": "car",
+    "pos": [
+     -22,
+     2.5
+    ],
+    "color": "blue",
+    "move": {
+     "from": {
+      "line": 0
+     },
+     "until": {
+      "line": 9
+     },
+     "to": [
+      52,
+      2.5
+     ]
+    }
+   },
+   {
+    "id": "shops",
+    "kind": "building",
+    "pos": [
+     -30,
+     -22
+    ],
+    "w": 20,
+    "d": 12,
+    "h": 14,
+    "style": "residential"
+   },
+   {
+    "id": "flats",
+    "kind": "building",
+    "pos": [
+     18,
+     -22
+    ],
+    "w": 22,
+    "d": 12,
+    "h": 18,
+    "style": "residential"
+   },
+   {
+    "id": "rain",
+    "kind": "rain",
+    "pos": [
+     0,
+     0
+    ],
+    "n": 260,
+    "area": 90,
+    "top": 26
+   }
+  ],
+  "shots": [
+   {
+    "at": {
+     "line": 0
+    },
+    "cam": "orbit",
+    "hero": true,
+    "subject": [
+     "car",
+     "lamps_n"
+    ],
+    "target": [
+     -8,
+     0,
+     1.5
+    ],
+    "dist": 26,
+    "height": 3.4,
+    "angle": [
+     25,
+     45
+    ],
+    "plan": {
+     "scene": "a rain-soaked night street with a row of lamps on each side and a car coming down the road",
+     "camera": "slow orbit from the kerb, low and wide",
+     "change": "the car drives in, lamp light stretches on the wet road",
+     "complete": "everything in the shot is already built when it starts",
+     "reads_as": "a wet night road with streetlights and a car"
+    }
+   },
+   {
+    "at": {
+     "line": 1
+    },
+    "cam": "dolly",
+    "subject": [
+     "street",
+     "car"
+    ],
+    "target": [
+     0,
+     0,
+     1.2
+    ],
+    "dist": 26,
+    "height": 1.8,
+    "angle": [
+     12,
+     30
+    ],
+    "plan": {
+     "scene": "the wet road at eye level, lamp streaks on the tarmac",
+     "camera": "slow push along the road",
+     "change": "the car passes and its headlights sweep the road",
+     "complete": "everything in the shot is already built when it starts",
+     "reads_as": "a road that looks like a mirror"
+    }
+   },
+   {
+    "at": {
+     "line": 2
+    },
+    "cam": "follow",
+    "subject": [
+     "car"
+    ],
+    "target": "car",
+    "dist": 9,
+    "height": 1.4,
+    "angle": [
+     160
+    ],
+    "plan": {
+     "scene": "close on the tarmac with lamp light falling across it",
+     "camera": "slow low orbit",
+     "change": "rain keeps falling and light shifts over the surface",
+     "complete": "everything in the shot is already built when it starts",
+     "reads_as": "rough dark tarmac in the lamp light"
+    }
+   },
+   {
+    "at": {
+     "line": 4
+    },
+    "cam": "orbit",
+    "subject": [
+     "street"
+    ],
+    "target": [
+     -8,
+     0,
+     0.4
+    ],
+    "dist": 18,
+    "height": 1.0,
+    "angle": [
+     170,
+     205
+    ],
+    "plan": {
+     "scene": "the road seen from low down with lamp reflections",
+     "camera": "slow low orbit",
+     "change": "reflections lengthen as the camera lowers",
+     "complete": "everything in the shot is already built when it starts",
+     "reads_as": "light bouncing like a mirror"
+    }
+   },
+   {
+    "at": {
+     "line": 7
+    },
+    "cam": "orbit",
+    "subject": [
+     "flats",
+     "street"
+    ],
+    "target": [
+     4,
+     -8,
+     5
+    ],
+    "dist": 34,
+    "height": 4,
+    "angle": [
+     330,
+     355
+    ],
+    "plan": {
+     "scene": "the whole street from the far end, lamps in a row",
+     "camera": "slow orbit",
+     "change": "the car drives away and its tail lights glow on the road",
+     "complete": "everything in the shot is already built when it starts",
+     "reads_as": "a street where the road reflects the lamps"
+    }
+   }
+  ]
+ }
+}

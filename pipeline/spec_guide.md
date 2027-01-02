@@ -84,7 +84,13 @@ thumbnail that must win the grid:
   preview.py: the words must not cover the subject, and the subject must be visible at a glance.
 
 ### music
-Always `"docu-pluck"` (Vishnu's pick, Dec 10; the mixer uses it whatever is written here).
+Per topic (Vishnu, Jan 2 2027; before that it was always `"docu-pluck"`). `"music"` is a mood or a track in `assets/music`; `"music_why"` (15+ characters) says why it fits this topic.
+Moods: `explainer` (docu-pluck, neutral fact-led), `calm` (soft-pad, gentle wonder), `everyday` (lofi-warm, food, home, money), `epic` (cinematic-min, history, big builds),
+`tense` (tense-drone, danger, mystery, dark turns), `playful` (bright-mallet, light curiosities). Required for specs dated 2027-01-03 or later; the mixer ducks the music a few dB under the voice.
+
+### sound (automatic; optional overrides)
+`pipeline/sfx_plan.py` adds ambience and action sounds from what the reel shows (props that run or move, water, trees, city, rain, night) and says (rain, river, market, fire, bell...).
+Override: `"sound": {"add": [{"clip": "bell", "at": {"line": 3, "word": "bell"}}], "skip": {"birds": "<why, 15+ characters>"}}`. Clips: `assets/sfx/world/` (`pipeline/sfx_synth.py`).
 
 ### lines (the voiceover)
 - **Flow beats length (Vishnu, Dec 10):** never squeeze the script to save seconds. Every line must

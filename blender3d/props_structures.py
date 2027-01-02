@@ -271,4 +271,16 @@ def register(G):
                      ("bin", lambda: M("green", rough=0.6, kind="paint")), ("lamp", lambda: glow((1.0, 0.95, 0.8), 3.0))):
         STATIC[key] = mat
 
-    KINDS.update({"building": p_building, "skyline": p_skyline, "station": p_station})
+    def p_lamp(P, parent):
+        """A row of street lamps: pole, arm and a glowing head (the `lights` layer adds the light it gives). n, spacing (m), h (m), reach (m), color."""
+        n, gap, h = int(P.get("n", 5)), float(P.get("spacing", 12.0)), float(P.get("h", 5.5))
+        col = P.get("color", (1.0, 0.85, 0.55))
+        for i in range(n):
+            x = (i - (n - 1) / 2.0) * gap
+            cyl((x, 0, h / 2), 0.09, h, M("dark", rough=0.5, metal=0.7, kind="metal"), parent=parent, verts=10)
+            arm = float(P.get("reach", 2.2))       # the arm reaches out along local +y: turn the row (`rot`) so it points at the road
+            box((x, arm / 2, h), (0.09, arm, 0.09), M("dark", rough=0.5, metal=0.7, kind="metal"), parent=parent)
+            box((x, arm, h - 0.12), (0.3, 0.55, 0.12), M("dark", rough=0.5, kind="metal"), parent=parent)
+            box((x, arm, h - 0.22), (0.22, 0.44, 0.08), glow(tuple(col), 7.0), parent=parent)
+
+    KINDS.update({"building": p_building, "skyline": p_skyline, "station": p_station, "lamp": p_lamp})

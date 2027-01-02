@@ -25,7 +25,7 @@ SIZE = {"matka": (3.0, 3.2), "vapour": (3.5, 4.0), "jug": (4.0, 3.0), "spoon": (
         "person2": (2.5, 2.2), "tree2": (4.0, 4.0), "viaduct": (10.0, 40.0), "bullet": (3.0, 25.0), "cow": (1.2, 1.8), "tunnel": (5.0, 25.0), "fields": (1.0, 60.0),
         "skyline": (30.0, 120.0), "section": (25.0, 60.0), "line": (1.0, 6.0), "rain": (10.0, 14.0), "road": (0.1, 20.0), "water": (0.2, 20.0),
         "railpath": (1.0, 30.0), "steamtrain": (1.6, 6.0), "hilltown": (5.0, 30.0), "hillstation": (4.0, 14.0), "teagarden": (1.0, 25.0),
-        "cloudsea": (0.0, 200.0), "gauge": (0.4, 0.6)}
+        "cloudsea": (0.0, 200.0), "gauge": (0.4, 0.6), "lamp": (5.5, 30.0)}
 FRAC_SAMPLES = (0.04, 0.3, 0.55, 0.8, 0.96)
 WALL_KINDS = ("wall", "hedge", "fence")  # props with `length`, `rot`, optional `closed`
 

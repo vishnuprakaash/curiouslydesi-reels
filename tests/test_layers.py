@@ -25,4 +25,4 @@ def test_unknown_layer_is_an_error():
 
 
 def test_order_matches_the_brief():
-    assert RL.ORDER == ["wet", "instancing", "pbr", "fog", "bloom", "ripples", "volumetric", "grade"]
+    assert RL.ORDER == ["wet", "instancing", "pbr", "lights", "fog", "bloom", "ripples", "volumetric", "grade"]

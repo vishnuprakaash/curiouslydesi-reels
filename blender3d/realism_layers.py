@@ -7,6 +7,8 @@ Vishnu's list, applied one after the other in THIS order whatever order the spec
   2 instancing  trees, shrubs, grass tufts, hills, clouds, birds scattered by realism_engine.enhance. [exists]
   3 pbr         CC0 Poly Haven PBR textures (colour + roughness + normal) mixed into named materials. [exists: realism_assets,
                 table extended with grass + road]
+  3b lights      emissive things glow with a soft gradient and give real light: pools of light on the ground and the things around
+                (blender3d/cinema.py). Jan 2 2027.
   4 fog         exponential depth haze from the Mist pass; presets `haze` and `monsoon` (grey-blue, heavier, flatter light). [haze exists;
                 monsoon preset NEW]
   5 bloom       glare on bright parts only. [exists, now its own knob set]
@@ -23,19 +25,22 @@ Fog, bloom and grade are compositor stages; they are built once at the end, alwa
 """
 import math
 
-ORDER = ["wet", "instancing", "pbr", "fog", "bloom", "ripples", "volumetric", "grade"]
+ORDER = ["wet", "instancing", "pbr", "lights", "fog", "bloom", "ripples", "volumetric", "grade"]
 
 DEFAULTS = {
     "wet": {"wet": 0.55},
-    "instancing": {},
-    "pbr": {"textures": True},
-    "fog": {"preset": "haze"},
+    "instancing": {"density": 1.8},      # x the scattered trees/shrubs/grass (Jan 2 2027); objects share mesh data, so Cycles instances them
+    "pbr": {"textures": True, "ao": 0.55},   # + wear from `blender.wear`: mud, dust, rust, moss (blender3d/cinema.py)
+    "lights": {},                        # emissive things glow (gradient, warm) and give real light (blender3d/cinema.py)
+    "fog": {"preset": "auto"},           # auto = "night" for a night scene (dark haze, lights show), else "haze"
     "bloom": {"bloom_threshold": 2.2, "bloom_strength": 0.22, "bloom_size": 0.5},
     "ripples": {"scale": 2.6, "strength": 0.35, "speed": 5.0, "rain": False, "rain_n": 90, "targets": ["groundmat", "road", "concrete"]},
-    "volumetric": {"vol_density": 0.006, "vol_aniso": 0.5, "near": 6.0, "length": 150.0, "width": 140.0, "height": 70.0},
+    "volumetric": {"vol_density": 0.006, "vol_aniso": 0.5, "near": 6.0, "length": 150.0, "width": 140.0, "height": 70.0,
+                   "hero": True, "hero_samples": 64},   # hero: shafts only in shots flagged `hero: true`, rendered at hero_samples
     "grade": {"preset": "aces", "exposure": -0.2},
 }
 FOG_PRESETS = {
+    "night": {"haze_max": 0.5, "haze_k": 2.2, "haze_rgb": (0.035, 0.05, 0.09), "mist_start": 4.0, "mist_depth": 140.0, "sun_dim": 0.3, "world_dim": 1.0, "exposure_add": 1.6},   # dark haze: a night sky is not white-blue
     "haze": {"haze_max": 0.45, "haze_k": 2.6, "haze_rgb": (0.80, 0.87, 0.95), "mist_start": 6.0, "mist_depth": 170.0},
     "monsoon": {"haze_max": 0.34, "haze_k": 2.4, "haze_rgb": (0.66, 0.72, 0.77), "mist_start": 4.0, "mist_depth": 130.0, "sun_dim": 0.55},
 }
@@ -45,7 +50,7 @@ GRADE_PRESETS = {
 }
 
 
-def parse(layers):
+def parse(layers, mood=None):
     """-> [(id, params)] in canonical ORDER, skipped and unlisted layers dropped. Unknown ids raise ValueError."""
     got = {}
     for item in layers or []:
@@ -57,6 +62,8 @@ def parse(layers):
             continue
         p = dict(DEFAULTS[lid])
         p.update({k: v for k, v in d.items() if k not in ("id", "skip")})
+        if lid == "fog" and p.get("preset", "auto") == "auto":
+            p["preset"] = "night" if str(mood).lower() == "night" else "haze"
         got[lid] = p
     return [(i, got[i]) for i in ORDER if i in got]
 
@@ -76,7 +83,7 @@ def apply(g):
     bpy, S = g["bpy"], g["S"]
     import realism, realism_scene, realism_engine, realism_atmosphere, realism_assets
     BL = g["BL"]
-    plan = parse(BL.get("layers"))
+    plan = parse(BL.get("layers"), BL.get("mood") or BL.get("hdri") or g["SKY"])
     ids = [i for i, _ in plan]
     print("layers:", " > ".join(ids) or "(none)", flush=True)
     PLACE = g.get("PLACE")
@@ -96,14 +103,34 @@ def apply(g):
             A["wet"] = p["wet"]
             realism_atmosphere._wet(bpy, A)
         elif lid == "instancing":
+            g["DENSITY"] = float(p.get("density", 1.0))
             realism_engine.enhance(g)
         elif lid == "pbr":
             if p.get("textures", True) and realism_assets.enabled():
                 n = realism_assets.apply_textures(S, bpy, L)
                 print("pbr textures:", n, flush=True)
+            import cinema
+            cinema.pbr_extras(g, {**p, "wear": p.get("wear") if p.get("wear") is not None else BL.get("wear")})
+        elif lid == "lights":
+            import cinema
+            cinema.lights(g, p)
         elif lid == "fog":
             fp = dict(FOG_PRESETS[p.get("preset", "haze")])
             fp.pop("sun_dim", None)
+            dim = fp.pop("world_dim", None)
+            if fp.get("exposure_add"):   # night frames are mostly dark: open the exposure so lamps, light pools and reflections read
+                S.view_settings.exposure = S.view_settings.exposure + fp["exposure_add"]
+            fp.pop("exposure_add", None)
+            if dim:    # a night sky is dark: the HDRI is scaled down so lamps and their light pools show (else twilight-bright, lamps lost)
+                for w in (S.world.node_tree.nodes if S.world and S.world.use_nodes else []):
+                    if w.type == "BACKGROUND":
+                        w.inputs["Strength"].default_value *= dim
+                    elif w.type == "TEX_SKY":      # the sky the camera sees: sun well below the horizon = deep twilight blue, not a day sky
+                        w.sun_elevation = math.radians(-3.5)
+                        try:
+                            w.sun_disc = False
+                        except Exception:
+                            pass
             fp.update({k: v for k, v in p.items() if k in fp})
             A.update(fp)
         elif lid == "bloom":
@@ -111,7 +138,10 @@ def apply(g):
         elif lid == "ripples":
             _ripples(g, p)
         elif lid == "volumetric":
-            if int(g["A"].samples) < 64 and not p.get("force"):
+            if p.get("hero", True):
+                import cinema
+                cinema.hero_volumetric(g, A, p, lambda: _volumetric(g, A, p))
+            elif int(g["A"].samples) < 64 and not p.get("force"):
                 # a camera-following volume is grainy below ~64 samples (Jan 1 2027: the grain Vishnu saw); skipped, not rendered noisy
                 print("volumetric skipped: needs >= 64 samples, got", g["A"].samples, "(set force:true to override)", flush=True)
             else:
@@ -224,3 +254,4 @@ def _volumetric(g, A, p):
     o.rotation_euler = (0.0, 0.0, 0.0)
     o.scale = (p["width"], p["height"], p["length"])
     print("volume box parented to the camera, near face", p["near"], "m ahead", flush=True)
+    return o
