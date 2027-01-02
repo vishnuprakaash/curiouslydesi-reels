@@ -383,6 +383,12 @@ def base_map(pr):
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 TOPSHADE = (1 - 0.5 * np.clip(1 - (_yy - 180) / 560, 0, 1) * np.clip(_yy / 180, 0, 1) ** 0.5)[..., None]
 VIGNETTE = TOPSHADE * (1 - 0.42 * (((_xx - W / 2) / (W * 0.75)) ** 2 + ((_yy - H / 2) / (H * 0.62)) ** 2)).clip(0.45, 1)[..., None]
+# Jan 2 2027: the satellite basemap is full-frame and bright terrain in the gutter above the captions (y 1190-1230) failed the video QA
+# (qa overlap) and made the captions harder to read. Map scenes get a dark band behind the caption zone: fade in 1090-1180, hold to 1440.
+_g = np.arange(H, dtype=np.float32)
+CAPSHADE = (1 - 0.72 * np.clip((_g - 1090) / 90, 0, 1) * np.clip((1560 - _g) / 120, 0, 1))[:, None, None]
+CAPFADE = (1 - 0.97 * np.clip((_g - 1150) / 40, 0, 1) * np.clip((1560 - _g) / 120, 0, 1))[:, None]   # region fills/outlines must not run into the captions either
+del _g
 XCOL = np.arange(W, dtype=np.float32)[None, :, None]
 del _yy, _xx
 
@@ -1047,8 +1053,15 @@ def render_frame(plan, f, bg=None):
     arr = arr + g[..., :3] * (g[..., 3:4] / 255.0) * 0.95
     sh = np.asarray(L.shadow.filter(ImageFilter.GaussianBlur(7)).resize((W, H), Image.BILINEAR), dtype=np.float32)[..., None] / 255.0
     arr = arr * (1 - 0.75 * sh)
+    if not (bg is not None and blender_scene_at(plan, t)):
+        arr = arr * CAPSHADE
     base = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
-    base.alpha_composite(L.sharp)
+    sharp = L.sharp
+    if not (bg is not None and blender_scene_at(plan, t)):
+        sa = np.asarray(sharp, dtype=np.float32).copy()
+        sa[..., 3] *= CAPFADE
+        sharp = Image.fromarray(sa.astype(np.uint8), "RGBA")
+    base.alpha_composite(sharp)
     if detail:  # licence credit for the close-up imagery
         ImageDraw.Draw(base).text((W - 24, H - 40), DETAIL_CREDIT, font=font(F_BOLD, 18), fill=(255, 255, 255, 150), anchor="rs")
     return base.convert("RGB")
